@@ -51,7 +51,7 @@ export default function ContactPage() {
         "@type": "Organization",
         name: "Veda Library",
         url: "https://library.vedastructure.com/",
-        logo: "https://library.vedastructure.com/vite.svg"
+        logo: "https://library.vedastructure.com/veda-structure-icon.jpeg"
       }
     },
     {
@@ -318,10 +318,10 @@ export default function ContactPage() {
                     {isHindi ? "सामान्य पूछताछ व सहयोग" : "General & Archival Inquiries"}
                   </span>
                   <a
-                    href="mailto:contact@vedastructure.com"
+                    href="mailto:support@vedastructure.com"
                     className="font-mono text-sm font-semibold text-[#111111] hover:text-[#D9A441] transition-colors"
                   >
-                    contact@vedastructure.com
+                    support@vedastructure.com
                   </a>
                 </div>
 
@@ -363,8 +363,8 @@ export default function ContactPage() {
                   </h4>
                   <p className="text-xs text-[#555555] mt-1 leading-relaxed">
                     {isHindi
-                      ? "वेद स्ट्रक्चर डिजिटल आर्काइव, काशी (वाराणसी), उत्तर प्रदेश — २२१००१, भारत।"
-                      : "Veda Structure Digital Initiative, Kashi (Varanasi), Uttar Pradesh — 221001, India."}
+                      ? "वेद स्ट्रक्चर डिजिटल आर्काइव, काशी (वाराणसी), उत्तर प्रदेश, भारत। फोन: +91 96213 40116"
+                      : "Veda Structure Digital Initiative, Kashi (Varanasi), Uttar Pradesh, India. Phone: +91 96213 40116"}
                   </p>
                 </div>
               </div>

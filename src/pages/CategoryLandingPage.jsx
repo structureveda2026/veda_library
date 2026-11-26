@@ -23,147 +23,21 @@ import {
 } from "lucide-react";
 import { CATEGORIES_DATA } from "../data/categoryTemplatesData.js";
 import { VEDA_HIERARCHY_TREE } from "../data/vedaHierarchyTree.js";
-import bannerVedasHeritage from "../assets/images/library/banners/banner-vedas-heritage.jpg";
-import bannerSanctum from "../assets/images/library/banners/banner-sanctum.png";
-import bannerFireRitual from "../assets/images/library/banners/banner-fire-ritual.png";
-import bannerKashiGhat from "../assets/images/library/banners/banner-kashi-ghat.png";
-import bannerSacredDetails from "../assets/images/library/banners/banner-sacred-details.png";
-import bannerTempleGhat from "../assets/images/library/banners/banner-temple-ghat.jpg";
-import bannerAltar from "../assets/images/library/banners/banner-altar.png";
-import bannerTempleHero from "../assets/images/library/banners/banner-temple-hero.jpg";
-import rigvedaImg from "../assets/images/library/cards/card-rigveda.jpg";
-import yajurvedaImg from "../assets/images/library/cards/card-yajurveda.jpg";
-import samavedaImg from "../assets/images/library/cards/card-samaveda.jpg";
-import atharvavedaImg from "../assets/images/library/cards/card-atharvaveda.jpg";
-import cardSamhitaImg from "../assets/images/library/cards/card-samhita.jpg";
-import cardShrautaImg from "../assets/images/library/cards/card-shrautasutra.jpg";
-import cardGrihyaImg from "../assets/images/library/cards/card-grihyasutra.jpg";
-import cardDharmasutraImg from "../assets/images/library/cards/card-dharmasutra.jpg";
-import cardPratiImg from "../assets/images/library/cards/card-pratishakhya.jpg";
-import cardBrahmanaImg from "../assets/images/library/cards/card-brahmana.jpg";
-import cardAranyakaImg from "../assets/images/library/cards/card-aranyaka.jpg";
-import cardUpanishadImg from "../assets/images/library/cards/card-upanishad.jpg";
-import cardPujaImg from "../assets/images/library/cards/card-puja.jpg";
-import cardYagyaImg from "../assets/images/library/cards/card-yagya-fire.jpg";
-import cardGitaImg from "../assets/images/library/cards/card-gita.jpg";
-import cardRamayanaImg from "../assets/images/library/cards/card-ramayana.jpg";
-import cardMahabharataImg from "../assets/images/library/cards/card-mahabharata.jpg";
-import cardPuranaImg from "../assets/images/library/cards/card-purana.jpg";
-import cardAstrologyImg from "../assets/images/library/cards/card-astrology.jpg";
-import cardVastuImg from "../assets/images/library/cards/card-vastu.jpg";
-import cardSamskaraImg from "../assets/images/library/cards/card-samskara.jpg";
-
-// Deities for authentic Suktas and Devatas
-import deityShivaImg from "../assets/images/library/deities/deity-shiva.jpg";
-import deitySaraswatiImg from "../assets/images/library/deities/deity-saraswati.jpg";
-import deityBrahmaImg from "../assets/images/library/deities/deity-brahma.jpg";
-import deityVishnuImg from "../assets/images/library/deities/deity-vishnu.jpg";
-import deityTrimurtiImg from "../assets/images/library/deities/deity-trimurti.jpg";
-import deity33DevasImg from "../assets/images/library/deities/deity-33-devas.jpg";
-import deityLakshmiImg from "../assets/images/library/deities/deity-lakshmi.jpg";
-import deityGaneshImg from "../assets/images/library/deities/deity-ganesh.jpg";
-import deityDurgaImg from "../assets/images/library/deities/deity-durga.jpg";
-import deityNavagrahaImg from "../assets/images/library/deities/deity-navagraha.jpg";
-import deityDashavataraImg from "../assets/images/library/deities/deity-dashavatara.jpg";
-import deityPanchayatanaImg from "../assets/images/library/deities/deity-panchayatana.jpg";
-
-const CARD_IMAGES = {
-  "card-rigveda.jpg": rigvedaImg,
-  "card-yajurveda.jpg": yajurvedaImg,
-  "card-samaveda.jpg": samavedaImg,
-  "card-atharvaveda.jpg": atharvavedaImg,
-  "card-samhita.jpg": cardSamhitaImg,
-  "card-shrautasutra.jpg": cardShrautaImg,
-  "card-grihyasutra.jpg": cardGrihyaImg,
-  "card-dharmasutra.jpg": cardDharmasutraImg,
-  "card-pratishakhya.jpg": cardPratiImg,
-  "card-brahmana.jpg": cardBrahmanaImg,
-  "card-aranyaka.jpg": cardAranyakaImg,
-  "card-upanishad.jpg": cardUpanishadImg,
-  "card-puja.jpg": cardPujaImg,
-  "card-yagya-fire.jpg": cardYagyaImg,
-  "card-gita.jpg": cardGitaImg,
-  "card-ramayana.jpg": cardRamayanaImg,
-  "card-mahabharata.jpg": cardMahabharataImg,
-  "card-purana.jpg": cardPuranaImg,
-  "card-astrology.jpg": cardAstrologyImg,
-  "card-vastu.jpg": cardVastuImg,
-  "card-samskara.jpg": cardSamskaraImg,
-  // Deities
-  "deity-shiva.jpg": deityShivaImg,
-  "deity-saraswati.jpg": deitySaraswatiImg,
-  "deity-brahma.jpg": deityBrahmaImg,
-  "deity-vishnu.jpg": deityVishnuImg,
-  "deity-trimurti.jpg": deityTrimurtiImg,
-  "deity-33-devas.jpg": deity33DevasImg,
-  "deity-lakshmi.jpg": deityLakshmiImg,
-  "deity-ganesh.jpg": deityGaneshImg,
-  "deity-durga.jpg": deityDurgaImg,
-  "deity-navagraha.jpg": deityNavagrahaImg,
-  "deity-dashavatara.jpg": deityDashavataraImg,
-  "deity-panchayatana.jpg": deityPanchayatanaImg,
-  // Granular Aliases for specific Shakhas, Granthas & Suktas
-  "card-sukta-agni.jpg": cardYagyaImg,
-  "card-sukta-gayatri.jpg": deitySaraswatiImg,
-  "card-sukta-purusha.jpg": deityVishnuImg,
-  "card-sukta-nasadiya.jpg": deityTrimurtiImg,
-  "card-sukta-sangathan.jpg": cardSamhitaImg,
-  "card-sukta-samgathan.jpg": cardSamhitaImg,
-  "card-sukta-mrityunjaya.jpg": deityShivaImg,
-  "card-sukta-rudra.jpg": deityShivaImg,
-  "card-sukta-vak.jpg": deitySaraswatiImg,
-  "card-sukta-hiranyagarbha.jpg": deityBrahmaImg,
-  "card-sukta-prithvi.jpg": cardSamhitaImg,
-  "card-sukta-soma.jpg": cardSamhitaImg,
-  "card-sukta-shanti.jpg": bannerSacredDetails,
-  "card-shakala-shakha.jpg": rigvedaImg,
-  "card-madhyandina-shakha.jpg": yajurvedaImg,
-  "card-kanva-shakha.jpg": yajurvedaImg,
-  "card-taittiriya-shakha.jpg": yajurvedaImg,
-  "card-kauthuma-shakha.jpg": samavedaImg,
-  "card-jaiminiya-shakha.jpg": samavedaImg,
-  "card-shaunaka-shakha.jpg": atharvavedaImg,
-  "card-paippalada-shakha.jpg": atharvavedaImg,
-  "card-grantha-shatapatha.jpg": cardBrahmanaImg,
-  "card-grantha-aitareya.jpg": cardBrahmanaImg,
-  "card-grantha-chandogya.jpg": cardUpanishadImg,
-  "card-grantha-brihadaranyaka.jpg": cardUpanishadImg,
-  "card-grantha-isha.jpg": cardUpanishadImg,
-  "card-grantha-katha.jpg": cardUpanishadImg,
-  "card-grantha-mundaka.jpg": cardUpanishadImg,
-  "card-grantha-mandukya.jpg": cardUpanishadImg,
-  "card-sulbasutra.jpg": cardShrautaImg,
-  "card-shiksha.jpg": cardPratiImg,
-  "card-kalpa.jpg": cardShrautaImg,
-  "card-vyakarana.jpg": cardSamhitaImg,
-  "card-nirukta.jpg": cardSamhitaImg,
-  "card-chhanda.jpg": cardPratiImg,
-  "card-jyotisha.jpg": cardAstrologyImg
-};
-
-function resolveCardImage(imageKey, textName = "", badge = "") {
-  if (imageKey && CARD_IMAGES[imageKey]) {
-    return CARD_IMAGES[imageKey];
-  }
-  const combined = `${textName} ${badge}`.toLowerCase();
-  if (combined.includes("संहिता") || combined.includes("samhita")) return cardSamhitaImg;
-  if (combined.includes("ब्राह्मण") || combined.includes("brahmana")) return cardBrahmanaImg;
-  if (combined.includes("आरण्यक") || combined.includes("aranyaka")) return cardAranyakaImg;
-  if (combined.includes("उपनिषद") || combined.includes("upanishad")) return cardUpanishadImg;
-  if (combined.includes("श्रौत") || combined.includes("shrauta")) return cardShrautaImg;
-  if (combined.includes("गृह्य") || combined.includes("grihya")) return cardGrihyaImg;
-  if (combined.includes("धर्म") || combined.includes("dharma") || combined.includes("स्मृति")) return cardDharmasutraImg;
-  if (combined.includes("प्रातिशाख्य") || combined.includes("pratishakhya") || combined.includes("शिक्षा")) return cardPratiImg;
-  if (combined.includes("रुद्र") || combined.includes("शिव") || combined.includes("मृत्युंजय")) return deityShivaImg;
-  if (combined.includes("गायत्री") || combined.includes("सरस्वती") || combined.includes("वाक्")) return deitySaraswatiImg;
-  if (combined.includes("पुरुष") || combined.includes("विष्णु")) return deityVishnuImg;
-  if (combined.includes("अग्नि") || combined.includes("हवन") || combined.includes("यज्ञ")) return cardYagyaImg;
-  if (combined.includes("पूजा") || combined.includes("उपचार")) return cardPujaImg;
-  if (combined.includes("नवग्रह") || combined.includes("navagraha")) return deityNavagrahaImg;
-  if (combined.includes("ज्योतिष") || combined.includes("ग्रह")) return cardAstrologyImg;
-  if (combined.includes("संस्कार")) return cardSamskaraImg;
-  return cardSamhitaImg;
-}
+import VedicLibraryService, {
+  normalizeCategorySlugInput,
+} from "../services/vedicLibraryService.js";
+import {
+  resolveLibraryImage,
+  resolveCategoryBannerImage,
+  handleImageError,
+  DEFAULT_CARD_FALLBACK,
+  DEFAULT_BANNER_FALLBACK,
+  bannerAltar,
+  cardShrautaImg,
+  cardUpanishadImg,
+  cardGitaImg,
+  cardPuranaImg,
+} from "../lib/libraryMedia.js";
 
 function resolveSageAndDeity(card, isHindi = true) {
   const name = (card.name || "").toLowerCase();
@@ -409,24 +283,6 @@ const TYPE_TRANSLATIONS = {
   "राष्ट्र व पर्यावरण सूक्त": { hi: "राष्ट्र व पर्यावरण सूक्त", en: "Ecology & Nation Hymn" }
 };
 
-const CATEGORY_BANNERS = {
-  veda: bannerVedasHeritage,
-  "mantra-stotra": bannerAltar,
-  mantra: bannerAltar,
-  puja: bannerFireRitual,
-  "puja-vidhi": bannerFireRitual,
-  "yagya-sanskar": bannerFireRitual,
-  jyotisha: deityNavagrahaImg,
-  vedanga: bannerSacredDetails,
-  upanishad: cardUpanishadImg,
-  darshana: cardUpanishadImg,
-  purana: cardPuranaImg,
-  itihasa: bannerTempleGhat,
-  dharma: bannerTempleGhat,
-  samskara: bannerFireRitual,
-  devata: deityTrimurtiImg
-};
-
 const RELATED_TRADITIONS = [
   {
     id: "vedanga",
@@ -550,12 +406,16 @@ export default function CategoryLandingPage({ onOpenSearch }) {
   const { isHindi } = useLanguage();
   const params = useParams();
   const category = params.category || params.categorySlug || "veda";
+  const rawCategoryLower = String(category || "veda").trim().toLowerCase();
+  const normalizedCategory = normalizeCategorySlugInput(rawCategoryLower);
+  const isVedaCategory =
+    rawCategoryLower === "veda" || rawCategoryLower === "vedas";
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
 
   const [vedaHierarchyPath, setVedaHierarchyPath] = useState(() => {
     const vedaParam = searchParams.get("veda") || searchParams.get("sub");
-    if (category === "veda" && vedaParam) {
+    if (isVedaCategory && vedaParam) {
       const match = VEDA_HIERARCHY_TREE.children.find(
         (c) => c.id === vedaParam || c.slug === vedaParam
       );
@@ -574,15 +434,17 @@ export default function CategoryLandingPage({ onOpenSearch }) {
 
   useEffect(() => {
     let isMounted = true;
+    setLiveBranches([]);
+
     async function fetchCategoryBranches() {
-      if (!category) return;
+      if (!normalizedCategory || isVedaCategory) return;
+      if (!["mantra", "stotra", "mantra-stotra"].includes(normalizedCategory)) {
+        return;
+      }
       try {
-        const res = await fetch(`https://api.vedastructure.com/api/library/categories/${category}/subcategories`);
-        if (res.ok) {
-          const json = await res.json();
-          if (json?.data && Array.isArray(json.data) && json.data.length > 0 && isMounted) {
-            setLiveBranches(json.data);
-          }
+        const res = await VedicLibraryService.getLibraryBranches(normalizedCategory);
+        if (isMounted && res?.branches?.length > 0) {
+          setLiveBranches(res.branches);
         }
       } catch {
         // Seamless fallback to static CATEGORIES_DATA
@@ -592,11 +454,11 @@ export default function CategoryLandingPage({ onOpenSearch }) {
     return () => {
       isMounted = false;
     };
-  }, [category]);
+  }, [normalizedCategory, isVedaCategory]);
 
   useEffect(() => {
     const vedaParam = searchParams.get("veda") || searchParams.get("sub");
-    if (category === "veda" && vedaParam) {
+    if (isVedaCategory && vedaParam) {
       const match = VEDA_HIERARCHY_TREE.children.find(
         (c) => c.id === vedaParam || c.slug === vedaParam
       );
@@ -611,20 +473,24 @@ export default function CategoryLandingPage({ onOpenSearch }) {
     setSortBy("curated");
     setCurrentPage(1);
     setIsViewAll(false);
-  }, [category, searchParams]);
+  }, [category, isVedaCategory, searchParams]);
 
   // Reset page when filter, sort, search, or hierarchy changes
   useEffect(() => {
     setCurrentPage(1);
   }, [searchQuery, filterType, sortBy, vedaHierarchyPath]);
 
-  const catData = CATEGORIES_DATA[category] || CATEGORIES_DATA["veda"];
+  const catData =
+    CATEGORIES_DATA[normalizedCategory] ||
+    CATEGORIES_DATA[rawCategoryLower] ||
+    CATEGORIES_DATA[category] ||
+    CATEGORIES_DATA["veda"];
 
   // Resolve current active hierarchical node for Category === "veda"
   let currentHierarchyNode = VEDA_HIERARCHY_TREE;
   const hierarchyNodesPath = [];
 
-  if (category === "veda" && vedaHierarchyPath.length > 0) {
+  if (isVedaCategory && vedaHierarchyPath.length > 0) {
     for (const pathId of vedaHierarchyPath) {
       if (currentHierarchyNode && currentHierarchyNode.children) {
         const nextNode = currentHierarchyNode.children.find(
@@ -638,7 +504,7 @@ export default function CategoryLandingPage({ onOpenSearch }) {
     }
   }
 
-  const isVedaDrilled = category === "veda" && vedaHierarchyPath.length > 0;
+  const isVedaDrilled = isVedaCategory && vedaHierarchyPath.length > 0;
 
   // Enrich root cards for Vedas with tree children so drilldown always works!
   const vedaRootCards = VEDA_HIERARCHY_TREE.children.map((treeNode) => {
@@ -657,7 +523,7 @@ export default function CategoryLandingPage({ onOpenSearch }) {
     };
   });
 
-  const staticSubCategories = category === "veda" ? vedaRootCards : (catData.subCategories || []);
+  const staticSubCategories = isVedaCategory ? vedaRootCards : (catData.subCategories || []);
   const effectiveSubCategories = (liveBranches && liveBranches.length > 0) ? liveBranches : staticSubCategories;
   const rawCards = isVedaDrilled
     ? (currentHierarchyNode?.children || [])
@@ -698,6 +564,7 @@ export default function CategoryLandingPage({ onOpenSearch }) {
         (card.name && card.name.toLowerCase().includes(q)) ||
         (card.enName && card.enName.toLowerCase().includes(q)) ||
         (card.desc && card.desc.toLowerCase().includes(q)) ||
+        (card.enDesc && card.enDesc.toLowerCase().includes(q)) ||
         (card.stats && card.stats.toLowerCase().includes(q)) ||
         (card.priest && card.priest.toLowerCase().includes(q)) ||
         (card.badge && card.badge.toLowerCase().includes(q));
@@ -742,7 +609,7 @@ export default function CategoryLandingPage({ onOpenSearch }) {
   const endItem = Math.min(currentPage * PAGE_SIZE, totalCards);
 
   const handleCardClick = (card) => {
-    if (category === "veda") {
+    if (isVedaCategory) {
       if (card.mantraId) {
         navigate(`/library/mantra/${card.mantraId}`);
       } else if (card.children && card.children.length > 0) {
@@ -757,10 +624,20 @@ export default function CategoryLandingPage({ onOpenSearch }) {
           card.slug ||
           (hierarchyNodesPath[0] && hierarchyNodesPath[0].slug) ||
           card.id;
-        navigate(`/library/${category}/${targetSlug}`);
+        navigate(`/library/veda/${targetSlug}`);
       }
+    } else if (normalizedCategory === "mantra-stotra") {
+      const branchCat =
+        card.categorySlug === "mantra" || card.categorySlug === "stotra"
+          ? card.categorySlug
+          : null;
+      navigate(
+        branchCat
+          ? `/library/${branchCat}/${card.slug}`
+          : `/category/${normalizedCategory}/${card.slug}`
+      );
     } else {
-      navigate(`/library/${category}/${card.slug}`);
+      navigate(`/library/${normalizedCategory}/${card.slug}`);
     }
   };
 
@@ -793,7 +670,7 @@ export default function CategoryLandingPage({ onOpenSearch }) {
         "@type": "Organization",
         name: "Veda Library",
         url: "https://library.vedastructure.com/",
-        logo: "https://library.vedastructure.com/vite.svg"
+        logo: "https://library.vedastructure.com/veda-structure-icon.jpeg"
       }
     },
     {
@@ -893,7 +770,8 @@ export default function CategoryLandingPage({ onOpenSearch }) {
       <section className="relative overflow-hidden bg-[#111111] text-white py-5 sm:py-8 px-3.5 sm:px-6 lg:px-8 border-b border-[#E5E5E5] shadow-sm">
         <div className="absolute inset-0 z-0">
           <img
-            src={CATEGORY_BANNERS[category] || bannerVedasHeritage}
+            src={resolveCategoryBannerImage(category)}
+            onError={handleImageError(DEFAULT_BANNER_FALLBACK)}
             alt={`${catData.name} (${catData.enName}) — वैदिक ज्ञान परंपरा | Veda Library`}
             className="w-full h-full object-cover object-center opacity-85 scale-102 transition-transform duration-1000"
           />
@@ -1228,7 +1106,12 @@ export default function CategoryLandingPage({ onOpenSearch }) {
               {/* Content Cards Grid (Pure White surface, subtle #E5E5E5 borders, #D9A441 hover accents) */}
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
                 {displayCards.map((sub, idx) => {
-                  const imgSrc = resolveCardImage(sub.imageKey, sub.name, sub.badge);
+                  const imgSrc = resolveLibraryImage(
+                    [sub.resolvedImageUrl, sub.imageKey, sub.featuredImage],
+                    sub.enName || sub.name,
+                    sub.badge,
+                    DEFAULT_CARD_FALLBACK
+                  );
                   const hasChildren = sub.children && sub.children.length > 0;
                   const { rishi, devata } = resolveSageAndDeity(sub, isHindi);
                   const contentTypeBadge = resolveContentTypeBadge(sub, isVedaDrilled, isHindi);
@@ -1247,6 +1130,7 @@ export default function CategoryLandingPage({ onOpenSearch }) {
                       <div className="relative aspect-16/10 overflow-hidden bg-stone-900">
                         <img
                           src={imgSrc}
+                          onError={handleImageError(DEFAULT_CARD_FALLBACK)}
                           alt={`${sub.name} (${sub.enName || ""}) — ${catData.name} | Veda Library`}
                           loading="lazy"
                           className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
@@ -1559,7 +1443,9 @@ export default function CategoryLandingPage({ onOpenSearch }) {
                 key={feat.id}
                 onClick={() =>
                   navigate(
-                    `/library/${category}/${feat.subjectSlug}/${feat.articleSlug}`
+                    ["mantra", "stotra", "mantra-stotra"].includes(normalizedCategory)
+                      ? `/library/mantra-stotra/item/${feat.articleSlug}`
+                      : `/library/${category}/${feat.subjectSlug}/${feat.articleSlug}`
                   )
                 }
                 className="p-6 rounded-2xl bg-white border border-[#E5E5E5] shadow-xs hover:shadow-sm hover:border-[#D9A441] hover:-translate-y-0.5 transition-all duration-300 cursor-pointer flex flex-col justify-between"
@@ -1750,8 +1636,21 @@ export default function CategoryLandingPage({ onOpenSearch }) {
               <button
                 type="button"
                 onClick={() => {
-                  const firstSub = catData.subCategories?.[0]?.slug || "rigveda";
-                  navigate(`/library/${category}/${firstSub}`);
+                  const firstSub = effectiveSubCategories?.[0] || catData.subCategories?.[0];
+                  const firstSlug = firstSub?.slug || "rigveda";
+                  if (normalizedCategory === "mantra-stotra" && firstSub) {
+                    const branchCat =
+                      firstSub.categorySlug === "mantra" || firstSub.categorySlug === "stotra"
+                        ? firstSub.categorySlug
+                        : null;
+                    navigate(
+                      branchCat
+                        ? `/library/${branchCat}/${firstSlug}`
+                        : `/category/${normalizedCategory}/${firstSlug}`
+                    );
+                  } else {
+                    navigate(`/library/${normalizedCategory}/${firstSlug}`);
+                  }
                 }}
                 className="w-full sm:w-auto min-h-[48px] px-8 py-3 rounded-xl sm:rounded-full bg-[#FFD21F] hover:bg-[#D9A441] text-[#111111] font-bold text-xs sm:text-sm shadow-xs hover:shadow-sm cursor-pointer transition-all hover:-translate-y-0.5 active:scale-98 flex items-center justify-center gap-2"
               >

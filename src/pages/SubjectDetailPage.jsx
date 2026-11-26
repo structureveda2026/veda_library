@@ -30,425 +30,20 @@ import {
 } from "../data/categoryTemplatesData.js";
 import { VEDA_HIERARCHY_TREE, findNodeById } from "../data/vedaHierarchyTree.js";
 import { ALL_CATEGORY_HIERARCHY_TREES } from "../data/granthaHierarchyTree.js";
-import VedicLibraryService from "../services/vedicLibraryService.js";
+import VedicLibraryService, {
+  normalizeCategorySlugInput,
+} from "../services/vedicLibraryService.js";
+import {
+  resolveLibraryImage,
+  resolveSubjectBannerImage,
+  handleImageError,
+  DEFAULT_CARD_FALLBACK,
+  DEFAULT_SANCTUM_FALLBACK,
+} from "../lib/libraryMedia.js";
 import {
   getScriptureReaderData,
   ALL_SCRIPTURE_READER_LIBRARY as SCRIPTURE_READER_LIBRARY,
 } from "../data/scriptures/index.js";
-import bannerRigveda from "../assets/images/library/banners/banner-rigveda.jpg";
-import bannerYajurveda from "../assets/images/library/banners/banner-yajurveda.jpg";
-import bannerSamaveda from "../assets/images/library/banners/banner-samaveda.jpg";
-import bannerAtharvaveda from "../assets/images/library/banners/banner-atharvaveda.jpg";
-import bannerVedasHeritage from "../assets/images/library/banners/banner-vedas-heritage.jpg";
-import bannerSanctum from "../assets/images/library/banners/banner-sanctum.png";
-import bannerFireRitual from "../assets/images/library/banners/banner-fire-ritual.png";
-import bannerKashiGhat from "../assets/images/library/banners/banner-kashi-ghat.png";
-import bannerSacredDetails from "../assets/images/library/banners/banner-sacred-details.png";
-import bannerAltar from "../assets/images/library/banners/banner-altar.png";
-import bannerTempleHero from "../assets/images/library/banners/banner-temple-hero.jpg";
-import rigvedaImg from "../assets/images/library/cards/card-rigveda.jpg";
-import yajurvedaImg from "../assets/images/library/cards/card-yajurveda.jpg";
-import samavedaImg from "../assets/images/library/cards/card-samaveda.jpg";
-import atharvavedaImg from "../assets/images/library/cards/card-atharvaveda.jpg";
-import cardSamhitaImg from "../assets/images/library/cards/card-samhita.jpg";
-import cardShrautaImg from "../assets/images/library/cards/card-shrautasutra.jpg";
-import cardGrihyaImg from "../assets/images/library/cards/card-grihyasutra.jpg";
-import cardDharmasutraImg from "../assets/images/library/cards/card-dharmasutra.jpg";
-import cardPratiImg from "../assets/images/library/cards/card-pratishakhya.jpg";
-import cardBrahmanaImg from "../assets/images/library/cards/card-brahmana.jpg";
-import cardAranyakaImg from "../assets/images/library/cards/card-aranyaka.jpg";
-import cardUpanishadImg from "../assets/images/library/cards/card-upanishad.jpg";
-import cardPujaImg from "../assets/images/library/cards/card-puja.jpg";
-import cardYagyaImg from "../assets/images/library/cards/card-yagya-fire.jpg";
-import cardGitaImg from "../assets/images/library/cards/card-gita.jpg";
-import cardRamayanaImg from "../assets/images/library/cards/card-ramayana.jpg";
-import cardMahabharataImg from "../assets/images/library/cards/card-mahabharata.jpg";
-import cardPuranaImg from "../assets/images/library/cards/card-purana.jpg";
-import cardAstrologyImg from "../assets/images/library/cards/card-astrology.jpg";
-import cardVastuImg from "../assets/images/library/cards/card-vastu.jpg";
-import cardSamskaraImg from "../assets/images/library/cards/card-samskara.jpg";
-
-// Deities for authentic Suktas and Devatas
-import deityShivaImg from "../assets/images/library/deities/deity-shiva.jpg";
-import deitySaraswatiImg from "../assets/images/library/deities/deity-saraswati.jpg";
-import deityBrahmaImg from "../assets/images/library/deities/deity-brahma.jpg";
-import deityVishnuImg from "../assets/images/library/deities/deity-vishnu.jpg";
-import deityTrimurtiImg from "../assets/images/library/deities/deity-trimurti.jpg";
-import deity33DevasImg from "../assets/images/library/deities/deity-33-devas.jpg";
-import deityLakshmiImg from "../assets/images/library/deities/deity-lakshmi.jpg";
-import deityGaneshImg from "../assets/images/library/deities/deity-ganesh.jpg";
-import deityDurgaImg from "../assets/images/library/deities/deity-durga.jpg";
-import deityNavagrahaImg from "../assets/images/library/deities/deity-navagraha.jpg";
-import deityDashavataraImg from "../assets/images/library/deities/deity-dashavatara.jpg";
-import deityPanchayatanaImg from "../assets/images/library/deities/deity-panchayatana.jpg";
-
-const CARD_IMAGES = {
-  "card-rigveda.jpg": rigvedaImg,
-  "card-yajurveda.jpg": yajurvedaImg,
-  "card-samaveda.jpg": samavedaImg,
-  "card-atharvaveda.jpg": atharvavedaImg,
-  "card-samhita.jpg": cardSamhitaImg,
-  "card-shrautasutra.jpg": cardShrautaImg,
-  "card-grihyasutra.jpg": cardGrihyaImg,
-  "card-dharmasutra.jpg": cardDharmasutraImg,
-  "card-pratishakhya.jpg": cardPratiImg,
-  "card-brahmana.jpg": cardBrahmanaImg,
-  "card-aranyaka.jpg": cardAranyakaImg,
-  "card-upanishad.jpg": cardUpanishadImg,
-  "card-puja.jpg": cardPujaImg,
-  "card-yagya-fire.jpg": cardYagyaImg,
-  "card-gita.jpg": cardGitaImg,
-  "card-ramayana.jpg": cardRamayanaImg,
-  "card-mahabharata.jpg": cardMahabharataImg,
-  "card-purana.jpg": cardPuranaImg,
-  "card-astrology.jpg": cardAstrologyImg,
-  "card-vastu.jpg": cardVastuImg,
-  "card-samskara.jpg": cardSamskaraImg,
-  // Deities
-  "deity-shiva.jpg": deityShivaImg,
-  "deity-saraswati.jpg": deitySaraswatiImg,
-  "deity-brahma.jpg": deityBrahmaImg,
-  "deity-vishnu.jpg": deityVishnuImg,
-  "deity-trimurti.jpg": deityTrimurtiImg,
-  "deity-33-devas.jpg": deity33DevasImg,
-  "deity-lakshmi.jpg": deityLakshmiImg,
-  "deity-ganesh.jpg": deityGaneshImg,
-  "deity-durga.jpg": deityDurgaImg,
-  "deity-navagraha.jpg": deityNavagrahaImg,
-  "deity-dashavatara.jpg": deityDashavataraImg,
-  "deity-panchayatana.jpg": deityPanchayatanaImg,
-  // Granular Aliases for specific Shakhas, Granthas & Suktas
-  "card-sukta-agni.jpg": cardYagyaImg,
-  "card-sukta-gayatri.jpg": deitySaraswatiImg,
-  "card-sukta-purusha.jpg": deityVishnuImg,
-  "card-sukta-nasadiya.jpg": deityTrimurtiImg,
-  "card-sukta-sangathan.jpg": cardSamhitaImg,
-  "card-sukta-samgathan.jpg": cardSamhitaImg,
-  "card-sukta-mrityunjaya.jpg": deityShivaImg,
-  "card-sukta-rudra.jpg": deityShivaImg,
-  "card-sukta-vak.jpg": deitySaraswatiImg,
-  "card-sukta-hiranyagarbha.jpg": deityBrahmaImg,
-  "card-sukta-prithvi.jpg": cardSamhitaImg,
-  "card-shakala-shakha.jpg": rigvedaImg,
-  "card-madhyandina-shakha.jpg": yajurvedaImg,
-  "card-kanva-shakha.jpg": yajurvedaImg,
-  "card-taittiriya-shakha.jpg": yajurvedaImg,
-  "card-kauthuma-shakha.jpg": samavedaImg,
-  "card-jaiminiya-shakha.jpg": samavedaImg,
-  "card-shaunaka-shakha.jpg": atharvavedaImg,
-  "card-paippalada-shakha.jpg": atharvavedaImg,
-  "card-grantha-shatapatha.jpg": cardBrahmanaImg,
-  "card-grantha-aitareya.jpg": cardBrahmanaImg,
-  "card-grantha-chandogya.jpg": cardUpanishadImg,
-  "card-grantha-brihadaranyaka.jpg": cardUpanishadImg,
-  "card-grantha-isha.jpg": cardUpanishadImg,
-  "card-grantha-katha.jpg": cardUpanishadImg,
-  "card-grantha-mundaka.jpg": cardUpanishadImg,
-  "card-grantha-mandukya.jpg": cardUpanishadImg,
-  "card-sulbasutra.jpg": cardShrautaImg,
-  "card-shiksha.jpg": cardPratiImg,
-  "card-kalpa.jpg": cardShrautaImg,
-  "card-vyakarana.jpg": cardSamhitaImg,
-  "card-nirukta.jpg": cardSamhitaImg,
-  "card-chhanda.jpg": cardPratiImg,
-  "card-jyotisha.jpg": cardAstrologyImg,
-};
-
-function resolveCardImage(imageKey, textName = "", badge = "") {
-  if (imageKey && CARD_IMAGES[imageKey]) {
-    return CARD_IMAGES[imageKey];
-  }
-  const combined = `${textName} ${badge}`.toLowerCase();
-  if (combined.includes("संहिता") || combined.includes("samhita"))
-    return cardSamhitaImg;
-  if (combined.includes("ब्राह्मण") || combined.includes("brahmana"))
-    return cardBrahmanaImg;
-  if (combined.includes("आरण्यक") || combined.includes("aranyaka"))
-    return cardAranyakaImg;
-  if (combined.includes("उपनिषद") || combined.includes("upanishad"))
-    return cardUpanishadImg;
-  if (combined.includes("श्रौत") || combined.includes("shrauta"))
-    return cardShrautaImg;
-  if (combined.includes("गृह्य") || combined.includes("grihya"))
-    return cardGrihyaImg;
-  if (
-    combined.includes("धर्म") ||
-    combined.includes("dharma") ||
-    combined.includes("स्मृति")
-  )
-    return cardDharmasutraImg;
-  if (
-    combined.includes("प्रातिशाख्य") ||
-    combined.includes("pratishakhya") ||
-    combined.includes("शिक्षा")
-  )
-    return cardPratiImg;
-  if (
-    combined.includes("रुद्र") ||
-    combined.includes("शिव") ||
-    combined.includes("मृत्युंजय")
-  )
-    return deityShivaImg;
-  if (
-    combined.includes("गायत्री") ||
-    combined.includes("सरस्वती") ||
-    combined.includes("वाक्")
-  )
-    return deitySaraswatiImg;
-  if (combined.includes("पुरुष") || combined.includes("विष्णु"))
-    return deityVishnuImg;
-  if (
-    combined.includes("अग्नि") ||
-    combined.includes("हवन") ||
-    combined.includes("यज्ञ")
-  )
-    return cardYagyaImg;
-  if (combined.includes("पूजा") || combined.includes("उपचार"))
-    return cardPujaImg;
-  if (combined.includes("ज्योतिष") || combined.includes("ग्रह"))
-    return cardAstrologyImg;
-  if (combined.includes("संस्कार")) return cardSamskaraImg;
-  return cardSamhitaImg;
-}
-
-const SUBJECT_BANNERS = {
-  // Vedas
-  rigveda: bannerRigveda,
-  yajurveda: bannerYajurveda,
-  samaveda: bannerSamaveda,
-  atharvaveda: bannerAtharvaveda,
-  "shukla-yajurveda": bannerYajurveda,
-  "krishna-yajurveda": bannerYajurveda,
-
-  // Deities & Mantra-Stotra subcategories
-  shiva: deityShivaImg,
-  shaiva: deityShivaImg,
-  rudrabhisheka: deityShivaImg,
-  vishnu: deityVishnuImg,
-  devi: deityDurgaImg,
-  durga: deityDurgaImg,
-  lakshmi: deityLakshmiImg,
-  gayatri: deitySaraswatiImg,
-  saraswati: deitySaraswatiImg,
-  ganesh: deityGaneshImg,
-  surya: bannerTempleHero,
-  navagraha: deityNavagrahaImg,
-  graha: deityNavagrahaImg,
-  panchayatana: deityPanchayatanaImg,
-  "33-devas": deity33DevasImg,
-  brahma: deityBrahmaImg,
-  dashavatara: deityDashavataraImg,
-  trimurti: deityTrimurtiImg,
-
-  // Puja & Rituals
-  shodashopachara: bannerFireRitual,
-  agnihotra: bannerFireRitual,
-  samskaras: cardSamskaraImg,
-  upanayana: cardSamskaraImg,
-
-  // Vedangas
-  shiksha: cardPratiImg,
-  vyakarana: cardSamhitaImg,
-  kalpa: cardShrautaImg,
-  chandas: cardPratiImg,
-  jyotisha: cardAstrologyImg,
-
-  // All 18 Mahapuranas
-  "vishnu-purana": deityVishnuImg,
-  "shrimad-bhagavata": deityVishnuImg,
-  "bhagavata-purana": deityVishnuImg,
-  "shiva-purana": deityShivaImg,
-  "markandeya-purana": bannerFireRitual,
-  "skanda-purana": bannerKashiGhat,
-  "garuda-purana": bannerSacredDetails,
-  "brahma-purana": deityBrahmaImg,
-  "padma-purana": bannerVedasHeritage,
-  "brahmanda-purana": bannerSacredDetails,
-  "brahmavaivarta-purana": deityVishnuImg,
-  "agni-purana": bannerFireRitual,
-  "bhavishya-purana": bannerTempleHero,
-  "varaha-purana": deityDashavataraImg,
-  "vamana-purana": deityDashavataraImg,
-  "kurma-purana": deityDashavataraImg,
-  "matsya-purana": deityDashavataraImg,
-  "linga-purana": deityShivaImg,
-  "narada-purana": bannerSacredDetails,
-
-  // Itihasa
-  "valmiki-ramayana": cardRamayanaImg,
-  mahabharata: cardMahabharataImg,
-  "bhagavad-gita": cardGitaImg,
-
-  // All 11 Principal Upanishads
-  "isha-upanishad": cardUpanishadImg,
-  "kena-upanishad": cardUpanishadImg,
-  "katha-upanishad": cardUpanishadImg,
-  "prashna-upanishad": cardUpanishadImg,
-  "mundaka-upanishad": cardUpanishadImg,
-  "mandukya-upanishad": cardUpanishadImg,
-  "taittiriya-upanishad": cardUpanishadImg,
-  "aitareya-upanishad": cardUpanishadImg,
-  "chandogya-upanishad": cardUpanishadImg,
-  "brihadaranyaka-upanishad": cardUpanishadImg,
-  "shvetashvatara-upanishad": cardUpanishadImg,
-  // Other Upanishads
-  "kaushitaki-upanishad": cardUpanishadImg,
-  "maitrayaniya-upanishad": cardUpanishadImg,
-  "kaivalya-upanishad": cardUpanishadImg,
-  "jabala-upanishad": cardUpanishadImg,
-  "mahanarayana-upanishad": cardUpanishadImg,
-
-  // Darshana
-  yoga: cardUpanishadImg,
-  samkhya: cardUpanishadImg,
-  nyaya: cardUpanishadImg,
-  vaisheshika: bannerSacredDetails,
-  mimamsa: bannerFireRitual,
-  vedanta: cardUpanishadImg,
-};
-
-function resolveSubjectBanner(subject = "", category = "", subjectData = null) {
-  const s = (subject || "").toLowerCase();
-  const c = (category || "").toLowerCase();
-  const name = `${subjectData?.name || ""} ${subjectData?.enName || ""} ${subjectData?.eyebrow || ""}`.toLowerCase();
-  const combined = `${s} ${c} ${name}`;
-
-  // 1. Direct key match in SUBJECT_BANNERS
-  if (SUBJECT_BANNERS[s]) {
-    return SUBJECT_BANNERS[s];
-  }
-
-  // 2. Shiva deity detection
-  if (
-    combined.includes("shiva") ||
-    combined.includes("शिव") ||
-    combined.includes("rudra") ||
-    combined.includes("रुद्र") ||
-    combined.includes("linga") ||
-    combined.includes("लिङ्ग") ||
-    combined.includes("mahakaal") ||
-    combined.includes("tryambak") ||
-    combined.includes("shaiva") ||
-    combined.includes("शैव")
-  ) {
-    return deityShivaImg;
-  }
-
-  // 3. Vishnu & avatars
-  if (
-    combined.includes("vishnu") ||
-    combined.includes("विष्णु") ||
-    combined.includes("narayan") ||
-    combined.includes("नारायण") ||
-    combined.includes("bhagavata") ||
-    combined.includes("भागवत") ||
-    combined.includes("purusha") ||
-    combined.includes("पुरुष") ||
-    combined.includes("krishna") ||
-    combined.includes("कृष्ण")
-  ) {
-    return deityVishnuImg;
-  }
-
-  // 4. Devi / Durga / Shakti
-  if (
-    combined.includes("durga") ||
-    combined.includes("दुर्गा") ||
-    combined.includes("devi") ||
-    combined.includes("देवी") ||
-    combined.includes("shakti") ||
-    combined.includes("शक्ति") ||
-    combined.includes("saptashati")
-  ) {
-    return deityDurgaImg;
-  }
-
-  // 5. Lakshmi / Sri Sukta
-  if (
-    combined.includes("lakshmi") ||
-    combined.includes("लक्ष्मी") ||
-    combined.includes("sri sukta") ||
-    combined.includes("kanakadhara")
-  ) {
-    return deityLakshmiImg;
-  }
-
-  // 6. Gayatri & Saraswati
-  if (
-    combined.includes("gayatri") ||
-    combined.includes("गायत्री") ||
-    combined.includes("saraswati") ||
-    combined.includes("सरस्वती") ||
-    combined.includes("vak") ||
-    combined.includes("वाक्")
-  ) {
-    return deitySaraswatiImg;
-  }
-
-  // 7. Ganesha
-  if (
-    combined.includes("ganesh") ||
-    combined.includes("गणेश") ||
-    combined.includes("vinayaka") ||
-    combined.includes("विनायक")
-  ) {
-    return deityGaneshImg;
-  }
-
-  // 8. Surya / Aditya
-  if (
-    combined.includes("surya") ||
-    combined.includes("सूर्य") ||
-    combined.includes("aditya") ||
-    combined.includes("आदित्य") ||
-    combined.includes("bhaskar") ||
-    combined.includes("रवि")
-  ) {
-    return bannerTempleHero;
-  }
-
-  // 9. Navagraha / Astrology
-  if (
-    combined.includes("navagraha") ||
-    combined.includes("नवग्रह") ||
-    combined.includes("graha") ||
-    combined.includes("ज्योतिष") ||
-    combined.includes("jyotisha")
-  ) {
-    return deityNavagrahaImg;
-  }
-
-  // 10. Ramayana & Mahabharata & Gita
-  if (combined.includes("ramayana") || combined.includes("रामायण") || combined.includes("rama")) {
-    return cardRamayanaImg;
-  }
-  if (combined.includes("gita") || combined.includes("गीता")) {
-    return cardGitaImg;
-  }
-  if (combined.includes("mahabharata") || combined.includes("महाभारत")) {
-    return cardMahabharataImg;
-  }
-
-  // 11. Upanishad & Vedanta
-  if (combined.includes("upanishad") || combined.includes("उपनिषद") || combined.includes("vedanta")) {
-    return cardUpanishadImg;
-  }
-
-  // 12. Purana
-  if (combined.includes("purana") || combined.includes("पुराण")) {
-    return cardPuranaImg;
-  }
-
-  // 13. Category Fallbacks
-  if (c === "mantra-stotra") return bannerAltar;
-  if (c === "veda") return bannerVedasHeritage;
-  if (c === "puja" || c === "yagya-sanskar" || c === "samskara") return bannerFireRitual;
-  if (c === "upanishad" || c === "darshana") return cardUpanishadImg;
-  if (c === "jyotisha") return cardAstrologyImg;
-  if (c === "vastu") return cardVastuImg;
-
-  return bannerSanctum;
-}
 
 // SCRIPTURE_READER_LIBRARY is imported from ../data/scriptures/index.js
 
@@ -937,16 +532,19 @@ const SUBJECT_KEY_MANTRAS_MAP = {
   "valmiki-ramayana": ["vr-aditya-hridaya"],
   yoga: ["ys-1-1", "ys-1-2"],
   vedanta: ["bs-1-1-1", "up-brihad-1-4-10", "up-chandogya-6-8-7"],
-  // Mantra-Stotra & Deity Subjects
-  shiva: ["m-01", "m-03", "rv-7-59-12", "vs-16-1"],
-  shaiva: ["m-01", "m-03", "vs-16-1", "rv-7-59-12"],
-  rudrabhisheka: ["m-01", "vs-16-1", "rv-7-59-12"],
-  vishnu: ["m-05", "m-07", "rv-10-90-1"],
-  devi: ["m-04", "m-06", "m-08"],
-  gayatri: ["m-02", "rv-3-62-10"],
-  ganesh: ["m-09"],
-  surya: ["m-10", "vr-aditya-hridaya"],
-  hanuman: ["m-11"],
+  // Mantra-Stotra & Deity Subjects (verified IDs from vedicMantrasData.js & MANTRAS_STOTRAS_LIST)
+  shiva: ["m-01", "m-03", "stotra-rudrashtakam", "stotra-karpura-gauram", "rv-7-59-12", "vs-16-1"],
+  shaiva: ["m-01", "m-03", "stotra-rudrashtakam", "vs-16-1", "rv-7-59-12"],
+  rudrabhisheka: ["m-01", "stotra-rudrashtakam", "vs-16-1", "rv-7-59-12"],
+  vishnu: ["m-05", "stotra-vishnu-dhyana", "stotra-achyutashtakam", "stotra-madhurashtakam", "rv-10-90-1"],
+  devi: ["m-04", "rv-khila-shri-sukta", "stotra-mahishasura-1", "rv-10-125-1"],
+  durga: ["stotra-mahishasura-1", "rv-10-125-1"],
+  lakshmi: ["m-04", "rv-khila-shri-sukta"],
+  gayatri: ["m-02", "rv-3-62-10", "stotra-saraswati-vandana"],
+  saraswati: ["stotra-saraswati-vandana", "rv-10-125-1", "m-02"],
+  ganesh: ["ganapati-mula-mantra"],
+  surya: ["m-06", "vr-aditya-hridaya", "rv-3-62-10"],
+  hanuman: [],
 };
 
 function collectMantraIdsFromNode(node, idSet) {
@@ -1173,10 +771,25 @@ function resolve5Pillars(subject = "", category = "", subjectData = {}, isHindi 
   return { veda, shakha, rishi, chhandas, devata };
 }
 
-export default function SubjectDetailPage({ onOpenSearch }) {
+export default function SubjectDetailPage({
+  onOpenSearch,
+  overrideCategory,
+  overrideSubject,
+} = {}) {
   const params = useParams();
-  const slug = params.slug || params.subject || params.subcategorySlug || "rigveda";
-  let category = params.category || params.categorySlug || "veda";
+  const slug =
+    overrideSubject ??
+    params.slug ??
+    params.subject ??
+    params.subcategorySlug ??
+    "rigveda";
+  const rawCategory =
+    overrideCategory ?? params.category ?? params.categorySlug ?? "veda";
+  const normalizedCategory = normalizeCategorySlugInput(rawCategory);
+  const category = normalizedCategory;
+  const isMantraStotraBranchCategory = ["mantra", "stotra", "mantra-stotra"].includes(
+    normalizedCategory,
+  );
   let subject = slug;
   const navigate = useNavigate();
   const { isHindi, isEnglish } = useLanguage();
@@ -1188,6 +801,8 @@ export default function SubjectDetailPage({ onOpenSearch }) {
   const [granthaSearch, setGranthaSearch] = useState("");
   const [textSearch, setTextSearch] = useState("");
   const [liveData, setLiveData] = useState(null);
+  const [liveBranchData, setLiveBranchData] = useState(null);
+  const [branchLoading, setBranchLoading] = useState(false);
 
   useEffect(() => {
     setDrillPath([]);
@@ -1196,34 +811,54 @@ export default function SubjectDetailPage({ onOpenSearch }) {
     setGranthaFilterType("all");
     setGranthaSearch("");
     setTextSearch("");
+    setLiveData(null);
+    setLiveBranchData(null);
 
     let isMounted = true;
-    // Call getVedaBySlug for all categories (veda, purana, itihasa, upanishad, darshana)
-    VedicLibraryService.getVedaBySlug(subject)
-      .then((res) => {
-        if (isMounted && res) {
-          if (
-            res.isLive ||
-            res.subjectData?.subjectSlug === subject ||
-            res.treeNode?.id === subject ||
-            res.treeNode?.slug === subject
-          ) {
-            setLiveData(res);
-          } else {
+    if (isMantraStotraBranchCategory) {
+      setBranchLoading(true);
+      VedicLibraryService.getBranchWithItems(normalizedCategory, subject)
+        .then((res) => {
+          if (isMounted) {
+            setLiveBranchData(res || { branch: null, items: [], isLive: false });
+            setBranchLoading(false);
+          }
+        })
+        .catch(() => {
+          if (isMounted) {
+            setLiveBranchData({ branch: null, items: [], isLive: false });
+            setBranchLoading(false);
+          }
+        });
+    } else {
+      setBranchLoading(false);
+      // Call getVedaBySlug for scripture categories (veda, purana, itihasa, upanishad, darshana)
+      VedicLibraryService.getVedaBySlug(subject)
+        .then((res) => {
+          if (isMounted && res) {
+            if (
+              res.isLive ||
+              res.subjectData?.subjectSlug === subject ||
+              res.treeNode?.id === subject ||
+              res.treeNode?.slug === subject
+            ) {
+              setLiveData(res);
+            } else {
+              setLiveData(null);
+            }
+          }
+        })
+        .catch(() => {
+          if (isMounted) {
             setLiveData(null);
           }
-        }
-      })
-      .catch(() => {
-        if (isMounted) {
-          setLiveData(null);
-        }
-      });
+        });
+    }
 
     return () => {
       isMounted = false;
     };
-  }, [category, subject]);
+  }, [normalizedCategory, isMantraStotraBranchCategory, subject]);
 
   const key = `${category}/${subject}`;
   const isLiveDataValid =
@@ -1233,7 +868,129 @@ export default function SubjectDetailPage({ onOpenSearch }) {
       liveData.subjectData.id === subject);
 
   let subjectData = null;
-  if (isLiveDataValid) {
+  if (isMantraStotraBranchCategory) {
+    const branch = liveBranchData?.branch;
+    const branchItems = liveBranchData?.items || [];
+    const branchTitleEn =
+      branch?.enName || branch?.name || formatSlugToTitle(subject);
+    const branchTitleHi = branch?.name || branchTitleEn;
+    const branchDescHi =
+      branch?.desc ||
+      `${branchTitleHi} से जुड़े प्रामाणिक मंत्र, स्तोत्र, षडङ्ग विधान एवं साधना विधि संग्रह।`;
+    const branchDescEn =
+      branch?.enDesc ||
+      branch?.desc ||
+      `Authentic ${branchTitleEn} mantras, stotras, Vedic canons, and Sadhana guides.`;
+    const uniqueRishisHi = Array.from(
+      new Set(
+        branchItems
+          .map((it) => it.canonAnga?.rishi?.hi || it.canonAnga?.rishi?.en)
+          .filter(Boolean),
+      ),
+    );
+    const uniqueRishisEn = Array.from(
+      new Set(
+        branchItems
+          .map((it) => it.canonAnga?.rishi?.en || it.canonAnga?.rishi?.hi)
+          .filter(Boolean),
+      ),
+    );
+    const uniqueChhandasHi = Array.from(
+      new Set(
+        branchItems
+          .map((it) => it.canonAnga?.chhandas?.hi || it.canonAnga?.chhandas?.en)
+          .filter(Boolean),
+      ),
+    );
+    const uniqueChhandasEn = Array.from(
+      new Set(
+        branchItems
+          .map((it) => it.canonAnga?.chhandas?.en || it.canonAnga?.chhandas?.hi)
+          .filter(Boolean),
+      ),
+    );
+    const uniqueDeitiesHi = Array.from(
+      new Set(
+        [
+          branch?.deity,
+          ...branchItems.map((it) => it.deity?.hi || it.deity?.en),
+        ].filter(Boolean),
+      ),
+    );
+    const uniqueDeitiesEn = Array.from(
+      new Set(
+        [
+          branch?.deity,
+          ...branchItems.map((it) => it.deity?.en || it.deity?.hi),
+        ].filter(Boolean),
+      ),
+    );
+
+    const catEyebrowHi =
+      normalizedCategory === "stotra"
+        ? "स्तोत्र शाखा • पावन स्तुति संग्रह"
+        : normalizedCategory === "mantra"
+          ? "मंत्र शाखा • वैदिक जप संग्रह"
+          : "मंत्र एवं स्तोत्र शाखा";
+    const catEyebrowEn =
+      normalizedCategory === "stotra"
+        ? "STOTRA BRANCH • SACRED HYMNS"
+        : normalizedCategory === "mantra"
+          ? "MANTRA BRANCH • VEDIC CHANTS"
+          : "MANTRA & STOTRA BRANCH";
+
+    subjectData = {
+      categorySlug: normalizedCategory,
+      subjectSlug: subject,
+      name: branchTitleHi,
+      enName: branchTitleEn,
+      eyebrow: catEyebrowHi,
+      enEyebrow: catEyebrowEn,
+      intro: branchDescHi,
+      enIntro: branchDescEn,
+      overviewText: branchDescHi,
+      enOverviewText: branchDescEn,
+      imageKey: branch?.imageKey || "",
+      resolvedImageUrl: branch?.resolvedImageUrl || "",
+      featuredImage: branch?.featuredImage || "",
+      quickInfo: {
+        type:
+          normalizedCategory === "stotra"
+            ? "स्तोत्र एवं स्तुति संग्रह"
+            : normalizedCategory === "mantra"
+              ? "वैदिक एवं पौराणिक मंत्र"
+              : "मंत्र एवं स्तोत्र संग्रह",
+        enType:
+          normalizedCategory === "stotra"
+            ? "Stotra & Hymn Corpus"
+            : normalizedCategory === "mantra"
+              ? "Vedic & Sacred Mantras"
+              : "Mantra & Stotra Corpus",
+        shakha:
+          branch?.stats ||
+          (branchItems.length > 0
+            ? `${branchItems.length} पावन पाठ उपलब्ध`
+            : "देवता उपासना शाखा"),
+        enShakha:
+          branch?.enStats ||
+          (branchItems.length > 0
+            ? `${branchItems.length} Sacred Texts`
+            : `${branchTitleEn} Branch`),
+        chiefRishis: uniqueRishisHi.slice(0, 3).join(", ") || "वैदिक महर्षि एवं आचार्य",
+        enChiefRishis: uniqueRishisEn.slice(0, 3).join(", ") || "Vedic Rishis & Acharyas",
+        chhandas: uniqueChhandasHi.slice(0, 3).join(", ") || "गायत्री, अनुष्टुप्, पञ्चचामर",
+        enChhandas: uniqueChhandasEn.slice(0, 3).join(", ") || "Gayatri, Anushtup & Classical Metres",
+        devata: uniqueDeitiesHi.slice(0, 3).join(", ") || branch?.deity || branchTitleHi,
+        enDevata: uniqueDeitiesEn.slice(0, 3).join(", ") || branch?.deity || branchTitleEn,
+      },
+      rishis: uniqueRishisHi.length > 0 ? uniqueRishisHi : undefined,
+      enRishis: uniqueRishisEn.length > 0 ? uniqueRishisEn : undefined,
+      devatas: uniqueDeitiesHi.length > 0 ? uniqueDeitiesHi : undefined,
+      enDevatas: uniqueDeitiesEn.length > 0 ? uniqueDeitiesEn : undefined,
+      availableTexts: [],
+      relatedGranthas: [],
+    };
+  } else if (isLiveDataValid) {
     subjectData = liveData.subjectData;
   } else if (SUBJECTS_DATA[key]) {
     subjectData = SUBJECTS_DATA[key];
@@ -1250,7 +1007,11 @@ export default function SubjectDetailPage({ onOpenSearch }) {
     [subject, category, subjectData, isHindi],
   );
 
-  const catData = CATEGORIES_DATA[category] || CATEGORIES_DATA["veda"];
+  const catData =
+    CATEGORIES_DATA[normalizedCategory] ||
+    CATEGORIES_DATA[rawCategory.toLowerCase()] ||
+    CATEGORIES_DATA[category] ||
+    CATEGORIES_DATA["veda"];
 
   // Find root node in corresponding hierarchy tree
   const categoryTree =
@@ -1389,6 +1150,11 @@ export default function SubjectDetailPage({ onOpenSearch }) {
     return true;
   });
 
+  const liveBranchItems = useMemo(
+    () => (isMantraStotraBranchCategory ? liveBranchData?.items || [] : []),
+    [isMantraStotraBranchCategory, liveBranchData],
+  );
+
   // Collect and resolve key mantras associated with this subject
   const associatedMantras = useMemo(() => {
     const idSet = new Set();
@@ -1411,10 +1177,19 @@ export default function SubjectDetailPage({ onOpenSearch }) {
         .forEach((m) => idSet.add(m.id));
     }
 
+    const liveSlugSet = new Set(
+      liveBranchItems.map((it) => String(it.slug || "").toLowerCase()).filter(Boolean),
+    );
+
     return Array.from(idSet)
       .map((id) => getMantraById(id))
-      .filter(Boolean);
-  }, [subject, currentVedaNode, subjectData]);
+      .filter(Boolean)
+      .filter(
+        (m) => !m.slug || !liveSlugSet.has(String(m.slug).toLowerCase()),
+      );
+  }, [subject, currentVedaNode, subjectData, liveBranchItems]);
+
+  const totalMantraSectionCount = liveBranchItems.length + associatedMantras.length;
 
   const handleBranchCardClick = (branch) => {
     if (branch.children && branch.children.length > 0) {
@@ -1608,7 +1383,8 @@ export default function SubjectDetailPage({ onOpenSearch }) {
       <section className="relative overflow-hidden bg-[#111111] text-white py-5 sm:py-8 md:py-10 px-3.5 sm:px-6 lg:px-8 border-b border-[#E5E5E5] shadow-sm">
         <div className="absolute inset-0 z-0">
           <img
-            src={resolveSubjectBanner(subject, category, subjectData)}
+            src={resolveSubjectBannerImage(subject, normalizedCategory, subjectData)}
+            onError={handleImageError(DEFAULT_SANCTUM_FALLBACK)}
             alt={`${subjectData.name} (${subjectData.enName}) — ${catData.name} | Veda Library`}
             className="w-full h-full object-cover object-center opacity-85 scale-102 transition-transform duration-1000"
           />
@@ -1632,27 +1408,46 @@ export default function SubjectDetailPage({ onOpenSearch }) {
           </p>
 
           <div className="w-full flex flex-col sm:flex-row items-center justify-center gap-3 pt-2 max-w-2xl mx-auto">
-            <a
-              href="#structure"
-              className="w-full sm:w-auto min-h-[44px] px-6 py-2.5 rounded-full bg-[#FFD21F] hover:bg-[#ffe052] text-[#111111] font-bold text-xs sm:text-sm shadow-xs transition-all transform hover:-translate-y-0.5 flex items-center justify-center gap-2 cursor-pointer border border-[#FFD21F]"
-            >
-              <span>{isHindi ? "प्रकार एवं शाखाएँ देखें →" : "Explore Types & Branches →"}</span>
-            </a>
-            {associatedMantras.length > 0 && (
+            {!isMantraStotraBranchCategory && (
               <a
-                href="#key-mantras"
-                className="w-full sm:w-auto min-h-[44px] px-6 py-2.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/30 text-white font-semibold text-xs sm:text-sm backdrop-blur-md transition-all transform hover:-translate-y-0.5 cursor-pointer shadow-xs flex items-center justify-center gap-1.5"
+                href="#structure"
+                className="w-full sm:w-auto min-h-[44px] px-6 py-2.5 rounded-full bg-[#FFD21F] hover:bg-[#ffe052] text-[#111111] font-bold text-xs sm:text-sm shadow-xs transition-all transform hover:-translate-y-0.5 flex items-center justify-center gap-2 cursor-pointer border border-[#FFD21F]"
               >
-                <Sparkles className="w-3.5 h-3.5 text-[#FFD21F]" />
-                <span>{isHindi ? `प्रमुख मंत्र व श्लोक (${associatedMantras.length}) →` : `Key Mantras & Verses (${associatedMantras.length}) →`}</span>
+                <span>{isHindi ? "प्रकार एवं शाखाएँ देखें →" : "Explore Types & Branches →"}</span>
               </a>
             )}
-            <a
-              href="#articles"
-              className="w-full sm:w-auto min-h-[44px] px-6 py-2.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/30 text-white font-semibold text-xs sm:text-sm backdrop-blur-md transition-all cursor-pointer shadow-xs flex items-center justify-center"
-            >
-              <span>{isHindi ? "आलेख पढ़ें →" : "Explore Articles →"}</span>
-            </a>
+            {(totalMantraSectionCount > 0 || isMantraStotraBranchCategory) && (
+              <a
+                href="#key-mantras"
+                className={`w-full sm:w-auto min-h-[44px] px-6 py-2.5 rounded-full font-semibold text-xs sm:text-sm transition-all transform hover:-translate-y-0.5 cursor-pointer shadow-xs flex items-center justify-center gap-1.5 ${
+                  isMantraStotraBranchCategory
+                    ? "bg-[#FFD21F] hover:bg-[#ffe052] text-[#111111] font-bold border border-[#FFD21F]"
+                    : "bg-white/10 hover:bg-white/20 border border-white/30 text-white backdrop-blur-md"
+                }`}
+              >
+                <Sparkles className={`w-3.5 h-3.5 ${isMantraStotraBranchCategory ? "text-[#111111]" : "text-[#FFD21F]"}`} />
+                <span>
+                  {isHindi
+                    ? `${isMantraStotraBranchCategory ? "शाखा के मंत्र एवं स्तोत्र" : "प्रमुख मंत्र व श्लोक"} (${totalMantraSectionCount}) →`
+                    : `${isMantraStotraBranchCategory ? "Branch Mantras & Stotras" : "Key Mantras & Verses"} (${totalMantraSectionCount}) →`}
+                </span>
+              </a>
+            )}
+            {isMantraStotraBranchCategory ? (
+              <Link
+                to="/library/mantra-stotra"
+                className="w-full sm:w-auto min-h-[44px] px-6 py-2.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/30 text-white font-semibold text-xs sm:text-sm backdrop-blur-md transition-all cursor-pointer shadow-xs flex items-center justify-center"
+              >
+                <span>{isHindi ? "समस्त मंत्र-स्तोत्र संग्रह →" : "All Mantras & Stotras →"}</span>
+              </Link>
+            ) : (
+              <a
+                href="#articles"
+                className="w-full sm:w-auto min-h-[44px] px-6 py-2.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/30 text-white font-semibold text-xs sm:text-sm backdrop-blur-md transition-all cursor-pointer shadow-xs flex items-center justify-center"
+              >
+                <span>{isHindi ? "आलेख पढ़ें →" : "Explore Articles →"}</span>
+              </a>
+            )}
           </div>
         </div>
       </section>
@@ -1757,12 +1552,30 @@ export default function SubjectDetailPage({ onOpenSearch }) {
         <div className="max-w-7xl mx-auto flex items-center gap-2 text-xs font-semibold">
           {[
             { id: "overview", en: "Overview", hi: "अवलोकन" },
-            { id: "structure", en: "Structure", hi: "संरचना" },
-            ...(associatedMantras.length > 0 ? [{ id: "key-mantras", en: "Key Mantras", hi: "प्रमुख मंत्र" }] : []),
-            { id: "browse-texts", en: "Browse Texts", hi: "ग्रंथ देखें" },
-            { id: "rishi-&-devata", en: "Rishi & Devata", hi: "ऋषि एवं देवता" },
-            { id: "articles", en: "Articles", hi: "आलेख" },
-            { id: "related-grantha", en: "Related Grantha", hi: "संबंधित ग्रंथ" },
+            ...(!isMantraStotraBranchCategory
+              ? [{ id: "structure", en: "Structure", hi: "संरचना" }]
+              : []),
+            ...((totalMantraSectionCount > 0 || isMantraStotraBranchCategory)
+              ? [
+                  {
+                    id: "key-mantras",
+                    en: isMantraStotraBranchCategory ? "Branch Items" : "Key Mantras",
+                    hi: isMantraStotraBranchCategory ? "शाखा के पाठ" : "प्रमुख मंत्र",
+                  },
+                ]
+              : []),
+            ...(allAvailableTexts.length > 0
+              ? [{ id: "browse-texts", en: "Browse Texts", hi: "ग्रंथ देखें" }]
+              : []),
+            ...((subjectData.rishis || subjectData.devatas || subjectData.deities)
+              ? [{ id: "rishi-&-devata", en: "Rishi & Devata", hi: "ऋषि एवं देवता" }]
+              : []),
+            ...(subjectData.articles
+              ? [{ id: "articles", en: "Articles", hi: "आलेख" }]
+              : []),
+            ...(allRelatedGranthas.length > 0
+              ? [{ id: "related-grantha", en: "Related Grantha", hi: "संबंधित ग्रंथ" }]
+              : []),
           ].map((tab) => (
             <a
               key={tab.id}
@@ -1776,7 +1589,11 @@ export default function SubjectDetailPage({ onOpenSearch }) {
               {tab.id === "key-mantras" ? (
                 <>
                   <Sparkles className="w-3.5 h-3.5 text-[#111111] inline" />
-                  <span>{isHindi ? `प्रमुख मंत्र (${associatedMantras.length})` : `Key Mantras (${associatedMantras.length})`}</span>
+                  <span>
+                    {isHindi
+                      ? `${tab.hi} (${totalMantraSectionCount})`
+                      : `${tab.en} (${totalMantraSectionCount})`}
+                  </span>
                 </>
               ) : (
                 isHindi ? tab.hi : tab.en
@@ -1984,10 +1801,11 @@ export default function SubjectDetailPage({ onOpenSearch }) {
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
                 {displayBranchCards.map((branch, idx) => {
                   const localFallback = findNodeById(branch.id || branch.slug)?.node;
-                  const imgSrc = resolveCardImage(
-                    branch.imageKey,
-                    branch.name,
+                  const imgSrc = resolveLibraryImage(
+                    [branch.resolvedImageUrl, branch.imageKey, branch.featuredImage],
+                    branch.enName || branch.name,
                     branch.badge,
+                    DEFAULT_CARD_FALLBACK,
                   );
                   const hasChildren =
                     branch.children && branch.children.length > 0;
@@ -2016,6 +1834,7 @@ export default function SubjectDetailPage({ onOpenSearch }) {
                       <div className="relative aspect-16/9 overflow-hidden bg-stone-900">
                         <img
                           src={imgSrc}
+                          onError={handleImageError(DEFAULT_CARD_FALLBACK)}
                           alt={`${branch.name} (${branch.enName || ""}) — ${subjectData.name} | Veda Library`}
                           className="w-full h-full object-cover object-center group-hover:scale-103 transition-transform duration-500"
                         />
@@ -2191,102 +2010,276 @@ export default function SubjectDetailPage({ onOpenSearch }) {
           </section>
         )}
 
-        {/* 7. Key Mantras & Shlokas (प्रमुख मंत्र व श्लोक) */}
-        {associatedMantras.length > 0 && (
+        {/* 7. Key Mantras, Stotras & Branch Items (प्रमुख मंत्र व स्तोत्र) */}
+        {(totalMantraSectionCount > 0 || isMantraStotraBranchCategory) && (
           <section id="key-mantras" className="scroll-mt-24 space-y-6">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div>
                 <div className="flex items-center gap-2 mb-1">
                   <span className="inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider text-[#111111] bg-[#FFD21F] border border-[#FFD21F] px-2.5 py-0.5 rounded-full shadow-xs">
                     <Flame className="w-3 h-3 text-[#111111]" />
-                    <span>{isHindi ? "पावन वैदिक वांग्मय" : "Sacred Vedic Corpus"}</span>
+                    <span>
+                      {isMantraStotraBranchCategory
+                        ? (isHindi ? "शाखा के मंत्र एवं स्तोत्र" : "Branch Mantras & Stotras")
+                        : (isHindi ? "पावन वैदिक वांग्मय" : "Sacred Vedic Corpus")}
+                    </span>
                   </span>
                   <span className="text-xs font-semibold text-[#555555]">
                     {isHindi
-                      ? `${associatedMantras.length} प्रमुख मंत्र व श्लोक`
-                      : `${associatedMantras.length} Key Mantras & Verses`}
+                      ? `${totalMantraSectionCount} प्रामाणिक पाठ उपलब्ध`
+                      : `${totalMantraSectionCount} Sacred Texts Available`}
                   </span>
                 </div>
                 <h2 className="font-serif text-2xl sm:text-3xl font-bold text-[#111111]">
-                  {isHindi ? "प्रमुख मंत्र व श्लोक" : "Key Mantras & Verses"}
+                  {isMantraStotraBranchCategory
+                    ? (isHindi ? `${subjectData.name} — मंत्र एवं स्तोत्र संग्रह` : `${subjectData.enName || subjectData.name} — Mantras & Stotras`)
+                    : (isHindi ? "प्रमुख मंत्र व श्लोक" : "Key Mantras & Verses")}
                 </h2>
                 <p className="text-xs sm:text-sm text-[#555555] font-devanagari mt-1 max-w-2xl leading-relaxed">
                   {isHindi
-                    ? `${subjectData.name} के सर्वाधिक पवित्र, प्रामाणिक एवं नित्य पठनीय मंत्र। किसी भी मंत्र पर क्लिक करके उसका शुद्ध पाठ, सस्वर उच्चारण व सरल भावार्थ तुरंत पढ़ें।`
-                    : `Most sacred, canonical and daily chanted mantras of ${subjectData.enName || subjectData.name}. Click on any mantra to read text, pronunciation and meaning.`}
+                    ? `${subjectData.name} के सर्वाधिक पवित्र, प्रामाणिक एवं नित्य पठनीय पाठ। किसी भी मंत्र या स्तोत्र पर क्लिक करके उसका शुद्ध देवनागरी पाठ, विधि व फलश्रुति पढ़ें।`
+                    : `Most sacred, canonical mantras and stotras of ${subjectData.enName || subjectData.name}. Click any item to read pure Devanagari Sanskrit text, Vidhi, and meaning.`}
                 </p>
               </div>
 
               <div className="flex items-center gap-2">
                 <span className="text-xs font-semibold text-[#111111] bg-stone-50 border border-[#E5E5E5] px-3 py-1.5 rounded-xl shadow-xs inline-flex items-center gap-1.5">
                   <Sparkles className="w-3.5 h-3.5 text-[#D9A441]" />
-                  <span>{isHindi ? "एक क्लिक में सस्वर पाठ" : "1-Click Audio Chanting"}</span>
+                  <span>{isHindi ? "शुद्ध देवनागरी पाठ" : "Pure Devanagari Text"}</span>
                 </span>
               </div>
             </div>
 
-            {/* Mantras Cards Grid */}
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-              {associatedMantras.map((m, mIdx) => (
-                <div
-                  key={m.id || mIdx}
-                  onClick={() => navigate(`/library/mantra/${m.id}`)}
-                  className="p-5 rounded-2xl bg-white border border-[#E5E5E5] hover:border-[#D9A441] shadow-xs hover:shadow-sm transition-all duration-300 flex flex-col justify-between group cursor-pointer"
-                >
-                  <div>
-                    {/* Top reference tags */}
-                    <div className="flex items-center justify-between gap-2 mb-3">
-                      <span className="text-[10px] font-bold text-[#111111] bg-[#FFD21F] border border-[#FFD21F] px-2.5 py-0.5 rounded-full">
-                        {m.textName ? m.textName.split(" ")[0] : (isHindi ? "वेदमंत्र" : "Veda Mantra")} •{" "}
-                        {m.mantraNumber || m.sectionRef}
-                      </span>
-                      {m.devata && (
-                        <span className="text-[10px] font-semibold text-[#555555] bg-stone-100 px-2 py-0.5 rounded-full truncate max-w-[120px]">
-                          {m.devata}
+            {branchLoading && liveBranchItems.length === 0 && (
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                {[1, 2, 3].map((sk) => (
+                  <div
+                    key={sk}
+                    className="p-5 rounded-2xl bg-white border border-[#E5E5E5] animate-pulse space-y-3"
+                  >
+                    <div className="h-36 rounded-xl bg-stone-100" />
+                    <div className="h-4 w-2/3 rounded bg-stone-100" />
+                    <div className="h-16 rounded-xl bg-stone-50" />
+                  </div>
+                ))}
+              </div>
+            )}
+
+            {/* Live LibraryMantraStotra Items Grid (links to MantraStotraDetailPage) */}
+            {liveBranchItems.length > 0 && (
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                {liveBranchItems.map((item, idx) => {
+                  const itemImg = resolveLibraryImage(
+                    [
+                      item.resolvedFeaturedImage,
+                      item.featuredImage,
+                      item.branch?.resolvedImageUrl,
+                      item.branch?.imageKey,
+                    ],
+                    `${item.deity?.en || ""} ${item.title?.en || ""}`,
+                    item.categoryLabel?.en || item.type,
+                    DEFAULT_CARD_FALLBACK,
+                  );
+                  const displayTitle = isHindi
+                    ? item.title?.hi || item.title?.en
+                    : item.title?.en || item.title?.hi;
+                  const secondaryTitle = isHindi ? item.title?.en : item.title?.hi;
+                  const showSecondary =
+                    secondaryTitle &&
+                    secondaryTitle.trim().toLowerCase() !==
+                      String(displayTitle || "").trim().toLowerCase();
+                  const previewMeaning = isHindi
+                    ? item.keyVerse?.meaningHi || item.hindiTranslation
+                    : item.keyVerse?.meaningEn ||
+                      item.englishTranslation ||
+                      item.keyVerse?.meaningHi;
+
+                  return (
+                    <div
+                      key={item.id || item.slug || idx}
+                      onClick={() => navigate(`/library/mantra-stotra/item/${item.slug}`)}
+                      className="rounded-2xl bg-white border border-[#E5E5E5] hover:border-[#D9A441] shadow-xs hover:shadow-sm transition-all duration-300 flex flex-col justify-between group cursor-pointer overflow-hidden"
+                    >
+                      <div>
+                        <div className="relative aspect-16/9 overflow-hidden bg-stone-900">
+                          <img
+                            src={itemImg}
+                            onError={handleImageError(DEFAULT_CARD_FALLBACK)}
+                            alt={displayTitle || "Vedic Mantra & Stotra"}
+                            loading="lazy"
+                            className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
+                          />
+                          <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent" />
+                          <span className="absolute top-2.5 left-2.5 text-[10px] font-bold text-[#111111] bg-[#FFD21F] border border-[#FFD21F] px-2.5 py-0.5 rounded-full">
+                            {isHindi
+                              ? item.categoryLabel?.hi || (item.type === "stotra" ? "स्तोत्र संग्रह" : "वैदिक महामंत्र")
+                              : item.categoryLabel?.en || (item.type === "stotra" ? "Stotra" : "Mantra")}
+                          </span>
+                          {item.verses?.length > 1 && (
+                            <span className="absolute top-2.5 right-2.5 text-[10px] font-bold text-white bg-black/70 border border-white/20 px-2.5 py-0.5 rounded-full backdrop-blur-xs">
+                              {item.verses.length} {isHindi ? "श्लोक" : "Verses"}
+                            </span>
+                          )}
+                          {(item.deity?.hi || item.deity?.en) && (
+                            <span className="absolute bottom-2 left-2.5 text-[10px] font-semibold text-[#FFD21F] bg-black/70 px-2 py-0.5 rounded backdrop-blur-xs truncate max-w-[85%]">
+                              {isHindi ? item.deity?.hi || item.deity?.en : item.deity?.en || item.deity?.hi}
+                            </span>
+                          )}
+                        </div>
+
+                        <div className="p-5 pb-0">
+                          <h3 className="font-serif text-base sm:text-lg font-bold text-[#111111] group-hover:text-[#D9A441] transition-colors leading-snug">
+                            {displayTitle}
+                          </h3>
+                          {showSecondary && (
+                            <p className="text-[11px] text-[#555555] font-medium mt-0.5 truncate">
+                              {secondaryTitle}
+                            </p>
+                          )}
+                          {item.sourceRef && (
+                            <p className="text-[11px] text-[#D9A441] font-semibold mt-1 truncate">
+                              {item.sourceRef}
+                            </p>
+                          )}
+
+                          {/* Pure Devanagari Sanskrit verse preview */}
+                          <div className="my-3 p-3.5 rounded-xl bg-stone-50 border border-[#E5E5E5] group-hover:border-[#D9A441] transition-colors">
+                            <p className="font-devanagari font-bold text-[#111111] text-sm sm:text-base leading-relaxed line-clamp-3 select-text">
+                              {item.keyVerse?.sanskrit || item.sanskrit}
+                            </p>
+                          </div>
+
+                          {previewMeaning && (
+                            <p className="font-devanagari text-xs text-[#555555] line-clamp-2 leading-relaxed">
+                              <span className="font-bold text-[#D9A441]">
+                                {isHindi ? "भावार्थ: " : "Meaning: "}
+                              </span>
+                              {previewMeaning}
+                            </p>
+                          )}
+                        </div>
+                      </div>
+
+                      <div className="p-5 pt-4 mt-3 border-t border-[#E5E5E5] flex items-center justify-between">
+                        <Link
+                          to={`/library/mantra-stotra/item/${item.slug}`}
+                          onClick={(e) => e.stopPropagation()}
+                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-[#FFD21F] hover:bg-[#ffe052] text-[#111111] shadow-xs transition-colors cursor-pointer border border-[#FFD21F]"
+                        >
+                          <BookOpen className="w-3.5 h-3.5" />
+                          <span>{isHindi ? "पूर्ण पाठ पढ़ें" : "Read Full Text"}</span>
+                        </Link>
+                        <span className="text-xs font-bold text-[#111111] group-hover:text-[#D9A441] flex items-center gap-1">
+                          <span>{isHindi ? "विस्तार" : "Details"}</span>
+                          <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform text-[#D9A441]" />
                         </span>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            )}
+
+            {/* Associated Vedic Mantras Cards Grid (links to MantraReaderPage) */}
+            {associatedMantras.length > 0 && (
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                {associatedMantras.map((m, mIdx) => (
+                  <div
+                    key={m.id || mIdx}
+                    onClick={() => navigate(`/library/mantra/${m.id}`)}
+                    className="p-5 rounded-2xl bg-white border border-[#E5E5E5] hover:border-[#D9A441] shadow-xs hover:shadow-sm transition-all duration-300 flex flex-col justify-between group cursor-pointer"
+                  >
+                    <div>
+                      {/* Top reference tags */}
+                      <div className="flex items-center justify-between gap-2 mb-3">
+                        <span className="text-[10px] font-bold text-[#111111] bg-[#FFD21F] border border-[#FFD21F] px-2.5 py-0.5 rounded-full">
+                          {m.textName ? m.textName.split(" ")[0] : (isHindi ? "वेदमंत्र" : "Veda Mantra")} •{" "}
+                          {m.mantraNumber || m.sectionRef}
+                        </span>
+                        {m.devata && (
+                          <span className="text-[10px] font-semibold text-[#555555] bg-stone-100 px-2 py-0.5 rounded-full truncate max-w-[120px]">
+                            {m.devata}
+                          </span>
+                        )}
+                      </div>
+
+                      {/* Sacred Devanagari verse box */}
+                      <div className="my-2 p-3.5 rounded-xl bg-stone-50 border border-[#E5E5E5] group-hover:border-[#D9A441] transition-colors">
+                        <p className="font-devanagari font-bold text-[#111111] text-sm sm:text-base leading-relaxed line-clamp-3 select-text">
+                          {m.sanskrit}
+                        </p>
+                      </div>
+
+                      {/* Translation preview (Hindi / English) */}
+                      {(isHindi ? m.hindiTranslation : (m.englishTranslation || m.hindiTranslation)) && (
+                        <p className="font-devanagari text-xs text-[#555555] line-clamp-2 mt-2 leading-relaxed">
+                          <span className="font-bold text-[#D9A441]">
+                            {isHindi ? "भावार्थ: " : "Meaning: "}
+                          </span>
+                          {isHindi ? m.hindiTranslation : (m.englishTranslation || m.hindiTranslation)}
+                        </p>
                       )}
                     </div>
 
-                    {/* Sacred Devanagari verse box */}
-                    <div className="my-2 p-3.5 rounded-xl bg-stone-50 border border-[#E5E5E5] group-hover:border-[#D9A441] transition-colors">
-                      <p className="font-devanagari font-bold text-[#111111] text-sm sm:text-base leading-relaxed line-clamp-3 select-text">
-                        {m.sanskrit}
-                      </p>
+                    {/* Footer actions */}
+                    <div className="mt-4 pt-3 border-t border-[#E5E5E5] flex items-center justify-between">
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          navigate(`/library/mantra/${m.id}`);
+                        }}
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-[#FFD21F] hover:bg-[#ffe052] text-[#111111] shadow-xs transition-colors cursor-pointer border border-[#FFD21F]"
+                      >
+                        <BookOpen className="w-3.5 h-3.5" />
+                        <span>{isHindi ? "मंत्र पढ़ें" : "Read Mantra"}</span>
+                      </button>
+
+                      <span className="text-xs font-bold text-[#111111] group-hover:text-[#D9A441] flex items-center gap-1">
+                        <span>{isHindi ? "विस्तार" : "Details"}</span>
+                        <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform text-[#D9A441]" />
+                      </span>
                     </div>
-
-                    {/* Translation preview (Hindi / English) */}
-                    {(isHindi ? m.hindiTranslation : (m.englishTranslation || m.hindiTranslation)) && (
-                      <p className="font-devanagari text-xs text-[#555555] line-clamp-2 mt-2 leading-relaxed">
-                        <span className="font-bold text-[#D9A441]">
-                          {isHindi ? "भावार्थ: " : "Meaning: "}
-                        </span>
-                        {isHindi ? m.hindiTranslation : (m.englishTranslation || m.hindiTranslation)}
-                      </p>
-                    )}
                   </div>
+                ))}
+              </div>
+            )}
 
-                  {/* Footer actions */}
-                  <div className="mt-4 pt-3 border-t border-[#E5E5E5] flex items-center justify-between">
-                    <button
-                      type="button"
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        navigate(`/library/mantra/${m.id}`);
-                      }}
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-[#FFD21F] hover:bg-[#ffe052] text-[#111111] shadow-xs transition-colors cursor-pointer border border-[#FFD21F]"
+            {/* Graceful empty state for Mantra/Stotra branches with 0 items */}
+            {isMantraStotraBranchCategory &&
+              !branchLoading &&
+              liveBranchItems.length === 0 &&
+              associatedMantras.length === 0 && (
+                <div className="p-8 rounded-2xl bg-white border border-[#E5E5E5] text-center space-y-3 shadow-xs">
+                  <BookOpen className="w-10 h-10 text-[#D9A441] mx-auto opacity-75" />
+                  <h3 className="font-serif text-lg font-bold text-[#111111]">
+                    {isHindi
+                      ? "इस शाखा में अभी पाठ संकलित किए जा रहे हैं"
+                      : "Texts for this branch are being curated"}
+                  </h3>
+                  <p className="text-xs text-[#555555] max-w-md mx-auto">
+                    {isHindi
+                      ? "आप सम्पूर्ण मंत्र एवं स्तोत्र संग्रह देख सकते हैं अथवा इस श्रेणी की अन्य शाखाओं का अन्वेषण कर सकते हैं।"
+                      : "You can browse the full Mantra & Stotra collection or explore other branches in this category."}
+                  </p>
+                  <div className="flex flex-wrap items-center justify-center gap-3 pt-1">
+                    <Link
+                      to="/library/mantra-stotra"
+                      className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#FFD21F] hover:bg-[#ffe052] text-[#111111] text-xs font-bold border border-[#FFD21F] shadow-xs"
                     >
-                      <BookOpen className="w-3.5 h-3.5" />
-                      <span>{isHindi ? "मंत्र पढ़ें" : "Read Mantra"}</span>
-                    </button>
-
-                    <span className="text-xs font-bold text-[#111111] group-hover:text-[#D9A441] flex items-center gap-1">
-                      <span>{isHindi ? "विस्तार" : "Details"}</span>
-                      <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform text-[#D9A441]" />
-                    </span>
+                      <span>{isHindi ? "सम्पूर्ण मंत्र व स्तोत्र संग्रह" : "Browse All Mantras & Stotras"}</span>
+                      <ArrowRight className="w-3.5 h-3.5" />
+                    </Link>
+                    <Link
+                      to={`/library/${category}`}
+                      className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-white hover:bg-stone-50 text-[#111111] text-xs font-bold border border-[#E5E5E5]"
+                    >
+                      <ArrowLeft className="w-3.5 h-3.5 text-[#D9A441]" />
+                      <span>{isHindi ? "शाखा सूची पर लौटें" : "Back to Branches"}</span>
+                    </Link>
                   </div>
                 </div>
-              ))}
-            </div>
+              )}
           </section>
         )}
 

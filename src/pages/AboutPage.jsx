@@ -38,7 +38,7 @@ export default function AboutPage({ onOpenSearch }) {
         "@type": "Organization",
         name: "Veda Library",
         url: "https://library.vedastructure.com/",
-        logo: "https://library.vedastructure.com/vite.svg"
+        logo: "https://library.vedastructure.com/veda-structure-icon.jpeg"
       }
     },
     {

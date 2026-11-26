@@ -24,7 +24,8 @@ export default function VedaNavbar({
   const [isScrolled, setIsScrolled] = useState(false);
   const location = useLocation();
   const navigate = useNavigate();
-  const { language, setLanguage, isHindi, isEnglish, isHinglish, t } = useLanguage();
+  const { language, setLanguage, isHindi, isEnglish, isHinglish, t } =
+    useLanguage();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -36,7 +37,8 @@ export default function VedaNavbar({
 
   const getActiveTab = () => {
     const path = location.pathname;
-    if (path === "/" || path === "/library" || path === "/library/") return "home";
+    if (path === "/" || path === "/library" || path === "/library/")
+      return "home";
     if (
       path.startsWith("/library/blogs") ||
       path.startsWith("/library/articles") ||
@@ -66,7 +68,11 @@ export default function VedaNavbar({
     )
       return "jyotish-shastra";
     if (path.startsWith("/about")) return "about";
-    if (path.startsWith("/library/knowledge") || path.startsWith("/library/collections")) return "explore";
+    if (
+      path.startsWith("/library/knowledge") ||
+      path.startsWith("/library/collections")
+    )
+      return "explore";
     return currentView || "home";
   };
 
@@ -84,11 +90,31 @@ export default function VedaNavbar({
   const navItems = [
     { id: "home", label: isHindi ? "होम" : "Home", path: "/library" },
     { id: "about", label: isHindi ? "परिचय" : "About", path: "/about" },
-    { id: "explore", label: isHindi ? "ज्ञान" : "Knowledge", path: "/library/knowledge" },
-    { id: "veda-upanishad", label: isHindi ? "वेद व उपनिषद" : "Vedas & Upanishads", path: "/library/veda" },
-    { id: "mantra-stotra", label: isHindi ? "मंत्र व स्तोत्र" : "Mantra & Stotra", path: "/library/mantra-stotra/all" },
-    { id: "jyotish-shastra", label: isHindi ? "ज्योतिष व शास्त्र" : "Jyotish & Shastra", path: "/library/jyotisha" },
-    { id: "articles", label: isHindi ? "आलेख" : "Articles", path: "/library/articles" },
+    {
+      id: "explore",
+      label: isHindi ? "ज्ञान" : "Knowledge",
+      path: "/library/knowledge",
+    },
+    {
+      id: "veda-upanishad",
+      label: isHindi ? "वेद व उपनिषद" : "Vedas & Upanishads",
+      path: "/library/veda",
+    },
+    {
+      id: "mantra-stotra",
+      label: isHindi ? "मंत्र व स्तोत्र" : "Mantra & Stotra",
+      path: "/library/mantra-stotra/all",
+    },
+    {
+      id: "jyotish-shastra",
+      label: isHindi ? "ज्योतिष व शास्त्र" : "Jyotish & Shastra",
+      path: "/library/jyotisha",
+    },
+    {
+      id: "articles",
+      label: isHindi ? "आलेख" : "Articles",
+      path: "/library/articles",
+    },
   ];
 
   return (
@@ -109,24 +135,12 @@ export default function VedaNavbar({
           >
             {/* Sacred Lotus / Surya Emblem */}
             <div className="relative shrink-0">
-              <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-[#FFD21F] flex items-center justify-center text-[#111111] shadow-2xs ring-2 ring-[#D9A441]/40 group-hover:bg-[#D9A441] group-hover:scale-105 transition-all duration-300">
-                <svg
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1.8"
-                  className="w-4 h-4 sm:w-5 sm:h-5 text-[#111111]"
-                >
-                  <circle cx="12" cy="12" r="3" fill="currentColor" opacity="0.25" />
-                  <circle cx="12" cy="12" r="3" />
-                  <path d="M12 2v3M12 19v3M2 12h3M19 12h3" />
-                  <path d="M4.93 4.93l2.12 2.12M16.95 16.95l2.12 2.12M4.93 19.07l2.12-2.12M16.95 7.05l2.12-2.12" />
-                  <path
-                    d="M12 7c-2.76 0-5 2.24-5 5s2.24 5 5 5 5-2.24 5-5-2.24-5-5-5z"
-                    opacity="0.15"
-                    fill="currentColor"
-                  />
-                </svg>
+              <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-full overflow-hidden bg-[#FFD21F] flex items-center justify-center text-[#111111] shadow-2xs ring-2 ring-[#D9A441]/40 group-hover:bg-[#D9A441] group-hover:scale-105 transition-all duration-300">
+                <img
+                  src="/veda-structure-icon.jpeg"
+                  alt="Veda Structure Logo"
+                  className="w-full h-full object-cover"
+                />
               </div>
               <span className="absolute -bottom-1 -right-1 w-3 h-3 sm:w-3.5 sm:h-3.5 rounded-full bg-[#111111] border border-[#FFD21F] flex items-center justify-center text-[7px] sm:text-[8px] font-bold text-[#FFD21F]">
                 ॐ
@@ -141,7 +155,9 @@ export default function VedaNavbar({
               </div>
               {/* Document-specified Hindi/English subtitle (visible on xl screens to give nav room) */}
               <span className="hidden xl:block text-[9px] font-semibold text-[#555555] mt-0.5 leading-tight whitespace-nowrap">
-                {isHindi ? "वैदिक एवं भारतीय ज्ञान परंपरा का डिजिटल संग्रह" : "Digital Archive of Vedic & Indian Wisdom"}
+                {isHindi
+                  ? "वैदिक एवं भारतीय ज्ञान परंपरा का डिजिटल संग्रह"
+                  : "Digital Archive of Vedic & Indian Wisdom"}
               </span>
             </div>
           </Link>
@@ -161,7 +177,9 @@ export default function VedaNavbar({
                       : "text-[#111111] hover:text-[#111111] hover:bg-stone-50"
                   }`}
                 >
-                  <span className="relative z-10 whitespace-nowrap">{item.label}</span>
+                  <span className="relative z-10 whitespace-nowrap">
+                    {item.label}
+                  </span>
                 </Link>
               );
             })}
@@ -251,7 +269,9 @@ export default function VedaNavbar({
                 type="button"
                 onClick={() => setLanguage("hi")}
                 className={`min-h-[34px] px-3 py-1 rounded-md text-xs font-bold transition cursor-pointer flex items-center justify-center whitespace-nowrap ${
-                  isHindi ? "bg-[#111111] text-[#FFD21F] shadow-2xs" : "text-[#555555] hover:text-[#111111]"
+                  isHindi
+                    ? "bg-[#111111] text-[#FFD21F] shadow-2xs"
+                    : "text-[#555555] hover:text-[#111111]"
                 }`}
               >
                 HI
@@ -260,7 +280,9 @@ export default function VedaNavbar({
                 type="button"
                 onClick={() => setLanguage("en")}
                 className={`min-h-[34px] px-3 py-1 rounded-md text-xs font-bold transition cursor-pointer flex items-center justify-center whitespace-nowrap ${
-                  isEnglish ? "bg-[#111111] text-[#FFD21F] shadow-2xs" : "text-[#555555] hover:text-[#111111]"
+                  isEnglish
+                    ? "bg-[#111111] text-[#FFD21F] shadow-2xs"
+                    : "text-[#555555] hover:text-[#111111]"
                 }`}
               >
                 EN
@@ -279,7 +301,9 @@ export default function VedaNavbar({
           >
             <span className="flex items-center gap-2">
               <Search className="w-4 h-4 text-[#111111]" />
-              {isHindi ? "पुस्तकालय में खोजें..." : "Search Veda, Grantha, Mantra..."}
+              {isHindi
+                ? "पुस्तकालय में खोजें..."
+                : "Search Veda, Grantha, Mantra..."}
             </span>
             <kbd className="text-[10px] px-2 py-0.5 rounded bg-[#111111] text-[#FFD21F] font-bold">
               ⌘K

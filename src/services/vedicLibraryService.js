@@ -1,9 +1,300 @@
 import { VEDIC_MANTRAS, getMantraById, ALL_VEDIC_MANTRAS } from "../data/vedicMantrasData.js";
 import { VEDA_HIERARCHY_TREE, findNodeById } from "../data/vedaHierarchyTree.js";
 import { SUBJECTS_DATA, CATEGORIES_DATA } from "../data/categoryTemplatesData.js";
+import {
+  MANTRAS_STOTRAS_LIST,
+  getMantraBySlug as getStaticMantraBySlug,
+} from "../data/mantraStotraData.js";
 
-const API_BASE_URL =
-  import.meta.env.VITE_API_URL || "https://api.vedastructure.com/api";
+const RESOLVED_ENV_API_URL =
+  (typeof import.meta !== "undefined" &&
+    import.meta.env &&
+    import.meta.env.VITE_API_URL) ||
+  (typeof process !== "undefined" &&
+    process.env &&
+    process.env.VITE_API_URL) ||
+  "";
+
+export const API_BASE_URL = String(
+  RESOLVED_ENV_API_URL || "https://api.vedastructure.com/api"
+)
+  .trim()
+  .replace(/\/+$/, "");
+
+export function resolveMediaUrl(urlOrKey, baseUrl = API_BASE_URL) {
+  if (!urlOrKey || typeof urlOrKey !== "string") return "";
+  const trimmed = urlOrKey.trim().replace(/\\/g, "/");
+  if (!trimmed) return "";
+  if (/^(https?:\/\/|\/\/|data:|blob:)/i.test(trimmed)) {
+    return trimmed;
+  }
+  if (/^\/?uploads\//i.test(trimmed)) {
+    const origin = String(baseUrl || API_BASE_URL)
+      .trim()
+      .replace(/\/+$/, "")
+      .replace(/\/api$/i, "");
+    return `${origin}/${trimmed.replace(/^\/+/, "")}`;
+  }
+  return trimmed;
+}
+
+function toBiText(value, fallbackEn = "", fallbackHi = "") {
+  if (value && typeof value === "object") {
+    const en = value.en ?? value.textEn ?? value.hi ?? value.textHi ?? fallbackEn;
+    const hi = value.hi ?? value.textHi ?? value.en ?? value.textEn ?? fallbackHi;
+    return {
+      en: en != null ? String(en) : fallbackEn,
+      hi: hi != null ? String(hi) : fallbackHi,
+    };
+  }
+  if (typeof value === "string") {
+    const trimmed = value.trim();
+    return {
+      en: trimmed || fallbackEn,
+      hi: trimmed || fallbackHi,
+    };
+  }
+  return {
+    en: fallbackEn,
+    hi: fallbackHi,
+  };
+}
+
+export function normalizeCategorySlugInput(categorySlug = "mantra-stotra") {
+  const s = String(categorySlug || "mantra-stotra").trim().toLowerCase();
+  if (s === "mantras") return "mantra";
+  if (s === "stotram" || s === "stotras") return "stotra";
+  if (s === "mantra-stotras" || s === "mantras-stotras") return "mantra-stotra";
+  return s || "mantra-stotra";
+}
+
+export function normalizeLibraryBranch(branch) {
+  if (!branch || typeof branch !== "object") return null;
+  const imageKey = branch.imageKey || branch.featuredImage || "";
+  const stats =
+    branch.stats ||
+    (typeof branch.itemCount === "number" ? `${branch.itemCount} Items` : "");
+  const categorySlug = branch.categorySlug || "mantra-stotra";
+  return {
+    ...branch,
+    id: branch.id || branch.slug,
+    slug: branch.slug || branch.id,
+    categorySlug,
+    name: branch.name || branch.enName || branch.slug || "",
+    enName: branch.enName || branch.name || branch.slug || "",
+    desc: branch.desc || branch.enDesc || "",
+    enDesc: branch.enDesc || branch.desc || "",
+    stats,
+    enStats: branch.enStats || translateStatsToEn(stats) || stats,
+    badge:
+      branch.badge ||
+      (categorySlug === "stotra"
+        ? "स्तोत्र"
+        : categorySlug === "mantra"
+          ? "मंत्र"
+          : "मंत्र व स्तोत्र"),
+    deity: branch.deity || branch.enName || branch.name || "",
+    imageKey,
+    resolvedImageUrl: resolveMediaUrl(imageKey),
+  };
+}
+
+export function normalizeMantraStotraItem(raw) {
+  if (!raw || typeof raw !== "object") return null;
+
+  const rawType = String(
+    raw.type ||
+      (raw.categorySlug === "stotra" ||
+      raw.category === "stotra" ||
+      raw.category === "kavach"
+        ? "stotra"
+        : "mantra")
+  )
+    .trim()
+    .toLowerCase();
+  const type = rawType === "stotra" ? "stotra" : "mantra";
+  const categorySlug = raw.categorySlug || type;
+  const category = raw.category || (type === "stotra" ? "stotra" : "vedic-mantra");
+
+  const categoryLabel = raw.categoryLabel
+    ? toBiText(raw.categoryLabel)
+    : type === "stotra"
+      ? { en: "Stotra Sangrah", hi: "स्तोत्र संग्रह" }
+      : { en: "Vedic Mantra", hi: "वैदिक महामंत्र" };
+
+  const deity =
+    raw.deity && typeof raw.deity === "object"
+      ? toBiText(raw.deity, "Vedic Deity", "वैदिक देवता")
+      : {
+          en: raw.deity || raw.deityHi || "Vedic Deity",
+          hi: raw.deityHi || raw.deity || "वैदिक देवता",
+        };
+
+  const title =
+    raw.title && typeof raw.title === "object"
+      ? toBiText(raw.title, raw.slug || "", raw.slug || "")
+      : {
+          en: raw.title || raw.titleHi || raw.slug || "",
+          hi: raw.titleHi || raw.title || raw.slug || "",
+        };
+
+  const subtitle =
+    raw.subtitle && typeof raw.subtitle === "object"
+      ? toBiText(raw.subtitle, raw.sourceRef || "", raw.sourceRef || "")
+      : {
+          en: raw.subtitle || raw.subtitleHi || raw.sourceRef || "",
+          hi: raw.subtitleHi || raw.subtitle || raw.sourceRef || "",
+        };
+
+  const excerpt =
+    raw.excerpt && typeof raw.excerpt === "object"
+      ? toBiText(raw.excerpt)
+      : {
+          en: raw.englishTranslation || subtitle.en || "",
+          hi: raw.hindiTranslation || subtitle.hi || "",
+        };
+
+  const rawFeaturedImage =
+    raw.featuredImage || raw.imageKey || raw.branch?.imageKey || "";
+  const resolvedFeaturedImage = resolveMediaUrl(rawFeaturedImage);
+
+  const verses = Array.isArray(raw.verses)
+    ? raw.verses.map((v, idx) => ({
+        verseNo: v?.verseNo ?? idx + 1,
+        sanskrit: v?.sanskrit || "",
+        transliteration: v?.transliteration || "",
+        meaningHi: v?.meaningHi || v?.hindiTranslation || "",
+        meaningEn: v?.meaningEn || v?.englishTranslation || "",
+        meaningHinglish: v?.meaningHinglish || v?.hinglishTranslation || "",
+      }))
+    : [];
+
+  const keyVerse = {
+    sanskrit: raw.keyVerse?.sanskrit || raw.sanskrit || verses[0]?.sanskrit || "",
+    transliteration:
+      raw.keyVerse?.transliteration ||
+      raw.transliteration ||
+      verses[0]?.transliteration ||
+      "",
+    meaningHi:
+      raw.keyVerse?.meaningHi ||
+      raw.hindiTranslation ||
+      verses[0]?.meaningHi ||
+      "",
+    meaningEn:
+      raw.keyVerse?.meaningEn ||
+      raw.englishTranslation ||
+      verses[0]?.meaningEn ||
+      "",
+  };
+
+  const hinglishTranslation =
+    raw.hinglishTranslation ||
+    raw.keyVerse?.meaningHinglish ||
+    verses[0]?.meaningHinglish ||
+    "";
+
+  const rawCanon = raw.canonAnga || {};
+  const canonAnga = {
+    rishi: toBiText(rawCanon.rishi ?? raw.rishi),
+    chhandas: toBiText(rawCanon.chhandas ?? raw.chhandas),
+    devata: toBiText(
+      rawCanon.devata ?? (typeof raw.deity === "string" ? raw.deity : raw.deity?.en),
+      deity.en,
+      deity.hi
+    ),
+    beejam: toBiText(rawCanon.beejam),
+    shakti: toBiText(rawCanon.shakti),
+    keelakam: toBiText(rawCanon.keelakam),
+  };
+
+  const rawVidhi = raw.vidhi || {};
+  const hasVidhiValues =
+    raw.vidhi &&
+    typeof raw.vidhi === "object" &&
+    Object.values(raw.vidhi).some((val) => {
+      if (val == null) return false;
+      if (typeof val === "object") {
+        return Object.values(val).some(
+          (inner) => inner != null && String(inner).trim() !== ""
+        );
+      }
+      return String(val).trim() !== "";
+    });
+  const hasVidhi = Boolean(
+    hasVidhiValues || (raw.count != null && String(raw.count).trim() !== "")
+  );
+  const vidhi = hasVidhi
+    ? {
+        bestDay: toBiText(rawVidhi.bestDay),
+        muhurat: toBiText(rawVidhi.muhurat),
+        direction: toBiText(rawVidhi.direction),
+        asana: toBiText(rawVidhi.asana),
+        mala: toBiText(rawVidhi.mala),
+        sankhya: toBiText(rawVidhi.sankhya ?? raw.count),
+        samagri: toBiText(rawVidhi.samagri),
+      }
+    : null;
+
+  const benefits = Array.isArray(raw.benefits)
+    ? raw.benefits.map((b) => ({
+        category: toBiText(b?.category, "Spiritual", "आध्यात्मिक"),
+        text:
+          b?.text && typeof b.text === "object"
+            ? toBiText(b.text)
+            : {
+                hi: b?.textHi || b?.text || b?.textEn || "",
+                en: b?.textEn || b?.text || b?.textHi || "",
+              },
+      }))
+    : [];
+
+  const normalizedBranch = raw.branch ? normalizeLibraryBranch(raw.branch) : null;
+
+  return {
+    ...raw,
+    id: raw.id || raw.slug,
+    slug: raw.slug || raw.id,
+    type,
+    categorySlug,
+    category,
+    categoryLabel,
+    deity,
+    title,
+    subtitle,
+    excerpt,
+    sourceRef: raw.sourceRef || "",
+    count:
+      raw.count ||
+      (typeof rawVidhi.sankhya === "string"
+        ? rawVidhi.sankhya
+        : rawVidhi.sankhya?.en || rawVidhi.sankhya?.hi || ""),
+    featuredImage: rawFeaturedImage,
+    resolvedFeaturedImage,
+    sanskrit: keyVerse.sanskrit,
+    transliteration: keyVerse.transliteration,
+    hindiTranslation: keyVerse.meaningHi,
+    englishTranslation: keyVerse.meaningEn,
+    hinglishTranslation,
+    keyVerse,
+    verses,
+    canonAnga,
+    vidhi,
+    benefits,
+    astrologicalRemedy: raw.astrologicalRemedy || "",
+    tags: Array.isArray(raw.tags) ? raw.tags : [],
+    readTime: raw.readTime || (verses.length > 5 ? "8 min read" : "5 min read"),
+    viewsCount: typeof raw.viewsCount === "number" ? raw.viewsCount : 0,
+    branchId: raw.branchId || normalizedBranch?.id || null,
+    branchSlug: raw.branchSlug || normalizedBranch?.slug || null,
+    branch: normalizedBranch,
+    audioUrl: raw.audioUrl ? resolveMediaUrl(raw.audioUrl) : "",
+    isFeatured: Boolean(raw.isFeatured),
+    orderIndex: raw.orderIndex ?? 0,
+    status: raw.status || "ACTIVE",
+    isLibraryMantraStotra: true,
+  };
+}
 
 /**
  * Helper to fetch with timeout and JSON parsing
@@ -596,6 +887,256 @@ export const VedicLibraryService = {
         limit: filtered.length,
         totalPages: 1,
       },
+      isLive: false,
+    };
+  },
+
+  API_BASE_URL,
+  resolveMediaUrl,
+  normalizeCategorySlugInput,
+  normalizeLibraryBranch,
+  normalizeMantraStotraItem,
+
+  /**
+   * Fetch library subcategory branches for mantra / stotra / mantra-stotra (with offline fallback)
+   */
+  async getLibraryBranches(categorySlug = "mantra-stotra", params = {}) {
+    const normalizedCat = normalizeCategorySlugInput(categorySlug);
+    const queryParams = new URLSearchParams();
+    if (params.type && params.type !== "all") {
+      queryParams.append("type", params.type);
+    }
+    const qs = queryParams.toString();
+    const url = `${API_BASE_URL}/library/categories/${encodeURIComponent(normalizedCat)}/subcategories${qs ? `?${qs}` : ""}`;
+
+    try {
+      const result = await fetchWithTimeout(url);
+      if (result && result.success && Array.isArray(result.data)) {
+        return {
+          branches: result.data.map(normalizeLibraryBranch).filter(Boolean),
+          isLive: true,
+        };
+      }
+    } catch {
+      // Fallback to local static data when API is unreachable
+    }
+
+    const isMantraStotra = ["mantra", "stotra", "mantra-stotra"].includes(normalizedCat);
+    const fallbackList =
+      CATEGORIES_DATA[normalizedCat]?.subCategories ||
+      (isMantraStotra ? CATEGORIES_DATA["mantra-stotra"]?.subCategories : []) ||
+      [];
+    const filteredFallback = params.type && params.type !== "all"
+      ? fallbackList.filter(
+          (b) => !b.categorySlug || b.categorySlug === params.type || normalizedCat === params.type
+        )
+      : fallbackList;
+
+    return {
+      branches: filteredFallback.map(normalizeLibraryBranch).filter(Boolean),
+      isLive: false,
+    };
+  },
+
+  /**
+   * Fetch single branch with its active LibraryMantraStotra items (with offline fallback)
+   */
+  async getBranchWithItems(categorySlug = "mantra-stotra", slug) {
+    if (!slug) {
+      return { branch: null, items: [], isLive: false };
+    }
+    const normalizedCat = normalizeCategorySlugInput(categorySlug);
+    const url = `${API_BASE_URL}/library/categories/${encodeURIComponent(normalizedCat)}/subcategories/${encodeURIComponent(slug)}`;
+
+    try {
+      const result = await fetchWithTimeout(url);
+      if (result && result.success && result.data) {
+        const rawBranch = result.data.branch || (result.data.slug ? result.data : null);
+        const rawItems = Array.isArray(result.data.items) ? result.data.items : [];
+        return {
+          branch: normalizeLibraryBranch(rawBranch),
+          items: rawItems.map(normalizeMantraStotraItem).filter(Boolean),
+          isLive: true,
+        };
+      }
+    } catch {
+      // Fallback to local static data when API is unreachable
+    }
+
+    const isMantraStotra = ["mantra", "stotra", "mantra-stotra"].includes(normalizedCat);
+    const catSubs =
+      CATEGORIES_DATA[normalizedCat]?.subCategories ||
+      (isMantraStotra ? CATEGORIES_DATA["mantra-stotra"]?.subCategories : []) ||
+      [];
+    const matchedSub =
+      catSubs.find(
+        (b) => (b.slug || b.id || "").toLowerCase() === String(slug).toLowerCase()
+      ) || null;
+
+    const normalizedSlug = String(slug).toLowerCase();
+    const normalizedItems = MANTRAS_STOTRAS_LIST.map(normalizeMantraStotraItem)
+      .filter(Boolean)
+      .filter((item) => {
+        if (
+          (normalizedCat === "mantra" || normalizedCat === "stotra") &&
+          item.type !== normalizedCat
+        ) {
+          return false;
+        }
+        const haystack = `${item.slug} ${item.deity?.en || ""} ${item.deity?.hi || ""} ${(item.tags || []).join(" ")}`.toLowerCase();
+        if (haystack.includes(normalizedSlug)) return true;
+        if (
+          normalizedSlug === "devi" &&
+          (haystack.includes("lakshmi") || haystack.includes("durga") || haystack.includes("saraswati"))
+        ) {
+          return true;
+        }
+        if (normalizedSlug === "surya" && haystack.includes("aditya")) {
+          return true;
+        }
+        if (normalizedSlug === "shiva" && haystack.includes("tryambaka")) {
+          return true;
+        }
+        return false;
+      });
+
+    return {
+      branch: matchedSub ? normalizeLibraryBranch(matchedSub) : null,
+      items: normalizedItems,
+      isLive: false,
+    };
+  },
+
+  /**
+   * Fetch filtered Mantra & Stotra items from backend (with offline fallback)
+   */
+  async getMantraStotras(params = {}) {
+    const {
+      type,
+      branchId,
+      branchSlug,
+      deity,
+      featured,
+      search,
+      page,
+      limit,
+    } = params;
+
+    const queryParams = new URLSearchParams();
+    if (type && type !== "all") queryParams.append("type", type);
+    if (branchId && branchId !== "all") queryParams.append("branchId", String(branchId));
+    if (branchSlug && branchSlug !== "all") queryParams.append("branchSlug", String(branchSlug));
+    if (deity && deity !== "all") queryParams.append("deity", String(deity));
+    if (featured === true || featured === "true") queryParams.append("featured", "true");
+    if (search && String(search).trim()) queryParams.append("search", String(search).trim());
+    if (page) queryParams.append("page", String(page));
+    if (limit) queryParams.append("limit", String(limit));
+
+    const qs = queryParams.toString();
+    const url = `${API_BASE_URL}/library/mantra-stotras${qs ? `?${qs}` : ""}`;
+
+    try {
+      const result = await fetchWithTimeout(url);
+      if (result && result.success && result.data) {
+        const rawItems = Array.isArray(result.data.items)
+          ? result.data.items
+          : Array.isArray(result.data)
+            ? result.data
+            : [];
+        const normalizedItems = rawItems
+          .map(normalizeMantraStotraItem)
+          .filter(Boolean);
+        const pagination = result.data.pagination || {
+          total: normalizedItems.length,
+          page: Number(page || 1),
+          limit: Number(limit || normalizedItems.length || 20),
+          pages: 1,
+        };
+        return {
+          items: normalizedItems,
+          pagination,
+          isLive: true,
+        };
+      }
+    } catch {
+      // Fallback to local static data when API is unreachable
+    }
+
+    let filtered = MANTRAS_STOTRAS_LIST.map(normalizeMantraStotraItem).filter(Boolean);
+    if (type && type !== "all") {
+      filtered = filtered.filter((item) => item.type === type);
+    }
+    if (branchId && branchId !== "all") {
+      const bid = String(branchId).toLowerCase();
+      filtered = filtered.filter(
+        (item) => String(item.branchId || "").toLowerCase() === bid
+      );
+    }
+    if (branchSlug && branchSlug !== "all") {
+      const bs = String(branchSlug).toLowerCase();
+      filtered = filtered.filter((item) => {
+        const haystack = `${item.branchSlug || ""} ${item.slug} ${item.deity?.en || ""} ${item.deity?.hi || ""} ${(item.tags || []).join(" ")}`.toLowerCase();
+        return haystack.includes(bs);
+      });
+    }
+    if (deity && deity !== "all") {
+      const dq = String(deity).toLowerCase();
+      filtered = filtered.filter((item) => {
+        const dText = `${item.deity?.en || ""} ${item.deity?.hi || ""}`.toLowerCase();
+        return dText.includes(dq);
+      });
+    }
+    if (featured === true || featured === "true") {
+      filtered = filtered.filter((item) => Boolean(item.isFeatured));
+    }
+    if (search && String(search).trim()) {
+      const sq = String(search).trim().toLowerCase();
+      filtered = filtered.filter((item) => {
+        const combined = `${item.title?.en || ""} ${item.title?.hi || ""} ${item.subtitle?.en || ""} ${item.subtitle?.hi || ""} ${item.deity?.en || ""} ${item.deity?.hi || ""} ${(item.tags || []).join(" ")} ${item.keyVerse?.sanskrit || ""} ${item.keyVerse?.meaningHi || ""} ${item.keyVerse?.meaningEn || ""} ${item.hinglishTranslation || ""} ${item.keyVerse?.transliteration || ""}`.toLowerCase();
+        return combined.includes(sq);
+      });
+    }
+
+    const total = filtered.length;
+    const pageNum = Math.max(1, Number(page || 1));
+    const limitNum = Math.max(1, Number(limit || total || 20));
+    const sliced = filtered.slice((pageNum - 1) * limitNum, pageNum * limitNum);
+
+    return {
+      items: sliced,
+      pagination: {
+        total,
+        page: pageNum,
+        limit: limitNum,
+        pages: Math.max(1, Math.ceil(total / limitNum)),
+      },
+      isLive: false,
+    };
+  },
+
+  /**
+   * Fetch single Mantra / Stotra detail item by id or slug (with offline fallback)
+   */
+  async getMantraStotraBySlug(idOrSlug) {
+    if (!idOrSlug) return { item: null, isLive: false };
+
+    const url = `${API_BASE_URL}/library/mantra-stotras/${encodeURIComponent(idOrSlug)}`;
+    try {
+      const result = await fetchWithTimeout(url);
+      if (result && result.success && result.data) {
+        const rawItem = result.data.item || result.data;
+        return {
+          item: normalizeMantraStotraItem(rawItem),
+          isLive: true,
+        };
+      }
+    } catch {
+      // Fallback to local static data when API is unreachable
+    }
+
+    const local = getStaticMantraBySlug(idOrSlug);
+    return {
+      item: local ? normalizeMantraStotraItem(local) : null,
       isLive: false,
     };
   },

@@ -479,7 +479,7 @@ export default function ArticleDetailPage({ onNavigateHome, onNavigateKnowledge 
         url: "https://library.vedastructure.com/",
         logo: {
           "@type": "ImageObject",
-          url: "https://library.vedastructure.com/vite.svg",
+          url: "https://library.vedastructure.com/veda-structure-icon.jpeg",
         },
       },
       isPartOf: {

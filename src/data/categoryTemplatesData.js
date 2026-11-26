@@ -173,80 +173,118 @@ export const CATEGORIES_DATA = {
     name: "मंत्र, सूक्त एवं स्तोत्र",
     enName: "Mantra, Sukta & Stotra",
     eyebrow: "VEDA LIBRARY",
+    enEyebrow: "VEDA LIBRARY",
     description: "वैदिक मंत्रों, देवता मंत्रों, शांति मंत्रों, सूक्तों, स्तोत्रों और प्रार्थनाओं का प्रामाणिक डिजिटल संग्रह।",
+    enDescription: "Authentic digital archive of Vedic mantras, deity chants, peace prayers, Suktas, and sacred Stotras.",
     detailedDescription: "शुद्ध स्वर, पदच्छेद, ऋषि, देवता, छंद एवं शास्त्रीय संदर्भों के साथ कल्याणकारी मंत्रों का अध्ययन करें।",
+    enDetailedDescription: "Study auspicious mantras and hymns with pure Devanagari text, Seer-Sage (Rishi), presiding Deity, Metre, and canonical references.",
     quickStats: "१०+ श्रेणियाँ • ५००+ मंत्र व सूक्त • प्रामाणिक संदर्भ",
+    enQuickStats: "10+ Branches • 500+ Mantras & Stotras • Canonical References",
     exploreBy: "Mantra · Sukta · Stotra · Kavacha · Sahasranama · Rishi · Devata · Chandas",
-    primaryCta: "Explore Mantra Library →",
-    secondaryCta: "Browse Stotra Archive →",
+    enExploreBy: "Mantra · Sukta · Stotra · Kavacha · Sahasranama · Rishi · Devata · Chandas",
+    primaryCta: "मंत्र एवं स्तोत्र शाखाएँ देखें →",
+    enPrimaryCta: "Explore Mantra & Stotra Branches →",
+    secondaryCta: "प्रमुख मंत्र व स्तोत्र देखें →",
+    enSecondaryCta: "Browse Featured Chants →",
     introHeading: "मंत्र एवं स्तोत्र परंपरा की शुरुआत",
+    enIntroHeading: "Introduction to the Mantra & Stotra Tradition",
     introText: "मंत्र केवल शब्द नहीं, अपितु चेतना को रूपांतरित करने वाली आध्यात्मिक ध्वनियाँ हैं। Veda Library में मंत्रों को उनके ऋषि, देवता, छंद, बीज और शास्त्रीय पाठ परंपरा के साथ व्यवस्थित किया गया है।",
+    enIntroText: "Mantras and Stotras are not mere words, but sacred sonic vibrations that refine and elevate consciousness. Veda Library organizes these hymns with their Rishi, Devata, Chhandas, Sadhana Vidhi, and scriptural lineage.",
     subCategories: [
       {
         id: "shiva",
         slug: "shiva",
+        categorySlug: "mantra",
         name: "शिव मंत्र एवं स्तोत्र",
         enName: "Shiva Mantras & Stotras",
         desc: "महामृत्युंजय, शिव तांडव, रुद्राष्टकम एवं पञ्चाक्षर मंत्र।",
+        enDesc: "Mahamrityunjaya Mantra, Shiva Tandava Stotram, Rudrashtakam, and Panchakshara chants.",
         stats: "२५+ स्तोत्र व मंत्र",
+        enStats: "25+ Stotras & Mantras",
+        badge: "मंत्र व स्तोत्र",
         imageKey: "deity-shiva.jpg"
       },
       {
         id: "vishnu",
         slug: "vishnu",
+        categorySlug: "stotra",
         name: "विष्णु मंत्र एवं स्तोत्र",
         enName: "Vishnu Mantras & Stotras",
         desc: "विष्णु सहस्रनाम, नारायण कवच, द्वादशाक्षर मंत्र एवं पुरुष सूक्त।",
+        enDesc: "Vishnu Sahasranama, Narayana Kavacha, Dvadashakshara Mantra, and Purusha Sukta.",
         stats: "२०+ स्तोत्र व मंत्र",
+        enStats: "20+ Stotras & Mantras",
+        badge: "मंत्र व स्तोत्र",
         imageKey: "deity-vishnu.jpg"
       },
       {
         id: "devi",
         slug: "devi",
+        categorySlug: "stotra",
         name: "देवी मंत्र एवं सूक्त",
         enName: "Devi Mantras & Suktas",
         desc: "श्री सूक्त, दुर्गा सप्तशती, कनकधारा स्तोत्र, ललिता सहस्रनाम।",
+        enDesc: "Shri Sukta, Durga Saptashati, Kanakadhara Stotram, and Lalita Sahasranama.",
         stats: "३०+ स्तोत्र व मंत्र",
+        enStats: "30+ Stotras & Mantras",
+        badge: "मंत्र व स्तोत्र",
         imageKey: "deity-durga.jpg"
       },
       {
         id: "gayatri",
         slug: "gayatri",
+        categorySlug: "mantra",
         name: "वैदिक शांति व गायत्री मंत्र",
         enName: "Vaidika Shanti & Gayatri",
         desc: "महाशांति पाठ, गायत्री महामंत्र, पवमान व हिरण्यगर्भ सूक्त।",
+        enDesc: "Maha Shanti Patha, Gayatri Mahamantra, Pavamana, and Hiranyagarbha Suktas.",
         stats: "१५+ वैदिक सूक्त",
+        enStats: "15+ Vedic Suktas",
+        badge: "मंत्र",
         imageKey: "deity-saraswati.jpg"
       },
       {
         id: "ganesh",
         slug: "ganesh",
+        categorySlug: "stotra",
         name: "श्री गणेश मंत्र व स्तुति",
         enName: "Ganesh Mantras & Stutis",
         desc: "संकटनाशन गणेश स्तोत्र, अथर्वशीर्ष, वक्रतुण्ड महामंत्र।",
+        enDesc: "Sankatanashana Ganesha Stotram, Ganapati Atharvashirsha, and Vakratunda Mahamantra.",
         stats: "१०+ स्तोत्र व मंत्र",
+        enStats: "10+ Stotras & Mantras",
+        badge: "मंत्र व स्तोत्र",
         imageKey: "deity-ganesh.jpg"
       },
       {
         id: "surya",
         slug: "surya",
+        categorySlug: "stotra",
         name: "सूर्य एवं नवग्रह मंत्र",
         enName: "Surya & Navagraha Mantras",
         desc: "आदित्य हृदय स्तोत्र, नवग्रह स्तोत्र एवं शांति विधान।",
+        enDesc: "Aditya Hridaya Stotram, Navagraha Stotram, and planetary peace chants.",
         stats: "१२+ स्तोत्र व मंत्र",
+        enStats: "12+ Stotras & Mantras",
+        badge: "मंत्र व स्तोत्र",
         imageKey: "deity-navagraha.jpg"
       },
       {
         id: "hanuman",
         slug: "hanuman",
+        categorySlug: "stotra",
         name: "हनुमान चालीसा एवं स्तोत्र",
         enName: "Hanuman Chalisa & Stotras",
         desc: "हनुमान चालीसा, बजरंग बाण, संकटमोचन हनुमानाष्टक।",
+        enDesc: "Hanuman Chalisa, Bajrang Baan, and Sankatmochan Hanumanashtak.",
         stats: "८+ स्तोत्र व पाठ",
+        enStats: "8+ Stotras & Hymns",
+        badge: "स्तोत्र",
         imageKey: "card-puja.jpg"
       }
     ],
     topics: ["गायत्री", "महामृत्युंजय", "शांति", "आरती", "कवच", "सहस्रनाम", "सूक्त", "बीज मंत्र", "स्तोत्र"],
+    enTopics: ["Gayatri", "Mahamrityunjaya", "Shanti", "Aarti", "Kavach", "Sahasranama", "Sukta", "Beej Mantra", "Stotra"],
     featuredKnowledge: [
       {
         id: "mahamrityunjaya",
@@ -254,8 +292,9 @@ export const CATEGORIES_DATA = {
         enTitle: "Mahamrityunjaya Mantra",
         type: "Mantra • Rigveda 7.59.12",
         desc: "त्र्यम्बकं यजामहे सुगन्धिं पुष्टिवर्धनम् — अकाल मृत्यु निवारण व अमृतत्व प्रदायक शिव मंत्र।",
+        enDesc: "Tryambakam Yajamahe — The life-restoring Vedic mantra of Lord Shiva for longevity and fearlessness.",
         subjectSlug: "shiva",
-        articleSlug: "mahamrityunjaya-mantra"
+        articleSlug: "maha-mrityunjaya-mantra"
       },
       {
         id: "shiva-tandava",
@@ -263,8 +302,9 @@ export const CATEGORIES_DATA = {
         enTitle: "Shiva Tandava Stotram",
         type: "Stotra • Shaiva Tradition",
         desc: "जटाटवीगलज्जलप्रवाहपावितस्थले — रावण कृत परम कल्याणकारी नटराज स्तुति।",
+        enDesc: "Jatatavigalajjala — The energetic Panchachamara hymn praising cosmic Lord Nataraja.",
         subjectSlug: "shiva",
-        articleSlug: "shiva-tandava"
+        articleSlug: "shiva-tandava-stotram"
       },
       {
         id: "vishnu-sahasranama",
@@ -272,6 +312,7 @@ export const CATEGORIES_DATA = {
         enTitle: "Vishnu Sahasranama",
         type: "Stotra • Mahabharata Anushasana Parva",
         desc: "पितामह भीष्म द्वारा युधिष्ठिर को उपदिष्ट भगवान विष्णु के १,००० दिव्य नाम।",
+        enDesc: "The sacred 1,000 names of Lord Vishnu revealed by Bhishma Pitamaha in the Mahabharata.",
         subjectSlug: "vishnu",
         articleSlug: "vishnu-sahasranama"
       },
@@ -281,6 +322,7 @@ export const CATEGORIES_DATA = {
         enTitle: "Gayatri Maha Mantra",
         type: "Mantra • Rigveda 3.62.10",
         desc: "ॐ भूर्भुवः स्वः तत्सवितुर्वरेण्यं भर्गो देवस्य धीमहि — आत्म-जागरण व सद्बुद्धि प्रदायक।",
+        enDesc: "Om Bhur Bhuvah Svah — The supreme Vedic prayer for illuminating higher intellect.",
         subjectSlug: "gayatri",
         articleSlug: "gayatri-maha-mantra"
       }
@@ -288,7 +330,281 @@ export const CATEGORIES_DATA = {
     faqs: [
       {
         q: "क्या मंत्र का शुद्ध उच्चारण आवश्यक है?",
-        a: "हाँ, वैदिक मंत्रों में स्वर (उदात्त, अनुदात्त, स्वरित) का विशेष महत्व है। यहाँ उपलब्ध पाठ में शुद्ध स्वर संकेत दिए गए हैं।"
+        enQ: "Is accurate pronunciation necessary when chanting mantras?",
+        a: "हाँ, वैदिक मंत्रों में स्वर (उदात्त, अनुदात्त, स्वरित) का विशेष महत्व है। यहाँ उपलब्ध पाठ में शुद्ध स्वर संकेत दिए गए हैं।",
+        enA: "Yes. In Vedic mantras, tonal accents (Udatta, Anudatta, Svarita) and clear articulation carry deep vibrational significance."
+      }
+    ]
+  },
+  mantra: {
+    id: "mantra",
+    slug: "mantra",
+    name: "वैदिक मंत्र एवं सूक्त",
+    enName: "Vedic Mantras & Suktas",
+    eyebrow: "VEDA LIBRARY • MANTRA BRANCHES",
+    enEyebrow: "VEDA LIBRARY • MANTRA BRANCHES",
+    description: "वैदिक ऋचाएँ, बीज मंत्र, शांति पाठ, गायत्री और विभिन्न देवताओं के प्रामाणिक मंत्र एवं सूक्त।",
+    enDescription: "Sacred Vedic chants, Beej mantras, Shanti Pathas, Gayatri, and deity-specific Suktas with 6-fold Shadanga Vidhi.",
+    detailedDescription: "प्रत्येक मंत्र के ऋषि, छन्द, देवता, बीज, शक्ति, कीलक, जप विधि व फलश्रुति के साथ व्यवस्थित देव-शाखाएँ।",
+    enDetailedDescription: "Explore deity-wise Mantra branches complete with Rishi, Chhandas, Devata, Beejam, Japa Vidhi, and Falashruti.",
+    quickStats: "प्रमुख देव-शाखाएँ • वैदिक मंत्र व सूक्त • षडङ्ग विधान",
+    enQuickStats: "Sacred Deity Branches • Vedic Mantras & Suktas • 6-Fold Canon",
+    exploreBy: "Shiva · Gayatri · Agni · Vishnu · Surya · Ganesh · Shanti",
+    enExploreBy: "Shiva · Gayatri · Agni · Vishnu · Surya · Ganesh · Shanti",
+    primaryCta: "मंत्र शाखाएँ देखें →",
+    enPrimaryCta: "Explore Mantra Branches →",
+    secondaryCta: "सम्पूर्ण मंत्र संग्रह →",
+    enSecondaryCta: "Browse All Mantras →",
+    introHeading: "वैदिक मंत्र एवं सूक्त परंपरा",
+    enIntroHeading: "The Vedic Mantra & Sukta Tradition",
+    introText: "मननात् त्रायते इति मन्त्रः — जिस पवित्र ध्वनि के मनन से चेतना की रक्षा और उत्थान होता है, वह मंत्र है। यहाँ देव-शाखाओं के अनुसार मंत्र और सूक्त संकलित हैं।",
+    enIntroText: "Mananat trayate iti mantrah — that sacred sound-form which protects and elevates consciousness through contemplation is Mantra. Explore deity branches dedicated to authentic Mantras and Suktas.",
+    subCategories: [
+      {
+        id: "shiva",
+        slug: "shiva",
+        categorySlug: "mantra",
+        name: "शिव मंत्र शाखा",
+        enName: "Shiva Mantras",
+        desc: "महामृत्युंजय मंत्र, पञ्चाक्षर मंत्र एवं रुद्राध्याय सूक्त।",
+        enDesc: "Mahamrityunjaya Mantra, Panchakshara Mantra, and Rudra Suktas.",
+        stats: "१५+ मंत्र",
+        enStats: "15+ Mantras",
+        badge: "मंत्र",
+        imageKey: "deity-shiva.jpg"
+      },
+      {
+        id: "gayatri",
+        slug: "gayatri",
+        categorySlug: "mantra",
+        name: "गायत्री एवं शांति मंत्र",
+        enName: "Gayatri & Shanti Mantras",
+        desc: "गायत्री महामंत्र, वेदमाता उपासना एवं वैदिक शांति पाठ।",
+        enDesc: "Gayatri Mahamantra, Savitri meditation, and Vedic Shanti Pathas.",
+        stats: "१२+ मंत्र",
+        enStats: "12+ Mantras",
+        badge: "मंत्र",
+        imageKey: "deity-saraswati.jpg"
+      },
+      {
+        id: "vishnu",
+        slug: "vishnu",
+        categorySlug: "mantra",
+        name: "विष्णु मंत्र एवं पुरुष सूक्त",
+        enName: "Vishnu Mantras & Suktas",
+        desc: "द्वादशाक्षर मंत्र, नारायण मंत्र एवं ऋग्वेद पुरुष सूक्त।",
+        enDesc: "Dvadashakshara Mantra, Narayana Gayatri, and Purusha Suktam.",
+        stats: "१०+ मंत्र",
+        enStats: "10+ Mantras",
+        badge: "मंत्र",
+        imageKey: "deity-vishnu.jpg"
+      },
+      {
+        id: "agni",
+        slug: "agni",
+        categorySlug: "mantra",
+        name: "अग्नि मंत्र एवं सूक्त",
+        enName: "Agni Mantras & Suktas",
+        desc: "अग्नि सूक्त (ऋग्वेद १.१), अग्नि गायत्री एवं यज्ञीय आहुति मंत्र।",
+        enDesc: "Agni Sukta (Rigveda 1.1), Shri Agni Gayatri Mantra, and sacred fire chants.",
+        stats: "८+ मंत्र",
+        enStats: "8+ Mantras",
+        badge: "मंत्र",
+        imageKey: "card-yagya-fire.jpg"
+      },
+      {
+        id: "ganesh",
+        slug: "ganesh",
+        categorySlug: "mantra",
+        name: "श्री गणेश मंत्र",
+        enName: "Ganesh Mantras",
+        desc: "वक्रतुण्ड महाकाय, एकदन्त गायत्री एवं गणपति बीज मंत्र।",
+        enDesc: "Vakratunda Mahakaya, Ekadanta Gayatri, and Ganapati Beej Mantras.",
+        stats: "८+ मंत्र",
+        enStats: "8+ Mantras",
+        badge: "मंत्र",
+        imageKey: "deity-ganesh.jpg"
+      },
+      {
+        id: "surya",
+        slug: "surya",
+        categorySlug: "mantra",
+        name: "सूर्य एवं नवग्रह मंत्र",
+        enName: "Surya & Navagraha Mantras",
+        desc: "सूर्य अर्घ्य मंत्र, आदित्य गायत्री एवं नवग्रह शांति मंत्र।",
+        enDesc: "Surya Arghya Mantra, Aditya Gayatri, and Navagraha peace chants.",
+        stats: "१०+ मंत्र",
+        enStats: "10+ Mantras",
+        badge: "मंत्र",
+        imageKey: "deity-navagraha.jpg"
+      }
+    ],
+    topics: ["गायत्री", "महामृत्युंजय", "अग्नि सूक्त", "पुरुष सूक्त", "बीज मंत्र", "शांति पाठ"],
+    enTopics: ["Gayatri", "Mahamrityunjaya", "Agni Sukta", "Purusha Sukta", "Beej Mantra", "Shanti Patha"],
+    featuredKnowledge: [
+      {
+        id: "mahamrityunjaya",
+        title: "महामृत्युंजय मंत्र",
+        enTitle: "Mahamrityunjaya Mantra",
+        type: "Mantra • Rigveda 7.59.12",
+        desc: "त्र्यम्बकं यजामहे सुगन्धिं पुष्टिवर्धनम् — अकाल मृत्यु निवारण व अमृतत्व प्रदायक शिव मंत्र।",
+        enDesc: "Tryambakam Yajamahe — The supreme Shiva healing mantra from Rigveda 7.59.12.",
+        subjectSlug: "shiva",
+        articleSlug: "maha-mrityunjaya-mantra"
+      },
+      {
+        id: "gayatri-mantra",
+        title: "गायत्री महामंत्र",
+        enTitle: "Gayatri Maha Mantra",
+        type: "Mantra • Rigveda 3.62.10",
+        desc: "ॐ भूर्भुवः स्वः तत्सवितुर्वरेण्यं भर्गो देवस्य धीमहि — आत्म-जागरण व सद्बुद्धि प्रदायक।",
+        enDesc: "Om Bhur Bhuvah Svah — The universal Vedic prayer for radiant wisdom.",
+        subjectSlug: "gayatri",
+        articleSlug: "gayatri-maha-mantra"
+      }
+    ],
+    faqs: [
+      {
+        q: "मंत्र और स्तोत्र में क्या अंतर है?",
+        enQ: "What is the difference between a Mantra and a Stotra?",
+        a: "मंत्र संक्षिप्त, ध्वनि-प्रधान और षडङ्ग विनियोग से युक्त वैदिक या तांत्रिक सूत्र होते हैं, जबकि स्तोत्र देवताओं की काव्यात्मक स्तुति और गुणगान होते हैं।",
+        enA: "Mantras are concise, phonetically potent sacred formulas governed by Rishi-Chhandas-Devata canon, whereas Stotras are poetic hymns of praise and devotion."
+      }
+    ]
+  },
+  stotra: {
+    id: "stotra",
+    slug: "stotra",
+    name: "स्तोत्र, चालीसा एवं कवच",
+    enName: "Stotras, Chalisa & Kavach",
+    eyebrow: "VEDA LIBRARY • STOTRA BRANCHES",
+    enEyebrow: "VEDA LIBRARY • STOTRA BRANCHES",
+    description: "शिव ताण्डव, कनकधारा, आदित्य हृदय, विष्णु सहस्रनाम, दुर्गा सप्तशती और पावन रक्षा कवचों का संग्रह।",
+    enDescription: "Devotional hymns, Ashtakams, Sahasranamas, Chalisas, and sacred Kavachams organized by presiding deity.",
+    detailedDescription: "सम्पूर्ण श्लोकों, सरल हिन्दी व अंग्रेजी भावार्थ, साधना विधि एवं फलश्रुति के साथ देव-शाखाएँ।",
+    enDetailedDescription: "Explore complete multi-verse Stotras with pure Devanagari Sanskrit text, Hindi/English/Hinglish meanings, Puja Vidhi, and Falashruti.",
+    quickStats: "प्रमुख देव-शाखाएँ • सम्पूर्ण श्लोक पाठ • विधि व फलश्रुति",
+    enQuickStats: "Deity Branches • Full Multi-Verse Hymns • Vidhi & Falashruti",
+    exploreBy: "Shiva · Vishnu · Devi · Surya · Ganesh · Hanuman",
+    enExploreBy: "Shiva · Vishnu · Devi · Surya · Ganesh · Hanuman",
+    primaryCta: "स्तोत्र शाखाएँ देखें →",
+    enPrimaryCta: "Explore Stotra Branches →",
+    secondaryCta: "सम्पूर्ण स्तोत्र संग्रह →",
+    enSecondaryCta: "Browse All Stotras →",
+    introHeading: "भक्तिमय स्तोत्र एवं स्तुति परंपरा",
+    enIntroHeading: "The Sacred Stotra & Hymn Tradition",
+    introText: "स्तूयते अनेन इति स्तोत्रम् — जिसके द्वारा परमात्मा और देवी-देवताओं के दिव्य गुणों का गान किया जाए, वह स्तोत्र है।",
+    enIntroText: "Stuyate anena iti stotram — a Stotra is a lyrical sacred hymn celebrating the grace, beauty, and majesty of the Divine.",
+    subCategories: [
+      {
+        id: "shiva",
+        slug: "shiva",
+        categorySlug: "stotra",
+        name: "शिव स्तोत्र शाखा",
+        enName: "Shiva Stotras",
+        desc: "शिव ताण्डव स्तोत्रम्, रुद्राष्टकम, लिंगाष्टकम एवं पञ्चाक्षर स्तोत्र।",
+        enDesc: "Shiva Tandava Stotram, Rudrashtakam, Lingashtakam, and Bilvashtakam.",
+        stats: "१२+ स्तोत्र",
+        enStats: "12+ Stotras",
+        badge: "स्तोत्र",
+        imageKey: "deity-shiva.jpg"
+      },
+      {
+        id: "devi",
+        slug: "devi",
+        categorySlug: "stotra",
+        name: "देवी स्तोत्र एवं कवच",
+        enName: "Devi Stotras & Kavach",
+        desc: "कनकधारा स्तोत्रम्, महिषासुरमर्दिनी स्तोत्र एवं दुर्गा कवच।",
+        enDesc: "Kanakadhara Stotram, Mahishasura Mardini Stotram, and Devi Kavach.",
+        stats: "१५+ स्तोत्र",
+        enStats: "15+ Stotras",
+        badge: "स्तोत्र",
+        imageKey: "deity-durga.jpg"
+      },
+      {
+        id: "vishnu",
+        slug: "vishnu",
+        categorySlug: "stotra",
+        name: "विष्णु एवं नारायण स्तोत्र",
+        enName: "Vishnu & Narayana Stotras",
+        desc: "विष्णु सहस्रनाम, मधुराष्टकम एवं नारायण कवच।",
+        enDesc: "Vishnu Sahasranama, Madhurashtakam, and Narayana Kavach.",
+        stats: "१०+ स्तोत्र",
+        enStats: "10+ Stotras",
+        badge: "स्तोत्र",
+        imageKey: "deity-vishnu.jpg"
+      },
+      {
+        id: "surya",
+        slug: "surya",
+        categorySlug: "stotra",
+        name: "सूर्य स्तोत्र शाखा",
+        enName: "Surya Stotras",
+        desc: "आदित्य हृदय स्तोत्रम्, सूर्याष्टकम एवं नवग्रह स्तोत्र।",
+        enDesc: "Aditya Hridaya Stotram, Suryashtakam, and Navagraha Stotram.",
+        stats: "८+ स्तोत्र",
+        enStats: "8+ Stotras",
+        badge: "स्तोत्र",
+        imageKey: "deity-navagraha.jpg"
+      },
+      {
+        id: "ganesh",
+        slug: "ganesh",
+        categorySlug: "stotra",
+        name: "गणेश स्तोत्र शाखा",
+        enName: "Ganesh Stotras",
+        desc: "संकटनाशन गणेश स्तोत्र एवं श्री गणपति अथर्वशीर्ष।",
+        enDesc: "Sankatanashana Ganesha Stotram and Shri Ganapati Atharvashirsha.",
+        stats: "६+ स्तोत्र",
+        enStats: "6+ Stotras",
+        badge: "स्तोत्र",
+        imageKey: "deity-ganesh.jpg"
+      },
+      {
+        id: "hanuman",
+        slug: "hanuman",
+        categorySlug: "stotra",
+        name: "हनुमान स्तोत्र व चालीसा",
+        enName: "Hanuman Stotras & Chalisa",
+        desc: "श्री हनुमान चालीसा, संकटमोचन हनुमानाष्टक एवं बजरंग बाण।",
+        enDesc: "Hanuman Chalisa, Sankatmochan Hanumanashtak, and Bajrang Baan.",
+        stats: "८+ स्तोत्र",
+        enStats: "8+ Stotras",
+        badge: "स्तोत्र",
+        imageKey: "card-puja.jpg"
+      }
+    ],
+    topics: ["शिव ताण्डव", "कनकधारा", "आदित्य हृदय", "सहस्रनाम", "कवच", "चालीसा"],
+    enTopics: ["Shiva Tandava", "Kanakadhara", "Aditya Hridaya", "Sahasranama", "Kavach", "Chalisa"],
+    featuredKnowledge: [
+      {
+        id: "shiva-tandava",
+        title: "शिव ताण्डव स्तोत्र",
+        enTitle: "Shiva Tandava Stotram",
+        type: "Stotra • Shaiva Tradition",
+        desc: "जटाटवीगलज्जलप्रवाहपावितस्थले — रावण कृत परम कल्याणकारी नटराज स्तुति।",
+        enDesc: "Jatatavigalajjala — The energetic Panchachamara hymn praising cosmic Lord Nataraja.",
+        subjectSlug: "shiva",
+        articleSlug: "shiva-tandava-stotram"
+      },
+      {
+        id: "aditya-hridaya",
+        title: "आदित्य हृदय स्तोत्र",
+        enTitle: "Aditya Hridaya Stotram",
+        type: "Stotra • Valmiki Ramayana",
+        desc: "महर्षि अगस्त्य द्वारा श्रीराम को उपदिष्ट विजय प्रदाता सूर्य स्तोत्र।",
+        enDesc: "The sacred solar hymn imparted by Sage Agastya to Lord Rama for victory.",
+        subjectSlug: "surya",
+        articleSlug: "aditya-hridaya-stotram"
+      }
+    ],
+    faqs: [
+      {
+        q: "स्तोत्र पाठ का श्रेष्ठ समय कौन सा है?",
+        enQ: "What is the best time to recite a Stotra?",
+        a: "प्रातः स्नान के पश्चात अथवा सायंकाल संध्या समय शांत मन से स्तोत्र पाठ करना अत्यंत फलदायी होता है।",
+        enA: "Early morning after bath or evening twilight (Sandhya) with focused devotion is traditionally ideal for Stotra recitation."
       }
     ]
   },
@@ -545,10 +861,10 @@ export const CATEGORIES_DATA = {
 
 // Canonical & Document Slug Aliases for Category Resolution (Document Section 2 & 4)
 CATEGORIES_DATA.jyotish = CATEGORIES_DATA.jyotisha;
-CATEGORIES_DATA.mantra = CATEGORIES_DATA["mantra-stotra"];
-CATEGORIES_DATA.stotra = CATEGORIES_DATA["mantra-stotra"];
-CATEGORIES_DATA.stotram = CATEGORIES_DATA["mantra-stotra"];
-CATEGORIES_DATA.mantras = CATEGORIES_DATA["mantra-stotra"];
+CATEGORIES_DATA.stotram = CATEGORIES_DATA.stotra;
+CATEGORIES_DATA.stotras = CATEGORIES_DATA.stotra;
+CATEGORIES_DATA.mantras = CATEGORIES_DATA.mantra;
+CATEGORIES_DATA["mantra-stotras"] = CATEGORIES_DATA["mantra-stotra"];
 CATEGORIES_DATA.puranas = CATEGORIES_DATA.purana;
 CATEGORIES_DATA.upanishads = CATEGORIES_DATA.upanishad;
 CATEGORIES_DATA.darshan = CATEGORIES_DATA.darshana;

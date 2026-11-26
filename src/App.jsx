@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
+import { BrowserRouter, Routes, Route, useLocation, useParams } from "react-router-dom";
 import VedaNavbar from "./components/navbar/VedaNavbar.jsx";
 import SearchModal from "./components/common/SearchModal.jsx";
 import VedaFooter from "./components/footer/VedaFooter.jsx";
@@ -30,6 +30,41 @@ import TermsOfServicePage from "./pages/TermsOfServicePage.jsx";
 import ContactPage from "./pages/ContactPage.jsx";
 import SourceAttributionPage from "./pages/SourceAttributionPage.jsx";
 import NotFoundPage from "./pages/NotFoundPage.jsx";
+import { getMantraById as getVedicMantraById } from "./data/vedicMantrasData.js";
+import { CATEGORIES_DATA } from "./data/categoryTemplatesData.js";
+
+const KNOWN_MANTRA_BRANCH_SLUGS = new Set(
+  [
+    ...(CATEGORIES_DATA?.mantra?.subCategories || []).map((b) => b.slug),
+    ...(CATEGORIES_DATA?.["mantra-stotra"]?.subCategories || []).map((b) => b.slug),
+    "devi",
+    "hanuman",
+    "navagraha",
+  ]
+    .filter(Boolean)
+    .map((s) => String(s).toLowerCase())
+);
+
+export function MantraIdOrBranchRoute({ onOpenSearch }) {
+  const { mantraId } = useParams();
+  const normalizedId = String(mantraId || "").trim().toLowerCase();
+  const isBranchSlug =
+    !normalizedId ||
+    KNOWN_MANTRA_BRANCH_SLUGS.has(normalizedId) ||
+    !getVedicMantraById(mantraId);
+
+  if (isBranchSlug) {
+    return (
+      <SubjectDetailPage
+        onOpenSearch={onOpenSearch}
+        overrideCategory="mantra"
+        overrideSubject={mantraId}
+      />
+    );
+  }
+
+  return <MantraReaderPage onOpenSearch={onOpenSearch} />;
+}
 
 // Helper component to ensure smooth scrolling to top on route navigation
 function ScrollToTop() {
@@ -192,10 +227,10 @@ function MainLayout() {
           />
 
           {/* 7. Stotram Detail: Route: /stotram/{stotram-slug} */}
-          <Route path="/stotram/:slug" element={<MantraStotraDetailPage />} />
           <Route path="/stotram/all" element={<MantraStotraHubPage />} />
-          <Route path="/mantra-stotra/:slug" element={<MantraStotraDetailPage />} />
+          <Route path="/stotram/:slug" element={<MantraStotraDetailPage />} />
           <Route path="/mantra-stotra/all" element={<MantraStotraHubPage />} />
+          <Route path="/mantra-stotra/:slug" element={<MantraStotraDetailPage />} />
           <Route path="/mantra-stotra" element={<MantraStotraHubPage />} />
 
           {/* 8. Search Results: Route: /search?q={query} */}
@@ -245,6 +280,7 @@ function MainLayout() {
           <Route path="/library/mantra-stotra" element={<MantraStotraHubPage />} />
           <Route path="/library/mantra-stotra/all" element={<MantraStotraHubPage />} />
           <Route path="/library/mantra-stotra/item/:slug" element={<MantraStotraDetailPage />} />
+          <Route path="/library/mantra-stotra/:slug" element={<MantraStotraDetailPage />} />
           <Route path="/library/knowledge" element={<KnowledgePage />} />
           <Route path="/library/collections" element={<CollectionsPage />} />
           <Route path="/library/collections/:collectionId" element={<CollectionsPage />} />
@@ -262,7 +298,7 @@ function MainLayout() {
           <Route path="/darshana" element={<UpanishadDarshanaPage onOpenSearch={handleOpenSearch} />} />
           <Route path="/library/:category" element={<CategoryLandingPage onOpenSearch={() => setIsSearchOpen(true)} />} />
           <Route path="/library/:category/:subject" element={<SubjectDetailPage onOpenSearch={() => setIsSearchOpen(true)} />} />
-          <Route path="/library/mantra/:mantraId" element={<MantraReaderPage onOpenSearch={() => setIsSearchOpen(true)} />} />
+          <Route path="/library/mantra/:mantraId" element={<MantraIdOrBranchRoute onOpenSearch={() => setIsSearchOpen(true)} />} />
           <Route path="/library/:category/:subject/mantra/:mantraId" element={<MantraReaderPage onOpenSearch={() => setIsSearchOpen(true)} />} />
           <Route path="/library/purana/shrimad-bhagavata/skandha-11/:chapter" element={<BhagavataChapterDetailPage />} />
           <Route path="/library/purana/shrimad-bhagavata/skandha-11" element={<ScriptureChapterIndexPage />} />

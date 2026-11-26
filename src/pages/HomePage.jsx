@@ -52,7 +52,7 @@ export default function HomePage({ onOpenSearch }) {
       "@type": "Organization",
       "name": "Veda Library",
       "url": "https://library.vedastructure.com/",
-      "logo": "https://library.vedastructure.com/vite.svg",
+      "logo": "https://library.vedastructure.com/veda-structure-icon.jpeg",
       "description": "वैदिक एवं भारतीय ज्ञान परंपरा का प्रामाणिक डिजिटल संग्रह"
     }
   ];
