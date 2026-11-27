@@ -640,8 +640,6 @@ export const VedicLibraryService = {
     const fallbackSections = [
       { id: "section-mantra", slug: "mantra", label: "Mantras", labelHi: "मंत्र", path: "/mantras" },
       { id: "section-stotra", slug: "stotra", label: "Stotras", labelHi: "स्तोत्र", path: "/stotras" },
-      { id: "section-sukti", slug: "sukti", label: "Suktis", labelHi: "सूक्त", path: "/suktis" },
-      { id: "section-puranas", slug: "puranas", label: "Puranas", labelHi: "पुराण", path: "/library/purana" },
     ];
     try {
       const result = await fetchWithTimeout(`${API_BASE_URL}/library/sections`);
@@ -659,12 +657,12 @@ export const VedicLibraryService = {
       const result = await fetchWithTimeout(`${API_BASE_URL}/library/mantra-stotras/types`);
       const types = result?.data?.types;
       if (result?.success && Array.isArray(types)) {
-        return [...new Set(["mantra", "stotra", "sukti", "puranas", ...types.map(normalizeCategorySlugInput)])];
+        return [...new Set(types.map(normalizeCategorySlugInput))];
       }
     } catch {
       // Keep built-in navigation available when the API is offline.
     }
-    return ["mantra", "stotra", "sukti", "puranas"];
+    return ["mantra", "stotra", "sukti"];
   },
   /**
    * Fetch all Vedas from backend (with offline fallback)

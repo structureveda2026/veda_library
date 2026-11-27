@@ -24,12 +24,10 @@ export default function VedaNavbar({
 }) {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isMantraMenuOpen, setIsMantraMenuOpen] = useState(false);
-  const [mantraTypes, setMantraTypes] = useState(["mantra", "stotra", "sukti", "puranas"]);
+  const [mantraTypes, setMantraTypes] = useState(["mantra", "stotra"]);
   const [librarySections, setLibrarySections] = useState([
     { id: "section-mantra", slug: "mantra", label: "Mantras", labelHi: "मंत्र", path: "/mantras" },
     { id: "section-stotra", slug: "stotra", label: "Stotras", labelHi: "स्तोत्र", path: "/stotras" },
-    { id: "section-sukti", slug: "sukti", label: "Suktis", labelHi: "सूक्त", path: "/suktis" },
-    { id: "section-puranas", slug: "puranas", label: "Puranas", labelHi: "पुराण", path: "/library/purana" },
   ]);
   const navRootRef = useRef(null);
   const [isScrolled, setIsScrolled] = useState(false);
@@ -40,15 +38,23 @@ export default function VedaNavbar({
 
   useEffect(() => {
     let active = true;
-    VedicLibraryService.getLibrarySections().then((sections) => {
-      if (active && Array.isArray(sections) && sections.length > 0) {
-        setLibrarySections(sections);
-      }
-    });
-    VedicLibraryService.getMantraStotraTypes().then((types) => {
-      if (active && Array.isArray(types)) setMantraTypes(types);
-    });
-    return () => { active = false; };
+    const refreshLibraryNavigation = () => {
+      VedicLibraryService.getLibrarySections().then((sections) => {
+        if (active && Array.isArray(sections)) {
+          setLibrarySections(sections);
+        }
+      });
+      VedicLibraryService.getMantraStotraTypes().then((types) => {
+        if (active && Array.isArray(types)) setMantraTypes(types);
+      });
+    };
+
+    refreshLibraryNavigation();
+    window.addEventListener("focus", refreshLibraryNavigation);
+    return () => {
+      active = false;
+      window.removeEventListener("focus", refreshLibraryNavigation);
+    };
   }, []);
 
   useEffect(() => {
@@ -217,25 +223,8 @@ export default function VedaNavbar({
       });
     });
 
-    mantraTypes.forEach((type) => {
-      const slug = String(type).toLowerCase();
-      if (!slug || seenSlugs.has(slug)) return;
-      seenSlugs.add(slug);
-
-      const label = typeLabels[slug] || slug.charAt(0).toUpperCase() + slug.slice(1);
-      const path = slug === "purana" || slug === "puranas"
-        ? "/library/purana"
-        : `/library/mantra-stotra/all?type=${slug}`;
-
-      items.push({
-        id: slug,
-        label,
-        path,
-      });
-    });
-
     return items;
-  }, [librarySections, mantraTypes, isHindi]);
+  }, [librarySections, isHindi]);
 
   return (
     <header
