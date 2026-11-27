@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from "react";
+import React, { useState, useEffect, useRef, useMemo } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import {
   Search,
@@ -24,7 +24,13 @@ export default function VedaNavbar({
 }) {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isMantraMenuOpen, setIsMantraMenuOpen] = useState(false);
-  const [mantraTypes, setMantraTypes] = useState(["mantra", "stotra", "sukti"]);
+  const [mantraTypes, setMantraTypes] = useState(["mantra", "stotra", "sukti", "puranas"]);
+  const [librarySections, setLibrarySections] = useState([
+    { id: "section-mantra", slug: "mantra", label: "Mantras", labelHi: "मंत्र", path: "/mantras" },
+    { id: "section-stotra", slug: "stotra", label: "Stotras", labelHi: "स्तोत्र", path: "/stotras" },
+    { id: "section-sukti", slug: "sukti", label: "Suktis", labelHi: "सूक्त", path: "/suktis" },
+    { id: "section-puranas", slug: "puranas", label: "Puranas", labelHi: "पुराण", path: "/library/purana" },
+  ]);
   const navRootRef = useRef(null);
   const [isScrolled, setIsScrolled] = useState(false);
   const location = useLocation();
@@ -34,6 +40,11 @@ export default function VedaNavbar({
 
   useEffect(() => {
     let active = true;
+    VedicLibraryService.getLibrarySections().then((sections) => {
+      if (active && Array.isArray(sections) && sections.length > 0) {
+        setLibrarySections(sections);
+      }
+    });
     VedicLibraryService.getMantraStotraTypes().then((types) => {
       if (active && Array.isArray(types)) setMantraTypes(types);
     });
@@ -85,13 +96,17 @@ export default function VedaNavbar({
     if (
       path.startsWith("/library/mantra-stotra") ||
       path.startsWith("/library/mantra") ||
+      path.startsWith("/library/purana") ||
+      path.startsWith("/puranas") ||
+      path.startsWith("/purana") ||
       (mantraTypes.some((type) => path === "/library/" + type) && path !== "/library/mantra-stotra") ||
       path.startsWith("/library/sukti") ||
       path.startsWith("/mantras") ||
       path.startsWith("/stotram") ||
       path.startsWith("/stotras") ||
       path.startsWith("/sukti") ||
-      path.startsWith("/suktis")
+      path.startsWith("/suktis") ||
+      librarySections.some((sec) => sec.path && (path === sec.path || path.startsWith(sec.path)))
     )
       return "mantra-stotra";
     if (
@@ -153,18 +168,74 @@ export default function VedaNavbar({
   ];
 
   const typeLabels = {
-    mantra: isHindi ? "\u092e\u0902\u0924\u094d\u0930" : "Mantras",
-    stotra: isHindi ? "\u0938\u094d\u0924\u094b\u0924\u094d\u0930" : "Stotras",
-    sukti: isHindi ? "\u0938\u0942\u0915\u094d\u0924" : "Suktis",
+    mantra: isHindi ? "मंत्र" : "Mantras",
+    stotra: isHindi ? "स्तोत्र" : "Stotras",
+    sukti: isHindi ? "सूक्त" : "Suktis",
+    sukta: isHindi ? "सूक्त" : "Suktas",
+    purana: isHindi ? "पुराण" : "Puranas",
+    puranas: isHindi ? "पुराण" : "Puranas",
+    chalisa: isHindi ? "चालीसा" : "Chalisas",
+    kavach: isHindi ? "कवच" : "Kavach",
+    aarti: isHindi ? "आरती" : "Aartis",
+    stuti: isHindi ? "स्तुति" : "Stutis",
+    ashtakam: isHindi ? "अष्टकम" : "Ashtakams",
   };
-  const mantraSubmenuItems = [
-    { id: "all", label: isHindi ? "\u0938\u092d\u0940\u0020\u092e\u0902\u0924\u094d\u0930\u0020\u090f\u0935\u0902\u0020\u0938\u094d\u0924\u094b\u0924\u094d\u0930" : "All Mantra & Stotra", path: "/library/mantra-stotra/all" },
-    ...mantraTypes.filter((type) => type !== "mantra-stotra").map((type) => ({
-      id: type,
-      label: typeLabels[type] || type.split(/[-_\s]+/).map((part) => part.charAt(0).toUpperCase() + part.slice(1)).join(" "),
-      path: type === "mantra" ? "/mantras" : type === "stotra" ? "/stotras" : type === "sukti" ? "/suktis" : "/library/" + type,
-    })),
-  ];
+
+  const mantraSubmenuItems = useMemo(() => {
+    const items = [
+      {
+        id: "all",
+        label: isHindi ? "सभी मंत्र एवं स्तोत्र" : "All Mantra & Stotra",
+        path: "/library/mantra-stotra/all",
+      },
+    ];
+
+    const seenSlugs = new Set(["all", "mantra-stotra"]);
+
+    librarySections.forEach((sec) => {
+      const slug = (sec.slug || sec.id || "").toLowerCase();
+      if (!slug || seenSlugs.has(slug)) return;
+      seenSlugs.add(slug);
+
+      const label = isHindi
+        ? (sec.labelHi || typeLabels[slug] || sec.name || sec.label)
+        : (sec.enName || typeLabels[slug] || sec.label || slug.charAt(0).toUpperCase() + slug.slice(1));
+
+      let path = sec.path;
+      if (!path) {
+        if (slug === "purana" || slug === "puranas") path = "/library/purana";
+        else if (slug === "mantra") path = "/mantras";
+        else if (slug === "stotra") path = "/stotras";
+        else if (slug === "sukti") path = "/suktis";
+        else path = `/library/${slug}`;
+      }
+
+      items.push({
+        id: slug,
+        label,
+        path,
+      });
+    });
+
+    mantraTypes.forEach((type) => {
+      const slug = String(type).toLowerCase();
+      if (!slug || seenSlugs.has(slug)) return;
+      seenSlugs.add(slug);
+
+      const label = typeLabels[slug] || slug.charAt(0).toUpperCase() + slug.slice(1);
+      const path = slug === "purana" || slug === "puranas"
+        ? "/library/purana"
+        : `/library/mantra-stotra/all?type=${slug}`;
+
+      items.push({
+        id: slug,
+        label,
+        path,
+      });
+    });
+
+    return items;
+  }, [librarySections, mantraTypes, isHindi]);
 
   return (
     <header

@@ -636,17 +636,35 @@ function mergeRelatedGranthas(remoteGranthas, fallbackGranthas) {
 }
 
 export const VedicLibraryService = {
+  async getLibrarySections() {
+    const fallbackSections = [
+      { id: "section-mantra", slug: "mantra", label: "Mantras", labelHi: "मंत्र", path: "/mantras" },
+      { id: "section-stotra", slug: "stotra", label: "Stotras", labelHi: "स्तोत्र", path: "/stotras" },
+      { id: "section-sukti", slug: "sukti", label: "Suktis", labelHi: "सूक्त", path: "/suktis" },
+      { id: "section-puranas", slug: "puranas", label: "Puranas", labelHi: "पुराण", path: "/library/purana" },
+    ];
+    try {
+      const result = await fetchWithTimeout(`${API_BASE_URL}/library/sections`);
+      if (result?.success && Array.isArray(result?.data) && result.data.length > 0) {
+        return result.data;
+      }
+    } catch {
+      // Keep built-in navigation available when the API is offline.
+    }
+    return fallbackSections;
+  },
+
   async getMantraStotraTypes() {
     try {
       const result = await fetchWithTimeout(`${API_BASE_URL}/library/mantra-stotras/types`);
       const types = result?.data?.types;
       if (result?.success && Array.isArray(types)) {
-        return [...new Set(["mantra", "stotra", "sukti", ...types.map(normalizeCategorySlugInput)])];
+        return [...new Set(["mantra", "stotra", "sukti", "puranas", ...types.map(normalizeCategorySlugInput)])];
       }
     } catch {
       // Keep built-in navigation available when the API is offline.
     }
-    return ["mantra", "stotra", "sukti"];
+    return ["mantra", "stotra", "sukti", "puranas"];
   },
   /**
    * Fetch all Vedas from backend (with offline fallback)
