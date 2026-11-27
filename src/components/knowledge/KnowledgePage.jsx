@@ -42,35 +42,155 @@ export default function KnowledgePage({ onNavigateHome }) {
   };
 
   const handleCardClick = (cardId) => {
-    if (cardId === "veda") {
-      navigate("/library/veda");
-    } else if (cardId === "mahapuranas") {
-      navigate("/library/purana");
-    } else if (cardId === "ramayana") {
-      navigate("/library/itihasa?tab=ramayana");
-    } else if (cardId === "mahabharata" || cardId === "gita") {
-      navigate("/library/itihasa?tab=mahabharata");
-    } else if (cardId === "upanishad") {
-      navigate("/library/upanishad");
-    } else if (
-      cardId === "samkhya" ||
-      cardId === "yoga" ||
-      cardId === "nyaya" ||
-      cardId === "vaisheshika" ||
-      cardId === "mimamsa" ||
-      cardId === "vedanta"
-    ) {
-      navigate("/library/darshana");
-    } else if (cardId === "rudrabhisheka") {
-      navigate("/library/puja/shaiva/rudrabhisheka");
-    } else if (cardId === "gayatri" || cardId === "mahamrityunjaya") {
-      navigate("/library/mantra-stotra");
-    } else if (cardId === "hora") {
-      navigate("/library/jyotisha");
-    } else if (cardId === "shodashopachara") {
-      navigate("/library/puja");
-    } else {
-      navigate("/library/veda");
+    switch (cardId) {
+      // 1. Vedic Knowledge (वेद, वेदाङ्ग, ब्राह्मण, आरण्यक, उपनिषद, सूत्र)
+      case "veda":
+        navigate("/library/veda");
+        break;
+      case "vedanga":
+        navigate("/library/vedanga");
+        break;
+      case "brahmana":
+        navigate("/library/brahmana");
+        break;
+      case "aranyaka":
+        navigate("/library/aranyaka");
+        break;
+      case "upanishad":
+        navigate("/library/upanishad");
+        break;
+      case "sutra":
+        navigate("/library/veda/sutra");
+        break;
+
+      // 2. Shastra & Darshana (षड् आस्तिक दर्शन)
+      case "sankhya":
+        navigate("/library/darshana/samkhya");
+        break;
+      case "yoga":
+        navigate("/library/darshana/yoga");
+        break;
+      case "nyaya":
+        navigate("/library/darshana/nyaya");
+        break;
+      case "vaisheshika":
+        navigate("/library/darshana/vaisheshika");
+        break;
+      case "mimamsa":
+        navigate("/library/darshana/mimamsa");
+        break;
+      case "vedanta":
+        navigate("/library/darshana/vedanta");
+        break;
+
+      // 3. Itihasa & Purana (इतिहास, पुराण, रामायण, महाभारत, गीता)
+      case "mahapuranas":
+        navigate("/library/purana");
+        break;
+      case "ramayana":
+        navigate("/library/itihasa/valmiki-ramayana");
+        break;
+      case "mahabharata":
+        navigate("/library/itihasa/mahabharata");
+        break;
+      case "gita":
+        navigate("/library/itihasa/bhagavad-gita");
+        break;
+
+      // 4. Dharma & Jeevan (धर्मशास्त्र, नीति, पुरुषार्थ)
+      case "dharmashastra":
+        navigate("/library/dharma/dharmashastra");
+        break;
+      case "nitishastra":
+        navigate("/library/subhashita");
+        break;
+      case "purushartha":
+        navigate("/library/dharma/purushartha");
+        break;
+
+      // 5. Puja & Anushthana (रुद्राभिषेक, षोडशोपचार, नवग्रह)
+      case "rudrabhisheka":
+        navigate("/library/puja/shaiva/rudrabhisheka");
+        break;
+      case "shodashopachara":
+        navigate("/library/puja/shodashopachara");
+        break;
+      case "navagraha-puja":
+        navigate("/library/puja/navagraha");
+        break;
+
+      // 6. Yagya & Samskara (अग्निहोत्र, १६ संस्कार, कुण्ड ज्यामिति)
+      case "agnihotra-daily":
+        navigate("/library/puja/agnihotra");
+        break;
+      case "shodasha-samskara":
+        navigate("/samskara");
+        break;
+      case "kunda-geometry":
+        navigate("/library/traditional-knowledge/shulba-geometry");
+        break;
+
+      // 7. Mantra & Stotra (गायत्री, महामृत्युंजय, श्री सूक्त)
+      case "gayatri":
+        navigate("/library/mantra-stotra/gayatri-maha-mantra");
+        break;
+      case "mahamrityunjaya":
+        navigate("/library/mantra-stotra/maha-mrityunjaya-mantra");
+        break;
+      case "sri-sukta-card":
+        navigate("/library/mantra-stotra/sri-suktam");
+        break;
+
+      // 8. Devata & Tradition (स्मार्त पंचायतन, द्वादश ज्योतिर्लिंग व शक्तिपीठ)
+      case "panchayatana":
+        navigate("/library/puja/panchayatana");
+        break;
+      case "dvadasha-jyotirlinga-card":
+        navigate("/library/tirtha/jyotirlinga");
+        break;
+
+      // 9. Jyotisha (होरा शास्त्र, पंचांग व मुहूर्त)
+      case "hora":
+        navigate("/library/jyotisha");
+        break;
+      case "panchanga-card":
+        navigate("/library/jyotisha?tab=panchanga");
+        break;
+
+      // 10. Ayurveda & Traditional (चरक संहिता, वास्तु शास्त्र)
+      case "charaka":
+        navigate("/library/traditional-knowledge/ayurveda-shastra");
+        break;
+      case "vastu-card":
+        navigate("/library/vastu");
+        break;
+
+      // 11. Sanskrit Knowledge (अष्टाध्यायी, निरुक्त)
+      case "ashtadhyayi":
+        navigate("/library/sanskrit/ashtadhyayi");
+        break;
+      case "nirukta-card":
+        navigate("/library/vedanga?tab=nirukta");
+        break;
+
+      // 12. Grantha Sangrahalaya (श्रुति संग्रह, पाण्डुलिपि संग्रह)
+      case "shrutis":
+        navigate("/library/collections?filter=shruti");
+        break;
+      case "manuscripts-card":
+        navigate("/library/collections?filter=manuscript");
+        break;
+
+      // 13. Research & Documentation (पाठालोचन, पद-अनुक्रमणिका)
+      case "critical-editions":
+        navigate("/source-attribution");
+        break;
+      case "concordance-card":
+        navigate("/library/collections?filter=concordance");
+        break;
+
+      default:
+        navigate(`/library/${cardId}`);
     }
   };
 
@@ -378,7 +498,7 @@ export default function KnowledgePage({ onNavigateHome }) {
                     {relatedTagList.map((t) => (
                       <span
                         key={t}
-                        onClick={() => navigate("/library/veda")}
+                        onClick={() => handleSearchChange(t)}
                         className="px-2 py-0.5 rounded-md bg-stone-50 text-[#555555] hover:bg-stone-100 hover:text-[#111111] border border-[#E5E5E5] cursor-pointer transition-colors text-[11px]"
                       >
                         #{t}

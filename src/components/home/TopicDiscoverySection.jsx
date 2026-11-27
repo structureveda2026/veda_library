@@ -1,10 +1,12 @@
 import React from "react";
+import { useNavigate } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import { TOPIC_CHIPS } from "../../data/libraryHomeData.js";
 import { useLanguage } from "../../context/LanguageContext.jsx";
 
 export default function TopicDiscoverySection({ onNavigateKnowledge }) {
   const { isHindi } = useLanguage();
+  const navigate = useNavigate();
 
   return (
     <section id="topics" className="py-6 sm:py-7 bg-white border-b border-[#E5E5E5]">
@@ -28,7 +30,13 @@ export default function TopicDiscoverySection({ onNavigateKnowledge }) {
             <button
               key={topic.name}
               type="button"
-              onClick={onNavigateKnowledge}
+              onClick={() => {
+                if (topic.route) {
+                  navigate(topic.route);
+                } else if (onNavigateKnowledge) {
+                  onNavigateKnowledge();
+                }
+              }}
               className="group flex items-center gap-1.5 px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-full bg-white border border-[#E5E5E5] hover:border-[#D9A441] hover:bg-[#FFD21F]/15 shadow-2xs transition-all duration-200 cursor-pointer"
             >
               <span className={`text-xs font-semibold text-[#111111] group-hover:text-[#111111] transition-colors ${isHindi ? "font-devanagari" : ""}`}>

@@ -49,6 +49,14 @@ const HINGLISH_GUIDES = {
   "aditya-hridaya-stotram": "Bhagwan Surya sabhi devataon ke atma hain, jo apne divya prakash se sampoorn jagat ko jeevan, chetana aur urja pradan karte hain. Maharshi Agastya dwara Shri Ram ko pradan kiya gaya yeh divya stotra sabhi shatruon par vijay aur antarik tej ka aashirvaad deta hai."
 };
 
+function formatSanskritRichText(seg = "") {
+  if (!seg) return "";
+  return seg
+    .replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>")
+    .replace(/\*(.*?)\*/g, "<em>$1</em>")
+    .replace(/([।॥])/g, '<span class="text-[#D9A441] font-bold px-1 select-none">$1</span>');
+}
+
 // Web Audio API Temple Bell Chime
 function playTempleChime(freq = 528, count = 1) {
   try {
@@ -84,7 +92,7 @@ function playTempleChime(freq = 528, count = 1) {
 }
 
 export default function MantraStotraDetailPage() {
-  const { isHindi } = useLanguage();
+  const { isHindi, isEnglish, setLanguage, selectLanguage, language } = useLanguage();
   const { slug } = useParams();
   const navigate = useNavigate();
 
@@ -94,7 +102,12 @@ export default function MantraStotraDetailPage() {
 
   // UI state
   const [fontSize, setFontSize] = useState("large"); // "normal", "large", "xlarge"
-  const [langMode, setLangMode] = useState("both"); // "both", "hi", "en", "hinglish"
+  const [langMode, setLangMode] = useState(isHindi ? "hi" : "en"); // "both", "hi", "en", "hinglish"
+
+  // Sync reading language mode whenever global site language changes (HI / EN)
+  useEffect(() => {
+    setLangMode(isHindi ? "hi" : "en");
+  }, [isHindi]);
   const [copied, setCopied] = useState(false);
   const [isPlayingAudio, setIsPlayingAudio] = useState(false);
   const audioRef = useRef(null);
@@ -400,14 +413,18 @@ export default function MantraStotraDetailPage() {
     DEFAULT_ALTAR_FALLBACK
   );
 
+  // Primary Sacred Title strictly respects selected global site language (HI / EN)
   const primaryTitle = isHindi
-    ? mantra.title?.hi || mantra.title?.en
-    : mantra.title?.en || mantra.title?.hi;
-  const secondaryTitle = isHindi ? mantra.title?.en : mantra.title?.hi;
-  const showSecondaryTitle =
-    secondaryTitle &&
-    secondaryTitle.trim().toLowerCase() !==
-      String(primaryTitle || "").trim().toLowerCase();
+    ? (mantra.title?.hi || mantra.titleHi || mantra.title?.en || "")
+    : (mantra.title?.en || mantra.titleEn || mantra.title?.hi || "");
+
+  // Subtitle strictly respects active reading mode or site language
+  const displaySubtitle =
+    langMode === "hinglish"
+      ? (hinglishSummary || mantra.subtitle?.en || mantra.subtitle?.hi || "")
+      : isHindi
+        ? (mantra.subtitle?.hi || mantra.subtitleHi || mantra.subtitle?.en || "")
+        : (mantra.subtitle?.en || mantra.subtitleEn || mantra.subtitle?.hi || "");
 
   const branchNavPath = mantra.branchSlug
     ? `/library/${mantra.categorySlug || mantra.type || "mantra"}/${mantra.branchSlug}`
@@ -597,10 +614,14 @@ export default function MantraStotraDetailPage() {
             </Link>
             <span>›</span>
             <Link
-              to="/library/mantra-stotra"
+              to={mantra.type === "sukti" ? "/library/sukti" : mantra.type === "stotra" ? "/stotras" : "/mantras"}
               className="hover:text-[#D9A441] transition-colors cursor-pointer flex-shrink-0"
             >
-              {isHindi ? "मंत्र व स्तोत्र" : "Mantra & Stotra"}
+              {mantra.type === "sukti"
+                ? (isHindi ? "वैदिक सूक्त" : "Vedic Sukti")
+                : mantra.type === "stotra"
+                  ? (isHindi ? "स्तोत्र संग्रह" : "Stotras")
+                  : (isHindi ? "मंत्र व स्तोत्र" : "Mantra & Stotra")}
             </Link>
             {branchNavPath && (
               <>
@@ -684,14 +705,9 @@ export default function MantraStotraDetailPage() {
             <h1 className="font-serif text-2xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight leading-tight drop-shadow-md">
               {primaryTitle}
             </h1>
-            {showSecondaryTitle && (
-              <p className="font-sans text-base sm:text-lg font-medium text-amber-200 mt-2">
-                {secondaryTitle}
-              </p>
-            )}
-            {(mantra.subtitle?.hi || mantra.subtitle?.en) && (
+            {displaySubtitle && (
               <p className="text-xs sm:text-sm text-amber-100/90 max-w-3xl mt-2 leading-relaxed">
-                {isHindi ? (mantra.subtitle?.hi || mantra.subtitle?.en) : (mantra.subtitle?.en || mantra.subtitle?.hi)}
+                {displaySubtitle}
               </p>
             )}
           </div>
@@ -708,7 +724,14 @@ export default function MantraStotraDetailPage() {
               ].map((opt) => (
                 <button
                   key={opt.id}
-                  onClick={() => setLangMode(opt.id)}
+                  onClick={() => {
+                    setLangMode(opt.id);
+                    if (opt.id === "hi" && !isHindi && setLanguage) {
+                      setLanguage("hi");
+                    } else if (opt.id === "en" && !isEnglish && setLanguage) {
+                      setLanguage("en");
+                    }
+                  }}
                   className={`px-3 py-1 rounded-lg font-bold transition-colors cursor-pointer ${
                     langMode === opt.id ? "bg-[#FFD21F] text-[#111111]" : "text-[#555555] hover:bg-stone-50"
                   }`}
@@ -885,18 +908,11 @@ export default function MantraStotraDetailPage() {
 
                       <div className="text-center font-devanagari font-bold text-[#111111] tracking-wide select-text leading-[1.8] font-serif">
                         {(v.sanskrit || "").split("\n").map((line, lIdx) => (
-                          <div key={lIdx} className={`${verseFontClass} my-1.5`}>
-                            {line.split(/([।॥])/).map((seg, sIdx) => {
-                              if (seg === "।" || seg === "॥") {
-                                return (
-                                  <span key={sIdx} className="text-[#D9A441] font-bold px-1 select-none">
-                                    {seg}
-                                  </span>
-                                );
-                              }
-                              return <span key={sIdx}>{seg}</span>;
-                            })}
-                          </div>
+                          <div
+                            key={lIdx}
+                            className={`${verseFontClass} my-1.5`}
+                            dangerouslySetInnerHTML={{ __html: formatSanskritRichText(line) }}
+                          />
                         ))}
                       </div>
 
@@ -962,18 +978,11 @@ export default function MantraStotraDetailPage() {
                   <div className="py-8 text-center space-y-3">
                     <div className="font-devanagari font-bold text-[#111111] tracking-wide select-text leading-[1.8] font-serif">
                       {(mantra.keyVerse?.sanskrit || verseList[0]?.sanskrit || "").split("\n").map((line, lIdx) => (
-                        <div key={lIdx} className={`${verseFontClass} my-1.5`}>
-                          {line.split(/([।॥])/).map((seg, sIdx) => {
-                            if (seg === "।" || seg === "॥") {
-                              return (
-                                <span key={sIdx} className="text-[#D9A441] font-bold px-1 select-none">
-                                  {seg}
-                                </span>
-                              );
-                            }
-                            return <span key={sIdx}>{seg}</span>;
-                          })}
-                        </div>
+                        <div
+                          key={lIdx}
+                          className={`${verseFontClass} my-1.5`}
+                          dangerouslySetInnerHTML={{ __html: formatSanskritRichText(line) }}
+                        />
                       ))}
                     </div>
 
@@ -983,43 +992,51 @@ export default function MantraStotraDetailPage() {
                   </div>
 
                   {/* Trilingual Purports (Hindi, English, Hinglish) */}
-                  <div className="pt-6 border-t border-[#E5E5E5] space-y-4">
-                    {(langMode === "both" || langMode === "hi") && (mantra.keyVerse?.meaningHi || verseList[0]?.meaningHi) && (
-                      <div className="space-y-1.5 bg-stone-50 rounded-xl p-4 border border-[#E5E5E5]">
-                        <h4 className="font-devanagari font-bold text-[#111111] text-xs sm:text-sm flex items-center gap-1.5">
-                          <span className="w-2 h-2 rounded-full bg-[#FFD21F]" />
-                          <span>{isHindi ? "विस्तृत हिन्दी भावार्थ (Hindi Purport):" : "Hindi Purport:"}</span>
-                        </h4>
-                        <p className="font-devanagari text-xs sm:text-sm text-[#111111] leading-relaxed pt-1">
-                          {mantra.keyVerse?.meaningHi || verseList[0]?.meaningHi}
-                        </p>
-                      </div>
-                    )}
+                  {(() => {
+                    const resolvedHi = mantra.keyVerse?.meaningHi || verseList[0]?.meaningHi || mantra.hindiTranslation || mantra.meaningHi || "";
+                    const resolvedEn = mantra.keyVerse?.meaningEn || verseList[0]?.meaningEn || mantra.englishTranslation || mantra.meaningEn || "";
+                    const resolvedHinglish = hinglishSummary || mantra.hinglishTranslation || verseList[0]?.meaningHinglish || "";
 
-                    {(langMode === "both" || langMode === "en") && (mantra.keyVerse?.meaningEn || verseList[0]?.meaningEn) && (
-                      <div className="space-y-1.5 bg-stone-50 rounded-xl p-4 border border-[#E5E5E5]">
-                        <h4 className="font-sans font-bold text-[#111111] text-xs sm:text-sm flex items-center gap-1.5">
-                          <span className="w-2 h-2 rounded-full bg-[#D9A441]" />
-                          <span>{isHindi ? "अंग्रेजी अनुवाद (English Philosophical Translation):" : "English Philosophical Translation:"}</span>
-                        </h4>
-                        <p className="font-sans text-xs sm:text-sm text-[#555555] leading-relaxed pt-1">
-                          {mantra.keyVerse?.meaningEn || verseList[0]?.meaningEn}
-                        </p>
-                      </div>
-                    )}
+                    return (
+                      <div className="pt-6 border-t border-[#E5E5E5] space-y-4">
+                        {(langMode === "both" || langMode === "hi") && resolvedHi && (
+                          <div className="space-y-1.5 bg-stone-50 rounded-xl p-4 border border-[#E5E5E5]">
+                            <h4 className="font-devanagari font-bold text-[#111111] text-xs sm:text-sm flex items-center gap-1.5">
+                              <span className="w-2 h-2 rounded-full bg-[#FFD21F]" />
+                              <span>{isHindi ? "विस्तृत हिन्दी भावार्थ (Hindi Purport):" : "Hindi Purport:"}</span>
+                            </h4>
+                            <p className="font-devanagari text-xs sm:text-sm text-[#111111] leading-relaxed pt-1">
+                              {resolvedHi}
+                            </p>
+                          </div>
+                        )}
 
-                    {(langMode === "both" || langMode === "hinglish") && hinglishSummary && (
-                      <div className="space-y-1.5 bg-stone-50 rounded-xl p-4 border border-[#E5E5E5]">
-                        <h4 className="font-sans font-bold text-[#111111] text-xs sm:text-sm flex items-center gap-1.5">
-                          <span className="w-2 h-2 rounded-full bg-[#C62828]" />
-                          <span>{isHindi ? "सरल हिंग्लिश व्याख्या (Youth & Global Learner Guide):" : "Hinglish Guide (Youth & Global Learners):"}</span>
-                        </h4>
-                        <p className="font-sans text-xs sm:text-sm text-[#111111] leading-relaxed pt-1 font-medium">
-                          {hinglishSummary}
-                        </p>
+                        {(langMode === "both" || langMode === "en") && resolvedEn && (
+                          <div className="space-y-1.5 bg-stone-50 rounded-xl p-4 border border-[#E5E5E5]">
+                            <h4 className="font-sans font-bold text-[#111111] text-xs sm:text-sm flex items-center gap-1.5">
+                              <span className="w-2 h-2 rounded-full bg-[#D9A441]" />
+                              <span>{isHindi ? "अंग्रेजी अनुवाद (English Philosophical Translation):" : "English Philosophical Translation:"}</span>
+                            </h4>
+                            <p className="font-sans text-xs sm:text-sm text-[#555555] leading-relaxed pt-1">
+                              {resolvedEn}
+                            </p>
+                          </div>
+                        )}
+
+                        {(langMode === "both" || langMode === "hinglish") && resolvedHinglish && (
+                          <div className="space-y-1.5 bg-stone-50 rounded-xl p-4 border border-[#E5E5E5]">
+                            <h4 className="font-sans font-bold text-[#111111] text-xs sm:text-sm flex items-center gap-1.5">
+                              <span className="w-2 h-2 rounded-full bg-[#C62828]" />
+                              <span>{isHindi ? "सरल हिंग्लिश व्याख्या (Youth & Global Learner Guide):" : "Hinglish Guide (Youth & Global Learners):"}</span>
+                            </h4>
+                            <p className="font-sans text-xs sm:text-sm text-[#111111] leading-relaxed pt-1 font-medium">
+                              {resolvedHinglish}
+                            </p>
+                          </div>
+                        )}
                       </div>
-                    )}
-                  </div>
+                    );
+                  })()}
                 </>
               )}
             </section>
@@ -1101,145 +1118,6 @@ export default function MantraStotraDetailPage() {
                   </tbody>
                 </table>
               </div>
-            </section>
-
-            {/* 3.3: Interactive 108 Digital Japa Counter on Reading Page */}
-            <section className="bg-white rounded-2xl border border-[#E5E5E5] border-t-4 border-t-[#D9A441] px-3.5 sm:px-6 py-5 sm:py-6 shadow-xs relative overflow-hidden space-y-5">
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-[#E5E5E5]">
-                <div className="flex items-center gap-2">
-                  <div className="w-8 h-8 rounded-xl bg-[#FFD21F] text-[#111111] flex items-center justify-center font-bold text-sm shadow-2xs">
-                    ॐ
-                  </div>
-                  <div>
-                    <h3 className="font-serif font-bold text-base text-[#111111]">
-                      {isHindi ? "साधना जप काउंटर" : "Sacred Japa Mala Counter"}
-                    </h3>
-                    <p className="text-xs text-[#555555] font-sans">
-                      {isHindi
-                        ? "मंत्र का श्रद्धापूर्वक पाठ करते हुए यहाँ क्लिक करके जप संकल्प पूर्ण करें"
-                        : "Click here while chanting with devotion to complete your Japa resolution"}
-                    </p>
-                  </div>
-                </div>
-
-                <div className="flex items-center gap-2 self-start sm:self-auto">
-                  <button
-                    type="button"
-                    onClick={() => setJapaSound((p) => !p)}
-                    title={japaSound ? (isHindi ? "मंदिर घंटी ध्वनि चालू है" : "Chime sound enabled") : (isHindi ? "ध्वनि म्यूट है" : "Sound muted")}
-                    className="p-2 rounded-xl border border-[#E5E5E5] hover:border-[#D9A441] bg-white text-[#111111] hover:bg-stone-50 transition-colors cursor-pointer"
-                  >
-                    {japaSound ? <Volume2 className="w-4 h-4 text-[#D9A441]" /> : <VolumeX className="w-4 h-4 text-[#555555]" />}
-                  </button>
-                  {japaCount > 0 && (
-                    <button
-                      type="button"
-                      onClick={() => setJapaCount(0)}
-                      title={isHindi ? "माला रीसेट करें" : "Reset Rosary"}
-                      className="px-3 py-1.5 rounded-xl border border-[#E5E5E5] hover:border-[#D9A441] bg-white text-xs font-bold text-[#111111] hover:bg-stone-50 flex items-center gap-1 transition-colors cursor-pointer"
-                    >
-                      <RotateCcw className="w-3.5 h-3.5" />
-                      <span>{isHindi ? "रीसेट" : "Reset"}</span>
-                    </button>
-                  )}
-                </div>
-              </div>
-
-              {/* Target presets */}
-              <div className="flex items-center justify-between gap-3 flex-wrap">
-                <div className="flex items-center gap-1.5 flex-wrap">
-                  <span className="text-xs font-bold text-[#555555]">{isHindi ? "संकल्प लक्ष्य:" : "Target:"}</span>
-                  {[11, 21, 54, 108].map((target) => (
-                    <button
-                      key={target}
-                      type="button"
-                      onClick={() => {
-                        setJapaTarget(target);
-                        setJapaCount(0);
-                      }}
-                      className={`px-3 py-1 rounded-xl text-xs font-bold transition-all cursor-pointer ${
-                        japaTarget === target
-                          ? "bg-[#FFD21F] text-[#111111] border border-[#FFD21F] shadow-2xs font-extrabold"
-                          : "bg-white text-[#555555] border border-[#E5E5E5] hover:border-[#D9A441]"
-                      }`}
-                    >
-                      {target} {isHindi ? "जप" : "chants"}
-                    </button>
-                  ))}
-                </div>
-
-                <div className="flex items-center gap-3 text-xs font-bold">
-                  {malasDone > 0 && (
-                    <span className="px-3 py-1 rounded-xl bg-stone-50 border border-[#E5E5E5] text-[#111111] flex items-center gap-1">
-                      <Award className="w-3.5 h-3.5 text-[#D9A441]" />
-                      <span>{isHindi ? "पूर्ण माला: " : "Completed Malas: "}<strong className="text-[#D9A441]">{malasDone}</strong></span>
-                    </span>
-                  )}
-                  <span className="px-3 py-1 rounded-xl bg-stone-50 border border-[#E5E5E5] text-[#111111]">
-                    {isHindi ? "प्रगति: " : "Progress: "}<strong className="text-[#C62828]">{Math.min(100, Math.round((japaCount / japaTarget) * 100))}%</strong>
-                  </span>
-                </div>
-              </div>
-
-              {/* SVG Ring & Big Bead Tap Area */}
-              <div className="flex flex-col sm:flex-row items-center justify-center gap-6 py-2">
-                <div className="relative w-36 h-36 flex items-center justify-center">
-                  <svg className="w-full h-full -rotate-90" viewBox="0 0 100 100">
-                    <circle
-                      cx="50"
-                      cy="50"
-                      r="42"
-                      className="stroke-[#E5E5E5] fill-none"
-                      strokeWidth="7"
-                    />
-                    <circle
-                      cx="50"
-                      cy="50"
-                      r="42"
-                      className="stroke-[#FFD21F] transition-all duration-300 ease-out fill-none"
-                      strokeWidth="7"
-                      strokeDasharray={2 * Math.PI * 42}
-                      strokeDashoffset={(2 * Math.PI * 42) * (1 - japaCount / japaTarget)}
-                      strokeLinecap="round"
-                    />
-                  </svg>
-
-                  <div className="absolute text-center flex flex-col items-center justify-center">
-                    <span className={`text-3xl font-extrabold font-mono text-[#111111] leading-none transition-transform ${justTapped ? "scale-110" : ""}`}>
-                      {japaCount}
-                    </span>
-                    <span className="text-[10px] font-bold text-[#555555] uppercase mt-0.5">
-                      / {japaTarget}
-                    </span>
-                  </div>
-                </div>
-
-                <div className="flex flex-col items-center sm:items-start gap-2.5">
-                  <button
-                    type="button"
-                    onClick={handleJapaTap}
-                    className="px-8 py-3.5 rounded-2xl bg-[#FFD21F] hover:bg-[#D9A441] text-[#111111] font-serif text-base font-bold shadow-md hover:shadow-lg active:scale-95 transition-all flex items-center justify-center gap-2 cursor-pointer border border-[#D9A441]"
-                  >
-                    <Sparkles className="w-4 h-4 text-[#C62828]" />
-                    <span>{isHindi ? "॥ ॐ जपें (+१) ॥" : "॥ Chant Om (+1) ॥"}</span>
-                  </button>
-
-                  <p className="text-xs text-[#555555] font-devanagari">
-                    {isHindi ? (
-                      <>टैप करें अथवा कीबोर्ड का <strong>Spacebar</strong> दबाएँ</>
-                    ) : (
-                      <>Tap bead or press <strong>Spacebar</strong></>
-                    )}
-                  </p>
-                </div>
-              </div>
-
-              {/* Toast banner on completion */}
-              {toastMsg && (
-                <div className="p-3.5 rounded-xl bg-[#FFD21F]/15 border border-[#FFD21F] text-center font-serif text-xs sm:text-sm font-bold text-[#111111] animate-bounce">
-                  {toastMsg}
-                </div>
-              )}
             </section>
 
             {/* 3.4: Sadhana Vidhi & Rules (साधना एवं जप विधान) */}
@@ -1372,30 +1250,52 @@ export default function MantraStotraDetailPage() {
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                  {relatedMantras.map((rel) => (
-                    <Link
-                      key={rel.id}
-                      to={`/library/mantra-stotra/${rel.slug}`}
-                      className="group bg-white rounded-2xl border border-[#E5E5E5] p-4 hover:border-[#D9A441] hover:shadow-md transition-all flex flex-col justify-between"
-                    >
-                      <div className="space-y-2">
-                        <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#FFD21F] text-[#111111] inline-block">
-                          {isHindi ? (rel.deity?.hi || rel.deity?.en) : (rel.deity?.en || rel.deity?.hi)}
-                        </span>
-                        <h4 className="font-serif text-sm font-bold text-[#111111] group-hover:text-[#D9A441] line-clamp-2 leading-snug transition-colors">
-                          {isHindi ? rel.title.hi : (rel.title.en || rel.title.hi)}
-                        </h4>
-                        <p className="text-[11px] text-[#555555] line-clamp-2">
-                          {isHindi ? rel.subtitle.hi : (rel.subtitle.en || rel.subtitle.hi)}
-                        </p>
-                      </div>
+                  {relatedMantras.map((rel) => {
+                    const relImg = resolveLibraryImage(
+                      [
+                        rel.resolvedFeaturedImage,
+                        rel.featuredImage,
+                        rel.branch?.resolvedImageUrl,
+                        rel.branch?.imageKey,
+                      ],
+                      `${rel.deity?.en || ""} ${rel.slug || ""}`,
+                      rel.categoryLabel?.en || rel.type,
+                      DEFAULT_ALTAR_FALLBACK
+                    );
+                    return (
+                      <Link
+                        key={rel.id}
+                        to={`/library/mantra-stotra/${rel.slug}`}
+                        className="group bg-white rounded-2xl border border-[#E5E5E5] overflow-hidden hover:border-[#D9A441] hover:shadow-md transition-all flex flex-col justify-between"
+                      >
+                        <div className="h-28 w-full overflow-hidden bg-stone-100 relative">
+                          <img
+                            src={relImg}
+                            alt={rel.title?.en || rel.title?.hi}
+                            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                            loading="lazy"
+                          />
+                          <span className="absolute bottom-2 left-2 text-[10px] font-bold px-2 py-0.5 rounded-full bg-black/70 backdrop-blur-xs text-[#FFD21F] border border-[#FFD21F]/30">
+                            {isHindi ? (rel.deity?.hi || rel.deity?.en) : (rel.deity?.en || rel.deity?.hi)}
+                          </span>
+                        </div>
 
-                      <div className="pt-3 border-t border-[#E5E5E5] flex items-center justify-between text-[11px] text-[#111111] group-hover:text-[#D9A441] font-bold mt-3 transition-colors">
-                        <span>{isHindi ? "पाठ करें" : "Read Chant"}</span>
-                        <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
-                      </div>
-                    </Link>
-                  ))}
+                        <div className="p-3.5 space-y-1.5 flex-1">
+                          <h4 className="font-serif text-sm font-bold text-[#111111] group-hover:text-[#D9A441] line-clamp-2 leading-snug transition-colors">
+                            {isHindi ? rel.title.hi : (rel.title.en || rel.title.hi)}
+                          </h4>
+                          <p className="text-[11px] text-[#555555] line-clamp-2 leading-relaxed">
+                            {isHindi ? rel.subtitle.hi : (rel.subtitle.en || rel.subtitle.hi)}
+                          </p>
+                        </div>
+
+                        <div className="px-3.5 py-2.5 border-t border-[#E5E5E5] bg-stone-50/50 flex items-center justify-between text-[11px] text-[#111111] group-hover:text-[#D9A441] font-bold transition-colors">
+                          <span>{isHindi ? "पाठ करें" : "Read Chant"}</span>
+                          <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
+                        </div>
+                      </Link>
+                    );
+                  })}
                 </div>
               </section>
             )}
@@ -1406,6 +1306,8 @@ export default function MantraStotraDetailPage() {
             <AstromantraSidebar
               categories={FALLBACK_BLOG_CATEGORIES}
               trendingArticles={FALLBACK_BLOGS}
+              showJapaMala={false}
+              showDailySukti={false}
             />
           </aside>
         </div>

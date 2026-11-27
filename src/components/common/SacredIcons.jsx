@@ -237,26 +237,126 @@ export function ResearchIcon({ className = "w-7 h-7 text-indigo-800" }) {
   );
 }
 
+// 19. Tirtha: Sacred Temple Ghat & Water Sanctum
+export function TirthaIcon({ className = "w-7 h-7 text-[#D9A441]" }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className={className}>
+      <path d="M12 2l3 5H9l3-5z" />
+      <path d="M6 7h12v4H6V7z" />
+      <path d="M4 11h16v3H4v-3z" />
+      <path d="M2 14h20v2H2v-2z" />
+      <path d="M3 19c3 1 6-1 9 0s6-1 9 0" strokeWidth="1.5" />
+      <path d="M3 22c3 1 6-1 9 0s6-1 9 0" strokeWidth="1.5" />
+    </svg>
+  );
+}
+
+// 20. Brahmana: Sacred Liturgical Chalice / Yajna Altar Text
+export function BrahmanaIcon({ className = "w-7 h-7 text-[#D9A441]" }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className={className}>
+      <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+      <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+      <circle cx="13" cy="9" r="3" strokeWidth="1.5" />
+      <path d="M13 6v6" strokeWidth="1.5" />
+      <path d="M10 9h6" strokeWidth="1.5" />
+    </svg>
+  );
+}
+
+// 21. Aranyaka: Forest Hermitage Tree & Meditation Scroll
+export function AranyakaIcon({ className = "w-7 h-7 text-emerald-700" }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className={className}>
+      <path d="M12 2L8 8h3v5H9l-4 6h14l-4-6h-2V8h3L12 2z" />
+      <line x1="12" y1="19" x2="12" y2="22" strokeWidth="2" />
+    </svg>
+  );
+}
+
+// 22. Upaveda: Applied Traditional Science / Bow & Healing Leaf
+export function UpavedaIcon({ className = "w-7 h-7 text-[#D9A441]" }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className={className}>
+      <path d="M6 3c0 7 4 11 11 11" strokeWidth="2" />
+      <path d="M17 14l-4-4" />
+      <path d="M14 17l4 4" />
+      <circle cx="8" cy="16" r="5" strokeWidth="1.5" />
+      <path d="M8 13c1.5 1.5 2 3.5 0 5" strokeWidth="1.5" />
+    </svg>
+  );
+}
+
+// 23. Agama & Tantra: Sacred Yantra Mandala / Trishula Shrine
+export function AgamaIcon({ className = "w-7 h-7 text-amber-700" }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className={className}>
+      <polygon points="12,2 22,20 2,20" strokeWidth="1.5" />
+      <polygon points="12,22 2,4 22,4" strokeWidth="1.5" />
+      <circle cx="12" cy="12" r="3" fill="currentColor" opacity="0.3" />
+    </svg>
+  );
+}
+
+// 24. Subhashita: Golden Wisdom Lotus / Radiant Speech
+export function SubhashitaIcon({ className = "w-7 h-7 text-[#D9A441]" }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className={className}>
+      <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+      <circle cx="9" cy="10" r="1" fill="currentColor" />
+      <circle cx="13" cy="10" r="1" fill="currentColor" />
+      <circle cx="17" cy="10" r="1" fill="currentColor" />
+    </svg>
+  );
+}
+
 // Map key to SVG component
 export const SACRED_ICON_MAP = {
   veda: VedaIcon,
   vedanga: VedangaIcon,
   upanishad: UpanishadIcon,
   darshana: DarshanaIcon,
+  darshan: DarshanaIcon,
   dharma: DharmaIcon,
   samskara: SamskaraIcon,
+  samskaras: SamskaraIcon,
+  "16-samskaras": SamskaraIcon,
   puja: PujaIcon,
   yagya: YagyaIcon,
+  "yagya-sanskar": YagyaIcon,
   mantra: MantraIcon,
   jyotisha: JyotishaIcon,
+  jyotish: JyotishaIcon,
   devata: DevataIcon,
   "traditional-knowledge": TraditionalIcon,
+  "indic-knowledge": TraditionalIcon,
+  iks: TraditionalIcon,
   purana: PuranaIcon,
   "purana-itihasa": PuranaIcon,
+  puranas: PuranaIcon,
+  itihasa: PuranaIcon,
   stotra: StotraIcon,
   vastu: VastuIcon,
+  "vastu-shastra": VastuIcon,
+  tirtha: TirthaIcon,
+  tirthas: TirthaIcon,
   ayurveda: TraditionalIcon,
   sanskrit: SanskritIcon,
+  shastra: GranthaIcon,
+  shastras: GranthaIcon,
   grantha: GranthaIcon,
-  research: ResearchIcon
+  research: ResearchIcon,
+  brahmana: BrahmanaIcon,
+  brahmanas: BrahmanaIcon,
+  aranyaka: AranyakaIcon,
+  aranyakas: AranyakaIcon,
+  upaveda: UpavedaIcon,
+  upavedas: UpavedaIcon,
+  "agama-tantra": AgamaIcon,
+  agama: AgamaIcon,
+  agamas: AgamaIcon,
+  tantra: AgamaIcon,
+  subhashita: SubhashitaIcon,
+  subhashitas: SubhashitaIcon,
+  subhashitani: SubhashitaIcon
 };

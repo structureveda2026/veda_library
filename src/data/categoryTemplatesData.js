@@ -12,8 +12,13 @@ import {
   DARSHANA_EXPANDED_CATEGORY_DATA,
   GRANTHA_SUBJECTS_DATA
 } from "./granthaCategoryData.js";
+import {
+  EXPANDED_SHASTRA_CATEGORIES_DATA,
+  EXPANDED_SHASTRA_SUBJECTS_DATA
+} from "./shastraAndTaxonomyData.js";
 
 export const CATEGORIES_DATA = {
+  ...EXPANDED_SHASTRA_CATEGORIES_DATA,
   veda: {
     id: "veda",
     slug: "veda",
@@ -640,6 +645,33 @@ export const CATEGORIES_DATA = {
         desc: "आवाहन, आसन, पाद्य, अर्घ्य, आचमन, स्नान, वस्त्र, यज्ञोपवीत, गंध, पुष्प, धूप, दीप, नैवेद्य, ताम्बूल, प्रदक्षिणा, नमस्कार।",
         stats: "१६ उपचार",
         imageKey: "card-puja.jpg"
+      },
+      {
+        id: "panchayatana",
+        slug: "panchayatana",
+        name: "स्मार्त पंचायतन पूजन",
+        enName: "Smarta Panchayatana",
+        desc: "पंचदेव प्रतिष्ठा, अद्वैत समन्वय एवं बाणलिंग-शालिग्राम विग्रह।",
+        stats: "५ देव विग्रह",
+        imageKey: "deity-vishnu.jpg"
+      },
+      {
+        id: "navagraha",
+        slug: "navagraha",
+        name: "नवग्रह शांति व समिधा होम",
+        enName: "Navagraha Shanti & Homa",
+        desc: "९ ग्रह, ९ समिधाएँ, वैदिक ऋचाएँ एवं मंडल पूजन।",
+        stats: "९ अधिदेवता",
+        imageKey: "card-graha.jpg"
+      },
+      {
+        id: "agnihotra",
+        slug: "agnihotra",
+        name: "दैनिक अग्निहोत्र विधि",
+        enName: "Daily Agnihotra Homa",
+        desc: "सूर्योदय व सूर्यास्त ताम्र पिरामिड जैव-अग्निहोत्र।",
+        stats: "दैनिक संधिकाल",
+        imageKey: "card-yagya.jpg"
       }
     ],
     topics: ["रुद्राभिषेक", "कलश", "पंचामृत", "बिल्व पत्र", "आरती", "षोडशोपचार"],
@@ -803,7 +835,9 @@ export const CATEGORIES_DATA = {
     introHeading: "धर्मो रक्षति रक्षितः",
     introText: "धारणाद् धर्म इत्याहुः धर्मो धारयते प्रजाः — जो संपूर्ण सृष्टि एवं समाज को धारण करता है, वह धर्म है।",
     subCategories: [
-      { id: "smriti", slug: "smriti", name: "धर्मशास्त्र एवं स्मृतियाँ", enName: "Dharmashastras", desc: "मनु, याज्ञवल्क्य व पराशर स्मृति", stats: "सदाचार", imageKey: "card-dharmasutra.jpg" }
+      { id: "dharmashastra", slug: "dharmashastra", name: "धर्मशास्त्र एवं स्मृतियाँ", enName: "Dharmashastras", desc: "मनु, याज्ञवल्क्य व पराशर स्मृति", stats: "सदाचार व न्याय", imageKey: "card-dharmasutra.jpg" },
+      { id: "purushartha", slug: "purushartha", name: "चतुर्विध पुरुषार्थ", enName: "Four Purusharthas", desc: "धर्म, अर्थ, काम, मोक्ष — जीवन का संतुलित चतुर्वर्ग", stats: "४ परम लक्ष्य", imageKey: "card-dharma.jpg" },
+      { id: "smriti", slug: "smriti", name: "स्मृति परंपरा", enName: "Smriti Literature", desc: "सनातन जीवन आचार संहिताएँ", stats: "सदाचार", imageKey: "card-dharmasutra.jpg" }
     ],
     topics: ["सत्य", "अहिंसा", "सदाचार", "पुरुषार्थ", "कर्तव्य"],
     featuredKnowledge: [
@@ -856,6 +890,301 @@ export const CATEGORIES_DATA = {
       { id: "panchayatana-mandala", title: "स्मार्त पंचायतन उपासना", enTitle: "Panchayatana Worship", type: "Devata • Puja", desc: "पाँच प्रमुख देवताओं का समन्वित मंडल", subjectSlug: "panchayatana", articleSlug: "panchayatana" }
     ],
     faqs: [{ q: "पंचायतन में कौन से ५ देवता होते हैं?", a: "शिव, विष्णु, दुर्गा (देवी), गणेश और सूर्य।" }]
+  },
+  vastu: {
+    id: "vastu",
+    slug: "vastu",
+    name: "वास्तु शास्त्र",
+    enName: "Vastu Shastra (Vedic Architecture)",
+    eyebrow: "VEDA LIBRARY",
+    description: "दिशानिर्धारण, वास्तु पुरुष मंडल, पंचमहाभूत संतुलन, गृह, प्रासाद एवं मंदिर निर्माण विज्ञान।",
+    detailedDescription: "मानसार, मयमत, विश्वकर्मा प्रकाश एवं बृहत्संहिता पर आधारित वैदिक स्थापत्य और ऊर्जा संतुलन का विशद संग्रह।",
+    quickStats: "१६ दिशाएँ • वास्तु पुरुष मंडल • पंचमहाभूत संतुलन",
+    exploreBy: "Vastu Purusha · Dik-Nirupana · Mandir Vastu · Griha Vastu",
+    primaryCta: "Explore Vastu Shastra →",
+    secondaryCta: "Browse Vastu Texts →",
+    introHeading: "वैदिक स्थापत्य एवं ऊर्जा विज्ञान",
+    introText: "वास्तुशास्त्रं प्रवक्ष्यामि लोकानां हितकाम्यया — समस्त मानव जाति के कल्याण और प्रकृति के पंचमहाभूतों के साथ सामंजस्य स्थापित करने हेतु ऋषियों ने वास्तु शास्त्र की रचना की।",
+    subCategories: [
+      {
+        id: "vastu-purusha",
+        slug: "vastu-purusha",
+        name: "वास्तु पुरुष मंडल",
+        enName: "Vastu Purusha Mandala",
+        desc: "८१ व ६४ पदों का ब्रह्मांडीय ग्रिड, मर्मस्थान एवं ४५ अधिष्ठाता देवता।",
+        stats: "४५ देवता ग्रिड",
+        imageKey: "card-vastu.jpg"
+      },
+      {
+        id: "griha-vastu",
+        slug: "griha-vastu",
+        name: "गृह वास्तु एवं दिशा विज्ञान",
+        enName: "Domestic Vastu Principles",
+        desc: "ईशान (जल), आग्नेय (अग्नि), नैऋत्य (पृथ्वी) व वायव्य (वायु) का संतुलन।",
+        stats: "१६ दिशाएं",
+        imageKey: "card-vastu.jpg"
+      },
+      {
+        id: "mandir-vastu",
+        slug: "mandir-vastu",
+        name: "मंदिर स्थापत्य व प्रासाद लक्षण",
+        enName: "Temple Architecture",
+        desc: "गर्भगृह, शिखर, मंडप, गोपुरम, नागर, द्रविड़ व वेसर शैली का विज्ञान।",
+        stats: "प्रासाद विज्ञान",
+        imageKey: "banner-temple-ghat.jpg"
+      }
+    ],
+    topics: ["वास्तु पुरुष", "ईशान कोण", "ब्रह्मस्थान", "नागर शैली", "गर्भगृह", "दिशा शूल", "पंचभूत"],
+    featuredKnowledge: [
+      {
+        id: "vastu-purusha-tattva",
+        title: "वास्तु पुरुष मंडल का तात्विक रहस्य",
+        enTitle: "Secret of Vastu Purusha",
+        type: "Vastu • Mandala",
+        desc: "ब्रह्मांडीय ऊर्जाओं और पृथ्वी के चुंबकीय क्षेत्रों का आध्यात्मिक मानचित्र।",
+        subjectSlug: "vastu-purusha",
+        articleSlug: "vastu-purusha-mandala"
+      }
+    ],
+    faqs: [
+      { q: "वास्तु पुरुष मंडल में ब्रह्मस्थान का क्या महत्व है?", a: "ब्रह्मस्थान भवन के केंद्र का आकाश तत्त्व है, जिसे सदा खुला, स्वच्छ और भार-मुक्त रखना चाहिए ताकि सकारात्मक ऊर्जा का परिसंचरण हो सके।" }
+    ]
+  },
+  tirtha: {
+    id: "tirtha",
+    slug: "tirtha",
+    name: "तीर्थ एवं पावन धाम",
+    enName: "Sacred Tirthas & Geography",
+    eyebrow: "VEDA LIBRARY",
+    description: "चार धाम, द्वादश ज्योतिर्लिंग, ५१ शक्तिपीठ, सप्तपुरियाँ एवं पावन तीर्थ परंपरा।",
+    detailedDescription: "पद्म पुराण, स्कंद पुराण और महाभारत के तीर्थयात्रा पर्व पर आधारित भारतीय पावन भूगोल एवं आत्म-मुक्ति स्थल।",
+    quickStats: "४ महाधाम • १२ ज्योतिर्लिंग • ५१ शक्तिपीठ • ७ पुरियाँ",
+    exploreBy: "Char Dham · Jyotirlinga · Shaktipeetha · Saptapuri · Sangam",
+    primaryCta: "Explore Sacred Tirthas →",
+    secondaryCta: "Browse Tirtha Mahatmya →",
+    introHeading: "तीर्थ — आत्म-शुद्धि के पावन तट",
+    introText: "तरन्ति पापादिकं येन तत् तीर्थम् — जिसके द्वारा मनुष्य पाप, अज्ञान और भवसागर को पार कर जाता है, वही तीर्थ है। भारत की प्रत्येक पावन नदी, पर्वत और देवालय चेतना के जाग्रत केंद्र हैं।",
+    subCategories: [
+      {
+        id: "char-dham",
+        slug: "char-dham",
+        name: "चार महाधाम",
+        enName: "The Four Great Dhams",
+        desc: "बद्रीनाथ (उत्तर), द्वारका (पश्चिम), जगन्नाथ पुरी (पूर्व) एवं रामेश्वरम (दक्षिण)।",
+        stats: "४ चतुर्धाम",
+        imageKey: "banner-temple-ghat.jpg"
+      },
+      {
+        id: "jyotirlinga",
+        slug: "jyotirlinga",
+        name: "द्वादश ज्योतिर्लिंग",
+        enName: "12 Sacred Jyotirlingas",
+        desc: "सौराष्ट्र में सोमनाथ से लेकर काशी में विश्वनाथ तक भगवान् शिव के १२ ज्योतिर्मय स्वरूप।",
+        stats: "१२ ज्योतिर्लिंग",
+        imageKey: "deity-shiva.jpg"
+      },
+      {
+        id: "saptapuri",
+        slug: "saptapuri",
+        name: "मोक्षदायिनी सप्तपुरियाँ",
+        enName: "The 7 Moksha-Giving Cities",
+        desc: "अयोध्या, मथुरा, माया (हरिद्वार), काशी, कांची, अवंतिका (उज्जैन) एवं द्वारिका।",
+        stats: "७ मोक्ष पुरियाँ",
+        imageKey: "banner-kashi-ghat.png"
+      }
+    ],
+    topics: ["काशी", "प्रयागराज", "केदारनाथ", "बद्रीनाथ", "सोमनाथ", "महाकालेश्वर", "गंगा"],
+    featuredKnowledge: [
+      {
+        id: "kashi-mahatmya",
+        title: "काशी विश्वनाथ महात्म्य",
+        enTitle: "Glory of Kashi Vishwanath",
+        type: "Tirtha • Skanda Purana",
+        desc: "अविमुक्त क्षेत्र, मणिकर्णिका घाट और भगवान शिव के त्रिशूल पर स्थित पावन नगरी।",
+        subjectSlug: "jyotirlinga",
+        articleSlug: "kashi-vishwanath"
+      }
+    ],
+    faqs: [
+      { q: "सप्त मोक्षदायिनी पुरियाँ कौन सी हैं?", a: "अयोध्या, मथुरा, माया (हरिद्वार), काशी, कांचीपुरम, अवंतिका (उज्जैन) और द्वारिकापुरी।" }
+    ]
+  },
+  shastra: {
+    id: "shastra",
+    slug: "shastra",
+    name: "शास्त्रीय ज्ञान वितान",
+    enName: "Classical Shastras & Sciences",
+    eyebrow: "VEDA LIBRARY",
+    description: "धर्मशास्त्र, नीतिशास्त्र, अर्थशास्त्र, नाट्यशास्त्र, धनुर्वेद एवं कामशास्त्र का विशाल संग्रह।",
+    detailedDescription: "कौटिलीय अर्थशास्त्र, मनुस्मृति, याज्ञवल्क्यस्मृति, विदुरनीति, चाणक्यनीति एवं भरतमुनि के नाट्यशास्त्र का दार्शनिक अध्ययन।",
+    quickStats: "धर्मशास्त्र • नीतिशास्त्र • अर्थशास्त्र • नाट्यशास्त्र",
+    exploreBy: "Niti · Artha · Dharma · Natya · Dhanurveda · Kama",
+    primaryCta: "Explore Shastra Texts →",
+    secondaryCta: "Browse Classical Treatises →",
+    introHeading: "शास्त्र — ज्ञान और आचरण की संहिता",
+    introText: "शास्ति च त्रायते इति शास्त्रम् — जो अनुशासन की शिक्षा दे और अज्ञान से रक्षा करे, वही शास्त्र है। सनातन वाङ्मय में लौकिक और पारलौकिक जीवन के समस्त आयामों का व्यवस्थित प्रतिपादन है।",
+    subCategories: [
+      {
+        id: "niti-shastra",
+        slug: "niti-shastra",
+        name: "नीति एवं राजधर्म",
+        enName: "Niti & Governance",
+        desc: "चाणक्य नीति, विदुर नीति, भर्तृहरि नीतिशतक एवं पंचतंत्र के व्यावहारिक सिद्धांत।",
+        stats: "नीति संग्रह",
+        imageKey: "card-dharmasutra.jpg"
+      },
+      {
+        id: "artha-shastra",
+        slug: "artha-shastra",
+        name: "कौटिलीय अर्थशास्त्र",
+        enName: "Kautilya Artha Shastra",
+        desc: "प्राचीन भारतीय राज्य व्यवस्था, लोक प्रशासन, कर प्रणाली, कूटनीति एवं अर्थशास्त्र।",
+        stats: "१५ अधिकरण",
+        imageKey: "card-dharmasutra.jpg"
+      },
+      {
+        id: "natya-shastra",
+        slug: "natya-shastra",
+        name: "भरतमुनि नाट्यशास्त्र",
+        enName: "Bharata Muni Natya Shastra",
+        desc: "रस सिद्धांत, अष्ट रस, अभिनय, संगीत, नृत्य एवं पंचम वेद नाट्य की मीमांसा।",
+        stats: "३६ अध्याय",
+        imageKey: "banner-articles-hero.jpg"
+      }
+    ],
+    topics: ["चाणक्य नीति", "राजधर्म", "अर्थशास्त्र", "रस सिद्धांत", "सदाचार", "पंचतंत्र", "विदुर नीति"],
+    featuredKnowledge: [
+      {
+        id: "chanakya-niti-sangrah",
+        title: "चाणक्य नीति सूत्र",
+        enTitle: "Chanakya Niti Sutras",
+        type: "Shastra • Niti",
+        desc: "व्यक्तिगत आचरण, मित्रता, समय प्रबंधन एवं जीवन प्रबंधन के अमर सूत्र।",
+        subjectSlug: "niti-shastra",
+        articleSlug: "chanakya-niti"
+      }
+    ],
+    faqs: [
+      { q: "नाट्यशास्त्र के अनुसार आठ मुख्य रस कौन से हैं?", a: "शृंगार, हास्य, करुण, रौद्र, वीर, भयानक, बीभत्स और अद्भुत (कालांतर में शांत रस को नवम रस माना गया)।" }
+    ]
+  },
+  sanskrit: {
+    id: "sanskrit",
+    slug: "sanskrit",
+    name: "संस्कृत एवं भाषा शास्त्र",
+    enName: "Sanskrit & Linguistics",
+    eyebrow: "VEDA LIBRARY",
+    description: "माहेश्वर सूत्र, पाणिनीय व्याकरण, धातुपाठ, संधि, समास, कारक एवं छंद शास्त्र।",
+    detailedDescription: "महर्षि पाणिनि की अष्टाध्यायी, कात्यायन के वार्तिक, पतंजलि के महाभाष्य और भर्तृहरि के वाक्यपदीय का वैज्ञानिक अध्ययन।",
+    quickStats: "१४ माहेश्वर सूत्र • ३९९६ पाणिनीय सूत्र • धातुपाठ",
+    exploreBy: "Maheshvara Sutras · Ashtadhyayi · Dhatupatha · Sandhi · Samasa",
+    primaryCta: "Explore Sanskrit Grammar →",
+    secondaryCta: "Browse Ashtadhyayi Sutras →",
+    introHeading: "संस्कृत — देववाणी एवं भाषा विज्ञान",
+    introText: "संस्कृतं नाम दैवी वागन्वाख्याता महर्षिभिः — महर्षियों द्वारा संस्कृत को देववाणी कहा गया है। इसका व्याकरण विश्व की सबसे सुव्यवस्थित, एल्गोरिद्मिक और परिपूर्ण कम्प्यूटेशनल भाषा संरचना है।",
+    subCategories: [
+      {
+        id: "ashtadhyayi",
+        slug: "ashtadhyayi",
+        name: "पाणिनीय अष्टाध्यायी",
+        enName: "Panini's Ashtadhyayi",
+        desc: "१४ माहेश्वर सूत्र, प्रत्याहार निर्माण, सूत्र शैली एवं शब्द सिद्धि विज्ञान।",
+        stats: "८ अध्याय • ३९९६ सूत्र",
+        imageKey: "card-pratishakhya.jpg"
+      },
+      {
+        id: "dhatupatha",
+        slug: "dhatupatha",
+        name: "धातुपाठ एवं क्रिया रूप",
+        enName: "Dhatupatha & Verb Roots",
+        desc: "१० गण, लगभग २००० धातुएँ, भ्वादि, अदादि, जुहोत्यादि गण परंपरा।",
+        stats: "१० गण • २००० धातुएँ",
+        imageKey: "card-pratishakhya.jpg"
+      },
+      {
+        id: "chandas",
+        slug: "chandas",
+        name: "पिङ्गल छंदःशास्त्र",
+        enName: "Pingala Chandas Shastra",
+        desc: "गायत्री, अनुष्टुप्, त्रिष्टुप्, जगती छंद, लघु-गुरु मात्राएं एवं बाइनरी गणित।",
+        stats: "वैदिक व लौकिक छंद",
+        imageKey: "card-pratishakhya.jpg"
+      }
+    ],
+    topics: ["माहेश्वर सूत्र", "अष्टाध्यायी", "संधि", "समास", "कारक", "अनुष्टुप छंद", "धातुपाठ"],
+    featuredKnowledge: [
+      {
+        id: "maheshvara-sutras",
+        title: "१४ माहेश्वर सूत्र — संस्कृत की वर्णमाला",
+        enTitle: "14 Shiva/Maheshvara Sutras",
+        type: "Sanskrit • Vyakarana",
+        desc: "भगवान् नटराज के डमरू से उद्भूत १४ पावन ध्वनियाँ और प्रत्याहार विज्ञान।",
+        subjectSlug: "ashtadhyayi",
+        articleSlug: "maheshvara-sutrani"
+      }
+    ],
+    faqs: [
+      { q: "१४ माहेश्वर सूत्र क्या हैं?", a: "१. अइउण्, २. ऋऌक्, ३. एओङ्, ४. ऐऔच्, ५. हयवरट्, ६. लँण्, ७. ञमङणनम्, ८. झभञ्, ९. घढधष्, १०. जबगडदश्, ११. खफछठथचटतव्, १२. कपय्, १३. शषसर्, १४. हल्।" }
+    ]
+  },
+  "traditional-knowledge": {
+    id: "traditional-knowledge",
+    slug: "traditional-knowledge",
+    name: "पारंपरिक ज्ञान व विज्ञान",
+    enName: "Indic Knowledge Systems (IKS)",
+    eyebrow: "VEDA LIBRARY",
+    description: "आयुर्वेद, वृक्षायुर्वेद, शुल्ब ज्यामिति, प्राचीन धातु विज्ञान एवं खगोल विद्या।",
+    detailedDescription: "ऋग्वेद से लेकर चरक-सुश्रुत तक भारत के समृद्ध वैज्ञानिक चिंतन, गणित, पर्यावरण संरक्षण एवं स्वास्थ्य परंपरा का प्रामाणिक संकलन।",
+    quickStats: "आयुर्वेद • शुल्ब सूत्र • वृक्षायुर्वेद • खगोल विज्ञान",
+    exploreBy: "Ayurveda · Shulba Sutras · Vrikshayurveda · Surya Siddhanta · Rasa Shastra",
+    primaryCta: "Explore Indic Sciences →",
+    secondaryCta: "Browse IKS Heritage →",
+    introHeading: "भारतीय ज्ञान परंपरा — समग्र विज्ञान",
+    introText: "ज्ञानं विज्ञानसहितं यज्ज्ञात्वा मोक्ष्यसेऽशुभात् — ज्ञान वह है जो प्रत्यक्ष विज्ञान और अनुभव से पुष्ट हो। प्राचीन भारत ने चिकित्सा, गणित, खगोल और पर्यावरण के क्षेत्र में शाश्वत योगदान दिया है।",
+    subCategories: [
+      {
+        id: "ayurveda-shastra",
+        slug: "ayurveda-shastra",
+        name: "आयुर्वेद — जीवन का वेद",
+        enName: "Ayurveda — Science of Life",
+        desc: "वात-पित्त-कफ त्रिदोष, रस-रक्त सप्तधातु, दिनचर्या, ऋतुचर्या एवं प्राकृतिक चिकित्सा।",
+        stats: "अष्टाङ्ग आयुर्वेद",
+        imageKey: "cat-ayurveda-health.jpg"
+      },
+      {
+        id: "shulba-geometry",
+        slug: "shulba-geometry",
+        name: "शुल्ब सूत्र — यज्ञवेदी ज्यामिति",
+        enName: "Shulba Sutra Geometry",
+        desc: "बौधायन, आपस्तम्ब एवं कात्यायन शुल्ब सूत्र, पाइथागोरस पूर्व ज्यामिति व कुंड रचना।",
+        stats: "ज्यामिति सिद्धांत",
+        imageKey: "card-shrautasutra.jpg"
+      },
+      {
+        id: "vrikshayurveda",
+        slug: "vrikshayurveda",
+        name: "वृक्षायुर्वेद — पादप विज्ञान",
+        enName: "Vrikshayurveda (Botany)",
+        desc: "सुरपाल प्रणीत वृक्षायुर्वेद, औषधीय वनस्पतियों का रोपण, संवर्धन एवं पर्यावरण संतुलन।",
+        stats: "पादप चिकित्सा",
+        imageKey: "cat-ayurveda-health.jpg"
+      }
+    ],
+    topics: ["आयुर्वेद", "त्रिदोष", "बौधायन प्रमेय", "वृक्षायुर्वेद", "सूर्य सिद्धांत", "सप्तधातु", "रस शास्त्र"],
+    featuredKnowledge: [
+      {
+        id: "tridosha-vigyan",
+        title: "आयुर्वेद का त्रिदोष सिद्धांत",
+        enTitle: "Tridosha Philosophy",
+        type: "IKS • Ayurveda",
+        desc: "वात, पित्त और कफ का जैविक संतुलन और मानव स्वास्थ्य का आधार।",
+        subjectSlug: "ayurveda-shastra",
+        articleSlug: "tridosha-theory"
+      }
+    ],
+    faqs: [
+      { q: "आयुर्वेद के आठ अंग (अष्टाङ्ग) कौन से हैं?", a: "कायचिकित्सा, बालचिकित्सा (कौमारभृत्य), ग्रहचिकित्सा (भूतविद्या), ऊर्ध्वाङ्गचिकित्सा (शालाक्य), शल्यचिकित्सा, दंष्ट्राचिकित्सा (अगदतन्त्र), जराजिकित्सा (रसायन) और वृष्यचिकित्सा (वाजीकरण)।" }
+    ]
   }
 };
 
@@ -870,6 +1199,14 @@ CATEGORIES_DATA.upanishads = CATEGORIES_DATA.upanishad;
 CATEGORIES_DATA.darshan = CATEGORIES_DATA.darshana;
 CATEGORIES_DATA.vedangas = CATEGORIES_DATA.vedanga;
 CATEGORIES_DATA.yagya = CATEGORIES_DATA["yagya-sanskar"];
+CATEGORIES_DATA.samskaras = CATEGORIES_DATA.samskara;
+CATEGORIES_DATA["16-samskaras"] = CATEGORIES_DATA.samskara;
+CATEGORIES_DATA["vastu-shastra"] = CATEGORIES_DATA.vastu;
+CATEGORIES_DATA.tirthas = CATEGORIES_DATA.tirtha;
+CATEGORIES_DATA.shastras = CATEGORIES_DATA.shastra;
+CATEGORIES_DATA["indic-knowledge"] = CATEGORIES_DATA["traditional-knowledge"];
+CATEGORIES_DATA["iks"] = CATEGORIES_DATA["traditional-knowledge"];
+CATEGORIES_DATA["vedic-knowledge"] = CATEGORIES_DATA.veda;
 
 // Subjects Data for Page 3: /library/:category/:subject
 export const SUBJECTS_DATA = {
@@ -1443,6 +1780,41 @@ export const SUBJECTS_DATA = {
       { name: "शिव पुराण (विद्येश्वर संहिता)", type: "पुराण", author: "महर्षि वेदव्यास", slug: "rudrabhisheka" }
     ]
   },
+  "puja/shodashopachara": {
+    categorySlug: "puja",
+    subjectSlug: "shodashopachara",
+    name: "षोडशोपचार पूजन विधान",
+    enName: "Shodashopachara Puja Vidhi (16 Sacred Offerings)",
+    eyebrow: "PUJA → SHODASHOPACHARA CANON",
+    enEyebrow: "PUJA → 16-STEP SACRED LITURGY",
+    intro: "षोडशोपचार पूजन सनातन वैदिक एवं स्मार्त धर्म की सर्वाधिक मान्य एवं परिपूर्ण देव-उपासना पद्धति है। इसमें परमात्मा को साक्षात् हृदय-सिंहासन पर विराजमान मानकर आह्वान से लेकर पुष्पांजलि व क्षमा-प्रार्थना तक १६ पावन उपचार समर्पित किए जाते हैं।",
+    enIntro: "Shodashopachara is the sovereign 16-step liturgical offering across Vedic and Smarta traditions, honoring the Supreme Divine with holistic physical, mental, and spiritual offerings from invocation (Avahana) to complete surrender.",
+    quickInfo: {
+      type: "Vedic & Smarta Liturgy",
+      enType: "Vedic & Smarta Liturgy",
+      language: "वैदिक संस्कृत",
+      enLanguage: "Vedic Sanskrit",
+      content: "16 Upacharas · Purusha Sukta · Vedic Mantras · Vidhi",
+      explore: "Vidhi · Mantras · Significance",
+      mandalCount: "१६ उपचार",
+      suktaCount: "पुरुष सूक्त मन्त्र",
+      mantraCount: "१६ प्रमुख मन्त्र",
+      chiefPriest: "वैदिक आचार्य / यजमान"
+    },
+    articles: [
+      {
+        id: "shodashopachara-vidhi",
+        title: "षोडशोपचार पूजन की शास्त्रीय विधि व मन्त्र",
+        desc: "आह्वान, आसन, पाद्य, अर्घ्य, आचमन, स्नान, वस्त्र, यज्ञोपवीत, गंध, पुष्प, धूप, दीप, नैवेद्य, ताम्बूल, आरती व पुष्पांजलि।",
+        slug: "shodashopachara-vidhi"
+      }
+    ],
+    relatedGranthas: [
+      { name: "बौधायन गृह्यसूत्र", type: "गृह्यसूत्र", author: "महर्षि बौधायन", slug: "baudhayana-grihyasutra" },
+      { name: "पारस्कर गृह्यसूत्र", type: "गृह्यसूत्र", author: "महर्षि पारस्कर", slug: "paraskara-grihyasutra" },
+      { name: "ऋग्वेद पुरुष सूक्त (१०.९०)", type: "श्रुति", author: "नारायण ऋषि", slug: "purusha-sukta" }
+    ]
+  },
   "veda/rudrabhisheka": {
     categorySlug: "veda",
     subjectSlug: "rudrabhisheka",
@@ -1531,7 +1903,8 @@ export const SUBJECTS_DATA = {
       { name: "शिव पुराण (विद्येश्वर संहिता)", type: "पुराण", author: "महर्षि वेदव्यास", slug: "rudrabhisheka" }
     ]
   },
-  ...GRANTHA_SUBJECTS_DATA
+  ...GRANTHA_SUBJECTS_DATA,
+  ...EXPANDED_SHASTRA_SUBJECTS_DATA
 };
 
 // Article Detail Data for Page 4: /library/:category/:subject/:article

@@ -290,7 +290,9 @@ export default function ExploreKnowledgeSection({ onSelectCategory, onNavigateKn
                     key={card.id}
                     type="button"
                     onClick={() => {
-                      if (onSelectCategory) {
+                      if (card.route) {
+                        navigate(card.route);
+                      } else if (onSelectCategory) {
                         onSelectCategory(card.id);
                       } else {
                         navigate(`/library/${card.id}`);

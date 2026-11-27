@@ -29,22 +29,7 @@ export default function VedaFooter({ onOpenSearch }) {
 
   return (
     <footer className="relative bg-[#111111] text-[#FFFFFF] pt-0 pb-6 border-t-2 border-[#D9A441] overflow-hidden">
-      {/* 1. Top Sacred Vedic Shanti Mantra Ribbon */}
-      <div className="border-b border-[#222222] bg-[#181818] py-2 px-3 sm:px-6 lg:px-8">
-        <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-2 text-center md:text-left">
-          <div className="flex items-center justify-center md:justify-start gap-2">
-            <span className="w-2 h-2 rounded-full bg-[#FFD21F] animate-pulse flex-shrink-0" />
-            <p className="font-devanagari text-xs sm:text-sm font-semibold text-[#FFFFFF] tracking-wide text-center md:text-left">
-              ॐ द्यौः शान्तिरन्तरिक्षं शान्तिः पृथिवी शान्तिरापः शान्तिरोषधयः शान्तिः वनस्पतयः शान्तिः ॥
-            </p>
-          </div>
-          <span className="font-devanagari text-xs font-bold text-[#FFD21F] px-3 py-0.5 rounded-full bg-[#222222] border border-[#D9A441]/40 self-center md:self-auto">
-            यजुर्वेद ३६.१७ • ॐ शान्तिः शान्तिः शान्तिः
-          </span>
-        </div>
-      </div>
-
-      {/* 2. Main 4-Column Responsive Grid */}
+      {/* Main 4-Column Responsive Grid */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-5 sm:pt-8 pb-5 sm:pb-6">
         <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-12 gap-5 lg:gap-8 pb-6 border-b border-[#222222]">
 
@@ -64,14 +49,11 @@ export default function VedaFooter({ onOpenSearch }) {
                     className="w-full h-full object-cover"
                   />
                 </div>
-                <span className="absolute -bottom-1 -right-1 w-3 h-3 sm:w-3.5 sm:h-3.5 rounded-full bg-[#111111] border border-[#FFD21F] flex items-center justify-center text-[7px] sm:text-[8px] font-bold text-[#FFD21F]">
-                  ॐ
-                </span>
               </div>
 
               <div>
                 <span className="font-serif text-base sm:text-lg lg:text-xl font-bold tracking-[0.12em] text-[#FFFFFF] group-hover:text-[#FFD21F] transition-colors leading-none block">
-                  VEDA LIBRARY
+                  VEDA STRUCTURE
                 </span>
                 <span className="block text-[9px] sm:text-[10px] tracking-[0.08em] uppercase font-semibold text-[#D9A441] mt-0.5 leading-tight">
                   {isHindi ? "वैदिक एवं पारम्परिक ज्ञान संग्रह" : "Vedic & Traditional Knowledge Archive"}
@@ -246,36 +228,10 @@ export default function VedaFooter({ onOpenSearch }) {
                 <svg className="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
               </a>
             </div>
-
-            <div className="pt-2">
-              <span className="inline-block text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-[#1C1C1C] border border-[#D9A441]/40 text-[#D9A441] font-devanagari">
-                धर्मो रक्षति रक्षितः
-              </span>
-            </div>
           </div>
         </div>
 
-        {/* 3. Scholarly Trust Ribbon Strip */}
-        <div className="py-3.5 border-b border-[#222222] grid grid-cols-2 md:grid-cols-4 gap-2.5 sm:gap-3 text-xs text-[#999999]">
-          <div className="flex items-start sm:items-center gap-1.5 sm:gap-2">
-            <span className="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-[#FFD21F] flex-shrink-0 mt-1 sm:mt-0" />
-            <span className="leading-snug"><strong className="text-[#FFFFFF]">Text-First:</strong> {isHindi ? "शुद्ध मूल पाठ" : "Authentic texts"}</span>
-          </div>
-          <div className="flex items-start sm:items-center gap-1.5 sm:gap-2">
-            <span className="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-[#D9A441] flex-shrink-0 mt-1 sm:mt-0" />
-            <span className="leading-snug"><strong className="text-[#FFFFFF]">Source-Based:</strong> {isHindi ? "ग्रंथ प्रमाण" : "Citations"}</span>
-          </div>
-          <div className="flex items-start sm:items-center gap-1.5 sm:gap-2">
-            <span className="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-[#10B981] flex-shrink-0 mt-1 sm:mt-0" />
-            <span className="leading-snug"><strong className="text-[#FFFFFF]">Non-Sectarian:</strong> {isHindi ? "निष्पक्ष शोध" : "Impartial"}</span>
-          </div>
-          <div className="flex items-start sm:items-center gap-1.5 sm:gap-2">
-            <span className="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-[#FFD21F] flex-shrink-0 mt-1 sm:mt-0" />
-            <span className="leading-snug"><strong className="text-[#FFFFFF]">Living Heritage:</strong> {isHindi ? "सनातन परंपरा" : "Wisdom"}</span>
-          </div>
-        </div>
-
-        {/* 4. Bottom Copyright & Contact Bar */}
+        {/* Bottom Copyright & Contact Bar */}
         <div className="pt-4 flex flex-col md:flex-row items-center justify-between text-xs text-[#777777] gap-3 text-center md:text-left">
           <div className="space-y-0.5">
             <p className="text-[#999999] font-medium text-[11px] sm:text-xs">
@@ -288,10 +244,6 @@ export default function VedaFooter({ onOpenSearch }) {
                 ? "Spiritual Sanctum: काशी (वाराणसी), उत्तर प्रदेश, भारत • support@vedastructure.com • +91 96213 40116"
                 : "Spiritual Sanctum: Kashi (Varanasi), Uttar Pradesh, India • support@vedastructure.com • +91 96213 40116"}
             </p>
-          </div>
-
-          <div className="text-center font-devanagari text-xs text-[#D9A441] font-semibold px-3 py-1 rounded-full bg-[#181818] border border-[#2A2A2A] my-1 md:my-0">
-            सर्वे भवन्तु सुखिनः सर्वे सन्तु निरामयाः • ॐ तत् सत्
           </div>
 
           <button

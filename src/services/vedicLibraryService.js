@@ -61,11 +61,28 @@ function toBiText(value, fallbackEn = "", fallbackHi = "") {
 }
 
 export function normalizeCategorySlugInput(categorySlug = "mantra-stotra") {
-  const s = String(categorySlug || "mantra-stotra").trim().toLowerCase();
+  if (!categorySlug) return "mantra-stotra";
+  const s = String(categorySlug).trim().toLowerCase();
+  if (!s) return "mantra-stotra";
+
+  // Known plural and variant aliases mapped to canonical slugs
   if (s === "mantras") return "mantra";
   if (s === "stotram" || s === "stotras") return "stotra";
-  if (s === "mantra-stotras" || s === "mantras-stotras") return "mantra-stotra";
-  return s || "mantra-stotra";
+  if (s === "sukti" || s === "suktis" || s === "suktas" || s === "sukta") return "sukti";
+  if (s === "mantra-stotra" || s === "mantra-stotras" || s === "mantras-stotras") return "mantra-stotra";
+  if (s === "vedas") return "veda";
+  if (s === "samhitas") return "samhita";
+  if (s === "upanishads") return "upanishad";
+  if (s === "puranas") return "purana";
+  if (s === "darshanas" || s === "darshan") return "darshana";
+  if (s === "samskaras" || s === "16-samskaras") return "samskara";
+  if (s === "aartis") return "aarti";
+  if (s === "chalisas") return "chalisa";
+  if (s === "kavachs" || s === "kavacha" || s === "kavachas") return "kavach";
+  if (s === "stutis") return "stuti";
+
+  // Return the string as-is if it's not a known alias (e.g. "stuti", "kavach", "aarti")
+  return s;
 }
 
 export function normalizeLibraryBranch(branch) {
@@ -92,7 +109,9 @@ export function normalizeLibraryBranch(branch) {
         ? "स्तोत्र"
         : categorySlug === "mantra"
           ? "मंत्र"
-          : "मंत्र व स्तोत्र"),
+          : categorySlug === "sukti"
+            ? "सूक्त"
+            : "मंत्र व स्तोत्र"),
     deity: branch.deity || branch.enName || branch.name || "",
     imageKey,
     resolvedImageUrl: resolveMediaUrl(imageKey),
@@ -102,25 +121,18 @@ export function normalizeLibraryBranch(branch) {
 export function normalizeMantraStotraItem(raw) {
   if (!raw || typeof raw !== "object") return null;
 
-  const rawType = String(
-    raw.type ||
-      (raw.categorySlug === "stotra" ||
-      raw.category === "stotra" ||
-      raw.category === "kavach"
-        ? "stotra"
-        : "mantra")
-  )
-    .trim()
-    .toLowerCase();
-  const type = rawType === "stotra" ? "stotra" : "mantra";
+  const rawType = String(raw.type || raw.categorySlug || raw.category || "mantra").trim().toLowerCase();
+  const type = normalizeCategorySlugInput(rawType || "mantra");
   const categorySlug = raw.categorySlug || type;
-  const category = raw.category || (type === "stotra" ? "stotra" : "vedic-mantra");
+  const category = raw.category || (type === "stotra" ? "stotra" : type === "sukti" ? "sukti" : "vedic-mantra");
 
   const categoryLabel = raw.categoryLabel
     ? toBiText(raw.categoryLabel)
     : type === "stotra"
       ? { en: "Stotra Sangrah", hi: "स्तोत्र संग्रह" }
-      : { en: "Vedic Mantra", hi: "वैदिक महामंत्र" };
+      : type === "sukti"
+        ? { en: "Vedic Sukti", hi: "वैदिक सूक्त" }
+        : { en: "Vedic Mantra", hi: "वैदिक महामंत्र" };
 
   const deity =
     raw.deity && typeof raw.deity === "object"
@@ -624,6 +636,18 @@ function mergeRelatedGranthas(remoteGranthas, fallbackGranthas) {
 }
 
 export const VedicLibraryService = {
+  async getMantraStotraTypes() {
+    try {
+      const result = await fetchWithTimeout(`${API_BASE_URL}/library/mantra-stotras/types`);
+      const types = result?.data?.types;
+      if (result?.success && Array.isArray(types)) {
+        return [...new Set(["mantra", "stotra", "sukti", ...types.map(normalizeCategorySlugInput)])];
+      }
+    } catch {
+      // Keep built-in navigation available when the API is offline.
+    }
+    return ["mantra", "stotra", "sukti"];
+  },
   /**
    * Fetch all Vedas from backend (with offline fallback)
    */

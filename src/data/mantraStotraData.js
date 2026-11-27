@@ -1,3 +1,5 @@
+import { ALL_VEDIC_MANTRAS } from "./vedicMantrasData.js";
+
 /**
  * Authentic Mantra, Stotra, and Sukta Dataset for Veda Library
  * Inspired by Astromantra (astromantra.com/astrology-articles/)
@@ -16,6 +18,7 @@ export const MANTRA_CATEGORIES = [
 export const MANTRAS_STOTRAS_LIST = [
   {
     id: "m-01",
+    type: "mantra",
     slug: "maha-mrityunjaya-mantra",
     category: "vedic-mantra",
     categoryLabel: { en: "Vedic Mantra", hi: "वैदिक महामंत्र" },
@@ -75,6 +78,7 @@ export const MANTRAS_STOTRAS_LIST = [
   },
   {
     id: "m-02",
+    type: "mantra",
     slug: "gayatri-maha-mantra",
     category: "vedic-mantra",
     categoryLabel: { en: "Vedic Mantra", hi: "वैदिक महामंत्र" },
@@ -133,6 +137,7 @@ export const MANTRAS_STOTRAS_LIST = [
   },
   {
     id: "m-03",
+    type: "stotra",
     slug: "shiva-tandava-stotram",
     category: "stotra",
     categoryLabel: { en: "Stotra Sangrah", hi: "स्तोत्र संग्रह" },
@@ -187,6 +192,7 @@ export const MANTRAS_STOTRAS_LIST = [
   },
   {
     id: "m-04",
+    type: "stotra",
     slug: "kanakadhara-stotram",
     category: "stotra",
     categoryLabel: { en: "Stotra Sangrah", hi: "स्तोत्र संग्रह" },
@@ -241,6 +247,7 @@ export const MANTRAS_STOTRAS_LIST = [
   },
   {
     id: "m-05",
+    type: "sukti",
     slug: "purusha-suktam",
     category: "sukta",
     categoryLabel: { en: "Vedic Sukti", hi: "वेद सूक्त" },
@@ -295,6 +302,7 @@ export const MANTRAS_STOTRAS_LIST = [
   },
   {
     id: "m-06",
+    type: "stotra",
     slug: "aditya-hridaya-stotram",
     category: "stotra",
     categoryLabel: { en: "Stotra Sangrah", hi: "स्तोत्र संग्रह" },
@@ -350,5 +358,84 @@ export const MANTRAS_STOTRAS_LIST = [
 ];
 
 export const getMantraBySlug = (slug) => {
-  return MANTRAS_STOTRAS_LIST.find((m) => m.slug === slug || m.id === slug) || null;
+  if (!slug) return null;
+  const s = String(slug).toLowerCase().trim();
+
+  // 1. Direct match in curated MANTRAS_STOTRAS_LIST
+  const match = MANTRAS_STOTRAS_LIST.find(
+    (m) =>
+      m.slug === s ||
+      m.id === s ||
+      m.slug?.replace(/-/g, "") === s.replace(/-/g, "")
+  );
+  if (match) return match;
+
+  // 2. Fallback to ALL_VEDIC_MANTRAS static corpus (81+ scriptures)
+  if (Array.isArray(ALL_VEDIC_MANTRAS)) {
+    const sClean = s.replace(/-/g, "");
+    const vm = ALL_VEDIC_MANTRAS.find((m) => {
+      if (m.slug === s || m.id === s) return true;
+      const mSlugClean = (m.slug || "").replace(/-/g, "");
+      if (mSlugClean === sClean) return true;
+      // Handle spelling variations like rudrashtakm vs rudrashtakam
+      if (sClean.endsWith("km") && mSlugClean === sClean.replace(/km$/, "kam")) return true;
+      if (sClean.endsWith("kam") && mSlugClean === sClean.replace(/kam$/, "km")) return true;
+      return false;
+    });
+
+    if (vm) {
+      const isStotra = vm.id?.startsWith("stotra") || s.includes("stotra") || s.includes("ashtak");
+      const isSukta = vm.id?.startsWith("sukta") || s.includes("sukta") || s.includes("suktam");
+      const type = isStotra ? "stotra" : isSukta ? "sukti" : "mantra";
+
+      return {
+        id: vm.id,
+        slug: vm.slug || slug,
+        type,
+        category: type === "stotra" ? "stotra" : type === "sukti" ? "sukta" : "vedic-mantra",
+        categoryLabel: {
+          en: isStotra ? "Stotra Sangrah" : isSukta ? "Vedic Sukti" : "Vedic Mantra",
+          hi: isStotra ? "स्तोत्र संग्रह" : isSukta ? "वेद सूक्त" : "वैदिक महामंत्र",
+        },
+        deity: {
+          en: vm.devata ? `${vm.devata}` : "Vedic Deity",
+          hi: vm.devata || "वैदिक देवता",
+        },
+        title: {
+          en: vm.enName || vm.titleEn || (vm.slug ? vm.slug.replace(/-/g, " ").replace(/\b\w/g, (c) => c.toUpperCase()) : "Sacred Stotra"),
+          hi: vm.textName || vm.titleHi || vm.textName || "पावन स्तोत्र",
+        },
+        subtitle: {
+          en: vm.englishTranslation ? vm.englishTranslation.slice(0, 140) + "..." : "Authentic Vedic text with transliteration, word-meanings, and commentary.",
+          hi: vm.bhashyaSummary || vm.shastricContext || vm.hindiTranslation ? (vm.hindiTranslation.slice(0, 140) + "...") : "शास्त्रोक्त प्रामाणिक पाठ, अन्वय एवं भावार्थ।",
+        },
+        keyVerse: {
+          sanskrit: vm.sanskrit,
+          transliteration: vm.transliteration,
+          meaningHi: vm.hindiTranslation,
+          meaningEn: vm.englishTranslation,
+        },
+        verses: [
+          {
+            verseNo: 1,
+            sanskrit: vm.sanskrit,
+            transliteration: vm.transliteration,
+            meaningHi: vm.hindiTranslation,
+            meaningEn: vm.englishTranslation,
+            meaningHinglish: vm.hinglishTranslation,
+          },
+        ],
+        canonAnga: {
+          rishi: { hi: vm.rishi || "महर्षि", en: vm.rishi || "Vedic Rishi" },
+          chhandas: { hi: vm.chhanda || "छन्द", en: vm.chhanda || "Classical Metre" },
+          devata: { hi: vm.devata || "देवता", en: vm.devata || "Presiding Deity" },
+        },
+        readTime: "5 min read",
+        viewsCount: 1850,
+        featuredImage: isStotra ? "deity-shiva.jpg" : "card-yagya.jpg",
+      };
+    }
+  }
+
+  return null;
 };

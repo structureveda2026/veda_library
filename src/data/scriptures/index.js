@@ -13,6 +13,7 @@ import { UPANISHADS_SCRIPTURE_DATA } from "./upanishadsScriptureData.js";
 import { ITIHASA_SCRIPTURE_DATA } from "./itihasaScriptureData.js";
 import { PURANAS_SCRIPTURE_DATA } from "./puranasScriptureData.js";
 import { DARSHANA_SCRIPTURE_DATA } from "./darshanaScriptureData.js";
+import { PUJA_SCRIPTURE_DATA } from "./pujaScriptureData.js";
 
 export const ALL_SCRIPTURE_READER_LIBRARY = {
   ...VEDAS_SCRIPTURE_DATA,
@@ -20,6 +21,14 @@ export const ALL_SCRIPTURE_READER_LIBRARY = {
   ...ITIHASA_SCRIPTURE_DATA,
   ...PURANAS_SCRIPTURE_DATA,
   ...DARSHANA_SCRIPTURE_DATA,
+  ...PUJA_SCRIPTURE_DATA,
+  shaiva: PUJA_SCRIPTURE_DATA.shaiva,
+  "puja/shaiva": PUJA_SCRIPTURE_DATA["puja/shaiva"],
+  shodashopachara: PUJA_SCRIPTURE_DATA.shodashopachara,
+  "puja/shodashopachara": PUJA_SCRIPTURE_DATA["puja/shodashopachara"],
+  agnihotra: PUJA_SCRIPTURE_DATA.agnihotra,
+  "yagya/agnihotra": PUJA_SCRIPTURE_DATA["yagya/agnihotra"],
+  "yagya-sanskar/agnihotra": PUJA_SCRIPTURE_DATA["yagya-sanskar/agnihotra"],
 };
 
 /**
@@ -66,4 +75,5 @@ export {
   ITIHASA_SCRIPTURE_DATA,
   PURANAS_SCRIPTURE_DATA,
   DARSHANA_SCRIPTURE_DATA,
+  PUJA_SCRIPTURE_DATA,
 };

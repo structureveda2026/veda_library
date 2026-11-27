@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import {
   Search,
@@ -11,9 +11,11 @@ import {
   FileText,
   Compass,
   ArrowRight,
+  ChevronDown,
   Globe,
 } from "lucide-react";
 import { useLanguage } from "../../context/LanguageContext.jsx";
+import VedicLibraryService from "../../services/vedicLibraryService.js";
 
 export default function VedaNavbar({
   currentView = "home",
@@ -21,11 +23,22 @@ export default function VedaNavbar({
   onOpenSearch,
 }) {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [isMantraMenuOpen, setIsMantraMenuOpen] = useState(false);
+  const [mantraTypes, setMantraTypes] = useState(["mantra", "stotra", "sukti"]);
+  const navRootRef = useRef(null);
   const [isScrolled, setIsScrolled] = useState(false);
   const location = useLocation();
   const navigate = useNavigate();
   const { language, setLanguage, isHindi, isEnglish, isHinglish, t } =
     useLanguage();
+
+  useEffect(() => {
+    let active = true;
+    VedicLibraryService.getMantraStotraTypes().then((types) => {
+      if (active && Array.isArray(types)) setMantraTypes(types);
+    });
+    return () => { active = false; };
+  }, []);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -34,6 +47,22 @@ export default function VedaNavbar({
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
+
+  useEffect(() => {
+    if (!isMantraMenuOpen) return undefined;
+    const closeOnEscape = (event) => {
+      if (event.key === "Escape") setIsMantraMenuOpen(false);
+    };
+    const closeOnOutsideClick = (event) => {
+      if (!navRootRef.current?.contains(event.target)) setIsMantraMenuOpen(false);
+    };
+    window.addEventListener("keydown", closeOnEscape);
+    document.addEventListener("pointerdown", closeOnOutsideClick);
+    return () => {
+      window.removeEventListener("keydown", closeOnEscape);
+      document.removeEventListener("pointerdown", closeOnOutsideClick);
+    };
+  }, [isMantraMenuOpen]);
 
   const getActiveTab = () => {
     const path = location.pathname;
@@ -56,8 +85,13 @@ export default function VedaNavbar({
     if (
       path.startsWith("/library/mantra-stotra") ||
       path.startsWith("/library/mantra") ||
+      (mantraTypes.some((type) => path === "/library/" + type) && path !== "/library/mantra-stotra") ||
+      path.startsWith("/library/sukti") ||
       path.startsWith("/mantras") ||
-      path.startsWith("/stotram")
+      path.startsWith("/stotram") ||
+      path.startsWith("/stotras") ||
+      path.startsWith("/sukti") ||
+      path.startsWith("/suktis")
     )
       return "mantra-stotra";
     if (
@@ -84,6 +118,7 @@ export default function VedaNavbar({
     if (navigate && path) navigate(path);
     window.scrollTo({ top: 0, behavior: "smooth" });
     setIsMobileMenuOpen(false);
+    setIsMantraMenuOpen(false);
   };
 
   // Nav items: Home ke baad About, then Knowledge, Vedas & Upanishads, Mantra, Jyotish, Articles
@@ -117,8 +152,23 @@ export default function VedaNavbar({
     },
   ];
 
+  const typeLabels = {
+    mantra: isHindi ? "\u092e\u0902\u0924\u094d\u0930" : "Mantras",
+    stotra: isHindi ? "\u0938\u094d\u0924\u094b\u0924\u094d\u0930" : "Stotras",
+    sukti: isHindi ? "\u0938\u0942\u0915\u094d\u0924" : "Suktis",
+  };
+  const mantraSubmenuItems = [
+    { id: "all", label: isHindi ? "\u0938\u092d\u0940\u0020\u092e\u0902\u0924\u094d\u0930\u0020\u090f\u0935\u0902\u0020\u0938\u094d\u0924\u094b\u0924\u094d\u0930" : "All Mantra & Stotra", path: "/library/mantra-stotra/all" },
+    ...mantraTypes.filter((type) => type !== "mantra-stotra").map((type) => ({
+      id: type,
+      label: typeLabels[type] || type.split(/[-_\s]+/).map((part) => part.charAt(0).toUpperCase() + part.slice(1)).join(" "),
+      path: type === "mantra" ? "/mantras" : type === "stotra" ? "/stotras" : type === "sukti" ? "/suktis" : "/library/" + type,
+    })),
+  ];
+
   return (
     <header
+      ref={navRootRef}
       className={`sticky top-0 z-40 transition-all duration-300 border-t-2 border-[#FFD21F] ${
         isScrolled
           ? "bg-[#FFFFFF]/98 backdrop-blur-md border-b border-[#E5E5E5] shadow-xs py-2"
@@ -134,23 +184,20 @@ export default function VedaNavbar({
             className="flex items-center gap-2 sm:gap-2.5 group focus:outline-none shrink-0 flex-shrink-0 cursor-pointer text-left select-none whitespace-nowrap"
           >
             {/* Sacred Lotus / Surya Emblem */}
-            <div className="relative shrink-0">
-              <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-full overflow-hidden bg-[#FFD21F] flex items-center justify-center text-[#111111] shadow-2xs ring-2 ring-[#D9A441]/40 group-hover:bg-[#D9A441] group-hover:scale-105 transition-all duration-300">
+            <div className="relative">
+              <div className="w-8 h-8 sm:w-12 sm:h-12 rounded-full overflow-hidden bg-[#FFD21F] flex items-center justify-center text-[#111111] shadow-2xs group-hover:bg-[#D9A441] group-hover:scale-105 transition-all duration-300">
                 <img
                   src="/veda-structure-icon.jpeg"
                   alt="Veda Structure Logo"
                   className="w-full h-full object-cover"
                 />
               </div>
-              <span className="absolute -bottom-1 -right-1 w-3 h-3 sm:w-3.5 sm:h-3.5 rounded-full bg-[#111111] border border-[#FFD21F] flex items-center justify-center text-[7px] sm:text-[8px] font-bold text-[#FFD21F]">
-                ॐ
-              </span>
             </div>
 
             <div className="shrink-0">
               <div className="flex items-center gap-1.5">
                 <span className="font-serif text-base sm:text-xl font-bold tracking-[0.08em] sm:tracking-[0.1em] text-[#111111] group-hover:text-[#D9A441] transition-colors leading-none whitespace-nowrap">
-                  VEDA LIBRARY
+                  VEDA STRUCTURE
                 </span>
               </div>
               {/* Document-specified Hindi/English subtitle (visible on xl screens to give nav room) */}
@@ -166,6 +213,42 @@ export default function VedaNavbar({
           <nav className="hidden lg:flex items-center gap-0.5 xl:gap-1 bg-[#FFFFFF] p-1 rounded-2xl border border-[#E5E5E5] shrink-0">
             {navItems.map((item) => {
               const isActive = activeTab === item.id;
+              if (item.id === "mantra-stotra") {
+                return (
+                  <div key={item.id} className="relative">
+                    <button
+                      type="button"
+                      aria-haspopup="menu"
+                      aria-expanded={isMantraMenuOpen}
+                      aria-controls="desktop-mantra-stotra-menu"
+                      onClick={() => setIsMantraMenuOpen((open) => !open)}
+                      className={`relative inline-flex items-center gap-1 px-2.5 xl:px-3 py-1 text-xs font-semibold rounded-xl transition-all duration-200 cursor-pointer whitespace-nowrap shrink-0 ${
+                        isActive
+                          ? "bg-[#FFD21F] text-[#111111] font-bold shadow-xs border border-[#FFD21F]"
+                          : "text-[#111111] hover:bg-stone-50"
+                      }`}
+                    >
+                      <span>{item.label}</span>
+                      <ChevronDown className={`w-3.5 h-3.5 transition-transform ${isMantraMenuOpen ? "rotate-180" : ""}`} />
+                    </button>
+                    {isMantraMenuOpen && (
+                      <div id="desktop-mantra-stotra-menu" role="menu" className="absolute left-0 top-full z-50 mt-2 w-56 overflow-hidden rounded-xl border border-[#E5E5E5] bg-white p-1.5 shadow-lg">
+                        {mantraSubmenuItems.map((subItem) => (
+                          <Link
+                            key={subItem.id}
+                            role="menuitem"
+                            to={subItem.path}
+                            onClick={(event) => handleNavClick("mantra-stotra", subItem.path, event)}
+                            className="flex min-h-[44px] items-center rounded-lg px-3 py-2 text-sm font-medium text-[#222222] transition-colors hover:bg-[#FFF8D6] hover:text-[#111111]"
+                          >
+                            {subItem.label}
+                          </Link>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                );
+              }
               return (
                 <Link
                   key={item.id}
@@ -313,6 +396,43 @@ export default function VedaNavbar({
           <div className="space-y-1 pt-2">
             {navItems.map((item) => {
               const isActive = activeTab === item.id;
+              if (item.id === "mantra-stotra") {
+                return (
+                  <div key={item.id}>
+                    <button
+                      type="button"
+                      aria-expanded={isMantraMenuOpen}
+                      aria-controls="mobile-mantra-stotra-menu"
+                      onClick={() => setIsMantraMenuOpen((open) => !open)}
+                      className={`w-full min-h-[44px] flex items-center justify-between px-4 py-3 rounded-xl text-sm font-semibold transition-colors ${
+                        isActive || isMantraMenuOpen
+                          ? "bg-[#FFD21F] text-[#111111] font-bold"
+                          : "text-[#111111] hover:bg-[#F5F5F5]"
+                      }`}
+                    >
+                      <span className="flex items-center gap-2.5">
+                        <BookOpen className="w-4 h-4 text-[#111111]" />
+                        {item.label}
+                      </span>
+                      <ChevronDown className={`w-4 h-4 text-[#555555] transition-transform ${isMantraMenuOpen ? "rotate-180" : ""}`} />
+                    </button>
+                    {isMantraMenuOpen && (
+                      <div id="mobile-mantra-stotra-menu" className="ml-5 mt-1 border-l border-[#E5E5E5] pl-3">
+                        {mantraSubmenuItems.map((subItem) => (
+                          <Link
+                            key={subItem.id}
+                            to={subItem.path}
+                            onClick={(event) => handleNavClick("mantra-stotra", subItem.path, event)}
+                            className="flex min-h-[44px] items-center rounded-lg px-3 py-2 text-sm font-medium text-[#333333] transition-colors hover:bg-[#FFF8D6]"
+                          >
+                            {subItem.label}
+                          </Link>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                );
+              }
               return (
                 <Link
                   key={item.id}

@@ -57,6 +57,31 @@ export function LanguageProvider({ children }) {
     }
   });
 
+  const [isLanguageModalOpen, setIsLanguageModalOpen] = useState(false);
+
+  useEffect(() => {
+    try {
+      const chosen = localStorage.getItem("veda_language_chosen");
+      if (!chosen) {
+        // Open modal on first visit
+        const timer = setTimeout(() => {
+          setIsLanguageModalOpen(true);
+        }, 300);
+        return () => clearTimeout(timer);
+      }
+    } catch {}
+  }, []);
+
+  const selectLanguage = (selectedLang) => {
+    const valid = selectedLang === "en" ? "en" : "hi";
+    setLanguage(valid);
+    try {
+      localStorage.setItem("veda_language", valid);
+      localStorage.setItem("veda_language_chosen", "true");
+    } catch {}
+    setIsLanguageModalOpen(false);
+  };
+
   useEffect(() => {
     try {
       localStorage.setItem("veda_language", language);
@@ -107,6 +132,9 @@ export function LanguageProvider({ children }) {
         language,
         setLanguage,
         toggleLanguage,
+        isLanguageModalOpen,
+        setIsLanguageModalOpen,
+        selectLanguage,
         isHindi: language === "hi",
         isEnglish: language === "en",
         isHinglish: language === "hinglish",
@@ -126,6 +154,9 @@ export function useLanguage() {
       language: "hi",
       setLanguage: () => {},
       toggleLanguage: () => {},
+      isLanguageModalOpen: false,
+      setIsLanguageModalOpen: () => {},
+      selectLanguage: () => {},
       isHindi: true,
       isEnglish: false,
       isHinglish: false,

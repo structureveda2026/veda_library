@@ -272,7 +272,7 @@ export const COLLECTIONS_LIST = [
         type: "Samskara • Vidhi",
         reference: "गृह्यसूत्र (आश्वलायन, पारस्कर, आपस्तम्ब)",
         desc: "यज्ञोपवीत धारण, मेखला बंधन, गायत्री मंत्र दीक्षा एवं गुरु के सान्निध्य में वेदारंभ विधान।",
-        route: "/library/yagya-sanskar",
+        route: "/library/samskaras#upanayana",
         badge: "विद्या संस्कार"
       },
       {
@@ -282,7 +282,7 @@ export const COLLECTIONS_LIST = [
         type: "Samskara • Grihastha",
         reference: "सप्तपदी मंत्र • ध्रुव दर्शन • अग्नि साक्षी",
         desc: "दो आत्माओं का पवित्र धर्म-बंधन, गृहस्थ आश्रम में प्रवेश और समाज निर्माण का संकल्प।",
-        route: "/library/yagya-sanskar",
+        route: "/library/samskaras#vivaha",
         badge: "गृहस्थ संस्कार"
       },
       {
@@ -292,7 +292,7 @@ export const COLLECTIONS_LIST = [
         type: "Samskara • Shaishava",
         reference: "नक्षत्र पद अनुसार नामाक्षर निर्धारण",
         desc: "शिशु के कुल, नक्षत्र, राशि एवं आराध्य देव के आधार पर कल्याणकारी नाम रखने की शास्त्रीय विधि।",
-        route: "/library/yagya-sanskar",
+        route: "/library/samskaras#namakarana",
         badge: "शैशव संस्कार"
       }
     ],

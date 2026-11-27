@@ -1,44 +1,13 @@
-import React, { useState } from "react";
+import React from "react";
 import { Link, useNavigate } from "react-router-dom";
 import {
-  Sparkles,
-  BookOpen,
   TrendingUp,
-  RotateCcw,
-  Check,
-  Copy,
   Tag,
-  ArrowRight,
-  Flame,
-  Award,
   ChevronRight,
   Compass,
-  Volume2,
   Clock,
 } from "lucide-react";
 import { useLanguage } from "../../context/LanguageContext.jsx";
-
-// Authentic Vedic Suktis with pure Devanagari Sanskrit (Zero Roman/IAST transliteration)
-const DAILY_SUKTIS = [
-  {
-    shloka: "ॐ असतो मा सद्गमय । तमसो मा ज्योतिर्गमय । मृत्योर्माऽमृतं गमय ॥",
-    source: "बृहदारण्यकोपनिषद् १.३.२८",
-    meaningEn: "Lead me from the unreal to the real, from darkness to light, from death to immortality.",
-    meaningHi: "हे ईश्वर! मुझे असत्य से सत्य की ओर, अंधकार से प्रकाश की ओर और मृत्यु से अमरता की ओर ले चलो।"
-  },
-  {
-    shloka: "सत्यं वद । धर्मं चर । स्वाध्यायान्मा प्रमदः ॥",
-    source: "तैत्तिरीयोपनिषद् १.११.१",
-    meaningEn: "Speak the truth. Practice righteousness. Do not neglect sacred self-study.",
-    meaningHi: "सदा सत्य बोलो। धर्म का आचरण करो। स्वाध्याय और ज्ञानार्जन में कभी प्रमाद मत करो।"
-  },
-  {
-    shloka: "सर्वे भवन्तु सुखिनः सर्वे सन्तु निरामयाः । सर्वे भद्राणि पश्यन्तु मा कश्चिद्दुःखभाग्भवेत् ॥",
-    source: "वैदिक शांति पाठ",
-    meaningEn: "May all beings be happy. May all beings be free from affliction. May all see what is auspicious; may none suffer.",
-    meaningHi: "समस्त प्राणी सुखी हों, सब निरोगी हों, सभी का कल्याण हो और किसी को भी दुःख का भागी न बनना पड़े।"
-  }
-];
 
 const CATEGORY_MAP = {
   "Vedic Astrology": "वैदिक ज्योतिष",
@@ -67,29 +36,6 @@ const TAG_MAP = {
   "Rudrabhishek": "रुद्राभिषेक",
 };
 
-// Auspicious Temple Bell Chime using Web Audio API
-function playChantBell() {
-  try {
-    const AudioCtx = window.AudioContext || window.webkitAudioContext;
-    if (!AudioCtx) return;
-    const ctx = new AudioCtx();
-    const now = ctx.currentTime;
-    const osc = ctx.createOscillator();
-    const gain = ctx.createGain();
-    osc.type = "sine";
-    osc.frequency.setValueAtTime(528, now); // 528 Hz Love & Transformation frequency
-    gain.gain.setValueAtTime(0.001, now);
-    gain.gain.linearRampToValueAtTime(0.2, now + 0.03);
-    gain.gain.exponentialRampToValueAtTime(0.0001, now + 1.2);
-    osc.connect(gain);
-    gain.connect(ctx.destination);
-    osc.start(now);
-    osc.stop(now + 1.2);
-  } catch {
-    // Audio Context not allowed before user interaction
-  }
-}
-
 export default function AstromantraSidebar({
   categories = [],
   currentCategory = "All",
@@ -98,53 +44,24 @@ export default function AstromantraSidebar({
   currentTag = "",
   onSelectTag,
   className = "",
+  showJapaMala = false,
+  showDailySukti = false,
 }) {
   const navigate = useNavigate();
   const { isHindi } = useLanguage();
-
-  // Digital Japa Mala State
-  const [japaCount, setJapaCount] = useState(0);
-  const [malasCompleted, setMalasCompleted] = useState(0);
-  const [justChanted, setJustChanted] = useState(false);
-
-  // Daily Sukti State
-  const [activeSuktiIdx] = useState(0);
-  const [copiedSukti, setCopiedSukti] = useState(false);
-
-  const activeSukti = DAILY_SUKTIS[activeSuktiIdx];
-
-  // Handle Japa Tap
-  const handleChant = () => {
-    setJustChanted(true);
-    playChantBell();
-    setTimeout(() => setJustChanted(false), 200);
-
-    const nextCount = japaCount + 1;
-    if (nextCount >= 108) {
-      setJapaCount(0);
-      setMalasCompleted((prev) => prev + 1);
-    } else {
-      setJapaCount(nextCount);
-    }
-  };
-
-  const handleResetJapa = () => {
-    setJapaCount(0);
-  };
-
-  // Copy Sukti (Pure Devanagari - No Roman IAST)
-  const handleCopySukti = () => {
-    const textToCopy = `${activeSukti.shloka}\n\nभावार्थ: ${activeSukti.meaningHi}\n\nMeaning: ${activeSukti.meaningEn}\n— ${activeSukti.source}`;
-    navigator.clipboard.writeText(textToCopy);
-    setCopiedSukti(true);
-    setTimeout(() => setCopiedSukti(false), 2000);
-  };
 
   const handleCategoryClick = (catName) => {
     if (onSelectCategory) {
       onSelectCategory(catName);
     } else {
-      navigate(`/library/articles?category=${encodeURIComponent(catName)}`);
+      if (!catName || catName === "All") {
+        navigate("/library/articles");
+      } else {
+        navigate(`/library/articles?category=${encodeURIComponent(catName)}`);
+      }
+    }
+    if (typeof window !== "undefined") {
+      window.scrollTo({ top: 0, behavior: "smooth" });
     }
   };
 
@@ -153,6 +70,9 @@ export default function AstromantraSidebar({
       onSelectTag(tag);
     } else {
       navigate(`/library/articles?tag=${encodeURIComponent(tag)}`);
+    }
+    if (typeof window !== "undefined") {
+      window.scrollTo({ top: 0, behavior: "smooth" });
     }
   };
 
@@ -171,168 +91,6 @@ export default function AstromantraSidebar({
 
   return (
     <aside className={`space-y-6 ${className}`}>
-      {/* Widget 1: Digital Japa Mala (१०८ जप माला) - Master Palette #FFFFFF, #FFD21F, #111111 */}
-      <div className="bg-white rounded-2xl border border-[#E5E5E5] hover:border-[#D9A441] p-5 shadow-xs transition-colors relative overflow-hidden">
-        {/* Sacred Subtle Om Watermark */}
-        <div className="absolute -right-3 -bottom-3 text-7xl font-devanagari text-black/[0.03] select-none pointer-events-none">
-          ॐ
-        </div>
-
-        <div className="flex items-center justify-between pb-3 border-b border-[#E5E5E5]">
-          <div className="flex items-center gap-2.5">
-            <span className="w-7 h-7 rounded-full bg-[#FFD21F] text-[#111111] flex items-center justify-center font-bold text-xs shadow-xs">
-              ॐ
-            </span>
-            <div>
-              <h3 className="font-serif font-bold text-[#111111] text-sm">
-                {isHindi ? "डिजिटल जप माला" : "Digital Japa Mala"}
-              </h3>
-              <p className="text-[11px] text-[#555555] font-semibold">
-                {isHindi ? "१०८ पावन मनके जप गणक" : "108 Sacred Chants Counter"}
-              </p>
-            </div>
-          </div>
-
-          {japaCount > 0 && (
-            <button
-              onClick={handleResetJapa}
-              title={isHindi ? "पुनः प्रारंभ करें" : "Reset Count"}
-              className="p-1.5 rounded-lg text-[#555555] hover:text-[#111111] hover:bg-stone-100 transition-colors cursor-pointer"
-            >
-              <RotateCcw className="w-3.5 h-3.5" />
-            </button>
-          )}
-        </div>
-
-        {/* Counter Circle Display */}
-        <div className="py-4 text-center space-y-3">
-          <div className="relative inline-flex items-center justify-center">
-            {/* SVG Progress Circle */}
-            <svg className="w-28 h-28 transform -rotate-90">
-              <circle
-                cx="56"
-                cy="56"
-                r="46"
-                stroke="currentColor"
-                strokeWidth="6"
-                className="text-stone-100"
-                fill="transparent"
-              />
-              <circle
-                cx="56"
-                cy="56"
-                r="46"
-                stroke="currentColor"
-                strokeWidth="6"
-                strokeDasharray={289}
-                strokeDashoffset={289 - (289 * japaCount) / 108}
-                strokeLinecap="round"
-                className="text-[#FFD21F] transition-all duration-300"
-                fill="transparent"
-              />
-            </svg>
-
-            {/* Centered Count in Black #111111 & Golden #D9A441 */}
-            <div className="absolute flex flex-col items-center justify-center">
-              <span className={`text-2xl font-serif font-black text-[#111111] transition-transform ${justChanted ? "scale-125 text-[#D9A441]" : ""}`}>
-                {japaCount}
-              </span>
-              <span className="text-[10px] font-bold text-[#555555] tracking-wider">
-                {isHindi ? "/ १०८ मनके" : "/ 108 BEADS"}
-              </span>
-            </div>
-          </div>
-
-          {/* Malas Completed Badge */}
-          {malasCompleted > 0 && (
-            <div className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-stone-50 border border-[#D9A441] text-[#111111] text-[11px] font-bold shadow-2xs">
-              <Award className="w-3.5 h-3.5 text-[#D9A441]" />
-              <span>{isHindi ? `${malasCompleted} माला पूर्ण` : `${malasCompleted} Malas Completed`}</span>
-            </div>
-          )}
-
-          {/* Tap to Chant Action Button */}
-          <div>
-            <button
-              onClick={handleChant}
-              className="w-full py-2.5 px-4 rounded-xl bg-[#FFD21F] hover:bg-[#FFD21F]/90 active:scale-98 text-[#111111] font-bold text-xs shadow-xs hover:shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer border border-[#E5E5E5] hover:border-[#D9A441]"
-            >
-              <Sparkles className="w-4 h-4 text-[#111111]" />
-              <span>{isHindi ? "जप स्पर्श करें (+१ मनका)" : "Tap to Chant (+1 Japa)"}</span>
-            </button>
-            <p className="text-[10px] text-[#555555] mt-1.5 font-sans">
-              {isHindi ? "१०८ मनके पूर्ण होने पर स्वतः १ माला जोड़ी जाएगी" : "1 Mala completed automatically after 108 counts"}
-            </p>
-          </div>
-        </div>
-      </div>
-
-      {/* Widget 2: Daily Sacred Sukti (दैनिक अमृत सूक्ति) - Golden Yellow #D9A441 & Pure Devanagari */}
-      <div className="bg-white rounded-2xl border border-[#E5E5E5] hover:border-[#D9A441] p-5 shadow-xs transition-colors space-y-3.5 relative">
-        <div className="flex items-center justify-between pb-2 border-b border-[#E5E5E5]">
-          <div className="flex items-center gap-1.5 text-xs font-bold text-[#111111]">
-            <Flame className="w-4 h-4 text-[#D9A441]" />
-            <span>{isHindi ? "दैनिक अमृत सूक्ति" : "Daily Sacred Sukti"}</span>
-          </div>
-          <span className="text-[10px] px-2 py-0.5 rounded-full bg-stone-50 text-[#555555] border border-[#E5E5E5] font-bold">
-            {activeSukti.source}
-          </span>
-        </div>
-
-        {/* Sacred Devanagari Sanskrit Verse - Golden #D9A441 Accent */}
-        <div className="p-4 rounded-xl bg-white border-l-4 border-[#D9A441] border-y border-r border-[#E5E5E5] text-center space-y-2 shadow-2xs">
-          <p className="font-devanagari text-sm sm:text-[15px] font-bold text-[#111111] leading-relaxed select-text">
-            {activeSukti.shloka}
-          </p>
-        </div>
-
-        {/* Hindi & English Meaning */}
-        <div className="space-y-1.5 text-xs leading-[1.75]">
-          {isHindi ? (
-            <>
-              <p className="font-devanagari text-[#111111] text-xs leading-relaxed">
-                <strong className="text-[#D9A441]">भावार्थ:</strong> {activeSukti.meaningHi}
-              </p>
-              <p className="font-sans text-[#555555] text-[11px] leading-relaxed">
-                <strong className="text-[#111111]">English:</strong> {activeSukti.meaningEn}
-              </p>
-            </>
-          ) : (
-            <>
-              <p className="font-sans text-[#111111] text-xs leading-relaxed">
-                <strong className="text-[#D9A441]">Meaning:</strong> {activeSukti.meaningEn}
-              </p>
-              <p className="font-devanagari text-[#555555] text-[11px] leading-relaxed">
-                <strong className="text-[#111111]">भावार्थ:</strong> {activeSukti.meaningHi}
-              </p>
-            </>
-          )}
-        </div>
-
-        {/* One-Click Copy Sukti Button */}
-        <div className="pt-2 border-t border-[#E5E5E5] flex items-center justify-between">
-          <span className="text-[10px] text-[#555555] font-medium">
-            {isHindi ? "पवित्र वेद-वाक्य" : "Sacred Vedic Verse"}
-          </span>
-          <button
-            onClick={handleCopySukti}
-            className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#111111] hover:text-[#D9A441] hover:underline cursor-pointer"
-          >
-            {copiedSukti ? (
-              <>
-                <Check className="w-3.5 h-3.5 text-emerald-600" />
-                <span className="text-emerald-700 font-bold">{isHindi ? "कॉपी हो गया!" : "Copied!"}</span>
-              </>
-            ) : (
-              <>
-                <Copy className="w-3.5 h-3.5 text-[#D9A441]" />
-                <span>{isHindi ? "सूक्ति कॉपी करें" : "Copy Sukti"}</span>
-              </>
-            )}
-          </button>
-        </div>
-      </div>
-
       {/* Widget 3: Topic Categories Directory */}
       <div className="bg-white rounded-2xl border border-[#E5E5E5] hover:border-[#D9A441] p-5 shadow-xs transition-colors space-y-3">
         <div className="flex items-center justify-between pb-2 border-b border-[#E5E5E5]">

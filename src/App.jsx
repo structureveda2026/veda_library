@@ -2,6 +2,7 @@ import React, { useState, useEffect } from "react";
 import { BrowserRouter, Routes, Route, useLocation, useParams } from "react-router-dom";
 import VedaNavbar from "./components/navbar/VedaNavbar.jsx";
 import SearchModal from "./components/common/SearchModal.jsx";
+import LanguageSelectModal from "./components/common/LanguageSelectModal.jsx";
 import VedaFooter from "./components/footer/VedaFooter.jsx";
 
 // Pages
@@ -21,6 +22,7 @@ import BhagavataChapterDetailPage from "./pages/BhagavataChapterDetailPage.jsx";
 import ScriptureReaderPage from "./pages/ScriptureReaderPage.jsx";
 import MantraStotraHubPage from "./pages/MantraStotraHubPage.jsx";
 import MantraStotraDetailPage from "./pages/MantraStotraDetailPage.jsx";
+import ShodashaSamskaraPage from "./pages/ShodashaSamskaraPage.jsx";
 import AboutPage from "./pages/AboutPage.jsx";
 import EditorialPolicyPage from "./pages/EditorialPolicyPage.jsx";
 import ContributePage from "./pages/ContributePage.jsx";
@@ -109,6 +111,9 @@ function MainLayout() {
         onClose={() => setIsSearchOpen(false)}
         initialQuery={searchInitialQuery}
       />
+
+      {/* First-time Language Selection Modal */}
+      <LanguageSelectModal />
 
       {/* Sticky Global Header with Direct Clean Page Navigation */}
       <VedaNavbar onOpenSearch={() => handleOpenSearch("")} />
@@ -217,6 +222,14 @@ function MainLayout() {
           <Route path="/mantras" element={<MantraStotraHubPage />} />
           <Route path="/stotras" element={<MantraStotraHubPage />} />
           <Route path="/stotras/:slug" element={<MantraStotraDetailPage />} />
+          <Route path="/suktis" element={<MantraStotraHubPage />} />
+          <Route path="/sukti" element={<MantraStotraHubPage />} />
+          <Route path="/suktis/:slug" element={<MantraStotraDetailPage />} />
+          <Route path="/sukti/:slug" element={<MantraStotraDetailPage />} />
+          <Route path="/library/sukti" element={<MantraStotraHubPage />} />
+          <Route path="/library/sukti/:slug" element={<MantraStotraDetailPage />} />
+          <Route path="/library/suktis" element={<MantraStotraHubPage />} />
+          <Route path="/library/suktis/:slug" element={<MantraStotraDetailPage />} />
           <Route
             path="/mantras/:mantraId"
             element={<MantraReaderPage onOpenSearch={() => setIsSearchOpen(true)} />}
@@ -281,6 +294,12 @@ function MainLayout() {
           <Route path="/library/mantra-stotra/all" element={<MantraStotraHubPage />} />
           <Route path="/library/mantra-stotra/item/:slug" element={<MantraStotraDetailPage />} />
           <Route path="/library/mantra-stotra/:slug" element={<MantraStotraDetailPage />} />
+          <Route path="/library/samskaras" element={<ShodashaSamskaraPage />} />
+          <Route path="/library/samskara" element={<ShodashaSamskaraPage />} />
+          <Route path="/samskaras" element={<ShodashaSamskaraPage />} />
+          <Route path="/samskara" element={<ShodashaSamskaraPage />} />
+          <Route path="/library/yagya-sanskar/samskaras" element={<ShodashaSamskaraPage />} />
+          <Route path="/library/puja/samskaras" element={<ShodashaSamskaraPage />} />
           <Route path="/library/knowledge" element={<KnowledgePage />} />
           <Route path="/library/collections" element={<CollectionsPage />} />
           <Route path="/library/collections/:collectionId" element={<CollectionsPage />} />
@@ -296,13 +315,55 @@ function MainLayout() {
           <Route path="/upanishad-darshana" element={<UpanishadDarshanaPage onOpenSearch={handleOpenSearch} />} />
           <Route path="/upanishad" element={<UpanishadDarshanaPage onOpenSearch={handleOpenSearch} />} />
           <Route path="/darshana" element={<UpanishadDarshanaPage onOpenSearch={handleOpenSearch} />} />
-          <Route path="/library/:category" element={<CategoryLandingPage onOpenSearch={() => setIsSearchOpen(true)} />} />
-          <Route path="/library/:category/:subject" element={<SubjectDetailPage onOpenSearch={() => setIsSearchOpen(true)} />} />
-          <Route path="/library/mantra/:mantraId" element={<MantraIdOrBranchRoute onOpenSearch={() => setIsSearchOpen(true)} />} />
-          <Route path="/library/:category/:subject/mantra/:mantraId" element={<MantraReaderPage onOpenSearch={() => setIsSearchOpen(true)} />} />
+
+          {/* Specific Library Category Routes (prevent dynamic collision) */}
+          <Route path="/library/vedas" element={<CategoryLandingPage onOpenSearch={() => setIsSearchOpen(true)} />} />
+          <Route path="/library/veda" element={<CategoryLandingPage onOpenSearch={() => setIsSearchOpen(true)} />} />
+          <Route path="/library/samhitas" element={<CategoryLandingPage onOpenSearch={() => setIsSearchOpen(true)} />} />
+          <Route path="/library/samhita" element={<CategoryLandingPage onOpenSearch={() => setIsSearchOpen(true)} />} />
+          <Route path="/library/upanishads" element={<UpanishadDarshanaPage onOpenSearch={handleOpenSearch} />} />
+          <Route path="/library/puranas" element={<PuranaItihasaPage onOpenSearch={handleOpenSearch} />} />
+          <Route path="/library/darshanas" element={<UpanishadDarshanaPage onOpenSearch={handleOpenSearch} />} />
+          <Route path="/library/vedas/:subject" element={<SubjectDetailPage onOpenSearch={() => setIsSearchOpen(true)} />} />
+          <Route path="/library/veda/:subject" element={<SubjectDetailPage onOpenSearch={() => setIsSearchOpen(true)} />} />
+          <Route path="/library/samhitas/:subject" element={<SubjectDetailPage onOpenSearch={() => setIsSearchOpen(true)} />} />
+          <Route path="/library/samhita/:subject" element={<SubjectDetailPage onOpenSearch={() => setIsSearchOpen(true)} />} />
+          <Route path="/library/puranas/:subject" element={<SubjectDetailPage onOpenSearch={() => setIsSearchOpen(true)} />} />
+          <Route path="/library/purana/:subject" element={<SubjectDetailPage onOpenSearch={() => setIsSearchOpen(true)} />} />
+          <Route path="/library/itihasa/:subject" element={<SubjectDetailPage onOpenSearch={() => setIsSearchOpen(true)} />} />
+          <Route path="/library/upanishads/:subject" element={<SubjectDetailPage onOpenSearch={() => setIsSearchOpen(true)} />} />
+          <Route path="/library/upanishad/:subject" element={<SubjectDetailPage onOpenSearch={() => setIsSearchOpen(true)} />} />
+          <Route path="/library/darshanas/:subject" element={<SubjectDetailPage onOpenSearch={() => setIsSearchOpen(true)} />} />
+          <Route path="/library/darshana/:subject" element={<SubjectDetailPage onOpenSearch={() => setIsSearchOpen(true)} />} />
+
+          {/* Specific Mantra/Stotra item routes */}
+          <Route path="/library/mantra-stotra/item/:slug" element={<MantraStotraDetailPage />} />
+          <Route path="/library/mantra-stotra/:slug" element={<MantraStotraDetailPage />} />
+          <Route path="/library/mantra/:slug" element={<MantraStotraDetailPage />} />
+          <Route path="/library/stotra/:slug" element={<MantraStotraDetailPage />} />
+          <Route path="/library/stotras/:slug" element={<MantraStotraDetailPage />} />
+          <Route path="/library/sukti/:slug" element={<MantraStotraDetailPage />} />
+          <Route path="/library/suktis/:slug" element={<MantraStotraDetailPage />} />
+          <Route path="/library/stotram/:slug" element={<MantraStotraDetailPage />} />
+
+          {/* Specific Mantra Hub Routes */}
+          <Route path="/library/mantra" element={<MantraStotraHubPage />} />
+          <Route path="/library/mantras" element={<MantraStotraHubPage />} />
+          <Route path="/library/stotra" element={<MantraStotraHubPage />} />
+          <Route path="/library/stotras" element={<MantraStotraHubPage />} />
+          <Route path="/library/sukti" element={<MantraStotraHubPage />} />
+          <Route path="/library/suktis" element={<MantraStotraHubPage />} />
+          <Route path="/library/stotram" element={<MantraStotraHubPage />} />
+
+          {/* Deep Scripture, Mantra and Article Readers */}
           <Route path="/library/purana/shrimad-bhagavata/skandha-11/:chapter" element={<BhagavataChapterDetailPage />} />
           <Route path="/library/purana/shrimad-bhagavata/skandha-11" element={<ScriptureChapterIndexPage />} />
+          <Route path="/library/:category/:subject/mantra/:mantraId" element={<MantraReaderPage onOpenSearch={() => setIsSearchOpen(true)} />} />
           <Route path="/library/:category/:subject/:article" element={<ArticleDetailPage />} />
+
+          {/* Universal Subject and Category Routes with Static Fallback */}
+          <Route path="/library/:category/:subject" element={<SubjectDetailPage onOpenSearch={() => setIsSearchOpen(true)} />} />
+          <Route path="/library/:category" element={<CategoryLandingPage onOpenSearch={() => setIsSearchOpen(true)} />} />
 
           {/* 404 Not Found Handling */}
           <Route path="/404" element={<NotFoundPage onOpenSearch={handleOpenSearch} />} />

@@ -39,7 +39,7 @@ export default function AboutVedaLibrarySection({ onNavigateKnowledge }) {
         <div className="text-center mb-4 sm:mb-5">
           <div className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-white border border-[#E5E5E5] text-[10px] sm:text-[11px] font-bold uppercase tracking-widest text-[#555555] mb-1.5 shadow-2xs">
             <Sparkles className="w-3.5 h-3.5 text-[#D9A441]" />
-            <span className="text-[#111111]">VEDA LIBRARY</span>
+            <span className="text-[#111111]">VEDA STRUCTURE</span>
           </div>
           <h2 className="font-serif text-xl sm:text-2xl md:text-3xl font-extrabold text-[#111111] leading-tight mb-1.5">
             {isHindi ? "एक स्थान पर भारतीय ज्ञान परंपरा" : "Indian Knowledge Tradition at One Place"}
