@@ -4,12 +4,7 @@ import {
   Search,
   Menu,
   X,
-  Sparkles,
   BookOpen,
-  Layers,
-  Scroll,
-  FileText,
-  Compass,
   ArrowRight,
   ChevronDown,
   Globe,
@@ -17,6 +12,14 @@ import {
 import { useLanguage } from "../../context/LanguageContext.jsx";
 import VedicLibraryService from "../../services/vedicLibraryService.js";
 import { getMantraById as getVedicMantraById } from "../../data/vedicMantrasData.js";
+
+/* ------------------------------------------------------------------
+   Row 2 (nav links) styling — compact two-tone header
+------------------------------------------------------------------- */
+const NAV_BAR_BG = "bg-[#FAF6EB]/95"; // warm parchment cream contrast
+const NAV_BAR_HEIGHT = "h-10"; // compact row 2 height (40px)
+const NAV_FONT = "font-sans";
+const NAV_TEXT = "text-[12.5px] font-semibold uppercase tracking-[0.1em]";
 
 export default function VedaNavbar({
   currentView = "home",
@@ -27,15 +30,26 @@ export default function VedaNavbar({
   const [isMantraMenuOpen, setIsMantraMenuOpen] = useState(false);
   const [mantraTypes, setMantraTypes] = useState(["mantra", "stotra"]);
   const [librarySections, setLibrarySections] = useState([
-    { id: "section-mantra", slug: "mantra", label: "Mantras", labelHi: "मंत्र", path: "/mantras" },
-    { id: "section-stotra", slug: "stotra", label: "Stotras", labelHi: "स्तोत्र", path: "/stotras" },
+    {
+      id: "section-mantra",
+      slug: "mantra",
+      label: "Mantras",
+      labelHi: "मंत्र",
+      path: "/mantras",
+    },
+    {
+      id: "section-stotra",
+      slug: "stotra",
+      label: "Stotras",
+      labelHi: "स्तोत्र",
+      path: "/stotras",
+    },
   ]);
   const navRootRef = useRef(null);
   const [isScrolled, setIsScrolled] = useState(false);
   const location = useLocation();
   const navigate = useNavigate();
-  const { language, setLanguage, isHindi, isEnglish, isHinglish, t } =
-    useLanguage();
+  const { setLanguage, isHindi, isEnglish } = useLanguage();
 
   useEffect(() => {
     let active = true;
@@ -72,7 +86,8 @@ export default function VedaNavbar({
       if (event.key === "Escape") setIsMantraMenuOpen(false);
     };
     const closeOnOutsideClick = (event) => {
-      if (!navRootRef.current?.contains(event.target)) setIsMantraMenuOpen(false);
+      if (!navRootRef.current?.contains(event.target))
+        setIsMantraMenuOpen(false);
     };
     window.addEventListener("keydown", closeOnEscape);
     document.addEventListener("pointerdown", closeOnOutsideClick);
@@ -99,24 +114,29 @@ export default function VedaNavbar({
     if (
       path.startsWith("/library/veda") ||
       path.startsWith("/category/veda") ||
-      path.startsWith("/library/upanishad") ||
-      path.startsWith("/upanishad")
+      path.startsWith("/library/samhita") ||
+      path.startsWith("/samhita")
     )
-      return "veda-upanishad";
+      return "veda";
+    if (path.startsWith("/library/upanishad") || path.startsWith("/upanishad"))
+      return "upanishad";
     if (
       path.startsWith("/library/mantra-stotra") ||
       path.startsWith("/library/mantra") ||
       path.startsWith("/library/purana") ||
       path.startsWith("/puranas") ||
       path.startsWith("/purana") ||
-      (mantraTypes.some((type) => path === "/library/" + type) && path !== "/library/mantra-stotra") ||
+      (mantraTypes.some((type) => path === "/library/" + type) &&
+        path !== "/library/mantra-stotra") ||
       path.startsWith("/library/sukti") ||
       path.startsWith("/mantras") ||
       path.startsWith("/stotram") ||
       path.startsWith("/stotras") ||
       path.startsWith("/sukti") ||
       path.startsWith("/suktis") ||
-      librarySections.some((sec) => sec.path && (path === sec.path || path.startsWith(sec.path)))
+      librarySections.some(
+        (sec) => sec.path && (path === sec.path || path.startsWith(sec.path)),
+      )
     )
       return "mantra-stotra";
     if (
@@ -146,19 +166,16 @@ export default function VedaNavbar({
     setIsMantraMenuOpen(false);
   };
 
-  // Nav items: Home ke baad About, then Knowledge, Vedas & Upanishads, Mantra, Jyotish, Articles
   const navItems = [
-    { id: "home", label: isHindi ? "होम" : "Home", path: "/library" },
-    { id: "about", label: isHindi ? "परिचय" : "About", path: "/about" },
     {
-      id: "explore",
-      label: isHindi ? "ज्ञान" : "Knowledge",
-      path: "/library/knowledge",
+      id: "veda",
+      label: isHindi ? "वेद" : "Vedas",
+      path: "/library/veda",
     },
     {
-      id: "veda-upanishad",
-      label: isHindi ? "वेद व उपनिषद" : "Vedas & Upanishads",
-      path: "/library/veda",
+      id: "upanishad",
+      label: isHindi ? "उपनिषद" : "Upanishads",
+      path: "/library/upanishad",
     },
     {
       id: "mantra-stotra",
@@ -215,7 +232,13 @@ export default function VedaNavbar({
       },
     ];
 
-    const seenSlugs = new Set(["all", "mantra-stotra", "mantra", "stotra", "sukti"]);
+    const seenSlugs = new Set([
+      "all",
+      "mantra-stotra",
+      "mantra",
+      "stotra",
+      "sukti",
+    ]);
 
     librarySections.forEach((sec) => {
       const slug = (sec.slug || sec.id || "").toLowerCase();
@@ -223,8 +246,11 @@ export default function VedaNavbar({
       seenSlugs.add(slug);
 
       const label = isHindi
-        ? (sec.labelHi || typeLabels[slug] || sec.name || sec.label)
-        : (sec.enName || typeLabels[slug] || sec.label || slug.charAt(0).toUpperCase() + slug.slice(1));
+        ? sec.labelHi || typeLabels[slug] || sec.name || sec.label
+        : sec.enName ||
+          typeLabels[slug] ||
+          sec.label ||
+          slug.charAt(0).toUpperCase() + slug.slice(1);
 
       let path = sec.path;
       if (!path) {
@@ -243,55 +269,126 @@ export default function VedaNavbar({
     });
 
     return items;
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [librarySections, isHindi]);
 
   return (
     <header
       ref={navRootRef}
-      className={`sticky top-0 z-40 transition-all duration-300 border-t-2 border-[#FFD21F] ${
-        isScrolled
-          ? "bg-[#FFFFFF]/98 backdrop-blur-md border-b border-[#E5E5E5] shadow-xs py-2"
-          : "bg-[#FFFFFF] border-b border-[#E5E5E5] py-2.5"
+      className={`sticky top-0 z-40 transition-all duration-300 bg-white/95 backdrop-blur-md border-b border-[#EAE4D3] ${
+        isScrolled ? "shadow-[0_6px_24px_-8px_rgba(17,17,17,0.12)]" : ""
       }`}
     >
+      {/* ============ ROW 1: Logo (left) + Search (center) + Language (right) ============ */}
       <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between gap-1.5 sm:gap-3">
-          {/* Left: Brand Logo & Title */}
+        <div
+          className={`flex items-center justify-between gap-4 transition-all duration-300 ${
+            isScrolled ? "py-1" : "py-1.5"
+          }`}
+        >
+          {/* LEFT: Transparent Logo */}
           <Link
             to="/library"
             onClick={(e) => handleNavClick("home", "/library", e)}
-            className="flex items-center gap-2 sm:gap-2.5 group focus:outline-none shrink-0 flex-shrink-0 cursor-pointer text-left select-none whitespace-nowrap"
+            className="flex items-center gap-2.5 group focus:outline-none shrink-0 cursor-pointer select-none whitespace-nowrap"
           >
-            {/* Sacred Lotus / Surya Emblem */}
-            <div className="relative">
-              <div className="w-8 h-8 sm:w-12 sm:h-12 rounded-full overflow-hidden bg-[#FFD21F] flex items-center justify-center text-[#111111] shadow-2xs group-hover:bg-[#D9A441] group-hover:scale-105 transition-all duration-300">
-                <img
-                  src="/veda-structure-icon.jpeg"
-                  alt="Veda Structure Logo"
-                  className="w-full h-full object-cover"
-                />
-              </div>
-            </div>
-
-            <div className="shrink-0">
-              <div className="flex items-center gap-1.5">
-                <span className="font-serif text-base sm:text-xl font-bold tracking-[0.08em] sm:tracking-[0.1em] text-[#111111] group-hover:text-[#D9A441] transition-colors leading-none whitespace-nowrap">
-                  VEDA STRUCTURE
-                </span>
-              </div>
-              {/* Document-specified Hindi/English subtitle (visible on xl screens to give nav room) */}
-              <span className="hidden xl:block text-[9px] font-semibold text-[#555555] mt-0.5 leading-tight whitespace-nowrap">
-                {isHindi
-                  ? "वैदिक एवं भारतीय ज्ञान परंपरा का डिजिटल संग्रह"
-                  : "Digital Archive of Vedic & Indian Wisdom"}
-              </span>
-            </div>
+            <img
+              src="/veda-structure-logo.avif"
+              alt="Veda Structure Logo"
+              className={`w-auto object-contain transition-all duration-300 group-hover:scale-[1.03] ${
+                isScrolled ? "h-9 sm:h-11" : "h-11 sm:h-13"
+              }`}
+            />
           </Link>
 
-          {/* Center: Desktop Navigation — Master Clean Styled */}
-          <nav className="hidden lg:flex items-center gap-0.5 xl:gap-1 bg-[#FFFFFF] p-1 rounded-2xl border border-[#E5E5E5] shrink-0">
+          {/* CENTER: Compact Wide Search Bar */}
+          <div className="hidden sm:flex flex-1 justify-center min-w-0 px-2 lg:px-8">
+            <button
+              type="button"
+              onClick={onOpenSearch}
+              aria-label={isHindi ? "खोजें" : "Search"}
+              className="group w-full max-w-2xl flex items-center gap-3 px-4 py-2 rounded-xl bg-[#FFFDF7] hover:bg-[#FFF9E2] border border-[#E6D7A3] hover:border-[#FFD21F] shadow-[0_2px_10px_-4px_rgba(217,164,65,0.22)] text-left transition-all duration-200 cursor-pointer"
+            >
+              <Search className="w-4 h-4 shrink-0 text-[#9E7722] group-hover:text-[#111111] transition-colors" />
+              <span className="flex-1 truncate text-sm font-medium text-[#666055] group-hover:text-[#111111] transition-colors">
+                {isHindi
+                  ? "वेद, ग्रंथ, मंत्र खोजें..."
+                  : "Search Veda, Grantha, Mantra..."}
+              </span>
+              <kbd className="shrink-0 text-[11px] font-mono px-2 py-0.5 rounded-md bg-[#111111] text-[#FFD21F] font-semibold tracking-wider shadow-2xs">
+                ⌘K
+              </kbd>
+            </button>
+          </div>
+
+          {/* RIGHT: Language + Mobile toggles */}
+          <div className="flex items-center gap-2 shrink-0">
+            {/* HI / EN switcher */}
+            <div className="flex items-center bg-[#F8F6F0] p-0.5 rounded-xl border border-[#E6E1D6] shrink-0">
+              <button
+                type="button"
+                onClick={() => setLanguage("hi")}
+                className={`min-h-[28px] px-2.5 py-1 rounded-lg text-xs font-bold transition-all duration-200 cursor-pointer ${
+                  isHindi
+                    ? "bg-[#111111] text-[#FFD21F] shadow-xs"
+                    : "text-[#5C574E] hover:text-[#111111]"
+                }`}
+                title="हिन्दी (HI)"
+              >
+                HI
+              </button>
+              <button
+                type="button"
+                onClick={() => setLanguage("en")}
+                className={`min-h-[28px] px-2.5 py-1 rounded-lg text-xs font-bold transition-all duration-200 cursor-pointer ${
+                  isEnglish
+                    ? "bg-[#111111] text-[#FFD21F] shadow-xs"
+                    : "text-[#5C574E] hover:text-[#111111]"
+                }`}
+                title="English (EN)"
+              >
+                EN
+              </button>
+            </div>
+
+            {/* Mobile Search */}
+            <button
+              type="button"
+              onClick={onOpenSearch}
+              className="sm:hidden min-h-[38px] min-w-[38px] flex items-center justify-center rounded-xl bg-[#FFD21F] hover:bg-[#F2C200] shadow-2xs transition-colors cursor-pointer"
+              aria-label="Search"
+            >
+              <Search className="w-4 h-4 text-[#111111]" />
+            </button>
+
+            {/* Mobile Menu Toggle */}
+            <button
+              type="button"
+              onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+              className="lg:hidden min-h-[38px] min-w-[38px] flex items-center justify-center rounded-xl border border-transparent hover:border-[#E6E1D6] hover:bg-[#F8F6F0] transition-colors cursor-pointer"
+              aria-label="Toggle menu"
+            >
+              {isMobileMenuOpen ? (
+                <X className="w-5 h-5 text-[#111111]" />
+              ) : (
+                <Menu className="w-5 h-5 text-[#111111]" />
+              )}
+            </button>
+          </div>
+        </div>
+      </div>
+
+      {/* ============ ROW 2: Nav links (desktop only, warm cream contrast) ============ */}
+      <div
+        className={`hidden lg:block border-t border-[#ECE5D3] ${NAV_BAR_BG}`}
+      >
+        <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
+          <nav
+            className={`flex items-center justify-center gap-2 ${NAV_BAR_HEIGHT} ${NAV_FONT}`}
+          >
             {navItems.map((item) => {
               const isActive = activeTab === item.id;
+
               if (item.id === "mantra-stotra") {
                 return (
                   <div key={item.id} className="relative">
@@ -301,26 +398,42 @@ export default function VedaNavbar({
                       aria-expanded={isMantraMenuOpen}
                       aria-controls="desktop-mantra-stotra-menu"
                       onClick={() => setIsMantraMenuOpen((open) => !open)}
-                      className={`relative inline-flex items-center gap-1 px-2.5 xl:px-3 py-1 text-xs font-semibold rounded-xl transition-all duration-200 cursor-pointer whitespace-nowrap shrink-0 ${
+                      className={`inline-flex items-center gap-1.5 px-3.5 h-8 ${NAV_TEXT} rounded-lg transition-all duration-200 whitespace-nowrap cursor-pointer ${
                         isActive
-                          ? "bg-[#FFD21F] text-[#111111] font-bold shadow-xs border border-[#FFD21F]"
-                          : "text-[#111111] hover:bg-stone-50"
+                          ? "bg-[#FFD21F] text-[#111111] font-bold shadow-[0_2px_8px_-2px_rgba(255,210,31,0.7)]"
+                          : "text-[#222222] hover:bg-[#FFF0B3]/70 hover:text-[#111111]"
                       }`}
                     >
                       <span>{item.label}</span>
-                      <ChevronDown className={`w-3.5 h-3.5 transition-transform ${isMantraMenuOpen ? "rotate-180" : ""}`} />
+                      <ChevronDown
+                        className={`w-3.5 h-3.5 transition-transform duration-200 ${
+                          isMantraMenuOpen ? "rotate-180" : ""
+                        }`}
+                      />
                     </button>
+
                     {isMantraMenuOpen && (
-                      <div id="desktop-mantra-stotra-menu" role="menu" className="absolute left-0 top-full z-50 mt-2 w-56 overflow-hidden rounded-xl border border-[#E5E5E5] bg-white p-1.5 shadow-lg">
+                      <div
+                        id="desktop-mantra-stotra-menu"
+                        role="menu"
+                        className="absolute left-0 top-full z-50 mt-2 w-64 overflow-hidden rounded-2xl border border-[#EAE4D3] bg-white/98 backdrop-blur-md p-1.5 shadow-xl ring-1 ring-black/5"
+                      >
                         {mantraSubmenuItems.map((subItem) => (
                           <Link
                             key={subItem.id}
                             role="menuitem"
                             to={subItem.path}
-                            onClick={(event) => handleNavClick("mantra-stotra", subItem.path, event)}
-                            className="flex min-h-[44px] items-center rounded-lg px-3 py-2 text-sm font-medium text-[#222222] transition-colors hover:bg-[#FFF8D6] hover:text-[#111111]"
+                            onClick={(event) =>
+                              handleNavClick(
+                                "mantra-stotra",
+                                subItem.path,
+                                event,
+                              )
+                            }
+                            className={`flex min-h-[40px] items-center justify-between rounded-xl px-3.5 py-2 text-xs font-semibold uppercase tracking-[0.08em] text-[#2B2925] transition-all duration-150 hover:bg-[#FFF7D1] hover:text-[#111111] hover:pl-4 ${NAV_FONT}`}
                           >
-                            {subItem.label}
+                            <span>{subItem.label}</span>
+                            <ArrowRight className="w-3.5 h-3.5 opacity-40" />
                           </Link>
                         ))}
                       </div>
@@ -328,105 +441,36 @@ export default function VedaNavbar({
                   </div>
                 );
               }
+
               return (
                 <Link
                   key={item.id}
                   to={item.path}
                   onClick={(e) => handleNavClick(item.id, item.path, e)}
-                  className={`relative px-2.5 xl:px-3 py-1 text-xs font-semibold rounded-xl transition-all duration-200 cursor-pointer whitespace-nowrap shrink-0 ${
+                  className={`inline-flex items-center px-3.5 h-8 ${NAV_TEXT} rounded-lg transition-all duration-200 whitespace-nowrap cursor-pointer ${
                     isActive
-                      ? "bg-[#FFD21F] text-[#111111] font-bold shadow-xs border border-[#FFD21F]"
-                      : "text-[#111111] hover:text-[#111111] hover:bg-stone-50"
+                      ? "bg-[#FFD21F] text-[#111111] font-bold shadow-[0_2px_8px_-2px_rgba(255,210,31,0.7)]"
+                      : "text-[#222222] hover:bg-[#FFF0B3]/70 hover:text-[#111111]"
                   }`}
                 >
-                  <span className="relative z-10 whitespace-nowrap">
-                    {item.label}
-                  </span>
+                  {item.label}
                 </Link>
               );
             })}
           </nav>
-
-          {/* Right: Quick Search CTA + Language Tag + Mobile Toggle */}
-          <div className="flex items-center gap-1 sm:gap-2 shrink-0">
-            {/* Desktop Quick Search CTA Button in #FFD21F */}
-            <button
-              type="button"
-              onClick={onOpenSearch}
-              className="hidden sm:flex items-center gap-1.5 px-2.5 xl:px-3 py-1.5 rounded-xl bg-[#FFD21F] hover:bg-[#D9A441] text-[#111111] font-semibold transition-all shadow-2xs hover:shadow-xs group cursor-pointer border border-[#FFD21F] whitespace-nowrap"
-            >
-              <Search className="w-3.5 h-3.5 text-[#111111] group-hover:scale-110 transition-transform" />
-              <span className="text-xs">{isHindi ? "खोजें" : "Search"}</span>
-              <kbd className="text-[10px] font-mono px-1.5 py-0.5 rounded-md bg-[#111111] text-[#FFD21F] font-bold">
-                ⌘K
-              </kbd>
-            </button>
-
-            {/* Interactive Hindi (HI) / English (EN) Language Switcher */}
-            <div className="flex items-center bg-[#FFFFFF] p-0.5 rounded-xl border border-[#E5E5E5] whitespace-nowrap shrink-0">
-              <button
-                type="button"
-                onClick={() => setLanguage("hi")}
-                className={`flex items-center justify-center min-h-[28px] sm:min-h-[30px] px-2.5 sm:px-3 py-1 rounded-lg text-xs font-bold transition-all cursor-pointer whitespace-nowrap ${
-                  isHindi
-                    ? "bg-[#111111] text-[#FFD21F] shadow-xs"
-                    : "text-[#555555] hover:text-[#111111] hover:bg-[#FFFFFF]"
-                }`}
-                title="हिन्दी (HI)"
-              >
-                <span>HI</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => setLanguage("en")}
-                className={`flex items-center justify-center min-h-[28px] sm:min-h-[30px] px-2.5 sm:px-3 py-1 rounded-lg text-xs font-bold transition-all cursor-pointer whitespace-nowrap ${
-                  isEnglish
-                    ? "bg-[#111111] text-[#FFD21F] shadow-xs"
-                    : "text-[#555555] hover:text-[#111111] hover:bg-[#FFFFFF]"
-                }`}
-                title="English (EN)"
-              >
-                <span>EN</span>
-              </button>
-            </div>
-
-            {/* Mobile Search Icon - Section 40: Minimum 44px Touch Target */}
-            <button
-              type="button"
-              onClick={onOpenSearch}
-              className="sm:hidden min-h-[40px] min-w-[40px] flex items-center justify-center p-2 rounded-xl text-[#111111] bg-[#FFD21F] hover:bg-[#D9A441] transition-colors cursor-pointer"
-              aria-label="Search"
-            >
-              <Search className="w-4 h-4 text-[#111111]" />
-            </button>
-
-            {/* Mobile Menu Toggle - Section 40: Minimum 44px Touch Target */}
-            <button
-              type="button"
-              onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-              className="lg:hidden min-h-[40px] min-w-[40px] flex items-center justify-center p-2 rounded-xl text-[#111111] hover:bg-black/5 transition-colors cursor-pointer"
-              aria-label="Toggle menu"
-            >
-              {isMobileMenuOpen ? (
-                <X className="w-6 h-6 text-[#111111]" />
-              ) : (
-                <Menu className="w-6 h-6 text-[#111111]" />
-              )}
-            </button>
-          </div>
         </div>
       </div>
 
       {/* Mobile Navigation Drawer */}
       {isMobileMenuOpen && (
-        <div className="lg:hidden border-t border-[#E5E5E5] bg-[#FFFFFF] px-4 py-4 space-y-3 animate-fadeIn shadow-lg">
+        <div className="lg:hidden border-t border-[#EAE6DF] bg-[#FFFFFF] px-4 py-4 space-y-3 animate-fadeIn shadow-xl">
           {/* Mobile Language Switcher */}
-          <div className="flex items-center justify-between p-2.5 rounded-xl bg-[#F9F9F9] border border-[#E5E5E5]">
+          <div className="flex items-center justify-between p-2.5 rounded-xl bg-[#FAF8F2] border border-[#EAE4D3]">
             <span className="text-xs font-bold text-[#111111] flex items-center gap-1.5">
-              <Globe className="w-4 h-4 text-[#D9A441]" />
+              <Globe className="w-4 h-4 text-[#C59227]" />
               <span>{isHindi ? "भाषा चयन:" : "Language:"}</span>
             </span>
-            <div className="flex items-center bg-[#FFFFFF] p-0.5 rounded-lg border border-[#E5E5E5] whitespace-nowrap flex-shrink-0">
+            <div className="flex items-center bg-[#FFFFFF] p-0.5 rounded-lg border border-[#E5E0D3] whitespace-nowrap flex-shrink-0">
               <button
                 type="button"
                 onClick={() => setLanguage("hi")}
@@ -459,7 +503,7 @@ export default function VedaNavbar({
               setIsMobileMenuOpen(false);
               onOpenSearch();
             }}
-            className="w-full min-h-[44px] flex items-center justify-between px-4 py-3 rounded-xl bg-[#FFD21F] text-[#111111] text-sm font-semibold shadow-2xs hover:bg-[#D9A441] cursor-pointer transition-colors"
+            className="w-full min-h-[44px] flex items-center justify-between px-4 py-3 rounded-xl bg-[#FFD21F] text-[#111111] text-sm font-semibold shadow-xs hover:bg-[#F2C200] cursor-pointer transition-colors"
           >
             <span className="flex items-center gap-2">
               <Search className="w-4 h-4 text-[#111111]" />
@@ -467,12 +511,12 @@ export default function VedaNavbar({
                 ? "पुस्तकालय में खोजें..."
                 : "Search Veda, Grantha, Mantra..."}
             </span>
-            <kbd className="text-[10px] px-2 py-0.5 rounded bg-[#111111] text-[#FFD21F] font-bold">
+            <kbd className="text-[10px] px-2 py-0.5 rounded-md bg-[#111111] text-[#FFD21F] font-bold">
               ⌘K
             </kbd>
           </button>
 
-          <div className="space-y-1 pt-2">
+          <div className={`space-y-1.5 pt-1 ${NAV_FONT}`}>
             {navItems.map((item) => {
               const isActive = activeTab === item.id;
               if (item.id === "mantra-stotra") {
@@ -483,26 +527,39 @@ export default function VedaNavbar({
                       aria-expanded={isMantraMenuOpen}
                       aria-controls="mobile-mantra-stotra-menu"
                       onClick={() => setIsMantraMenuOpen((open) => !open)}
-                      className={`w-full min-h-[44px] flex items-center justify-between px-4 py-3 rounded-xl text-sm font-semibold transition-colors ${
+                      className={`w-full min-h-[44px] flex items-center justify-between px-4 py-3 rounded-xl ${NAV_TEXT} transition-colors ${
                         isActive || isMantraMenuOpen
                           ? "bg-[#FFD21F] text-[#111111] font-bold"
-                          : "text-[#111111] hover:bg-[#F5F5F5]"
+                          : "text-[#111111] hover:bg-[#FAF8F2]"
                       }`}
                     >
                       <span className="flex items-center gap-2.5">
                         <BookOpen className="w-4 h-4 text-[#111111]" />
                         {item.label}
                       </span>
-                      <ChevronDown className={`w-4 h-4 text-[#555555] transition-transform ${isMantraMenuOpen ? "rotate-180" : ""}`} />
+                      <ChevronDown
+                        className={`w-4 h-4 text-[#555555] transition-transform duration-200 ${
+                          isMantraMenuOpen ? "rotate-180" : ""
+                        }`}
+                      />
                     </button>
                     {isMantraMenuOpen && (
-                      <div id="mobile-mantra-stotra-menu" className="ml-5 mt-1 border-l border-[#E5E5E5] pl-3">
+                      <div
+                        id="mobile-mantra-stotra-menu"
+                        className="ml-4 mt-1.5 space-y-0.5 border-l-2 border-[#FFD21F] pl-3"
+                      >
                         {mantraSubmenuItems.map((subItem) => (
                           <Link
                             key={subItem.id}
                             to={subItem.path}
-                            onClick={(event) => handleNavClick("mantra-stotra", subItem.path, event)}
-                            className="flex min-h-[44px] items-center rounded-lg px-3 py-2 text-sm font-medium text-[#333333] transition-colors hover:bg-[#FFF8D6]"
+                            onClick={(event) =>
+                              handleNavClick(
+                                "mantra-stotra",
+                                subItem.path,
+                                event,
+                              )
+                            }
+                            className="flex min-h-[42px] items-center rounded-lg px-3 py-2 text-xs font-semibold uppercase tracking-[0.08em] text-[#333333] transition-colors hover:bg-[#FFF7D1]"
                           >
                             {subItem.label}
                           </Link>
@@ -517,10 +574,10 @@ export default function VedaNavbar({
                   key={item.id}
                   to={item.path}
                   onClick={(e) => handleNavClick(item.id, item.path, e)}
-                  className={`w-full min-h-[44px] flex items-center justify-between px-4 py-3 rounded-xl text-sm font-semibold cursor-pointer transition-colors ${
+                  className={`w-full min-h-[44px] flex items-center justify-between px-4 py-3 rounded-xl ${NAV_TEXT} cursor-pointer transition-colors ${
                     isActive
                       ? "bg-[#FFD21F] text-[#111111] font-bold"
-                      : "text-[#111111] hover:bg-[#F5F5F5]"
+                      : "text-[#111111] hover:bg-[#FAF8F2]"
                   }`}
                 >
                   <div className="flex items-center gap-2.5">

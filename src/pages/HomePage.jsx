@@ -3,8 +3,6 @@ import { useNavigate, useLocation } from "react-router-dom";
 import SEO from "../components/common/SEO.jsx";
 import HeroSection from "../components/home/HeroSection.jsx";
 import TrustStrip from "../components/home/TrustStrip.jsx";
-import SacredQuoteSection from "../components/home/SacredQuoteSection.jsx";
-import AboutVedaLibrarySection from "../components/home/AboutVedaLibrarySection.jsx";
 import ExploreKnowledgeSection from "../components/home/ExploreKnowledgeSection.jsx";
 import FeaturedKnowledgeSection from "../components/home/FeaturedKnowledgeSection.jsx";
 import FeaturedCollectionsSection from "../components/home/FeaturedCollectionsSection.jsx";
@@ -88,14 +86,6 @@ export default function HomePage({ onOpenSearch }) {
       {/* 02. TRUST / PURPOSE STRIP — separate section immediately below hero */}
       <TrustStrip />
 
-      {/* 03. DAILY SACRED SUBHASHITA / SHLOKA — Trilingual Wisdom */}
-      <SacredQuoteSection />
-
-      {/* 04. ABOUT VEDA LIBRARY — एक स्थान पर भारतीय ज्ञान परंपरा */}
-      <AboutVedaLibrarySection
-        onNavigateKnowledge={() => navigate("/library/knowledge")}
-      />
-
       {/* 05. EXPLORE BY CATEGORY — 8 primary cards + View All 18 */}
       <ExploreKnowledgeSection
         onSelectCategory={(id) => navigate(`/library/${id}`)}
@@ -177,3 +167,4 @@ export default function HomePage({ onOpenSearch }) {
     </div>
   );
 }
+

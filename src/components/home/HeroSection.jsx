@@ -79,58 +79,31 @@ export default function HeroSection({ onOpenSearch, onNavigateKnowledge }) {
         <p className="text-xs sm:text-sm md:text-base text-[#E5E5E5] font-normal leading-relaxed max-w-xl mx-auto mb-3 sm:mb-5 drop-shadow-xs text-center font-devanagari sm:font-sans">
           {isHindi ? (
             <>
-              <span className="sm:hidden">वेदों, उपनिषदों एवं पावन मंत्रों का डिजिटल गर्भगृह।</span>
-              <span className="hidden sm:inline">चारों वेद, उपनिषद, दर्शन एवं पावन मंत्रों का प्रामाणिक डिजिटल संग्रह।</span>
+              <span className="sm:hidden">
+                वेदों, उपनिषदों एवं पावन मंत्रों का डिजिटल गर्भगृह।
+              </span>
+              <span className="hidden sm:inline">
+                चारों वेद, उपनिषद, दर्शन एवं पावन मंत्रों का प्रामाणिक डिजिटल
+                संग्रह।
+              </span>
             </>
           ) : (
             <>
-              <span className="sm:hidden">Digital Sanctum of the Vedas, Upanishads & Sacred Mantras.</span>
-              <span className="hidden sm:inline">An authentic, searchable digital archive for the Vedas, Upanishads, and sacred scriptures.</span>
+              <span className="sm:hidden">
+                Digital Sanctum of the Vedas, Upanishads & Sacred Mantras.
+              </span>
+              <span className="hidden sm:inline">
+                An authentic, searchable digital archive for the Vedas,
+                Upanishads, and sacred scriptures.
+              </span>
             </>
           )}
         </p>
 
         {/* Master Search Engine Bar — Compact & Sleek on Mobile */}
-        <form
-          onSubmit={handleSearchSubmit}
-          className="w-full max-w-[310px] xs:max-w-xs sm:max-w-xl md:max-w-2xl mx-auto mb-4 sm:mb-5 group"
-        >
-          <div className="relative flex items-center bg-white rounded-full border-2 border-white/90 shadow-[0_6px_24px_rgb(0,0,0,0.3)] focus-within:border-[#FFD21F] focus-within:ring-4 focus-within:ring-[#FFD21F]/30 hover:border-[#FFD21F]/70 transition-all duration-300 p-0.5 sm:p-1.5 pl-3 sm:pl-6">
-            <Search className="w-3.5 h-3.5 sm:w-5 sm:h-5 text-[#555555] flex-shrink-0 mr-1.5 sm:mr-3 group-focus-within:text-[#111111] transition-colors" />
-            <input
-              ref={searchInputRef}
-              type="text"
-              value={localQuery}
-              onChange={(e) => setLocalQuery(e.target.value)}
-              onClick={() => onOpenSearch && onOpenSearch(localQuery)}
-              placeholder={
-                isHindi
-                  ? "वेद, ग्रंथ, मंत्र खोजें..."
-                  : "Search Veda, Grantha, Mantra..."
-              }
-              className="w-full min-w-0 bg-transparent text-[#111111] placeholder:text-[#666666] focus:outline-none text-[11px] sm:text-sm md:text-base font-semibold pr-1.5 py-1 sm:py-0"
-            />
-            {/* Keyboard shortcut indicator: ⌘K / Ctrl+K */}
-            <div className="hidden sm:inline-flex items-center gap-1 mr-2 select-none pointer-events-none">
-              <kbd className="inline-flex items-center justify-center min-w-[22px] h-6 px-1.5 text-[11px] font-mono font-bold text-[#555555] bg-[#F5F5F5] border border-[#E5E5E5] rounded-md shadow-2xs">
-                {isMac ? "⌘" : "Ctrl"}
-              </kbd>
-              <kbd className="inline-flex items-center justify-center min-w-[22px] h-6 px-1.5 text-[11px] font-mono font-bold text-[#555555] bg-[#F5F5F5] border border-[#E5E5E5] rounded-md shadow-2xs">
-                K
-              </kbd>
-            </div>
-            <button
-              type="submit"
-              className="min-h-[30px] sm:min-h-[44px] px-3 sm:px-8 py-1 sm:py-2 rounded-full bg-[#FFD21F] hover:bg-[#D9A441] text-[#111111] font-bold text-[11px] sm:text-sm shadow-md hover:shadow-lg transition-all duration-200 flex items-center gap-1 sm:gap-2 flex-shrink-0 cursor-pointer active:scale-[0.98]"
-            >
-              <span>{isHindi ? "खोजें" : "Search"}</span>
-              <ArrowRight className="w-3 h-3 sm:w-4 sm:h-4 hidden sm:inline" />
-            </button>
-          </div>
-        </form>
 
         {/* Trending Search Pills - Visible on sm+ screens to preserve clean mobile whitespace */}
-        <div className="hidden sm:flex flex-wrap items-center justify-center gap-1.5 sm:gap-2 text-xs text-[#E5E5E5] mb-5 max-w-2xl mx-auto">
+        {/* <div className="hidden sm:flex flex-wrap items-center justify-center gap-1.5 sm:gap-2 text-xs text-[#E5E5E5] mb-5 max-w-2xl mx-auto">
           <span className="font-semibold text-white/90 flex items-center gap-1 mr-1 text-xs">
             <Flame className="w-3.5 h-3.5 text-[#FFD21F]" />
             {isHindi ? "प्रचलित:" : "Trending:"}
@@ -153,7 +126,7 @@ export default function HeroSection({ onOpenSearch, onNavigateKnowledge }) {
               </button>
             );
           })}
-        </div>
+        </div> */}
 
         {/* Actions: Primary #FFD21F (clean on phone) & Secondary on sm+ */}
         <div className="w-full flex items-center justify-center gap-2.5 sm:gap-4 max-w-[260px] xs:max-w-xs sm:max-w-md mx-auto mt-1 sm:mt-0">
@@ -163,7 +136,9 @@ export default function HeroSection({ onOpenSearch, onNavigateKnowledge }) {
             className="w-full sm:flex-1 min-h-[38px] sm:min-h-[44px] px-4 sm:px-7 py-2 sm:py-2.5 rounded-full bg-[#FFD21F] hover:bg-[#D9A441] text-[#111111] font-bold text-xs sm:text-sm shadow-md hover:shadow-lg transition-all duration-200 flex items-center justify-center gap-2 cursor-pointer active:scale-[0.98] group"
           >
             <BookOpen className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#111111] shrink-0" />
-            <span>{isHindi ? "पुस्तकालय अन्वेषण करें" : "Explore Library"}</span>
+            <span>
+              {isHindi ? "पुस्तकालय अन्वेषण करें" : "Explore Library"}
+            </span>
             <ArrowRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0 transition-transform group-hover:translate-x-0.5" />
           </button>
 

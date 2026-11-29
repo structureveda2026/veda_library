@@ -168,7 +168,7 @@ function MainLayout() {
       <LanguageSelectModal />
 
       {/* Sticky Global Header with Direct Clean Page Navigation */}
-      <VedaNavbar onOpenSearch={() => handleOpenSearch("")} />
+      <VedaNavbar onOpenSearch={handleOpenSearch} />
 
       {/* Dynamic View Router */}
       <main className="flex-1">
@@ -448,3 +448,4 @@ export default function App() {
     </BrowserRouter>
   );
 }
+

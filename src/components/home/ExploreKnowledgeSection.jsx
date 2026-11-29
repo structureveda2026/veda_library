@@ -140,12 +140,6 @@ export default function ExploreKnowledgeSection({ onSelectCategory, onNavigateKn
         {/* Section Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-5 sm:mb-6 gap-3">
           <div>
-            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white border border-[#E5E5E5] text-[#555555] mb-2 shadow-xs">
-              <span className="w-2 h-2 rounded-full bg-[#FFD21F]" />
-              <span className="text-[11px] font-bold uppercase tracking-widest text-[#111111]">
-                {isHindi ? "ज्ञान परंपरा एवं वर्गीकरण" : "DEVOTIONAL & KNOWLEDGE HUB"}
-              </span>
-            </div>
             <h2 className="font-serif text-2xl sm:text-3xl lg:text-4xl font-bold text-[#111111] tracking-tight">
               {isHindi ? "पुस्तकालय का अन्वेषण करें" : "Explore the Sacred Library"}
             </h2>

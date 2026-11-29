@@ -154,12 +154,6 @@ export default function FourVedasSection({ onNavigateKnowledge, onSelectVeda }) 
       <div className="max-w-7xl mx-auto px-[0.3rem] sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-6 sm:mb-8">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white border border-[#FFD21F]/40 text-[#111111] mb-2.5 shadow-xs">
-            <Flame className="w-3.5 h-3.5 text-[#C62828]" />
-            <span className="text-[11px] font-bold uppercase tracking-widest text-[#111111]">
-              {isHindi ? "अपौरुषेय श्रुति परंपरा" : "THE CANONICAL SHRUTI"}
-            </span>
-          </div>
           <h2 className="font-serif text-2xl sm:text-3xl lg:text-4xl font-bold text-[#111111]">
             {isHindi ? "चारों वेदों का अन्वेषण करें" : "Explore the Four Holy Vedas"}
           </h2>

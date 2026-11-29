@@ -115,12 +115,6 @@ export default function FeaturedKnowledgeSection({ onNavigateKnowledge }) {
         {/* Section Header */}
         <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-4 gap-2.5">
           <div>
-            <div className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-white border border-[#FFD21F]/40 mb-1.5 shadow-2xs">
-              <Sparkles className="w-3.5 h-3.5 text-[#D9A441]" />
-              <span className="text-[11px] font-bold uppercase tracking-widest text-[#111111]">
-                {isHindi ? "विशिष्ट ज्ञान" : "FEATURED KNOWLEDGE"}
-              </span>
-            </div>
             <h2 className="font-serif text-2xl sm:text-3xl font-bold text-[#111111]">
               {isHindi ? "प्रमुख ज्ञान सामग्री" : "Featured Knowledge"}
             </h2>
