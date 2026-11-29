@@ -2,6 +2,10 @@ import React, { useState, useEffect } from "react";
 import { useParams, useNavigate, useSearchParams, Link } from "react-router-dom";
 import { useLanguage } from "../context/LanguageContext.jsx";
 import SEO from "../components/common/SEO.jsx";
+import GlobalLoading from "../components/common/GlobalLoading.jsx";
+import VedicEntityImage, {
+  getVedicEntityType,
+} from "../components/common/VedicEntityImage.jsx";
 import {
   ArrowRight,
   ArrowLeft,
@@ -22,7 +26,6 @@ import {
   Bookmark
 } from "lucide-react";
 import { CATEGORIES_DATA } from "../data/categoryTemplatesData.js";
-import { VEDA_HIERARCHY_TREE } from "../data/vedaHierarchyTree.js";
 import VedicLibraryService, {
   normalizeCategorySlugInput,
 } from "../services/vedicLibraryService.js";
@@ -39,14 +42,20 @@ import {
   cardPuranaImg,
 } from "../lib/libraryMedia.js";
 
+function displayValue(value) {
+  if (value === null || value === undefined) return "";
+  const text = String(value).trim();
+  return /^(undefined|null|nan)$/i.test(text) ? "" : text;
+}
+
 function resolveSageAndDeity(card, isHindi = true) {
   const name = (card.name || "").toLowerCase();
   const enName = (card.enName || "").toLowerCase();
   const desc = (card.desc || "").toLowerCase();
-  let rishi = card.rishi || null;
-  let devata = card.devata || null;
-  let enRishi = card.enRishi || null;
-  let enDevata = card.enDevata || null;
+  let rishi = displayValue(card.rishi) || null;
+  let devata = displayValue(card.devata) || null;
+  let enRishi = displayValue(card.enRishi) || null;
+  let enDevata = displayValue(card.enDevata) || null;
 
   if (name.includes("अग्नि") || desc.includes("अग्नि") || enName.includes("agni")) {
     rishi = rishi || "मधुच्छन्दा वैश्वामित्र";
@@ -116,6 +125,9 @@ const BADGE_MAP = {
   "प्रधान श्रुति": "Primary Shruti",
   "वेद • प्रधान श्रुति": "Veda • Primary Shruti",
   "संहिता ग्रंथ": "Samhita Text",
+  "पाठ संस्करण": "Text Edition",
+  "पाठ क्रम": "Text Arrangement",
+  "सूचना": "Information",
   "संहिता": "Samhita",
   "ब्राह्मण ग्रंथ": "Brahmana Text",
   "ब्राह्मण": "Brahmana",
@@ -168,6 +180,7 @@ const BADGE_MAP = {
   "सृष्टि सूक्त": "Cosmological Sukta",
   "संजीवनी महामंत्र": "Life-Giving Mahamantra",
   "प्रथम मण्डल": "Mandala 1",
+  "मण्डल": "Mandala",
   "दार्शनिक मण्डल": "Philosophical Mandala",
   "प्रथम सूक्त": "First Sukta",
   "विराट् पुरुष": "Virat Purusha",
@@ -188,8 +201,9 @@ const BADGE_MAP = {
 
 function resolveContentTypeBadge(card, isVedaDrilled, isHindi = true) {
   if (card.badge) {
-    if (!isHindi && BADGE_MAP[card.badge]) return BADGE_MAP[card.badge];
-    return card.badge;
+    const badge = displayValue(card.badge);
+    if (badge && !isHindi && BADGE_MAP[badge]) return BADGE_MAP[badge];
+    if (badge) return badge;
   }
   const name = (card.name || "").toLowerCase();
   const enName = (card.enName || "").toLowerCase();
@@ -206,19 +220,19 @@ function resolveContentTypeBadge(card, isVedaDrilled, isHindi = true) {
   return isHindi ? "वैदिक ग्रंथ" : "Vedic Text";
 }
 
-function resolveSourceReference(card, hierarchyNodesPath = [], isHindi = true) {
-  if (card.source) return card.source;
-  if (hierarchyNodesPath.length > 0) {
-    const parentNames = hierarchyNodesPath.map((n) => {
-      const val = isHindi ? n.name : (n.enName || n.name);
-      return val.split(" ")[0];
-    });
-    return parentNames.join(" › ");
+function findHierarchyPath(nodes, targetId) {
+  for (const node of nodes || []) {
+    const nodeId = node.id || node.slug;
+    if (node.id === targetId || node.slug === targetId) return [nodeId];
+    const childPath = findHierarchyPath(node.children, targetId);
+    if (childPath.length > 0) return [nodeId, ...childPath];
   }
-  if (card.priest) {
-    return isHindi ? "वैदिक श्रुति परंपरा" : "Vedic Shruti Tradition";
-  }
-  return isHindi ? "प्रामाणिक संहिता संदर्भ" : "Canonical Samhita Source";
+  return [];
+}
+
+function resolveVedaHierarchyPath(targetId, vedas = []) {
+  if (!targetId) return [];
+  return findHierarchyPath(vedas, targetId);
 }
 
 const TYPE_TRANSLATIONS = {
@@ -237,6 +251,7 @@ const TYPE_TRANSLATIONS = {
   "सूक्त": { hi: "सूक्त", en: "Suktas" },
   "दार्शनिक सूक्त": { hi: "दार्शनिक सूक्त", en: "Philosophical Suktas" },
   "वेदमंत्र": { hi: "वेदमंत्र", en: "Mantras" },
+  "मण्डल": { hi: "मण्डल", en: "Mandala" },
   "वेद": { hi: "वेद", en: "Vedas" },
   "प्रधान श्रुति": { hi: "प्रधान श्रुति", en: "Primary Shruti" },
   "वेद • प्रधान श्रुति": { hi: "वेद • प्रधान श्रुति", en: "Veda • Shruti" },
@@ -411,18 +426,9 @@ export default function CategoryLandingPage({ onOpenSearch }) {
   const isVedaCategory =
     rawCategoryLower === "veda" || rawCategoryLower === "vedas";
   const navigate = useNavigate();
-  const [searchParams] = useSearchParams();
+  const [searchParams, setSearchParams] = useSearchParams();
 
-  const [vedaHierarchyPath, setVedaHierarchyPath] = useState(() => {
-    const vedaParam = searchParams.get("veda") || searchParams.get("sub");
-    if (isVedaCategory && vedaParam) {
-      const match = VEDA_HIERARCHY_TREE.children.find(
-        (c) => c.id === vedaParam || c.slug === vedaParam
-      );
-      if (match) return [match.id];
-    }
-    return [];
-  });
+  const [vedaHierarchyPath, setVedaHierarchyPath] = useState([]);
 
   const [searchQuery, setSearchQuery] = useState("");
   const [filterType, setFilterType] = useState("all");
@@ -430,7 +436,58 @@ export default function CategoryLandingPage({ onOpenSearch }) {
   const [currentPage, setCurrentPage] = useState(1);
   const [isViewAll, setIsViewAll] = useState(false);
   const [liveBranches, setLiveBranches] = useState([]);
+  const [liveVedas, setLiveVedas] = useState([]);
+  const [vedaLoading, setVedaLoading] = useState(isVedaCategory);
   const PAGE_SIZE = 8;
+
+  const updateVedaHierarchyPath = (nextPathOrUpdater, { replace = false } = {}) => {
+    const nextPath =
+      typeof nextPathOrUpdater === "function"
+        ? nextPathOrUpdater(vedaHierarchyPath)
+        : nextPathOrUpdater;
+    const nextParams = new URLSearchParams(searchParams);
+    nextParams.delete("veda");
+    if (nextPath.length > 0) {
+      nextParams.set("sub", nextPath[nextPath.length - 1]);
+    } else {
+      nextParams.delete("sub");
+    }
+    setVedaHierarchyPath(nextPath);
+    setSearchParams(nextParams, { replace });
+  };
+
+  useEffect(() => {
+    let isMounted = true;
+    if (!isVedaCategory) {
+      setLiveVedas([]);
+      setVedaLoading(false);
+      return () => { isMounted = false; };
+    }
+
+    setVedaLoading(true);
+    VedicLibraryService.getVedas()
+      .then(async (result) => {
+        if (!result?.isLive || !Array.isArray(result.vedas)) {
+          if (isMounted) setLiveVedas([]);
+          return;
+        }
+        const detailedVedas = await Promise.all(result.vedas.map(async (veda) => {
+          const detail = await VedicLibraryService.getVedaBySlug(veda.slug || veda.id);
+          return detail?.isLive && detail.treeNode
+            ? { ...veda, ...detail.treeNode, children: detail.treeNode.children || [] }
+            : { ...veda, children: [] };
+        }));
+        if (isMounted) setLiveVedas(detailedVedas);
+      })
+      .catch(() => {
+        if (isMounted) setLiveVedas([]);
+      })
+      .finally(() => {
+        if (isMounted) setVedaLoading(false);
+      });
+
+    return () => { isMounted = false; };
+  }, [isVedaCategory]);
 
   useEffect(() => {
     let isMounted = true;
@@ -456,24 +513,23 @@ export default function CategoryLandingPage({ onOpenSearch }) {
     };
   }, [normalizedCategory, isVedaCategory]);
 
+  const vedaParam = searchParams.get("veda") || searchParams.get("sub");
+
   useEffect(() => {
-    const vedaParam = searchParams.get("veda") || searchParams.get("sub");
-    if (isVedaCategory && vedaParam) {
-      const match = VEDA_HIERARCHY_TREE.children.find(
-        (c) => c.id === vedaParam || c.slug === vedaParam
-      );
-      if (match) {
-        setVedaHierarchyPath([match.id]);
-        return;
-      }
-    }
-    setVedaHierarchyPath([]);
+    setVedaHierarchyPath(
+      isVedaCategory && vedaParam
+        ? resolveVedaHierarchyPath(vedaParam, liveVedas)
+        : [],
+    );
+  }, [category, isVedaCategory, vedaParam, liveVedas]);
+
+  useEffect(() => {
     setSearchQuery("");
     setFilterType("all");
     setSortBy("curated");
     setCurrentPage(1);
     setIsViewAll(false);
-  }, [category, isVedaCategory, searchParams]);
+  }, [category]);
 
   // Reset page when filter, sort, search, or hierarchy changes
   useEffect(() => {
@@ -487,7 +543,7 @@ export default function CategoryLandingPage({ onOpenSearch }) {
     CATEGORIES_DATA["veda"];
 
   // Resolve current active hierarchical node for Category === "veda"
-  let currentHierarchyNode = VEDA_HIERARCHY_TREE;
+  let currentHierarchyNode = { id: "root", children: liveVedas };
   const hierarchyNodesPath = [];
 
   if (isVedaCategory && vedaHierarchyPath.length > 0) {
@@ -506,28 +562,18 @@ export default function CategoryLandingPage({ onOpenSearch }) {
 
   const isVedaDrilled = isVedaCategory && vedaHierarchyPath.length > 0;
 
-  // Enrich root cards for Vedas with tree children so drilldown always works!
-  const vedaRootCards = VEDA_HIERARCHY_TREE.children.map((treeNode) => {
-    const match = (catData.subCategories || []).find(
-      (s) => s.id === treeNode.id || s.slug === treeNode.slug
-    );
-    return {
-      ...treeNode,
-      ...(match || {}),
-      children: treeNode.children, // Ensure children exist!
-      badge: treeNode.badge || "वेद • प्रधान श्रुति",
-      stats: treeNode.stats || match?.stats,
-      priest: treeNode.priest || match?.priest,
-      desc: match?.desc || treeNode.desc,
-      imageKey: match?.imageKey || treeNode.imageKey
-    };
-  });
+  // Veda cards and their hierarchy come only from the live API tree.
+  const vedaRootCards = liveVedas;
 
-  const staticSubCategories = isVedaCategory ? vedaRootCards : (catData.subCategories || []);
-  const effectiveSubCategories = (liveBranches && liveBranches.length > 0) ? liveBranches : staticSubCategories;
+  const staticSubCategories = isVedaCategory ? [] : (catData.subCategories || []);
+  const effectiveSubCategories = isVedaCategory
+    ? vedaRootCards
+    : (liveBranches && liveBranches.length > 0) ? liveBranches : staticSubCategories;
   const rawCards = isVedaDrilled
     ? (currentHierarchyNode?.children || [])
     : effectiveSubCategories;
+  const isRigvedaSamhitaIndex =
+    isVedaCategory && currentHierarchyNode?.id === "rigveda-samhita";
 
   // Derive unique filter categories from available cards
   const availableTypes = Array.from(
@@ -599,21 +645,53 @@ export default function CategoryLandingPage({ onOpenSearch }) {
   });
 
   // 3. Paginated Cards
+  const pageSize = isRigvedaSamhitaIndex ? 12 : PAGE_SIZE;
   const totalCards = sortedCards.length;
-  const totalPages = Math.ceil(totalCards / PAGE_SIZE) || 1;
-  const displayCards = isViewAll || totalCards <= PAGE_SIZE
+  const totalPages = Math.ceil(totalCards / pageSize) || 1;
+  const displayCards = isViewAll || totalCards <= pageSize
     ? sortedCards
-    : sortedCards.slice((currentPage - 1) * PAGE_SIZE, currentPage * PAGE_SIZE);
+    : sortedCards.slice((currentPage - 1) * pageSize, currentPage * pageSize);
 
-  const startItem = totalCards === 0 ? 0 : (currentPage - 1) * PAGE_SIZE + 1;
-  const endItem = Math.min(currentPage * PAGE_SIZE, totalCards);
+  const startItem = totalCards === 0 ? 0 : (currentPage - 1) * pageSize + 1;
+  const endItem = Math.min(currentPage * pageSize, totalCards);
 
   const handleCardClick = (card) => {
+    if (card.nodeType === "INFO") return;
     if (isVedaCategory) {
-      if (card.mantraId) {
-        navigate(`/library/mantra/${card.mantraId}`);
+      const hasMantraChildren = (card.children || []).some(
+        (child) => child.mantraId || ["MANTRA", "VERSE"].includes(String(child.nodeType || "").toUpperCase()),
+      );
+      const isSukta =
+        String(card.nodeType || "").toUpperCase() === "SUKTA" ||
+        Boolean(card.mantraId) ||
+        hasMantraChildren;
+      if (isSukta) {
+        const vedaSlug = currentVedaSlug || card.vedaSlug || "";
+        const openReader = async () => {
+          let mantraId = card.mantraId;
+          if (!mantraId && card.id) {
+            const node = await VedicLibraryService.getNodeById(card.id);
+            const firstMantra = Array.isArray(node?.mantras) ? node.mantras[0] : null;
+            mantraId = firstMantra?.id || firstMantra?.mantraId || null;
+          }
+
+          if (mantraId) {
+            navigate(`/library/veda/${vedaSlug}/mantra/${mantraId}`);
+            return;
+          }
+
+          // Keep existing deep-link behavior if this section has no reader data yet.
+          navigate(`/library/veda/${vedaSlug}/${card.slug || card.id}`);
+        };
+        void openReader();
+      } else if (card.nodeType === "MANDALA") {
+        updateVedaHierarchyPath((prev) => [...prev, card.id]);
+        const sectionEl = document.getElementById("sub-categories");
+        if (sectionEl) {
+          sectionEl.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
       } else if (card.children && card.children.length > 0) {
-        setVedaHierarchyPath((prev) => [...prev, card.id]);
+        updateVedaHierarchyPath((prev) => [...prev, card.id]);
         const sectionEl = document.getElementById("sub-categories");
         if (sectionEl) {
           sectionEl.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -644,11 +722,17 @@ export default function CategoryLandingPage({ onOpenSearch }) {
   const currentVedaSlug = hierarchyNodesPath[0]?.slug || hierarchyNodesPath[0]?.id;
 
   const pageTitle = isVedaDrilled && hierarchyNodesPath.length > 0
-    ? `${isHindi ? hierarchyNodesPath[hierarchyNodesPath.length - 1].name : (hierarchyNodesPath[hierarchyNodesPath.length - 1].enName || hierarchyNodesPath[hierarchyNodesPath.length - 1].name)} — ${isHindi ? catData.name : (catData.enName || catData.name)} | Veda Library`
+    ? `${isRigvedaSamhitaIndex
+        ? (isHindi ? "ऋग्वेद शाकल संहिता" : "Rigveda Shakala Samhita")
+        : (isHindi ? hierarchyNodesPath[hierarchyNodesPath.length - 1].name : (hierarchyNodesPath[hierarchyNodesPath.length - 1].enName || hierarchyNodesPath[hierarchyNodesPath.length - 1].name))} — ${isHindi ? catData.name : (catData.enName || catData.name)} | Veda Library`
     : `${isHindi ? `${catData.name} (${catData.enName}) — सम्पूर्ण वैदिक शाखा व ग्रंथ संग्रह` : `${catData.enName || catData.name} — Authentic Vedic Shakhas & Sacred Texts`} | Veda Library`;
 
   const pageDesc = isVedaDrilled && hierarchyNodesPath.length > 0
-    ? (isHindi
+    ? isRigvedaSamhitaIndex
+      ? (isHindi
+          ? "मण्डल क्रम के दस मण्डल और अष्टक क्रम देखें। प्रत्येक मण्डल में सूक्त और मंत्रों की संख्या दी गई है।"
+          : "Browse the ten Mandalas and Ashtaka Krama of the Shakala Rigveda Samhita.")
+      : (isHindi
         ? `${hierarchyNodesPath[hierarchyNodesPath.length - 1].name} का प्रामाणिक वैदिक संग्रह, शाखा, संहिता, ब्राह्मण, आरण्यक एवं उपनिषद विवरण।`
         : `Authentic canonical archive of ${hierarchyNodesPath[hierarchyNodesPath.length - 1].enName || hierarchyNodesPath[hierarchyNodesPath.length - 1].name} — recensions, Samhitas, Brahmanas, Aranyakas, and Upanishads.`)
     : (isHindi
@@ -700,6 +784,27 @@ export default function CategoryLandingPage({ onOpenSearch }) {
     }
   ];
 
+  if (isVedaCategory && vedaLoading) {
+    return <GlobalLoading label={isHindi ? "वेद संरचना लोड हो रही है…" : "Loading Veda structure…"} />;
+  }
+
+  if (isVedaCategory && liveVedas.length === 0) {
+    return (
+      <main className="grid min-h-[60vh] place-items-center bg-white px-4 py-12 text-[#111111]">
+        <section className="max-w-lg text-center" role="alert">
+          <h1 className="font-serif text-2xl font-bold">
+            {isHindi ? "वेद सामग्री उपलब्ध नहीं है" : "Veda content not available"}
+          </h1>
+          <p className="mt-2 text-sm leading-6 text-[#555555]">
+            {isHindi
+              ? "वेदों की सूची अभी लाइब्रेरी API में उपलब्ध नहीं है। कृपया बाद में पुनः प्रयास करें।"
+              : "The Veda list is not available from the library API right now. Please try again later."}
+          </p>
+        </section>
+      </main>
+    );
+  }
+
   return (
     <div className="bg-[#FFFFFF] text-[#111111] min-h-screen selection:bg-[#FFD21F] selection:text-[#111111]">
       <SEO
@@ -730,7 +835,7 @@ export default function CategoryLandingPage({ onOpenSearch }) {
             type="button"
             onClick={() => {
               if (isVedaDrilled) {
-                setVedaHierarchyPath([]);
+                updateVedaHierarchyPath([], { replace: true });
               }
             }}
             className={`inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs transition-all ${
@@ -754,7 +859,11 @@ export default function CategoryLandingPage({ onOpenSearch }) {
                 ) : (
                   <button
                     type="button"
-                    onClick={() => setVedaHierarchyPath(vedaHierarchyPath.slice(0, i + 1))}
+                    onClick={() =>
+                      updateVedaHierarchyPath(vedaHierarchyPath.slice(0, i + 1), {
+                        replace: true,
+                      })
+                    }
                     className="text-[#111111] font-semibold px-2.5 py-1 rounded-lg bg-stone-50 border border-[#E5E5E5] hover:border-[#D9A441] transition-all cursor-pointer text-xs"
                   >
                     {nodeLabel}
@@ -833,22 +942,7 @@ export default function CategoryLandingPage({ onOpenSearch }) {
         </div>
       </div>
 
-      <div className="max-w-7xl mx-auto px-[0.3rem] sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6 sm:space-y-8">
-        {/* 4. Introduction — वेद क्या हैं? */}
-        <section className="bg-white px-3.5 sm:px-8 py-5 sm:py-8 rounded-xl sm:rounded-2xl border border-[#E5E5E5] hover:border-[#D9A441] shadow-xs hover:shadow-sm transition-all">
-          <div className="flex items-center gap-2 mb-2">
-            <span className="text-[11px] font-bold uppercase tracking-wider text-[#111111] bg-[#FFD21F] border border-[#FFD21F] px-2.5 py-0.5 rounded-full">
-              {isHindi ? "परिचय" : "Introduction"}
-            </span>
-          </div>
-          <h2 className="font-serif text-2xl sm:text-3xl font-bold text-[#111111] mb-3">
-            {isHindi ? catData.introHeading : (catData.enIntroHeading || "Introduction to the Four Sacred Vedas")}
-          </h2>
-          <p className="text-sm sm:text-base text-[#555555] font-devanagari leading-relaxed">
-            {isHindi ? catData.introText : (catData.enIntroText || catData.introText)}
-          </p>
-        </section>
-
+             <div className="max-w-7xl mx-auto px-[0.3rem] sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6 sm:space-y-8">
         {/* 5. Main Sub-Categories / Four Vedas Cards */}
         <section id="sub-categories" className="scroll-mt-24 space-y-6">
           {/* Breadcrumb & Back navigation when drilled into Veda hierarchy */}
@@ -857,7 +951,11 @@ export default function CategoryLandingPage({ onOpenSearch }) {
               <div className="flex flex-wrap items-center gap-2 text-xs">
                 <button
                   type="button"
-                  onClick={() => setVedaHierarchyPath((prev) => prev.slice(0, -1))}
+                  onClick={() =>
+                    updateVedaHierarchyPath((prev) => prev.slice(0, -1), {
+                      replace: true,
+                    })
+                  }
                   className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white hover:bg-stone-100 text-[#111111] font-bold text-xs border border-[#E5E5E5] shadow-xs transition-all cursor-pointer hover:-translate-y-0.5"
                 >
                   <ArrowLeft className="w-3.5 h-3.5 text-[#D9A441]" />
@@ -868,7 +966,7 @@ export default function CategoryLandingPage({ onOpenSearch }) {
 
                 <button
                   type="button"
-                  onClick={() => setVedaHierarchyPath([])}
+                  onClick={() => updateVedaHierarchyPath([], { replace: true })}
                   className="font-bold text-[#111111] hover:text-[#D9A441] hover:underline cursor-pointer"
                 >
                   {isHindi ? "चारों वेद" : "All 4 Vedas"}
@@ -887,7 +985,12 @@ export default function CategoryLandingPage({ onOpenSearch }) {
                       ) : (
                         <button
                           type="button"
-                          onClick={() => setVedaHierarchyPath(vedaHierarchyPath.slice(0, index + 1))}
+                          onClick={() =>
+                            updateVedaHierarchyPath(
+                              vedaHierarchyPath.slice(0, index + 1),
+                              { replace: true }
+                            )
+                          }
                           className="text-[#555555] hover:text-[#111111] hover:underline cursor-pointer font-medium"
                         >
                           {nodeTitle}
@@ -910,12 +1013,16 @@ export default function CategoryLandingPage({ onOpenSearch }) {
                 )}
                 <span className="text-[11px] font-semibold text-[#555555] bg-white px-2.5 py-1 rounded-lg border border-[#E5E5E5]">
                   {isHindi
-                    ? `स्तर ${vedaHierarchyPath.length + 1} • ${sortedCards.length} उपलब्ध`
-                    : `Level ${vedaHierarchyPath.length + 1} • ${sortedCards.length} available`}
+                    ? isRigvedaSamhitaIndex
+                      ? "१० मण्डल • अष्टक क्रम"
+                      : `स्तर ${vedaHierarchyPath.length + 1} • ${sortedCards.length} उपलब्ध`
+                    : isRigvedaSamhitaIndex
+                      ? "10 Mandalas • Ashtaka Krama"
+                      : `Level ${vedaHierarchyPath.length + 1} • ${sortedCards.length} available`}
                 </span>
                 <button
                   type="button"
-                  onClick={() => setVedaHierarchyPath([])}
+                  onClick={() => updateVedaHierarchyPath([], { replace: true })}
                   className="text-[11px] font-bold text-[#111111] hover:text-[#D9A441] underline cursor-pointer"
                 >
                   {isHindi ? "रीसेट करें" : "Reset"}
@@ -928,12 +1035,18 @@ export default function CategoryLandingPage({ onOpenSearch }) {
             <div>
               <h2 className="font-serif text-2xl sm:text-3xl font-bold text-[#111111]">
                 {isVedaDrilled
-                  ? (isHindi ? currentHierarchyNode.name : (currentHierarchyNode.enName || currentHierarchyNode.name))
+                  ? isRigvedaSamhitaIndex
+                    ? (isHindi ? "ऋग्वेद शाकल संहिता" : "Rigveda Shakala Samhita")
+                    : (isHindi ? currentHierarchyNode.name : (currentHierarchyNode.enName || currentHierarchyNode.name))
                   : (isHindi ? `${catData.name} के प्रमुख उप-विभाग एवं शाखाएँ` : `Primary Recensions & Shakhas of ${catData.enName || catData.name}`)}
               </h2>
               <p className="text-xs sm:text-sm text-[#555555] font-devanagari mt-1">
                 {isVedaDrilled
-                  ? (isHindi
+                  ? isRigvedaSamhitaIndex
+                    ? (isHindi
+                        ? "मण्डल क्रम में मण्डल चुनें या अष्टक क्रम खोलें।"
+                        : "Choose a Mandala from Mandala Krama or open the Ashtaka Krama.")
+                    : (isHindi
                       ? `${currentHierarchyNode.enName || ""} — नीचे दिए गए उप-विभागों, शाखाओं व ग्रंथों में से चुनें।`
                       : "Select from the recensions, branches and texts below.")
                   : (isHindi
@@ -948,10 +1061,18 @@ export default function CategoryLandingPage({ onOpenSearch }) {
             </div>
           </div>
 
+          {isVedaDrilled && currentHierarchyNode?.nodeType === "MANDALA" && (
+            <p className="rounded-xl border border-[#E5E5E5] bg-white px-4 py-3 text-xs text-[#555]">
+              {isHindi
+                ? `इस मण्डल के ${currentHierarchyNode.totalSuktas ?? "?"} सूक्तों में से ${currentHierarchyNode.children.length} सूक्त पाठ यहाँ उपलब्ध हैं।`
+                : `${currentHierarchyNode.children.length} of ${currentHierarchyNode.totalSuktas ?? "N/A"} Suktas in this Mandala currently have reading pages here.`}
+            </p>
+          )}
+
           {/* Dedicated Search, Filter & Sort Controls */}
           {rawCards.length > 1 && (
-            <div className="p-4 sm:p-5 rounded-2xl bg-white border border-[#E5E5E5] shadow-xs space-y-4">
-              <div className="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3.5">
+            <div className="p-3 sm:p-4 rounded-2xl bg-white border border-[#E5E5E5] shadow-xs space-y-3">
+              <div className="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-2.5">
                 {/* Filter Pills with Smooth Active Transitions */}
                 <div className="flex items-center gap-1.5 overflow-x-auto pb-1 md:pb-0 scrollbar-none text-xs">
                   <span className="text-[#555555] mr-1.5 flex items-center gap-1.5 text-xs font-bold shrink-0">
@@ -1080,14 +1201,22 @@ export default function CategoryLandingPage({ onOpenSearch }) {
           {sortedCards.length === 0 ? (
             <div className="p-6 sm:p-8 text-center bg-white rounded-2xl border border-[#E5E5E5] shadow-xs space-y-3">
               <p className="font-serif text-lg font-bold text-[#111111]">
-                {isHindi
-                  ? "चयनित फ़िल्टर अथवा खोज के अनुसार कोई उप-विभाग नहीं मिला।"
-                  : "No sections found matching your filter or search query."}
+                {isVedaDrilled && currentHierarchyNode?.nodeType === "MANDALA"
+                  ? isHindi
+                    ? `${currentHierarchyNode.name} की सूक्त सूची अभी उपलब्ध नहीं है।`
+                    : `Sukta listings for ${currentHierarchyNode.enName} are not available yet.`
+                  : isHindi
+                    ? "चयनित फ़िल्टर अथवा खोज के अनुसार कोई उप-विभाग नहीं मिला।"
+                    : "No sections found matching your filter or search query."}
               </p>
               <p className="text-xs text-[#555555] font-devanagari">
-                {isHindi
-                  ? "कृपया फ़िल्टर रीसेट करें या भिन्न कीवर्ड टाइप करें।"
-                  : "Please reset the filter or try a different search term."}
+                {isVedaDrilled && currentHierarchyNode?.nodeType === "MANDALA"
+                  ? isHindi
+                    ? `इस मण्डल में ${currentHierarchyNode.totalSuktas ?? "N/A"} सूक्त और ${currentHierarchyNode.totalMantras != null ? Number(currentHierarchyNode.totalMantras).toLocaleString("en-IN") : "?"} मंत्र हैं।`
+                    : `This Mandala contains ${currentHierarchyNode.totalSuktas ?? "N/A"} Suktas and ${currentHierarchyNode.totalMantras != null ? Number(currentHierarchyNode.totalMantras).toLocaleString("en-IN") : "N/A"} mantras.`
+                  : isHindi
+                    ? "कृपया फ़िल्टर रीसेट करें या भिन्न कीवर्ड टाइप करें।"
+                    : "Please reset the filter or try a different search term."}
               </p>
               <button
                 type="button"
@@ -1107,21 +1236,32 @@ export default function CategoryLandingPage({ onOpenSearch }) {
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
                 {displayCards.map((sub, idx) => {
                   const imgSrc = resolveLibraryImage(
-                    [sub.resolvedImageUrl, sub.imageKey, sub.featuredImage],
+                    [sub.resolvedImageUrl, sub.imageKey, sub.featuredImage, sub.nodeType === "MANDALA" ? ({ rigveda: "card-rigveda.jpg", yajurveda: "card-yajurveda.jpg", samaveda: "card-samaveda.jpg", atharvaveda: "card-atharvaveda.jpg" }[currentVedaSlug]) : null],
                     sub.enName || sub.name,
                     sub.badge,
                     DEFAULT_CARD_FALLBACK
                   );
                   const hasChildren = sub.children && sub.children.length > 0;
+                  const isInfoCard = sub.nodeType === "INFO";
+                  const isMandalaCard = sub.nodeType === "MANDALA";
                   const { rishi, devata } = resolveSageAndDeity(sub, isHindi);
                   const contentTypeBadge = resolveContentTypeBadge(sub, isVedaDrilled, isHindi);
-                  const sourceRef = resolveSourceReference(sub, hierarchyNodesPath, isHindi);
+                  const totalSuktas = displayValue(sub.totalSuktas);
+                  const statsText = displayValue(isHindi ? sub.stats : (sub.enStats || sub.stats));
+                  const priest = displayValue(isHindi ? sub.priest : (sub.enPriest || sub.priest));
+                  const mandalaNumber = displayValue(sub.number || sub.orderIndex) ||
+                    String(sub.enName || sub.name || "").match(/\d+/)?.[0] || "";
 
                   return (
                     <div
                       key={sub.id || idx}
-                      onClick={() => handleCardClick(sub)}
-                      className="group flex flex-col bg-[#FFFFFF] rounded-2xl border border-[#E5E5E5] shadow-xs hover:shadow-md hover:border-[#D9A441] hover:-translate-y-1.5 transition-all duration-300 overflow-hidden cursor-pointer relative"
+                      onClick={sub.nodeType === "INFO" ? undefined : () => handleCardClick(sub)}
+                      aria-disabled={sub.nodeType === "INFO" || undefined}
+                      className={`group flex flex-col bg-[#FFFFFF] rounded-2xl border border-[#E5E5E5] shadow-xs transition-all duration-300 overflow-hidden relative ${
+                        sub.nodeType === "INFO"
+                          ? "cursor-default"
+                          : "hover:shadow-md hover:border-[#D9A441] hover:-translate-y-1.5 cursor-pointer"
+                      }`}
                     >
                       {/* Top Golden Accent indicator on hover */}
                       <div className="absolute top-0 left-0 right-0 h-0.5 bg-transparent group-hover:bg-[#D9A441] transition-colors z-10" />
@@ -1143,18 +1283,30 @@ export default function CategoryLandingPage({ onOpenSearch }) {
                         </span>
 
                         {/* Hierarchy count Badge */}
-                        {hasChildren && (
+                        {(hasChildren || (isMandalaCard && totalSuktas)) && (
                           <span className="absolute top-2.5 right-2.5 text-[10px] font-bold text-[#111111] bg-white/95 border border-[#E5E5E5] px-2.5 py-0.5 rounded-full shadow-2xs flex items-center gap-1 backdrop-blur-xs">
                             <Layers className="w-3 h-3 text-[#D9A441]" />
-                            <span>{sub.children.length} {isHindi ? "शाखाएँ / भाग" : "Branches"}</span>
+                            <span>
+                              {isMandalaCard && totalSuktas
+                                ? isHindi
+                                  ? `${totalSuktas} सूक्त`
+                                  : `${totalSuktas} Suktas`
+                                : `${sub.children.length} ${isHindi ? "शाखाएँ / भाग" : "Branches"}`}
+                            </span>
+                          </span>
+                        )}
+
+                        {isMandalaCard && mandalaNumber && (
+                          <span className="absolute inset-0 flex items-center justify-center text-5xl font-black text-[#FFD21F]/90 drop-shadow-lg pointer-events-none">
+                            {String(mandalaNumber).padStart(2, "0")}
                           </span>
                         )}
 
                         {/* Priest Attribution Tag */}
-                        {(sub.priest || sub.enPriest) && (
+                        {priest && (
                           <span className="absolute bottom-2.5 left-2.5 text-[10px] font-semibold text-white bg-black/75 border border-white/20 px-2.5 py-0.5 rounded-md backdrop-blur-xs flex items-center gap-1">
                             <span className="w-1.5 h-1.5 rounded-full bg-[#FFD21F]" />
-                            <span>{isHindi ? "ऋत्विक:" : "Priest:"} {isHindi ? sub.priest : (sub.enPriest || sub.priest)}</span>
+                            <span>{isHindi ? "ऋत्विक:" : "Priest:"} {priest}</span>
                           </span>
                         )}
 
@@ -1200,35 +1352,29 @@ export default function CategoryLandingPage({ onOpenSearch }) {
                           {/* Attribution chips (Sage & Priest) */}
                           {(rishi || devata) && (
                             <div className="flex flex-wrap items-center gap-1.5 mt-2.5 pt-2 border-t border-[#E5E5E5]">
-                              {rishi && (
-                                <span className="inline-flex items-center gap-1 text-[10px] font-medium text-[#111111] bg-stone-50 border border-[#E5E5E5] px-2 py-0.5 rounded-md">
-                                  <span className="w-1.5 h-1.5 rounded-full bg-[#D9A441]" />
-                                  <span>{isHindi ? "ऋषि:" : "Rishi:"} {rishi}</span>
-                                </span>
-                              )}
+                               {rishi && (
+                                 <span className="inline-flex items-center gap-1.5 text-[10px] font-medium text-[#111111] bg-stone-50 border border-[#E5E5E5] px-2 py-0.5 rounded-md">
+                                   <img
+                                     src="/veda-structure-icon.jpeg"
+                                     alt=""
+                                     className="w-4 h-4 rounded-full object-cover flex-shrink-0"
+                                   />
+                                   <span>{isHindi ? "ऋषि:" : "Rishi:"} {rishi}</span>
+                                 </span>
+                               )}
                             </div>
                           )}
 
-                          {/* Source Reference & Stats Row */}
+                          {/* Scope & Stats Row */}
                           <div className="mt-2.5 pt-2 border-t border-[#E5E5E5] space-y-1">
-                            <div className="flex items-center justify-between text-[11px]">
-                              <span className="text-[#555555] font-medium flex items-center gap-1 shrink-0">
-                                <BookOpen className="w-3 h-3 text-[#D9A441]" />
-                                <span>{isHindi ? "स्रोत संदर्भ:" : "Source Ref:"}</span>
-                              </span>
-                              <span className="font-semibold text-[#111111] truncate max-w-[170px] text-right">
-                                {sourceRef}
-                              </span>
-                            </div>
-
-                            {(sub.stats || sub.enStats) && (
+                            {statsText && (
                               <div className="flex items-center justify-between text-[11px]">
                                 <span className="text-[#555555] font-medium flex items-center gap-1 shrink-0">
                                   <Sparkles className="w-3 h-3 text-[#D9A441]" />
                                   <span>{isHindi ? "संख्या / विस्तार:" : "Scope / Verses:"}</span>
                                 </span>
                                 <span className="font-semibold text-[#D9A441] truncate max-w-[170px] text-right">
-                                  {isHindi ? sub.stats : (sub.enStats || sub.stats)}
+                                  {statsText}
                                 </span>
                               </div>
                             )}
@@ -1236,9 +1382,11 @@ export default function CategoryLandingPage({ onOpenSearch }) {
                         </div>
 
                         {/* Action Link Footer */}
-                        <div className="mt-4 pt-3 border-t border-[#E5E5E5] flex items-center justify-between text-xs font-bold text-[#111111] group-hover:text-[#D9A441]">
+                        <div className={`mt-4 pt-3 border-t border-[#E5E5E5] flex items-center justify-between text-xs font-bold text-[#111111] ${isInfoCard ? "" : "group-hover:text-[#D9A441]"}`}>
                           <span className="flex items-center gap-1.5">
-                            {hasChildren ? (
+                            {isInfoCard ? (
+                              <span>{isHindi ? "केवल जानकारी" : "Information only"}</span>
+                            ) : hasChildren ? (
                               <>
                                 <Layers className="w-3.5 h-3.5 text-[#D9A441]" />
                                 <span>{isHindi ? `शाखाएँ एवं ग्रंथ देखें (${sub.children.length})` : `View Shakhas & Texts (${sub.children.length})`}</span>
@@ -1255,7 +1403,9 @@ export default function CategoryLandingPage({ onOpenSearch }) {
                               </>
                             )}
                           </span>
-                          <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1 text-[#D9A441]" />
+                          {!isInfoCard && (
+                            <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1 text-[#D9A441]" />
+                          )}
                         </div>
                       </div>
                     </div>
@@ -1264,7 +1414,7 @@ export default function CategoryLandingPage({ onOpenSearch }) {
               </div>
 
               {/* 4. Accessible Pagination & Load More Control (When cards exceed 8 items) */}
-              {totalCards > PAGE_SIZE && (
+              {totalCards > pageSize && (
                 <nav
                   aria-label="Pagination Navigation"
                   className="mt-8 p-4 rounded-2xl bg-white border border-[#E5E5E5] shadow-xs flex flex-col sm:flex-row items-center justify-between gap-4"
@@ -1406,12 +1556,42 @@ export default function CategoryLandingPage({ onOpenSearch }) {
           <div className="flex flex-wrap items-center justify-center gap-2.5 max-w-3xl mx-auto">
             {catData.topics.map((t, idx) => {
               const topicLabel = isHindi ? t : (catData.enTopics?.[idx] || t);
+              const topicEmojis = {
+                "Agni": "🔥", "अग्नि": "🔥",
+                "Surya": "☀️", "सूर्य": "☀️",
+                "Indra": "⚡", "इन्द्र": "⚡",
+                "Soma": "🌙", "सोम": "🌙",
+                "Usha": "🌅", "उषा": "🌅",
+                "Rudra": "🌀", "रुद्र": "🌀",
+                "Vishnu": "🕉️", "विष्णु": "🕉️",
+                "Prayer": "🙏", "प्रार्थना": "🙏",
+                "Peace": "☮️", "शान्ति": "☮️",
+                "Yagya": "🪔", "यज्ञ": "🪔",
+                "Nature": "🌿", "प्रकृति": "🌿",
+                "Life": "🌱", "जीवन": "🌱",
+                "Wisdom": "📖", "ज्ञान": "📖",
+                "Worship & Devotion": "🙏", "उपासना": "🙏",
+              };
+              const emoji = topicEmojis[topicLabel] || topicEmojis[t] || "📜";
+              const entityType =
+                getVedicEntityType(topicLabel) || getVedicEntityType(t);
               return (
                 <span
                   key={t}
                   onClick={() => setSearchQuery(topicLabel)}
-                  className="px-4 py-2 rounded-full bg-white border border-[#E5E5E5] text-xs font-semibold text-[#111111] hover:border-[#D9A441] hover:bg-stone-50 hover:text-[#111111] cursor-pointer transition-all shadow-xs hover:-translate-y-0.5"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white border border-[#E5E5E5] text-xs font-semibold text-[#111111] hover:border-[#D9A441] hover:bg-stone-50 hover:text-[#111111] cursor-pointer transition-all shadow-xs hover:-translate-y-0.5"
                 >
+                  {entityType ? (
+                    <VedicEntityImage
+                      name={topicLabel}
+                      type={entityType}
+                      className="h-6 w-6 rounded-full"
+                    />
+                  ) : (
+                    <span className="w-5 h-5 rounded-full bg-[#FFD21F]/20 flex items-center justify-center text-sm flex-shrink-0">
+                      {emoji}
+                    </span>
+                  )}
                   #{topicLabel}
                 </span>
               );
@@ -1495,7 +1675,7 @@ export default function CategoryLandingPage({ onOpenSearch }) {
           </section>
         )}
 
-        {/* 10. Dedicated Related Categories & Relevant Scriptures Grid (Document Section 4 Requirement) */}
+        {!isVedaCategory && (
         <section className="bg-white px-3 sm:px-10 py-5 sm:py-10 rounded-xl sm:rounded-2xl border border-[#E5E5E5] shadow-xs space-y-8">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-3 px-3 sm:px-0">
             <div>
@@ -1607,7 +1787,7 @@ export default function CategoryLandingPage({ onOpenSearch }) {
           </div>
         </section>
 
-        {/* 11. Scholarly Final CTA — Document-Specified Canvas Card (No Heavy Black) */}
+        )}
         <section className="relative overflow-hidden py-8 sm:py-10 px-5 sm:px-8 md:px-10 rounded-2xl sm:rounded-3xl bg-[#FFFFFF] border-2 border-[#D9A441]/40 shadow-sm text-center">
           {/* Subtle Sacred Aura Glow */}
           <div className="absolute top-0 left-1/2 -translate-x-1/2 w-80 sm:w-96 h-40 sm:h-48 bg-[#FFD21F]/15 blur-3xl pointer-events-none rounded-full" />

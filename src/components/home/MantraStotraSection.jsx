@@ -445,53 +445,10 @@ export default function MantraStotraSection({ onNavigateKnowledge }) {
             </p>
           </div>
 
-          {/* Header Controls: Font Size Scaler + 2-Language Selector + View Archive Link */}
-          <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 self-start lg:self-auto">
-            {/* Font Sizing Toggle */}
-            <div className="flex items-center bg-white border border-[#E5E5E5] rounded-xl p-1 shadow-xs">
-              <span className="text-[11px] font-medium text-[#555555] px-2 font-devanagari hidden sm:inline">
-                {isHindi ? "अक्षर आकार:" : "Text Size:"}
-              </span>
-              {fontSizes.map((f, idx) => (
-                <button
-                  key={idx}
-                  type="button"
-                  onClick={() => setFontSizeIndex(idx)}
-                  title={f.title}
-                  className={`px-2.5 py-1 rounded-lg text-xs font-devanagari font-bold transition-all cursor-pointer ${
-                    fontSizeIndex === idx
-                      ? "bg-[#FFD21F] text-[#111111] shadow-xs"
-                      : "text-[#555555] hover:bg-white"
-                  }`}
-                >
-                  {f.label}
-                </button>
-              ))}
-            </div>
-
-            {/* Clean 2-Language Translation Selector (हिन्दी / English) */}
-            <div className="flex items-center p-0.5 rounded-xl border border-[#E5E5E5] bg-white shadow-xs text-xs font-semibold">
-              {[
-                { id: "hindi", label: "हिन्दी भावार्थ" },
-                { id: "english", label: "English Meaning" },
-              ].map((l) => (
-                <button
-                  key={l.id}
-                  type="button"
-                  onClick={() => setUserLangMode(l.id)}
-                  className={`px-3 py-1 rounded-lg transition-all cursor-pointer ${
-                    langMode === l.id
-                      ? "bg-[#FFD21F] text-[#111111] font-bold shadow-xs"
-                      : "text-[#555555] hover:bg-white"
-                  }`}
-                >
-                  {l.label}
-                </button>
-              ))}
-            </div>
-
-            {/* View Full Mantra Library */}
-            <button
+           {/* Header Controls: Font Size Scaler + 2-Language Selector + View Archive Link */}
+           <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 self-start lg:self-auto">
+             {/* View Full Mantra Library */}
+             <button
               type="button"
               onClick={onNavigateKnowledge || (() => navigate("/library/mantra-stotra"))}
               className="inline-flex items-center gap-1 text-xs sm:text-sm font-bold text-[#111111] hover:text-[#D9A441] px-2.5 py-1.5 transition-colors cursor-pointer group"

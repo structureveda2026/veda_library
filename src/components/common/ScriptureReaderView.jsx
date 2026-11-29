@@ -135,11 +135,11 @@ export default function ScriptureReaderView({ scripture, initialChapterId = null
   };
 
   const handleCopyVerse = (item) => {
-    const textToCopy = `“${item.devanagari}”\n\nश्लोक / सूत्र: ${item.number}\n${
-      item.hindi ? `हिन्दी भावार्थ: ${item.hindi}\n` : ""
+    const textToCopy = `“${item.devanagari}”\n\n${isHindi ? "श्लोक / सूत्र" : "Verse / Sutra"}: ${item.number}\n${
+      item.hindi ? `${isHindi ? "हिन्दी भावार्थ" : "Hindi meaning"}: ${item.hindi}\n` : ""
     }${item.english ? `English Translation: ${item.english}\n` : ""}${
-      item.hinglish ? `सरल हिंग्लिश व्याख्या: ${item.hinglish}\n` : ""
-    }— ${scripture.title} (Veda Library)`;
+      item.hinglish ? `${isHindi ? "सरल हिंग्लिश व्याख्या" : "Hinglish explanation"}: ${item.hinglish}\n` : ""
+    }— ${isHindi ? scripture.label : scripture.enLabel || scripture.label} (Veda Library)`;
     navigator.clipboard.writeText(textToCopy);
     setCopiedNumber(item.number);
     setTimeout(() => setCopiedNumber(null), 2000);
@@ -149,7 +149,7 @@ export default function ScriptureReaderView({ scripture, initialChapterId = null
     if (navigator.share) {
       navigator
         .share({
-          title: `${scripture.title} — श्लोक ${item.number}`,
+          title: `${isHindi ? scripture.label : scripture.enLabel || scripture.label} — ${isHindi ? "श्लोक" : "Verse"} ${item.number}`,
           text: `“${item.devanagari}”\n\n${item.hindi || item.english || ""}`,
           url: window.location.href,
         })
@@ -309,7 +309,7 @@ export default function ScriptureReaderView({ scripture, initialChapterId = null
               >
                 {scripture.chapters.map((chapter) => (
                   <option key={chapter.id} value={chapter.id}>
-                    {chapter.title} ({chapter.items.length} {isHindi ? "श्लोक/सूत्र" : "verses/sutras"})
+                    {isHindi ? chapter.title : chapter.enTitle || chapter.title} ({chapter.items.length} {isHindi ? "श्लोक/सूत्र" : "verses/sutras"})
                   </option>
                 ))}
               </select>
@@ -465,7 +465,7 @@ export default function ScriptureReaderView({ scripture, initialChapterId = null
                         {/* Title */}
                         <td className="py-3.5 px-4 font-serif text-sm font-bold text-[#111111]">
                           <div className="flex items-center gap-2">
-                            <span>{chapter.title}</span>
+                            <span>{isHindi ? chapter.title : chapter.enTitle || chapter.title}</span>
                             {isCurrent && (
                               <span className="px-2 py-0.5 rounded-full bg-[#FFD21F] text-[#111111] text-[10px] font-bold border border-[#FFD21F]">
                                 {isHindi ? "सक्रिय" : "Active"}
@@ -551,7 +551,7 @@ export default function ScriptureReaderView({ scripture, initialChapterId = null
               <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
                 <div>
                   <span className="font-bold text-[#111111]">{isHindi ? "पारंपरिक कुल परिमाण:" : "Traditional Total Corpus:"}</span>{" "}
-                  <span className="font-semibold text-[#555555]">{scripture.sourceTotal}</span>
+                  <span className="font-semibold text-[#555555]">{isHindi ? scripture.sourceTotal : scripture.enSourceTotal || scripture.sourceTotal}</span>
                 </div>
                 <span className="hidden md:inline text-[#D9A441]">•</span>
                 <div>

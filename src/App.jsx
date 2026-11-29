@@ -1,7 +1,8 @@
 import React, { useState, useEffect } from "react";
-import { BrowserRouter, Routes, Route, useLocation, useParams } from "react-router-dom";
+import { BrowserRouter, Routes, Route, useLocation, useParams, useNavigate } from "react-router-dom";
 import VedaNavbar from "./components/navbar/VedaNavbar.jsx";
 import SearchModal from "./components/common/SearchModal.jsx";
+import GlobalLoading from "./components/common/GlobalLoading.jsx";
 import LanguageSelectModal from "./components/common/LanguageSelectModal.jsx";
 import VedaFooter from "./components/footer/VedaFooter.jsx";
 
@@ -12,6 +13,7 @@ import SubjectDetailPage from "./pages/SubjectDetailPage.jsx";
 import KnowledgePage from "./components/knowledge/KnowledgePage.jsx";
 import CollectionsPage from "./components/collections/CollectionsPage.jsx";
 import ArticleDetailPage from "./components/article/ArticleDetailPage.jsx";
+import ShuklaKalpaSutrasPage from "./pages/ShuklaKalpaSutrasPage.jsx";
 import MantraReaderPage from "./pages/MantraReaderPage.jsx";
 import BlogListPage, { VedaArticlesPage } from "./pages/VedaArticlesPage.jsx";
 import BlogDetailPage from "./pages/BlogDetailPage.jsx";
@@ -34,6 +36,48 @@ import SourceAttributionPage from "./pages/SourceAttributionPage.jsx";
 import NotFoundPage from "./pages/NotFoundPage.jsx";
 import { getMantraById as getVedicMantraById } from "./data/vedicMantrasData.js";
 import { CATEGORIES_DATA } from "./data/categoryTemplatesData.js";
+import VedicLibraryService from "./services/vedicLibraryService.js";
+
+function VedaSuktaDeepLinkRoute() {
+  const { subject, article } = useParams();
+  const navigate = useNavigate();
+  const [resolved, setResolved] = useState(false);
+
+  useEffect(() => {
+    let active = true;
+    setResolved(false);
+    VedicLibraryService.getNodeById(article)
+      .then((node) => {
+        if (!active) return;
+        const firstRecord = Array.isArray(node?.mantras) ? node.mantras[0] : null;
+        const mantraId = firstRecord?.id || firstRecord?.mantraId || node?.mantraId;
+        if (mantraId && (firstRecord || String(node?.nodeType || "").toUpperCase() === "SUKTA")) {
+          navigate("/library/veda/" + subject + "/mantra/" + mantraId, { replace: true });
+          return;
+        }
+        if (Array.isArray(node?.children) && node.children.length > 0) {
+          navigate("/library/veda?veda=" + encodeURIComponent(node.id || article), { replace: true });
+          return;
+        }
+        setResolved(true);
+      })
+      .catch(() => { if (active) setResolved(true); });
+    return () => { active = false; };
+  }, [article, navigate, subject]);
+
+  if (!resolved) {
+    return <GlobalLoading label="Loading Veda structure…" />;
+  }
+  return (
+    <main className="grid min-h-[55vh] place-items-center bg-white px-4 py-12 text-[#111]">
+      <section className="max-w-lg space-y-3 text-center" role="status">
+        <h1 className="font-serif text-2xl font-bold">Veda text not available</h1>
+        <p className="text-sm leading-6 text-[#555]">This section has no published reader content yet. Return to the Veda divisions to choose another section.</p>
+        <button type="button" onClick={() => navigate("/library/veda?veda=" + encodeURIComponent(subject))} className="rounded-lg bg-[#FFD21F] px-4 py-2 text-sm font-bold text-[#111]">Back to Veda divisions</button>
+      </section>
+    </main>
+  );
+}
 
 const KNOWN_MANTRA_BRANCH_SLUGS = new Set(
   [
@@ -66,6 +110,14 @@ export function MantraIdOrBranchRoute({ onOpenSearch }) {
   }
 
   return <MantraReaderPage onOpenSearch={onOpenSearch} />;
+}
+
+export function LibraryMantraSlugRoute({ onOpenSearch }) {
+  const { slug } = useParams();
+  if (getVedicMantraById(slug)) {
+    return <MantraReaderPage onOpenSearch={onOpenSearch} />;
+  }
+  return <MantraStotraDetailPage />;
 }
 
 // Helper component to ensure smooth scrolling to top on route navigation
@@ -339,7 +391,10 @@ function MainLayout() {
           {/* Specific Mantra/Stotra item routes */}
           <Route path="/library/mantra-stotra/item/:slug" element={<MantraStotraDetailPage />} />
           <Route path="/library/mantra-stotra/:slug" element={<MantraStotraDetailPage />} />
-          <Route path="/library/mantra/:slug" element={<MantraStotraDetailPage />} />
+          <Route
+            path="/library/mantra/:slug"
+            element={<LibraryMantraSlugRoute onOpenSearch={() => setIsSearchOpen(true)} />}
+          />
           <Route path="/library/stotra/:slug" element={<MantraStotraDetailPage />} />
           <Route path="/library/stotras/:slug" element={<MantraStotraDetailPage />} />
           <Route path="/library/sukti/:slug" element={<MantraStotraDetailPage />} />
@@ -359,6 +414,11 @@ function MainLayout() {
           <Route path="/library/purana/shrimad-bhagavata/skandha-11/:chapter" element={<BhagavataChapterDetailPage />} />
           <Route path="/library/purana/shrimad-bhagavata/skandha-11" element={<ScriptureChapterIndexPage />} />
           <Route path="/library/:category/:subject/mantra/:mantraId" element={<MantraReaderPage onOpenSearch={() => setIsSearchOpen(true)} />} />
+          <Route
+            path="/library/veda/yajurveda/shukla-kalpa-sutras"
+            element={<ShuklaKalpaSutrasPage />}
+          />
+          <Route path="/library/veda/:subject/:article" element={<VedaSuktaDeepLinkRoute />} />
           <Route path="/library/:category/:subject/:article" element={<ArticleDetailPage />} />
 
           {/* Universal Subject and Category Routes with Static Fallback */}

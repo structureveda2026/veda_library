@@ -9,13 +9,16 @@
 export const VEDAS_SCRIPTURE_DATA = {
   rigveda: {
     label: "ऋग्वेद संहिता (शाकल शाखा)",
+    enLabel: "Rigveda Samhita (Shakala Shakha)",
     sourceTotal: "१० मण्डल • १०२८ सूक्त • १०,५५२ ऋचाएँ",
+    enSourceTotal: "10 Mandalas • 1,028 Suktas • 10,552 Verses",
     editionNote:
       "वैदिक हैरिटेज पोर्टल (vedicheritage.gov.in) • शाकल संहिता सस्वर वैदिक पाठ • औपनिषदिक एवं सायण भाष्य सम्मत",
     chapters: [
       {
         id: "rv-agni-sukta",
         title: "मण्डल १, सूक्त १ • अग्नि सूक्त (ऋचा १–९ पूर्ण)",
+        enTitle: "Mandala 1, Sukta 1 • Agni Sukta (verses 1–9)",
         items: [
           {
             number: 1,
@@ -139,6 +142,7 @@ export const VEDAS_SCRIPTURE_DATA = {
       {
         id: "rv-gayatri-sukta",
         title: "मण्डल ३, सूक्त ६२ • सविता / गायत्री सूक्त (ऋचा १०–१२)",
+        enTitle: "Mandala 3, Sukta 62 • Savitr / Gayatri Sukta (verses 10–12)",
         items: [
           {
             number: 10,
@@ -184,6 +188,7 @@ export const VEDAS_SCRIPTURE_DATA = {
       {
         id: "rv-mahamrityunjaya",
         title: "मण्डल ७, सूक्त ५९ • महामृत्युंजय सूक्त (ऋचा १२)",
+        enTitle: "Mandala 7, Sukta 59 • Mahamrityunjaya Sukta (verse 12)",
         items: [
           {
             number: 12,
@@ -203,6 +208,7 @@ export const VEDAS_SCRIPTURE_DATA = {
       {
         id: "rv-purusha-sukta",
         title: "मण्डल १०, सूक्त ९० • पुरुष सूक्त (ऋचा १–१६ पूर्ण)",
+        enTitle: "Mandala 10, Sukta 90 • Purusha Sukta (verses 1–16)",
         items: [
           {
             number: 1,
@@ -300,6 +306,7 @@ export const VEDAS_SCRIPTURE_DATA = {
       {
         id: "rv-nasadiya-sukta",
         title: "मण्डल १०, सूक्त १२९ • नासदीय सूक्त (ऋचा १–७ पूर्ण)",
+        enTitle: "Mandala 10, Sukta 129 • Nasadiya Sukta (verses 1–7)",
         items: [
           {
             number: 1,
@@ -358,6 +365,7 @@ export const VEDAS_SCRIPTURE_DATA = {
       {
         id: "rv-samjnana-sukta",
         title: "मण्डल १०, सूक्त १९१ • संज्ञान / संगठन सूक्त (ऋचा १–४ पूर्ण)",
+        enTitle: "Mandala 10, Sukta 191 • Samjnana Sukta (verses 1–4)",
         items: [
           {
             number: 1,
@@ -418,13 +426,16 @@ export const VEDAS_SCRIPTURE_DATA = {
 
   yajurveda: {
     label: "यजुर्वेद संहिता (शुक्ल एवं कृष्ण शाखा)",
+    enLabel: "Yajurveda Samhita (Shukla and Krishna recensions)",
     sourceTotal: "४० अध्याय • १९७५ मन्त्र • वाजसनेयि माध्यन्दिन संहिता",
+    enSourceTotal: "40 chapters • 1,975 mantras • Vajasaneyi Madhyandina Samhita",
     editionNote:
       "वैदिक हैरिटेज पोर्टल • वाजसनेयि माध्यन्दिन शतपथ ब्राह्मण सम्मत सस्वर पाठ • महर्षि दयानन्द एवं उव्वट-महीधर भाष्य",
     chapters: [
       {
         id: "sy-shiva-sankalpa",
         title: "अध्याय ३४ • शिवसंकल्प सूक्त (मन्त्र १–६ पूर्ण)",
+        enTitle: "Chapter 34 • Shiva Sankalpa Sukta (mantras 1–6)",
         items: [
           {
             number: 1,
@@ -509,6 +520,7 @@ export const VEDAS_SCRIPTURE_DATA = {
       {
         id: "sy-rudradhyaya",
         title: "अध्याय १६ • श्रीरुद्रम् / शतरुद्रीय (मन्त्र १–३)",
+        enTitle: "Chapter 16 • Sri Rudram / Shatarudriya (mantras 1–3)",
         items: [
           {
             number: 1,
@@ -541,6 +553,7 @@ export const VEDAS_SCRIPTURE_DATA = {
       {
         id: "sy-shanti-patha",
         title: "अध्याय ३६ • विश्व शान्ति पाठ (मन्त्र १७)",
+        enTitle: "Chapter 36 • Universal Peace Recitation (mantra 17)",
         items: [
           {
             number: 17,
@@ -562,13 +575,16 @@ export const VEDAS_SCRIPTURE_DATA = {
 
   samaveda: {
     label: "सामवेद संहिता (कौथुम शाखा)",
+    enLabel: "Samaveda Samhita (Kauthuma Shakha)",
     sourceTotal: "१८७५ मन्त्र • कौथुम, राणायनीय, जैमिनीय",
+    enSourceTotal: "1,875 mantras • Kauthuma, Ranayaniya, Jaiminiya",
     editionNote:
       "वैदिक हैरिटेज पोर्टल • कौथुम शाखा पूर्वार्चिक एवं उत्तरार्चिक सामगान • सप्तस्वर वैदिक गान सम्मत",
     chapters: [
       {
         id: "sv-poorvarchik",
         title: "पूर्वार्चिक • आग्नेय पर्व (मन्त्र १–३)",
+        enTitle: "Purvarchika • Agneya Parva (mantras 1–3)",
         items: [
           {
             number: 1,
@@ -601,6 +617,7 @@ export const VEDAS_SCRIPTURE_DATA = {
       {
         id: "sv-aindra-parva",
         title: "पूर्वार्चिक • ऐन्द्र पर्व (मन्त्र १–२)",
+        enTitle: "Purvarchika • Aindra Parva (mantras 1–2)",
         items: [
           {
             number: 1,
@@ -622,13 +639,16 @@ export const VEDAS_SCRIPTURE_DATA = {
 
   atharvaveda: {
     label: "अथर्ववेद संहिता (शौनक शाखा)",
+    enLabel: "Atharvaveda Samhita (Shaunaka Shakha)",
     sourceTotal: "२० काण्ड • ७३० सूक्त • ५,९७७ मन्त्र",
+    enSourceTotal: "20 books • 730 Suktas • 5,977 mantras",
     editionNote:
       "वैदिक हैरिटेज पोर्टल • शौनक शाखा संहिता • सायण भाष्य एवं राष्ट्र-रक्षा, आयुर्वेद, भूमि-सूक्त संग्रह",
     chapters: [
       {
         id: "av-medha-janana",
         title: "काण्ड १, सूक्त १ • मेधा जनन सूक्त (मन्त्र १–४ पूर्ण)",
+        enTitle: "Book 1, Sukta 1 • Medha Janana Sukta (mantras 1–4)",
         items: [
           {
             number: 1,
@@ -661,6 +681,7 @@ export const VEDAS_SCRIPTURE_DATA = {
       {
         id: "av-bhumi-sukta",
         title: "काण्ड १२, सूक्त १ • भूमि / पृथिवी सूक्त (मन्त्र १–१२)",
+        enTitle: "Book 12, Sukta 1 • Bhumi / Prithvi Sukta (mantras 1–12)",
         items: [
           {
             number: 1,

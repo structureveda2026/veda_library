@@ -544,15 +544,21 @@ function mergeTreeNode(remoteNode) {
     ...remoteNode,
     enName: remoteNode.enName || localMatch?.enName,
     enDesc: remoteNode.enDesc || localMatch?.enDesc || TEXT_DESC_TRANSLATIONS[remoteNode.desc],
-    enStats: remoteNode.enStats || localMatch?.enStats || translateStatsToEn(remoteNode.stats),
+    enStats:
+      remoteNode.enStats ||
+      (remoteNode.nodeType === "MANDALA"
+        ? translateStatsToEn(remoteNode.stats)
+        : localMatch?.enStats || translateStatsToEn(remoteNode.stats)),
     enPriest: remoteNode.enPriest || localMatch?.enPriest || PRIEST_MAP[remoteNode.priest],
     priest: remoteNode.priest || localMatch?.priest,
     badge: remoteNode.badge || localMatch?.badge,
   };
 
-  if (Array.isArray(remoteNode.children) && remoteNode.children.length > 0) {
-    merged.children = remoteNode.children.map(mergeTreeNode);
-  }
+  const remoteChildren = Array.isArray(remoteNode.children)
+    ? remoteNode.children
+    : [];
+  merged.children = remoteChildren.map((child) => mergeTreeNode(child));
+
   return merged;
 }
 
@@ -664,9 +670,7 @@ export const VedicLibraryService = {
     }
     return ["mantra", "stotra", "sukti"];
   },
-  /**
-   * Fetch all Vedas from backend (with offline fallback)
-   */
+  /** Fetch Veda records from the backend; Veda pages do not use frontend seed data. */
   async getVedas() {
     const endpoints = [
       `${API_BASE_URL}/library/vedas`,
@@ -676,9 +680,9 @@ export const VedicLibraryService = {
     for (const url of endpoints) {
       try {
         const result = await fetchWithTimeout(url);
-        if (result && result.success && Array.isArray(result.data) && result.data.length > 0) {
+        if (result?.success && Array.isArray(result.data)) {
           return {
-            vedas: result.data.map(mergeTreeNode),
+            vedas: result.data,
             isLive: true,
           };
         }
@@ -687,10 +691,7 @@ export const VedicLibraryService = {
       }
     }
 
-    return {
-      vedas: VEDA_HIERARCHY_TREE.children || [],
-      isLive: false,
-    };
+    return { vedas: [], isLive: false };
   },
 
   /**
@@ -709,31 +710,27 @@ export const VedicLibraryService = {
         const result = await fetchWithTimeout(url);
         if (result && result.success && result.data) {
           const vedaData = result.data;
+          const isCoreVeda = ["rigveda", "yajurveda", "samaveda", "atharvaveda"].includes(slug);
           const key = `veda/${slug}`;
-          const fallbackSubject =
-            SUBJECTS_DATA[key] ||
-            SUBJECTS_DATA[slug] ||
-            SUBJECTS_DATA["veda/rigveda"];
+          const fallbackSubject = isCoreVeda
+            ? {}
+            : SUBJECTS_DATA[key] || SUBJECTS_DATA[slug] || SUBJECTS_DATA["veda/rigveda"];
+          const resolveList = (value, fallback = []) =>
+            isCoreVeda
+              ? Array.isArray(value) ? value : []
+              : Array.isArray(value) && value.length > 0 ? value : fallback || [];
 
           // Merge availableTexts
-          const remoteTexts =
-            Array.isArray(vedaData.availableTexts) && vedaData.availableTexts.length > 0
-              ? vedaData.availableTexts
-              : fallbackSubject.availableTexts || [];
-          const mergedTexts = mergeAvailableTexts(
-            remoteTexts,
-            fallbackSubject.availableTexts || []
-          );
+          const remoteTexts = resolveList(vedaData.availableTexts, fallbackSubject.availableTexts);
+          const mergedTexts = isCoreVeda
+            ? remoteTexts
+            : mergeAvailableTexts(remoteTexts, fallbackSubject.availableTexts || []);
 
           // Merge relatedGranthas
-          const remoteGranthas =
-            Array.isArray(vedaData.relatedGranthas) && vedaData.relatedGranthas.length > 0
-              ? vedaData.relatedGranthas
-              : fallbackSubject.relatedGranthas || [];
-          const mergedGranthas = mergeRelatedGranthas(
-            remoteGranthas,
-            fallbackSubject.relatedGranthas || []
-          );
+          const remoteGranthas = resolveList(vedaData.relatedGranthas, fallbackSubject.relatedGranthas);
+          const mergedGranthas = isCoreVeda
+            ? remoteGranthas
+            : mergeRelatedGranthas(remoteGranthas, fallbackSubject.relatedGranthas || []);
 
           // Merge backend data with any missing UI fields from fallback
           const mergedSubject = {
@@ -744,36 +741,32 @@ export const VedicLibraryService = {
             intro: vedaData.intro || fallbackSubject.intro,
             overviewText: vedaData.overviewText || fallbackSubject.overviewText,
             desc: vedaData.desc || fallbackSubject.desc,
-            stats: vedaData.stats || fallbackSubject.stats,
+            stats: vedaData.stats || (isCoreVeda ? "" : fallbackSubject.stats),
             priest: vedaData.priest || fallbackSubject.priest,
             badge: vedaData.badge || fallbackSubject.badge,
             quickInfo: vedaData.quickInfo || fallbackSubject.quickInfo,
-            rishis:
-              Array.isArray(vedaData.rishis) && vedaData.rishis.length > 0
-                ? vedaData.rishis
-                : fallbackSubject.rishis,
-            deities:
-              Array.isArray(vedaData.deities) && vedaData.deities.length > 0
-                ? vedaData.deities
-                : fallbackSubject.deities,
-            devatas:
-              Array.isArray(vedaData.deities) && vedaData.deities.length > 0
-                ? vedaData.deities
-                : Array.isArray(vedaData.devatas) && vedaData.devatas.length > 0
+            rishis: resolveList(vedaData.rishis, fallbackSubject.rishis),
+            deities: resolveList(vedaData.deities, fallbackSubject.deities),
+            devatas: resolveList(
+              isCoreVeda
+                ? Array.isArray(vedaData.devatas) && vedaData.devatas.length > 0
                   ? vedaData.devatas
-                  : fallbackSubject.devatas,
+                  : vedaData.deities
+                : vedaData.deities?.length
+                  ? vedaData.deities
+                  : vedaData.devatas,
+              fallbackSubject.devatas,
+            ),
             availableTexts: mergedTexts,
             relatedGranthas: mergedGranthas,
           };
 
-          // Recursively merge tree nodes with local curated metadata
           const rawTree = Array.isArray(vedaData.tree) ? vedaData.tree : [];
-          const mergedChildren = rawTree.map(mergeTreeNode);
-
-          const localRootMatch = findMatchingLocalTreeNode({
+          const localRootMatch = isCoreVeda ? null : findMatchingLocalTreeNode({
             id: vedaData.id || slug,
             slug,
           });
+          const mergedChildren = rawTree.map((node) => isCoreVeda ? node : mergeTreeNode(node));
 
           // Hierarchical tree
           const treeNode = {
@@ -783,24 +776,17 @@ export const VedicLibraryService = {
             enName: vedaData.enName || localRootMatch?.enName,
             desc: vedaData.desc || localRootMatch?.desc,
             enDesc: vedaData.enDesc || localRootMatch?.enDesc,
-            stats: vedaData.stats || localRootMatch?.stats,
-            enStats:
-              vedaData.enStats ||
-              localRootMatch?.enStats ||
-              translateStatsToEn(vedaData.stats),
+            stats: vedaData.stats || (isCoreVeda ? "" : localRootMatch?.stats),
+            enStats: isCoreVeda ? vedaData.enStats : vedaData.enStats || localRootMatch?.enStats || translateStatsToEn(vedaData.stats),
             priest: vedaData.priest || localRootMatch?.priest,
-            enPriest:
-              vedaData.enPriest ||
-              localRootMatch?.enPriest ||
-              PRIEST_MAP[vedaData.priest],
+            enPriest: isCoreVeda ? vedaData.enPriest : vedaData.enPriest || localRootMatch?.enPriest || PRIEST_MAP[vedaData.priest],
             badge: vedaData.badge || localRootMatch?.badge,
             children: mergedChildren,
           };
 
           return {
             subjectData: mergedSubject,
-            treeNode:
-              treeNode.children && treeNode.children.length > 0 ? treeNode : null,
+            treeNode,
             isLive: true,
           };
         }
@@ -809,7 +795,9 @@ export const VedicLibraryService = {
       }
     }
 
-    // Local fallback
+    if (["rigveda", "yajurveda", "samaveda", "atharvaveda"].includes(slug)) return null;
+
+    // Keep local fallback for non-Veda scripture categories.
     const key = `veda/${slug}`;
     const subjectData =
       SUBJECTS_DATA[key] ||
@@ -830,10 +818,29 @@ export const VedicLibraryService = {
     };
   },
 
+  /** Fetch a Veda section and its live mantra records. */
+  async getNodeById(nodeId) {
+    if (!nodeId) return null;
+
+    const encodedId = encodeURIComponent(nodeId);
+    for (const url of [
+      `${API_BASE_URL}/library/nodes/${encodedId}`,
+      `${API_BASE_URL}/nodes/${encodedId}`,
+    ]) {
+      try {
+        const result = await fetchWithTimeout(url);
+        if (result?.success && result.data) return result.data;
+      } catch {
+        // Try the legacy endpoint path.
+      }
+    }
+    return null;
+  },
+
   /**
    * Fetch single Mantra by ID from backend (with offline fallback)
    */
-  async getMantraById(mantraId = "rv-1-1-1") {
+  async getMantraById(mantraId = "rv-1-1-1", { apiOnly = false } = {}) {
     if (!mantraId) return null;
 
     const endpoints = [
@@ -861,7 +868,27 @@ export const VedicLibraryService = {
       }
     }
 
-    // Local fallback
+    // Legacy Veda URLs are verse references, while complete Suktas are stored
+    // as grouped records whose ID is based on the hierarchy node.
+    const legacyId = String(mantraId).match(/^(rv|yv|sv|av)-(\d+(?:-\d+){1,3})$/i);
+    if (apiOnly && legacyId) {
+      const vedaId = ({ rv: "rigveda", yv: "yajurveda", sv: "samaveda", av: "atharvaveda" })[legacyId[1].toLowerCase()];
+      const reference = legacyId[2].replace(/-/g, ".");
+      const result = await this.searchMantras({ query: reference, vedaId, limit: 100, apiOnly: true });
+      const grouped = result.mantras?.find((item) =>
+        item.mantraNumber === reference || item.verses?.some((verse) => verse.mantraNumber === reference),
+      );
+      if (grouped) {
+        return {
+          mantra: { ...grouped, padapatha: grouped.padapatha || [], chapterMantraIds: grouped.chapterMantraIds || [], siblings: grouped.siblings || [] },
+          isLive: true,
+        };
+      }
+    }
+
+    if (apiOnly) return { mantra: null, isLive: false };
+
+    // Local fallback for non-Veda reader routes.
     const localMantra = getMantraById(mantraId) || ALL_VEDIC_MANTRAS[0];
     return {
       mantra: localMantra,
@@ -873,7 +900,7 @@ export const VedicLibraryService = {
    * Search Mantras (with offline fallback)
    */
   async searchMantras(params = {}) {
-    const { query = "", vedaId = "all", page = 1, limit = 50 } = params;
+    const { query = "", vedaId = "all", page = 1, limit = 50, apiOnly = false } = params;
 
     const queryParams = new URLSearchParams();
     if (query) queryParams.append("search", query);
@@ -901,7 +928,11 @@ export const VedicLibraryService = {
       }
     }
 
-    // Local fallback search
+    if (apiOnly) {
+      return { mantras: [], pagination: { total: 0, page, limit, totalPages: 0 }, isLive: false };
+    }
+
+    // Local fallback search for non-Veda search flows.
     const filtered = ALL_VEDIC_MANTRAS.filter((m) => {
       if (vedaId !== "all" && m.vedaId !== vedaId) return false;
       if (!query.trim()) return true;

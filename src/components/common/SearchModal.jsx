@@ -14,28 +14,17 @@ import {
   Filter
 } from "lucide-react";
 import { MASTER_CATEGORIES } from "../../data/megaMenuData.js";
-import { FOUR_VEDAS, TOPIC_CHIPS, GRANTHA_ARCHIVE } from "../../data/libraryHomeData.js";
-import { ALL_VEDIC_MANTRAS, searchMantras } from "../../data/vedicMantrasData.js";
-import { VEDA_HIERARCHY_TREE } from "../../data/vedaHierarchyTree.js";
+import { TOPIC_CHIPS, GRANTHA_ARCHIVE } from "../../data/libraryHomeData.js";
+import VedicLibraryService from "../../services/vedicLibraryService.js";
 import { useLanguage } from "../../context/LanguageContext.jsx";
-
-const POPULAR_SUGGESTIONS = [
-  { name: { hi: "अग्नि सूक्त (1.1.1)", en: "Agni Sukta (1.1.1)" }, path: "/library/mantra/rv-1-1-1" },
-  { name: { hi: "गायत्री महामंत्र (3.62.10)", en: "Gayatri Mahamantra (3.62.10)" }, path: "/library/mantra/rv-3-62-10" },
-  { name: { hi: "रुद्राष्टाध्यायी (16.1)", en: "Rudrashtadhyayi (16.1)" }, path: "/library/mantra/vs-16-1" },
-  { name: { hi: "शिवसंकल्प सूक्त (34.1)", en: "Shivasankalpa Sukta (34.1)" }, path: "/library/mantra/vs-34-1" },
-  { name: { hi: "ईशावास्योपनिषद (40.1)", en: "Isha Upanishad (40.1)" }, path: "/library/mantra/vs-40-1" },
-  { name: { hi: "पुरुष सूक्त (10.90.1)", en: "Purusha Sukta (10.90.1)" }, path: "/library/mantra/rv-10-90-1" },
-  { name: { hi: "ऋग्वेद", en: "Rigveda" }, path: "/library/veda/rigveda" },
-  { name: { hi: "यजुर्वेद", en: "Yajurveda" }, path: "/library/veda/yajurveda" },
-  { name: { hi: "सामवेद", en: "Samaveda" }, path: "/library/veda/samaveda" },
-  { name: { hi: "अथर्ववेद", en: "Atharvaveda" }, path: "/library/veda/atharvaveda" }
-];
 
 export default function SearchModal({ isOpen, onClose, initialQuery = "" }) {
   const { isHindi, isEnglish } = useLanguage();
   const [query, setQuery] = useState(initialQuery);
   const [selectedFilter, setSelectedFilter] = useState("all"); // 'all', 'mantras', 'vedas', 'granthas', 'categories'
+  const [matchedMantras, setMatchedMantras] = useState([]);
+  const [vedaNodes, setVedaNodes] = useState([]);
+  const [popularMantras, setPopularMantras] = useState([]);
   const inputRef = useRef(null);
   const navigate = useNavigate();
 
@@ -51,13 +40,63 @@ export default function SearchModal({ isOpen, onClose, initialQuery = "" }) {
     }
   }, [isOpen, initialQuery, onClose]);
 
+  useEffect(() => {
+    if (!isOpen) return undefined;
+    let active = true;
+    Promise.all([
+      VedicLibraryService.getVedas(),
+      VedicLibraryService.searchMantras({ page: 1, limit: 8, apiOnly: true }),
+    ]).then(async ([vedaResult, mantraResult]) => {
+      const roots = vedaResult?.isLive ? vedaResult.vedas || [] : [];
+      const detailed = await Promise.all(roots.map(async (root) => {
+        const result = await VedicLibraryService.getVedaBySlug(root.slug || root.id);
+        return result?.isLive ? { root, tree: result.treeNode } : { root, tree: null };
+      }));
+      const flattened = [];
+      const visit = (node, rootSlug, isRoot = false) => {
+        if (!node) return;
+        flattened.push({ ...node, rootSlug, isRoot });
+        (node.children || []).forEach((child) => visit(child, rootSlug));
+      };
+      detailed.forEach(({ root, tree }) => visit(tree || root, root.slug || root.id, true));
+      if (active) {
+        setVedaNodes(flattened);
+        setPopularMantras(mantraResult?.isLive ? mantraResult.mantras || [] : []);
+      }
+    }).catch(() => {
+      if (active) {
+        setVedaNodes([]);
+        setPopularMantras([]);
+      }
+    });
+    return () => { active = false; };
+  }, [isOpen]);
+
+  useEffect(() => {
+    const normalizedQuery = query.trim();
+    if (!isOpen || !normalizedQuery) {
+      setMatchedMantras([]);
+      return undefined;
+    }
+    let active = true;
+    const timeout = setTimeout(() => {
+      VedicLibraryService.searchMantras({ query: normalizedQuery, page: 1, limit: 20, apiOnly: true })
+        .then((result) => {
+          if (active) setMatchedMantras(result?.isLive ? result.mantras || [] : []);
+        })
+        .catch(() => { if (active) setMatchedMantras([]); });
+    }, 180);
+    return () => {
+      active = false;
+      clearTimeout(timeout);
+    };
+  }, [isOpen, query]);
+
   if (!isOpen) return null;
 
   const normalized = query.trim().toLowerCase();
 
   // Search matches
-  const matchedMantras = normalized ? searchMantras(normalized) : [];
-
   const matchedCategories = MASTER_CATEGORIES.filter(
     (c) =>
       c.title.toLowerCase().includes(normalized) ||
@@ -65,12 +104,20 @@ export default function SearchModal({ isOpen, onClose, initialQuery = "" }) {
       c.tagline.toLowerCase().includes(normalized)
   );
 
-  const matchedVedas = FOUR_VEDAS.filter(
-    (v) =>
-      v.name.toLowerCase().includes(normalized) ||
-      v.enName.toLowerCase().includes(normalized) ||
-      v.desc.toLowerCase().includes(normalized)
-  );
+  const matchedVedas = normalized ? vedaNodes.filter((v) =>
+    [v.name, v.enName, v.desc, v.enDesc].some((value) => String(value || "").toLowerCase().includes(normalized))
+  ) : [];
+
+  const popularSuggestions = [
+    ...vedaNodes.filter((node) => node.isRoot).slice(0, 4).map((node) => ({
+      name: { hi: node.name || node.enName, en: node.enName || node.name },
+      path: `/library/veda/${node.rootSlug}`,
+    })),
+    ...popularMantras.slice(0, 6).map((mantra) => ({
+      name: { hi: mantra.textName || mantra.mantraNumber, en: mantra.textName || mantra.mantraNumber },
+      path: `/library/mantra/${mantra.id}`,
+    })),
+  ].slice(0, 8);
 
   const matchedTopics = TOPIC_CHIPS.filter((t) =>
     t.name.toLowerCase().includes(normalized)
@@ -173,7 +220,7 @@ export default function SearchModal({ isOpen, onClose, initialQuery = "" }) {
                 <span>{isHindi ? "लोकप्रिय खोज सुझाव" : "Popular Search Suggestions"}</span>
               </p>
               <div className="flex flex-wrap gap-2">
-                {POPULAR_SUGGESTIONS.map((sug) => {
+                {popularSuggestions.map((sug) => {
                   const sugName = isHindi ? sug.name.hi : sug.name.en;
                   return (
                     <button
@@ -209,7 +256,7 @@ export default function SearchModal({ isOpen, onClose, initialQuery = "" }) {
                   <span>{isHindi ? "सुझाए गए प्रमुख ग्रंथ एवं मंत्र:" : "Suggested Scriptures & Mantras:"}</span>
                 </p>
                 <div className="flex flex-wrap gap-2">
-                  {POPULAR_SUGGESTIONS.slice(0, 6).map((rec) => {
+                  {popularSuggestions.slice(0, 6).map((rec) => {
                     const recName = isHindi ? rec.name.hi : rec.name.en;
                     return (
                       <button
@@ -243,7 +290,7 @@ export default function SearchModal({ isOpen, onClose, initialQuery = "" }) {
                       {matchedMantras.map((m) => (
                         <div
                           key={m.id}
-                          onClick={() => handleSelectResult(`/library/mantra/${m.id}`)}
+                          onClick={() => handleSelectResult(`/library/veda/${m.vedaId}/${m.nodeId || m.id}`)}
                           className="p-3.5 rounded-xl bg-white border border-[#E5E5E5] hover:border-[#D9A441] hover:bg-stone-50/50 transition-all cursor-pointer group shadow-xs"
                         >
                           <div className="flex items-center justify-between gap-2 mb-1.5">
@@ -278,7 +325,11 @@ export default function SearchModal({ isOpen, onClose, initialQuery = "" }) {
                       {matchedVedas.map((v) => (
                         <div
                           key={v.id}
-                          onClick={() => handleSelectResult(`/library/veda/${v.id}`)}
+                          onClick={() => handleSelectResult(
+                            v.isRoot
+                              ? `/library/veda/${v.rootSlug}`
+                              : `/library/veda/${v.rootSlug}/${v.slug || v.id}`
+                          )}
                           className="p-3 rounded-xl bg-white border border-[#E5E5E5] hover:border-[#D9A441] hover:bg-stone-50/50 transition-all flex items-start gap-2.5 cursor-pointer group shadow-xs"
                         >
                           <BookOpen className="w-4 h-4 text-[#D9A441] mt-0.5 flex-shrink-0" />

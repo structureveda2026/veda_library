@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useMemo } from "react";
-import { useParams, useNavigate, Link } from "react-router-dom";
+import { useParams, useNavigate, useSearchParams, Link } from "react-router-dom";
 import SEO from "../components/common/SEO.jsx";
+import GlobalLoading from "../components/common/GlobalLoading.jsx";
 import {
   ArrowRight,
   ArrowLeft,
@@ -23,12 +24,13 @@ import {
 } from "lucide-react";
 import { useLanguage } from "../context/LanguageContext.jsx";
 import ScriptureReaderView from "../components/common/ScriptureReaderView.jsx";
+import VedicEntityImage from "../components/common/VedicEntityImage.jsx";
 import { getMantraById, ALL_VEDIC_MANTRAS } from "../data/vedicMantrasData.js";
 import {
   SUBJECTS_DATA,
   CATEGORIES_DATA,
 } from "../data/categoryTemplatesData.js";
-import { VEDA_HIERARCHY_TREE, findNodeById } from "../data/vedaHierarchyTree.js";
+import { findNodeById } from "../data/vedaHierarchyTree.js";
 import { ALL_CATEGORY_HIERARCHY_TREES } from "../data/granthaHierarchyTree.js";
 import VedicLibraryService, {
   normalizeCategorySlugInput,
@@ -46,6 +48,16 @@ import {
 } from "../data/scriptures/index.js";
 
 // SCRIPTURE_READER_LIBRARY is imported from ../data/scriptures/index.js
+
+function findHierarchyPath(nodes, targetId) {
+  for (const node of nodes || []) {
+    const nodeId = node.id || node.slug;
+    if (node.id === targetId || node.slug === targetId) return [nodeId];
+    const childPath = findHierarchyPath(node.children, targetId);
+    if (childPath.length > 0) return [nodeId, ...childPath];
+  }
+  return [];
+}
 
 const KNOWN_SUBJECTS_METADATA = {
   // Puja & Rituals
@@ -594,6 +606,9 @@ const BADGE_MAP = {
   "प्रधान श्रुति": "Primary Shruti",
   "वेद • प्रधान श्रुति": "Veda • Primary Shruti",
   "संहिता ग्रंथ": "Samhita Text",
+  "पाठ संस्करण": "Text Edition",
+  "पाठ क्रम": "Text Arrangement",
+  "सूचना": "Information",
   "संहिता": "Samhita",
   "ब्राह्मण ग्रंथ": "Brahmana Text",
   "ब्राह्मण": "Brahmana",
@@ -646,6 +661,7 @@ const BADGE_MAP = {
   "सृष्टि सूक्त": "Cosmological Sukta",
   "संजीवनी महामंत्र": "Life-Giving Mahamantra",
   "प्रथम मण्डल": "Mandala 1",
+  "मण्डल": "Mandala",
   "दार्शनिक मण्डल": "Philosophical Mandala",
   "प्रथम सूक्त": "First Sukta",
   "विराट् पुरुष": "Virat Purusha",
@@ -680,6 +696,7 @@ const TYPE_TRANSLATIONS = {
   "सूक्त": { hi: "सूक्त", en: "Suktas" },
   "दार्शनिक सूक्त": { hi: "दार्शनिक सूक्त", en: "Philosophical Suktas" },
   "वेदमंत्र": { hi: "वेदमंत्र", en: "Mantras" },
+  "मण्डल": { hi: "मण्डल", en: "Mandala" },
   "वेद": { hi: "वेद", en: "Vedas" },
   "प्रधान श्रुति": { hi: "प्रधान श्रुति", en: "Primary Shruti" },
   "वेद • प्रधान श्रुति": { hi: "वेद • प्रधान श्रुति", en: "Veda • Shruti" },
@@ -822,11 +839,13 @@ export default function SubjectDetailPage({
     overrideCategory ?? params.category ?? params.categorySlug ?? "veda";
   const normalizedCategory = normalizeCategorySlugInput(rawCategory);
   const category = normalizedCategory;
+  const isVedaHierarchyCategory = ["veda", "samhita"].includes(category);
   const isMantraStotraBranchCategory = ["mantra", "stotra", "mantra-stotra"].includes(
     normalizedCategory,
   );
   let subject = slug;
   const navigate = useNavigate();
+  const [searchParams, setSearchParams] = useSearchParams();
   const { isHindi, isEnglish } = useLanguage();
   const [activeTab, setActiveTab] = useState("Overview");
   const [drillPath, setDrillPath] = useState([]);
@@ -836,6 +855,7 @@ export default function SubjectDetailPage({
   const [granthaSearch, setGranthaSearch] = useState("");
   const [textSearch, setTextSearch] = useState("");
   const [liveData, setLiveData] = useState(null);
+  const [vedaLoading, setVedaLoading] = useState(false);
   const [liveBranchData, setLiveBranchData] = useState(null);
   const [branchLoading, setBranchLoading] = useState(false);
 
@@ -848,6 +868,7 @@ export default function SubjectDetailPage({
     setTextSearch("");
     setLiveData(null);
     setLiveBranchData(null);
+    setVedaLoading(isVedaHierarchyCategory);
 
     let isMounted = true;
     if (isMantraStotraBranchCategory) {
@@ -870,7 +891,10 @@ export default function SubjectDetailPage({
       // Call getVedaBySlug for scripture categories (veda, purana, itihasa, upanishad, darshana)
       VedicLibraryService.getVedaBySlug(subject)
         .then((res) => {
-          if (isMounted && res) {
+          if (isMounted) {
+            setVedaLoading(false);
+          }
+          if (isMounted && res?.isLive) {
             if (
               res.isLive ||
               res.subjectData?.subjectSlug === subject ||
@@ -886,6 +910,7 @@ export default function SubjectDetailPage({
         .catch(() => {
           if (isMounted) {
             setLiveData(null);
+            setVedaLoading(false);
           }
         });
     }
@@ -1027,11 +1052,22 @@ export default function SubjectDetailPage({
     };
   } else if (isLiveDataValid) {
     subjectData = liveData.subjectData;
+  } else if (isVedaHierarchyCategory) {
+    subjectData = {
+      categorySlug: category,
+      subjectSlug: subject,
+      name: "",
+      enName: "",
+      rishis: [],
+      devatas: [],
+      availableTexts: [],
+      relatedGranthas: [],
+    };
   } else if (SUBJECTS_DATA[key]) {
     subjectData = SUBJECTS_DATA[key];
   } else if (SUBJECTS_DATA[subject]) {
     subjectData = SUBJECTS_DATA[subject];
-  } else if (category === "veda" && subject === "rigveda") {
+  } else if (isVedaHierarchyCategory && subject === "rigveda") {
     subjectData = SUBJECTS_DATA["veda/rigveda"];
   } else {
     subjectData = generateDynamicSubjectData(category, subject);
@@ -1050,8 +1086,8 @@ export default function SubjectDetailPage({
 
   // Find root node in corresponding hierarchy tree
   const categoryTree =
-    category === "veda"
-      ? VEDA_HIERARCHY_TREE
+    isVedaHierarchyCategory
+      ? { children: liveData?.treeNode ? [liveData.treeNode] : [] }
       : ALL_CATEGORY_HIERARCHY_TREES[category] || null;
 
   const fallbackNode = categoryTree
@@ -1072,13 +1108,36 @@ export default function SubjectDetailPage({
         children: [],
       };
 
-  const currentVedaNode =
-    liveData &&
-    (liveData.isLive ||
-      liveData.treeNode?.id === subject ||
-      liveData.treeNode?.slug === subject)
-      ? liveData.treeNode
-      : fallbackNode;
+  const currentVedaNode = isVedaHierarchyCategory
+    ? liveData?.isLive ? liveData.treeNode : null
+    : fallbackNode;
+
+  const requestedSub = searchParams.get("sub");
+  useEffect(() => {
+    if (!isVedaHierarchyCategory) return;
+    setDrillPath(
+      requestedSub
+        ? findHierarchyPath(currentVedaNode?.children, requestedSub)
+        : [],
+    );
+  }, [requestedSub, isVedaHierarchyCategory, subject, liveData?.treeNode]);
+
+  const updateDrillPath = (nextPathOrUpdater, { replace = false } = {}) => {
+    const nextPath =
+      typeof nextPathOrUpdater === "function"
+        ? nextPathOrUpdater(drillPath)
+        : nextPathOrUpdater;
+    setDrillPath(nextPath);
+    if (!isVedaHierarchyCategory) return;
+
+    const nextParams = new URLSearchParams(searchParams);
+    if (nextPath.length > 0) {
+      nextParams.set("sub", nextPath[nextPath.length - 1]);
+    } else {
+      nextParams.delete("sub");
+    }
+    setSearchParams(nextParams, { replace });
+  };
 
   // Resolve active drill down node within the subject
   let activeNode = currentVedaNode;
@@ -1146,12 +1205,16 @@ export default function SubjectDetailPage({
     new Set(allRelatedGranthas.map((g) => g.type).filter(Boolean)),
   );
 
-  const scriptureReader =
-    subjectData?.scripture ||
-    getScriptureReaderData(subject) ||
-    SCRIPTURE_READER_LIBRARY[subject];
+  // Once a Veda division is selected, its hierarchy is the content source.
+  // Do not mix in the subject-wide sample reader or key mantras at that level.
+  const canShowVedaBranchContent = !isVedaHierarchyCategory;
+  const scriptureReader = canShowVedaBranchContent && !isVedaHierarchyCategory
+    ? subjectData?.scripture ||
+      getScriptureReaderData(subject) ||
+      SCRIPTURE_READER_LIBRARY[subject]
+    : null;
 
-  const displayRelatedGranthas = allRelatedGranthas.filter((g) => {
+  const displayRelatedGranthas = (canShowVedaBranchContent ? allRelatedGranthas : []).filter((g) => {
     if (granthaFilterType !== "all" && g.type !== granthaFilterType) {
       return false;
     }
@@ -1171,7 +1234,9 @@ export default function SubjectDetailPage({
     return true;
   });
 
-  const allAvailableTexts = subjectData.availableTexts || [];
+  const allAvailableTexts = canShowVedaBranchContent
+    ? subjectData.availableTexts || []
+    : [];
   const displayAvailableTexts = allAvailableTexts.filter((t) => {
     if (textSearch.trim()) {
       const q = textSearch.toLowerCase().trim();
@@ -1192,6 +1257,8 @@ export default function SubjectDetailPage({
 
   // Collect and resolve key mantras associated with this subject
   const associatedMantras = useMemo(() => {
+    if (!canShowVedaBranchContent) return [];
+
     const idSet = new Set();
     const mapped = SUBJECT_KEY_MANTRAS_MAP[subject] || [];
     mapped.forEach((id) => idSet.add(id));
@@ -1222,18 +1289,34 @@ export default function SubjectDetailPage({
       .filter(
         (m) => !m.slug || !liveSlugSet.has(String(m.slug).toLowerCase()),
       );
-  }, [subject, currentVedaNode, subjectData, liveBranchItems]);
+  }, [
+    canShowVedaBranchContent,
+    subject,
+    currentVedaNode,
+    subjectData,
+    liveBranchItems,
+  ]);
 
   const totalMantraSectionCount = liveBranchItems.length + associatedMantras.length;
 
   const handleBranchCardClick = (branch) => {
-    if (branch.children && branch.children.length > 0) {
-      setDrillPath((prev) => [...prev, branch.id]);
+    if (branch.nodeType === "INFO") return;
+    const hasMantraChildren = (branch.children || []).some(
+      (child) => child.mantraId || ["MANTRA", "VERSE"].includes(String(child.nodeType || "").toUpperCase()),
+    );
+    const isSukta =
+      String(branch.nodeType || "").toUpperCase() === "SUKTA" ||
+      Boolean(branch.mantraId) ||
+      hasMantraChildren;
+    if (isSukta) {
+      navigate(`/library/${category}/${subject}/${branch.slug || branch.id}`);
+    } else if (branch.children && branch.children.length > 0) {
+      updateDrillPath((prev) => [...prev, branch.id]);
       const el = document.getElementById("structure");
       if (el) {
         el.scrollIntoView({ behavior: "smooth", block: "start" });
       }
-    } else if (branch.mantraId) {
+    } else if (branch.mantraId && !isVedaHierarchyCategory) {
       navigate(`/library/mantra/${branch.mantraId}`);
     } else {
       const targetSlug = branch.slug || branch.id;
@@ -1242,15 +1325,21 @@ export default function SubjectDetailPage({
   };
 
   // Dynamic SEO metadata calculation (Document Section 11 & Section 4)
-  const seoTitle =
-    drillNodesPath.length > 0
+  const seoTitle = isHindi
+    ? drillNodesPath.length > 0
       ? `${drillNodesPath.map((n) => n.name).join(" — ")} | ${subjectData.name} (${subjectData.enName}) — ${catData.name} | Veda Library`
-      : `${subjectData.name} (${subjectData.enName}) — ${catData.name} विवरण एवं संहिता शाखा | Veda Library`;
+      : `${subjectData.name} (${subjectData.enName}) — ${catData.name} विवरण एवं संहिता शाखा | Veda Library`
+    : drillNodesPath.length > 0
+      ? `${drillNodesPath.map((n) => n.enName || n.name).join(" — ")} | ${subjectData.enName || subjectData.name} — ${catData.enName || catData.name} | Veda Library`
+      : `${subjectData.enName || subjectData.name} — ${catData.enName || catData.name} | Veda Library`;
 
-  const seoDescription =
-    `${subjectData.name} (${subjectData.enName}) — ${catData.name} के अंतर्गत शाखाएँ, संहिता, ब्राह्मण, आरण्यक, उपनिषद एवं सूक्त संग्रह। ${subjectData.description || subjectData.introText || ""}`
-      .trim()
-      .slice(0, 160);
+  const seoDescription = (
+    isHindi
+      ? `${subjectData.name} (${subjectData.enName}) — ${catData.name} के अंतर्गत शाखाएँ, संहिता, ब्राह्मण, आरण्यक, उपनिषद एवं सूक्त संग्रह। ${subjectData.description || subjectData.introText || ""}`
+      : `${subjectData.enName || subjectData.name} — ${catData.enName || catData.name} branches, texts and canonical Vedic literature. ${subjectData.enDesc || subjectData.enIntro || ""}`
+  )
+    .trim()
+    .slice(0, 160);
 
   const canonicalPath =
     drillNodesPath.length > 0
@@ -1328,6 +1417,34 @@ export default function SubjectDetailPage({
     },
   ];
 
+  if (isVedaHierarchyCategory && vedaLoading && !liveData?.isLive) {
+    return <GlobalLoading label={isHindi ? "वेद सामग्री लोड हो रही है…" : "Loading Veda content…"} />;
+  }
+
+  if (isVedaHierarchyCategory && !liveData?.isLive) {
+    return (
+      <main className="grid min-h-[60vh] place-items-center bg-white px-4 py-12 text-[#111111]">
+        <section className="max-w-lg text-center" role={vedaLoading ? "status" : "alert"}>
+          <h1 className="font-serif text-2xl font-bold">
+            {vedaLoading
+              ? (isHindi ? "वेद डेटा लोड हो रहा है…" : "Loading Veda content…")
+              : (isHindi ? "वेद सामग्री उपलब्ध नहीं है" : "Veda content not available")}
+          </h1>
+          {!vedaLoading && (
+            <p className="mt-2 text-sm leading-6 text-[#555555]">
+              {isHindi
+                ? "यह वेद या इसकी संरचना अभी API में उपलब्ध नहीं है। कृपया बाद में पुनः प्रयास करें।"
+                : "This Veda or its structure is not available from the library API yet. Please try again later."}
+            </p>
+          )}
+          <Link to="/library/veda" className="mt-5 inline-flex rounded-lg bg-[#FFD21F] px-4 py-2 text-sm font-bold hover:bg-[#ffe052]">
+            {isHindi ? "सभी वेद देखें" : "Browse all Vedas"}
+          </Link>
+        </section>
+      </main>
+    );
+  }
+
   return (
     <div className="bg-[#FFFFFF] min-h-screen text-[#111111]">
       <SEO
@@ -1381,7 +1498,7 @@ export default function SubjectDetailPage({
             <>
               <button
                 type="button"
-                onClick={() => setDrillPath([])}
+                onClick={() => updateDrillPath([], { replace: true })}
                 className="text-[#555555] hover:text-[#111111] hover:underline cursor-pointer"
               >
                 {isHindi ? subjectData.name : (subjectData.enName || subjectData.name)}
@@ -1399,7 +1516,9 @@ export default function SubjectDetailPage({
                       <button
                         type="button"
                         onClick={() =>
-                          setDrillPath(drillPath.slice(0, index + 1))
+                          updateDrillPath(drillPath.slice(0, index + 1), {
+                            replace: true,
+                          })
                         }
                         className="text-[#555555] hover:text-[#111111] hover:underline cursor-pointer"
                       >
@@ -1435,14 +1554,16 @@ export default function SubjectDetailPage({
           <h1 className="font-serif text-3xl sm:text-5xl md:text-6xl font-extrabold text-white tracking-tight drop-shadow-md">
             {isHindi ? subjectData.name : (subjectData.enName || subjectData.name)}
           </h1>
-          <p className="font-serif text-lg sm:text-2xl text-[#FFD21F] font-medium tracking-wide">
-            {isHindi ? subjectData.enName : subjectData.name}
-          </p>
+          {isHindi && subjectData.enName && (
+            <p className="font-serif text-lg sm:text-2xl text-[#FFD21F] font-medium tracking-wide">
+              {subjectData.enName}
+            </p>
+          )}
           <p className="text-xs sm:text-sm text-white/90 font-devanagari max-w-2xl mx-auto leading-relaxed drop-shadow-xs">
             {isHindi ? subjectData.intro : (subjectData.enIntro || subjectData.intro)}
           </p>
 
-          <div className="w-full flex flex-col sm:flex-row items-center justify-center gap-3 pt-2 max-w-2xl mx-auto">
+          <div className="w-full flex flex-wrap items-center justify-center gap-3 pt-2 max-w-2xl mx-auto">
             {!isMantraStotraBranchCategory && (
               <a
                 href="#structure"
@@ -1653,7 +1774,7 @@ export default function SubjectDetailPage({
         </section>
 
         {/* 7. Explore Structure & Shakhas (Section 7) */}
-        {category === "veda" && currentVedaNode ? (
+        {isVedaHierarchyCategory && currentVedaNode ? (
           <section id="structure" className="scroll-mt-24">
             <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
               <div>
@@ -1679,7 +1800,7 @@ export default function SubjectDetailPage({
                 <div className="flex items-center gap-2">
                   <button
                     type="button"
-                    onClick={() => setDrillPath([])}
+                    onClick={() => updateDrillPath([], { replace: true })}
                     className="text-xs font-bold text-[#111111] hover:text-[#D9A441] underline cursor-pointer"
                   >
                     {isHindi ? "मूल प्रकारों पर लौटें" : "Reset to main branches"}
@@ -1694,7 +1815,11 @@ export default function SubjectDetailPage({
                 <div className="flex flex-wrap items-center gap-2 text-xs">
                   <button
                     type="button"
-                    onClick={() => setDrillPath((prev) => prev.slice(0, -1))}
+                    onClick={() =>
+                      updateDrillPath((prev) => prev.slice(0, -1), {
+                        replace: true,
+                      })
+                    }
                     className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white hover:bg-stone-100 text-[#111111] font-bold text-xs border border-[#E5E5E5] shadow-xs transition-colors cursor-pointer"
                   >
                     <ArrowLeft className="w-3.5 h-3.5 text-[#D9A441]" />
@@ -1705,7 +1830,7 @@ export default function SubjectDetailPage({
 
                   <button
                     type="button"
-                    onClick={() => setDrillPath([])}
+                    onClick={() => updateDrillPath([], { replace: true })}
                     className="font-bold text-[#111111] hover:text-[#D9A441] hover:underline cursor-pointer"
                   >
                     {isHindi ? `${currentVedaNode.name} (मुख्य प्रकार)` : `${currentVedaNode.enName || currentVedaNode.name} (Main Types)`}
@@ -1724,7 +1849,9 @@ export default function SubjectDetailPage({
                           <button
                             type="button"
                             onClick={() =>
-                              setDrillPath(drillPath.slice(0, index + 1))
+                              updateDrillPath(drillPath.slice(0, index + 1), {
+                                replace: true,
+                              })
                             }
                             className="text-[#555555] hover:text-[#111111] hover:underline cursor-pointer"
                           >
@@ -1835,7 +1962,9 @@ export default function SubjectDetailPage({
               /* Hierarchical Branch Cards Grid */
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
                 {displayBranchCards.map((branch, idx) => {
-                  const localFallback = findNodeById(branch.id || branch.slug)?.node;
+                  const localFallback = isVedaHierarchyCategory
+                    ? null
+                    : findNodeById(branch.id || branch.slug)?.node;
                   const imgSrc = resolveLibraryImage(
                     [branch.resolvedImageUrl, branch.imageKey, branch.featuredImage],
                     branch.enName || branch.name,
@@ -1844,6 +1973,7 @@ export default function SubjectDetailPage({
                   );
                   const hasChildren =
                     branch.children && branch.children.length > 0;
+                  const isInfoCard = branch.nodeType === "INFO";
                   const displayPriest = isHindi
                     ? branch.priest
                     : (branch.enPriest || localFallback?.enPriest || branch.priest);
@@ -1863,8 +1993,13 @@ export default function SubjectDetailPage({
                   return (
                     <div
                       key={branch.id || idx}
-                      onClick={() => handleBranchCardClick(branch)}
-                      className="group flex flex-col bg-white rounded-2xl border border-[#E5E5E5] shadow-xs hover:shadow-sm hover:border-[#D9A441] transition-all duration-300 overflow-hidden cursor-pointer"
+                      onClick={isInfoCard ? undefined : () => handleBranchCardClick(branch)}
+                      aria-disabled={isInfoCard || undefined}
+                      className={`group flex flex-col bg-white rounded-2xl border border-[#E5E5E5] shadow-xs transition-all duration-300 overflow-hidden ${
+                        isInfoCard
+                          ? "cursor-default"
+                          : "hover:shadow-sm hover:border-[#D9A441] cursor-pointer"
+                      }`}
                     >
                       <div className="relative aspect-16/9 overflow-hidden bg-stone-900">
                         <img
@@ -1908,11 +2043,6 @@ export default function SubjectDetailPage({
                                 {branch.enName}
                               </span>
                             )}
-                            {!isHindi && branch.name && branch.name !== branch.enName && !(branch.enName || "").toLowerCase().includes(branch.name.toLowerCase()) && (
-                              <span className="text-[10px] font-semibold px-2 py-0.5 rounded bg-stone-50 text-[#555555] border border-[#E5E5E5] shrink-0 max-w-[130px] truncate text-right font-devanagari">
-                                {branch.name}
-                              </span>
-                            )}
                           </div>
                           {displayDesc && (
                             <p className="text-xs text-[#555555] font-devanagari mt-2 line-clamp-2 leading-relaxed">
@@ -1926,9 +2056,11 @@ export default function SubjectDetailPage({
                           )}
                         </div>
 
-                        <div className="mt-4 pt-2.5 border-t border-[#E5E5E5] flex items-center justify-between text-xs font-bold text-[#111111] group-hover:text-[#D9A441]">
+                        <div className={`mt-4 pt-2.5 border-t border-[#E5E5E5] flex items-center justify-between text-xs font-bold text-[#111111] ${isInfoCard ? "" : "group-hover:text-[#D9A441]"}`}>
                           <span>
-                            {branch.mantraId
+                            {isInfoCard
+                              ? (isHindi ? "केवल जानकारी" : "Information only")
+                              : branch.mantraId
                               ? (isHindi ? "मंत्र पढ़ें" : "Read Mantra")
                               : hasChildren
                                 ? (isHindi
@@ -1938,7 +2070,9 @@ export default function SubjectDetailPage({
                                     ? (branch.name ? `${branch.name} का विवरण देखें` : "ग्रंथ का विवरण देखें")
                                     : `Explore ${branch.enName || localFallback?.enName || branch.name || "Text"}`)}
                           </span>
-                          <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5 text-[#D9A441]" />
+                          {!isInfoCard && (
+                            <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5 text-[#D9A441]" />
+                          )}
                         </div>
                       </div>
                     </div>
@@ -2015,26 +2149,38 @@ export default function SubjectDetailPage({
                         <span>Scripture Reader</span>
                       </span>
                       <span className="text-xs font-semibold text-[#555555]">
-                        {scriptureReader.label}
+                        {isHindi
+                          ? scriptureReader.label
+                          : scriptureReader.enLabel || subjectData.enName || scriptureReader.label}
                       </span>
                     </div>
                     <h2 className="font-serif text-2xl sm:text-3xl font-bold text-[#111111]">
-                      {isMultiPage
-                        ? "ग्रंथ पाठ-पठन • क्रमबद्ध पृष्ठीय वाचन"
-                        : "मूल ग्रंथ पाठ • प्रामाणिक पाठांश वाचन"}
+                      {isHindi
+                        ? isMultiPage
+                          ? "ग्रंथ पाठ-पठन • क्रमबद्ध पृष्ठीय वाचन"
+                          : "मूल ग्रंथ पाठ • प्रामाणिक पाठांश वाचन"
+                        : isMultiPage
+                          ? "Scripture Reader • Paginated Text"
+                          : "Original Text • Canonical Excerpts"}
                     </h2>
                     <p className="text-xs sm:text-sm text-[#555555] font-devanagari mt-1 max-w-2xl leading-relaxed">
-                      पारंपरिक परिमाण:{" "}
+                      {isHindi ? "पारंपरिक परिमाण: " : "Traditional corpus: "}
                       <span className="font-semibold text-[#111111]">
-                        {scriptureReader.sourceTotal}
+                        {isHindi
+                          ? scriptureReader.sourceTotal
+                          : scriptureReader.enSourceTotal || scriptureReader.sourceTotal}
                       </span>{" "}
-                      • लाइब्रेरी में उपलब्ध:{" "}
+                      • {isHindi ? "लाइब्रेरी में उपलब्ध: " : "Available in the library: "}
                       <span className="font-bold text-[#D9A441]">
-                        {totalVerses} प्रामाणिक श्लोक
+                        {totalVerses} {isHindi ? "प्रामाणिक श्लोक" : "canonical verses"}
                       </span>{" "}
                       {isMultiPage
-                        ? "(10 या 20 प्रति पृष्ठ क्रमबद्ध वाचन)"
-                        : "(अध्याय पाठांश संकलन — शेष अध्यायों का डिजिटाइजेशन प्रगति पर)"}
+                        ? isHindi
+                          ? "(10 या 20 प्रति पृष्ठ क्रमबद्ध वाचन)"
+                          : "(10 or 20 verses per page)"
+                        : isHindi
+                          ? "(अध्याय पाठांश संकलन — शेष अध्यायों का डिजिटाइजेशन प्रगति पर)"
+                          : "(chapter excerpts; digitization of remaining chapters is in progress)"}
                     </p>
                   </div>
                 </div>
@@ -2171,7 +2317,7 @@ export default function SubjectDetailPage({
                               {secondaryTitle}
                             </p>
                           )}
-                          {item.sourceRef && (
+                          {!isVedaHierarchyCategory && item.sourceRef && (
                             <p className="text-[11px] text-[#D9A441] font-semibold mt-1 truncate">
                               {item.sourceRef}
                             </p>
@@ -2413,7 +2559,7 @@ export default function SubjectDetailPage({
                   <User className="w-5 h-5 text-emerald-700" />
                   <span>{isHindi ? "प्रमुख ऋषि" : "Vedic Rishis"}</span>
                 </h3>
-                <div className="flex flex-wrap gap-2">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                   {((!isHindi && subjectData.enRishis && subjectData.enRishis.length === subjectData.rishis.length)
                     ? subjectData.enRishis
                     : subjectData.rishis
@@ -2422,17 +2568,20 @@ export default function SubjectDetailPage({
                     const name = isObj ? (isHindi ? r.name : (r.enName || r.name)) : r;
                     const role = isObj ? (isHindi ? r.role : (r.enRole || r.role)) : null;
                     return (
-                      <span
-                        key={isObj ? `${r.name || idx}-${idx}` : `${r}-${idx}`}
-                        className="px-3 py-1.5 rounded-lg bg-stone-50 border border-[#E5E5E5] text-xs font-semibold text-[#111111] inline-flex items-center gap-1.5"
-                      >
-                        <span>{name}</span>
-                        {role && (
-                          <span className="text-[10px] text-[#555555] font-normal">
-                            ({role})
-                          </span>
-                        )}
-                      </span>
+                       <div
+                         key={isObj ? `${r.name || idx}-${idx}` : `${r}-${idx}`}
+                         className="min-w-0 rounded-xl bg-stone-50 border border-[#E5E5E5] p-2.5 text-[#111111] flex items-center gap-2.5"
+                       >
+                         <VedicEntityImage name={name} type="rishi" className="w-12 h-12" />
+                         <div className="min-w-0">
+                           <p className="text-xs font-bold leading-5">{name}</p>
+                           {role && (
+                             <p className="mt-0.5 text-[10px] leading-4 text-[#555555]">
+                               {role}
+                             </p>
+                           )}
+                         </div>
+                       </div>
                     );
                   })}
                 </div>
@@ -2445,28 +2594,31 @@ export default function SubjectDetailPage({
                   <Sun className="w-5 h-5 text-[#D9A441]" />
                   <span>{isHindi ? "उपास्य देवता" : "Vedic Devatas"}</span>
                 </h3>
-                <div className="flex flex-wrap gap-2">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                   {((!isHindi && subjectData.enDevatas && subjectData.enDevatas.length === (subjectData.devatas || subjectData.deities || []).length)
                     ? subjectData.enDevatas
                     : (subjectData.devatas || subjectData.deities || [])
-                  ).map((d, idx) => {
-                    const isObj = typeof d === "object" && d !== null;
-                    const name = isObj ? (isHindi ? (d.name || d.title) : (d.enName || d.enTitle || d.name || d.title)) : d;
-                    const title = isObj && d.name && d.title ? (isHindi ? d.title : (d.enTitle || d.title)) : null;
-                    return (
-                      <span
-                        key={isObj ? `${name || idx}-${idx}` : `${d}-${idx}`}
-                        className="px-3 py-1.5 rounded-lg bg-stone-50 border border-[#E5E5E5] text-xs font-semibold text-[#111111] inline-flex items-center gap-1.5"
-                      >
-                        <span>{name}</span>
-                        {title && (
-                          <span className="text-[10px] text-[#555555] font-normal">
-                            ({title})
-                          </span>
-                        )}
-                      </span>
-                    );
-                  })}
+                   ).map((d, idx) => {
+                     const isObj = typeof d === "object" && d !== null;
+                     const name = isObj ? (isHindi ? (d.name || d.title) : (d.enName || d.enTitle || d.name || d.title)) : d;
+                     const title = isObj && d.name && d.title ? (isHindi ? d.title : (d.enTitle || d.title)) : null;
+                     return (
+                       <div
+                         key={isObj ? `${name || idx}-${idx}` : `${d}-${idx}`}
+                         className="min-w-0 rounded-xl bg-stone-50 border border-[#E5E5E5] p-2.5 text-[#111111] flex items-center gap-2.5"
+                       >
+                         <VedicEntityImage name={name} type="devata" className="w-12 h-12" />
+                         <div className="min-w-0">
+                           <p className="text-xs font-bold leading-5">{name}</p>
+                           {title && (
+                             <p className="mt-0.5 text-[10px] leading-4 text-[#555555]">
+                               {title}
+                             </p>
+                           )}
+                         </div>
+                       </div>
+                     );
+                   })}
                 </div>
               </div>
             )}

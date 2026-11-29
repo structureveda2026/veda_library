@@ -109,7 +109,9 @@ export default function HomePage({ onOpenSearch }) {
 
       {/* 06. THE FOUR VEDAS */}
       <FourVedasSection
-        onNavigateKnowledge={(vedaId) => navigate(vedaId ? `/library/veda/${vedaId}` : "/library/veda")}
+        onNavigateKnowledge={(vedaId) =>
+          navigate(vedaId ? `/library/veda?veda=${encodeURIComponent(vedaId)}` : "/library/veda")
+        }
       />
 
       {/* 07. MANTRA, SUKTA & STOTRA */}

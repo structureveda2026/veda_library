@@ -54,12 +54,21 @@ export default function MantraStotraHubPage() {
   const { isHindi } = useLanguage();
 
   const pathname = location.pathname.toLowerCase();
+  const normalizedPathname = pathname.replace(/\/+$/, "") || "/";
   const defaultType =
-    pathname.startsWith("/stotras") || pathname.startsWith("/stotram")
+    normalizedPathname === "/library/stotra" ||
+    normalizedPathname === "/library/stotras" ||
+    pathname.startsWith("/stotras") ||
+    pathname.startsWith("/stotram")
       ? "stotra"
-      : pathname.startsWith("/sukti") || pathname.startsWith("/suktis")
+      : normalizedPathname === "/library/sukti" ||
+        normalizedPathname === "/library/suktis" ||
+        pathname.startsWith("/sukti") ||
+        pathname.startsWith("/suktis")
         ? "sukti"
-        : pathname.startsWith("/mantras")
+        : normalizedPathname === "/library/mantra" ||
+          normalizedPathname === "/library/mantras" ||
+          pathname.startsWith("/mantras")
           ? "mantra"
           : "all";
 
@@ -585,13 +594,6 @@ export default function MantraStotraHubPage() {
         </div>
 
         <div className="relative z-10 max-w-7xl mx-auto text-center space-y-3 sm:space-y-4">
-          <div className="inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-1 sm:py-1.5 rounded-full bg-[#FFD21F] text-[#111111] text-[11px] sm:text-xs font-bold shadow-xs">
-            <Sparkles className="w-3.5 h-3.5 text-[#111111]" />
-            <span className="font-devanagari">{isHindi ? "षडङ्ग विधान एवं सस्वर पाठ" : "6-Fold Vedic Canon"}</span>
-            <span className="hidden sm:inline">•</span>
-            <span className="hidden sm:inline">{isHindi ? "प्रामाणिक जप संग्रह" : "Authentic Chanting Archive"}</span>
-          </div>
-
           <h1 className="font-serif text-2xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight drop-shadow-md">
             {heroHeading}
           </h1>

@@ -16,6 +16,7 @@ import {
 } from "lucide-react";
 import { useLanguage } from "../../context/LanguageContext.jsx";
 import VedicLibraryService from "../../services/vedicLibraryService.js";
+import { getMantraById as getVedicMantraById } from "../../data/vedicMantrasData.js";
 
 export default function VedaNavbar({
   currentView = "home",
@@ -85,6 +86,9 @@ export default function VedaNavbar({
     const path = location.pathname;
     if (path === "/" || path === "/library" || path === "/library/")
       return "home";
+    const mantraRouteMatch = path.match(/^\/library\/mantra\/([^/]+)$/);
+    if (mantraRouteMatch && getVedicMantraById(mantraRouteMatch[1]))
+      return "veda-upanishad";
     if (
       path.startsWith("/library/blogs") ||
       path.startsWith("/library/articles") ||
@@ -194,9 +198,24 @@ export default function VedaNavbar({
         label: isHindi ? "सभी मंत्र एवं स्तोत्र" : "All Mantra & Stotra",
         path: "/library/mantra-stotra/all",
       },
+      {
+        id: "mantra",
+        label: typeLabels.mantra,
+        path: "/library/mantra",
+      },
+      {
+        id: "stotra",
+        label: typeLabels.stotra,
+        path: "/library/stotra",
+      },
+      {
+        id: "sukti",
+        label: typeLabels.sukti,
+        path: "/library/sukti",
+      },
     ];
 
-    const seenSlugs = new Set(["all", "mantra-stotra"]);
+    const seenSlugs = new Set(["all", "mantra-stotra", "mantra", "stotra", "sukti"]);
 
     librarySections.forEach((sec) => {
       const slug = (sec.slug || sec.id || "").toLowerCase();

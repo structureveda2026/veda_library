@@ -98,19 +98,19 @@ export const VEDA_HIERARCHY_TREE = {
                   ]
                 },
                 {
-                  id: "rv-sukta-gayatri",
+                  id: "rv-sukta-3-62",
                   name: "२. गायत्री महामंत्र (मण्डल ३, सूक्त ६२)",
                   enName: "Gayatri Mantra (Mandala 3, Sukta 62)",
                   desc: "वेदमाता गायत्री — सविता देव के परम तेज का ध्यान एवं सद्बुद्धि की प्रार्थना।",
                   enDesc: "Vedamata Gayatri — Meditation on the solar illumination of Savitr for inspiring righteous intellect.",
-                  stats: "मंत्र १० • २४ अक्षर",
-                  enStats: "Mantra 10 • 24 Syllables",
+                  stats: "१० मंत्र • २४ अक्षर",
+                  enStats: "10 Mantras • 24 Syllables",
                   badge: "महामंत्र",
                   mantraId: "rv-3-62-10",
                   imageKey: "card-sukta-gayatri.jpg"
                 },
                 {
-                  id: "rv-sukta-purusha",
+                  id: "rv-sukta-10-90",
                   name: "३. पुरुष सूक्त (मण्डल १०, सूक्त ९०)",
                   enName: "Purusha Sukta (Mandala 10, Sukta 90)",
                   desc: "ब्रह्माण्ड के विराट् पुरुष का स्वरूप और सृष्टि उत्पत्ति का वैदिक विज्ञान।",
@@ -122,7 +122,7 @@ export const VEDA_HIERARCHY_TREE = {
                   imageKey: "card-sukta-purusha.jpg"
                 },
                 {
-                  id: "rv-sukta-nasadiya",
+                  id: "rv-sukta-10-129",
                   name: "४. नासदीय सूक्त (मण्डल १०, सूक्त १२९)",
                   enName: "Nasadiya Sukta (Creation Hymn)",
                   desc: "सृष्टि के पूर्व क्या था? विश्व का सर्वाधिक प्राचीन एवं गूढ़ दार्शनिक सूक्त।",
@@ -134,7 +134,7 @@ export const VEDA_HIERARCHY_TREE = {
                   imageKey: "card-sukta-nasadiya.jpg"
                 },
                 {
-                  id: "rv-sukta-sangathan",
+                  id: "rv-sukta-10-191",
                   name: "५. संगठन सूक्त (मण्डल १०, सूक्त १९१)",
                   enName: "Sangathan Sukta (Unity Hymn)",
                   desc: "'सं गच्छध्वं सं वदध्वं' — सामूहिक एकता, सद्भाव और विश्व बंधुत्व का संदेश।",
@@ -287,16 +287,40 @@ export const VEDA_HIERARCHY_TREE = {
                 },
                 {
                   id: "rigveda-pratishakhya",
-                  name: "iii. ऋग्वेद प्रातिशाख्य (उच्चारण नियम)",
-                  enName: "Rigveda Pratishakhya",
-                  desc: "महर्षि शौनक कृत — शुद्ध वर्णोच्चारण, स्वर प्रक्रिया एवं संधि नियम।",
-                  enDesc: "By Maharshi Shaunaka — Phonetic rules for flawless pronunciation, accents, and euphony.",
-                  stats: "उच्चारण शास्त्र",
-                  enStats: "Phonetics & Grammar",
+                  name: "iii. ऋग्वेद प्रातिशाख्य",
+                  enName: "Rigveda-Pratishakhya",
+                  desc: "शिक्षा वेदांग के अंतर्गत ऋग्वेद प्रातिशाख्य का उल्लेख है।",
+                  enDesc: "The Vedic Heritage Portal lists Rigveda-Pratishakhya under the Vedanga of Shiksha.",
+                  stats: "शिक्षा वेदांग",
+                  enStats: "Shiksha Vedanga",
                   badge: "प्रातिशाख्य",
                   imageKey: "card-pratishakhya.jpg"
                 }
               ]
+            }
+          ]
+        },
+        {
+          id: "ashvalayana-samhita",
+          slug: "ashvalayana-samhita",
+          name: "आश्वलायन संहिता (पदपाठ सहित आलोचनात्मक संस्करण)",
+          enName: "Ashvalayana Samhita (Critical Edition with Padapatha)",
+          desc: "ऋग्वेद के आश्वलायन संहिता-पाठ का दो खंडों में पदपाठ सहित आलोचनात्मक संस्करण। इसका वैदिक पाठ/recitation उपलब्ध नहीं है।",
+          enDesc: "A two-volume critical edition of the Ashvalayana Rigveda text with Padapatha; a Veda-patha recitation is not available.",
+          stats: "२ खंड • पदपाठ सहित",
+          enStats: "2 volumes • Includes Padapatha",
+          badge: "पाठ संस्करण",
+          nodeType: "EDITION",
+          imageKey: "card-samhita.jpg",
+          children: [
+            {
+              id: "ashvalayana-edition-note",
+              name: "आलोचनात्मक पाठ-संपादन",
+              enName: "Critical text edition",
+              desc: "यह पाठ-संपादन है, वर्तमान में उपलब्ध स्वतंत्र पाठ-परंपरा या सस्वर पाठ नहीं।",
+              enDesc: "This is a critical text edition, not a currently available independent recitation tradition.",
+              badge: "सूचना",
+              nodeType: "INFO"
             }
           ]
         }
@@ -997,6 +1021,85 @@ export const VEDA_HIERARCHY_TREE = {
     }
   ]
 };
+
+const RIGVEDA_MANDALA_SUMMARY = [
+  { number: 1, suktas: 191, mantras: 2006, rishi: "मधुच्छन्दा, मेधातिथि, गोतम आदि", enRishi: "Madhuchhanda, Medhatithi, Gotama and others", suktaIds: ["rv-sukta-1"] },
+  { number: 2, suktas: 43, mantras: 429, rishi: "गृत्समद और उनका कुल", enRishi: "Gritasamada and his family", suktaIds: [] },
+  { number: 3, suktas: 62, mantras: 617, rishi: "विश्वामित्र और उनका कुल", enRishi: "Vishvamitra and his family", suktaIds: ["rv-sukta-3-62"] },
+  { number: 4, suktas: 58, mantras: 589, rishi: "वामदेव और उनका कुल", enRishi: "Vamadeva and his family", suktaIds: [] },
+  { number: 5, suktas: 87, mantras: 727, rishi: "अत्रि और उनका कुल", enRishi: "Atri and his family", suktaIds: [] },
+  { number: 6, suktas: 75, mantras: 765, rishi: "भारद्वाज और उनका कुल", enRishi: "Bharadvaja and his family", suktaIds: [] },
+  { number: 7, suktas: 104, mantras: 841, rishi: "वसिष्ठ और उनका कुल", enRishi: "Vashistha and his family", suktaIds: [] },
+  { number: 8, suktas: 103, mantras: 1716, rishi: "कण्व, अंगिरस और उनके कुल", enRishi: "Kanva, Angira and their families", suktaIds: [] },
+  { number: 9, suktas: 114, mantras: 1108, rishi: "विभिन्न ऋषि; देवता सोम", enRishi: "Several sages; Soma is the deity", suktaIds: [] },
+  { number: 10, suktas: 191, mantras: 1754, rishi: "विविध ऋषि कुल", enRishi: "Several sage families", suktaIds: ["rv-sukta-10-90", "rv-sukta-10-129", "rv-sukta-10-191"] },
+];
+
+const rigvedaAshtakaKrama = {
+  id: "ashtaka-krama",
+  name: "अष्टक क्रम",
+  enName: "Ashtaka Krama",
+  desc: "शाकल संहिता का वैकल्पिक पाठ-क्रम। उपलब्ध अनुभागों में परिचय, विवरण और खिल पाठ शामिल हैं।",
+  enDesc: "An alternative arrangement of the Shakala Samhita, with Introduction, About, and Khila Patha sections.",
+  stats: "वैकल्पिक पाठ-क्रम",
+  enStats: "Alternative text arrangement",
+  badge: "पाठ क्रम",
+  nodeType: "COLLECTION",
+  children: [
+    {
+      id: "ashtaka-krama-audio-sections",
+      name: "परिचय • विवरण • खिल पाठ",
+      enName: "Introduction • About • Khila Patha",
+      desc: "इन अनुभागों की ऑडियो सामग्री अभी इस लाइब्रेरी में उपलब्ध नहीं है।",
+      enDesc: "Audio content for these sections is not yet available in this library.",
+      badge: "सूचना",
+      nodeType: "INFO"
+    }
+  ]
+};
+
+const rigvedaShakha = VEDA_HIERARCHY_TREE.children
+  .find((node) => node.id === "rigveda")
+  ?.children?.find((node) => node.id === "shakala-shakha");
+const rigvedaSamhita = rigvedaShakha?.children?.find(
+  (node) => node.id === "rigveda-samhita"
+);
+
+if (!rigvedaShakha || !rigvedaSamhita) {
+  throw new Error("Rigveda Shakala Samhita is missing from the Veda hierarchy.");
+}
+
+const featuredRigvedaSuktas = rigvedaSamhita.children.filter((node) =>
+  node.id.startsWith("rv-sukta-")
+);
+const relatedRigvedaTexts = rigvedaShakha.children.filter(
+  (node) => node.id !== "rigveda-samhita"
+);
+
+const rigvedaMandalas = RIGVEDA_MANDALA_SUMMARY.map((mandala) => ({
+  id: `rv-mandala-${mandala.number}`,
+  number: mandala.number,
+  name: `मण्डल ${String(mandala.number).padStart(2, "0")}`,
+  enName: `Mandala ${String(mandala.number).padStart(2, "0")}`,
+  desc: `ऋग्वेद शाकल संहिता का ${mandala.number}वाँ मण्डल।`,
+  enDesc: `Mandala ${mandala.number} of the Rigveda Shakala Samhita.`,
+  stats: `${mandala.suktas.toLocaleString("en-IN")} सूक्त • ${mandala.mantras.toLocaleString("en-IN")} मंत्र`,
+  enStats: `${mandala.suktas.toLocaleString("en-IN")} Suktas • ${mandala.mantras.toLocaleString("en-IN")} Mantras`,
+  badge: "मण्डल",
+  nodeType: "MANDALA",
+  totalSuktas: mandala.suktas,
+  totalMantras: mandala.mantras,
+  priest: mandala.rishi,
+  enPriest: mandala.enRishi,
+  imageKey: "card-rigveda.jpg",
+  children: mandala.suktaIds
+    .map((suktaId) => featuredRigvedaSuktas.find((sukta) => sukta.id === suktaId))
+    .filter(Boolean),
+}));
+
+rigvedaSamhita.children = [...rigvedaMandalas, rigvedaAshtakaKrama];
+
+rigvedaShakha.children = [rigvedaSamhita, ...relatedRigvedaTexts];
 
 // Helper function to resolve tree path
 export function getNodeByPath(pathIds = []) {
