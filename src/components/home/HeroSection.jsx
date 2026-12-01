@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef } from "react";
 import { Search, ArrowRight, BookOpen, Volume2, Flame } from "lucide-react";
 import { useLanguage } from "../../context/LanguageContext.jsx";
-import bannerVedaHero from "../../assets/images/library/banners/banner-veda-hero-clean.jpg";
+import bannerVedaHero from "../../assets/images/library/banners/banner-veda-hero-premium.jpg";
 
 const FEATURED_TOPICS = [
   { hi: "ऋग्वेद", en: "Rigveda" },
@@ -48,11 +48,11 @@ export default function HeroSection({ onOpenSearch, onNavigateKnowledge }) {
         <img
           src={bannerVedaHero}
           alt="Sacred Vedic Wisdom Sanctuary"
-          className="w-full h-full object-cover object-center scale-102 transition-transform duration-1000 opacity-90"
+          className="w-full h-full object-cover object-center scale-102 transition-transform duration-1000 opacity-100"
         />
-        {/* Rich Atmospheric Overlays for High-Contrast Readability */}
-        <div className="absolute inset-0 bg-gradient-to-b from-black/30 via-black/35 to-black/65" />
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_transparent_20%,_rgba(0,0,0,0.85)_100%)]" />
+        {/* Subtle Atmospheric Overlays for Text Readability Without Darkening the Artwork */}
+        <div className="absolute inset-0 bg-gradient-to-b from-black/5 via-black/10 to-black/35" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_rgba(0,0,0,0.22)_0%,_rgba(0,0,0,0.45)_100%)]" />
       </div>
 
       <div className="relative z-10 w-full max-w-4xl mx-auto text-center flex flex-col items-center">
