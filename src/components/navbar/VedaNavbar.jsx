@@ -208,13 +208,9 @@ export default function VedaNavbar({
     ashtakam: isHindi ? "अष्टकम" : "Ashtakams",
   };
 
+  // Dropdown se "All" item remove kar diya gaya hai; sirf specific categories rahengi
   const mantraSubmenuItems = useMemo(() => {
     const items = [
-      {
-        id: "all",
-        label: isHindi ? "सभी मंत्र एवं स्तोत्र" : "All Mantra & Stotra",
-        path: "/library/mantra-stotra/all",
-      },
       {
         id: "mantra",
         label: typeLabels.mantra,
@@ -315,9 +311,6 @@ export default function VedaNavbar({
                   ? "वेद, ग्रंथ, मंत्र खोजें..."
                   : "Search Veda, Grantha, Mantra..."}
               </span>
-              <kbd className="shrink-0 text-[11px] font-mono px-2 py-0.5 rounded-md bg-[#111111] text-[#FFD21F] font-semibold tracking-wider shadow-2xs">
-                ⌘K
-              </kbd>
             </button>
           </div>
 
@@ -391,13 +384,19 @@ export default function VedaNavbar({
 
               if (item.id === "mantra-stotra") {
                 return (
-                  <div key={item.id} className="relative">
-                    <button
-                      type="button"
+                  <div
+                    key={item.id}
+                    className="relative group"
+                    onMouseEnter={() => setIsMantraMenuOpen(true)}
+                    onMouseLeave={() => setIsMantraMenuOpen(false)}
+                  >
+                    {/* Click karne par seedha All Mantra & Stotra page khulega, hover par dropdown */}
+                    <Link
+                      to={item.path}
                       aria-haspopup="menu"
                       aria-expanded={isMantraMenuOpen}
                       aria-controls="desktop-mantra-stotra-menu"
-                      onClick={() => setIsMantraMenuOpen((open) => !open)}
+                      onClick={(e) => handleNavClick(item.id, item.path, e)}
                       className={`inline-flex items-center gap-1.5 px-3.5 h-8 ${NAV_TEXT} rounded-lg transition-all duration-200 whitespace-nowrap cursor-pointer ${
                         isActive
                           ? "bg-[#FFD21F] text-[#111111] font-bold shadow-[0_2px_8px_-2px_rgba(255,210,31,0.7)]"
@@ -410,32 +409,34 @@ export default function VedaNavbar({
                           isMantraMenuOpen ? "rotate-180" : ""
                         }`}
                       />
-                    </button>
+                    </Link>
 
                     {isMantraMenuOpen && (
                       <div
                         id="desktop-mantra-stotra-menu"
                         role="menu"
-                        className="absolute left-0 top-full z-50 mt-2 w-64 overflow-hidden rounded-2xl border border-[#EAE4D3] bg-white/98 backdrop-blur-md p-1.5 shadow-xl ring-1 ring-black/5"
+                        className="absolute left-0 top-full z-50 pt-1.5 w-60"
                       >
-                        {mantraSubmenuItems.map((subItem) => (
-                          <Link
-                            key={subItem.id}
-                            role="menuitem"
-                            to={subItem.path}
-                            onClick={(event) =>
-                              handleNavClick(
-                                "mantra-stotra",
-                                subItem.path,
-                                event,
-                              )
-                            }
-                            className={`flex min-h-[40px] items-center justify-between rounded-xl px-3.5 py-2 text-xs font-semibold uppercase tracking-[0.08em] text-[#2B2925] transition-all duration-150 hover:bg-[#FFF7D1] hover:text-[#111111] hover:pl-4 ${NAV_FONT}`}
-                          >
-                            <span>{subItem.label}</span>
-                            <ArrowRight className="w-3.5 h-3.5 opacity-40" />
-                          </Link>
-                        ))}
+                        <div className="overflow-hidden rounded-2xl border border-[#EAE4D3] bg-white/98 backdrop-blur-md p-1.5 shadow-xl ring-1 ring-black/5">
+                          {mantraSubmenuItems.map((subItem) => (
+                            <Link
+                              key={subItem.id}
+                              role="menuitem"
+                              to={subItem.path}
+                              onClick={(event) =>
+                                handleNavClick(
+                                  "mantra-stotra",
+                                  subItem.path,
+                                  event,
+                                )
+                              }
+                              className={`flex min-h-[40px] items-center justify-between rounded-xl px-3.5 py-2 text-xs font-semibold uppercase tracking-[0.08em] text-[#2B2925] transition-all duration-150 hover:bg-[#FFF7D1] hover:text-[#111111] hover:pl-4 ${NAV_FONT}`}
+                            >
+                              <span>{subItem.label}</span>
+                              <ArrowRight className="w-3.5 h-3.5 opacity-40" />
+                            </Link>
+                          ))}
+                        </div>
                       </div>
                     )}
                   </div>
@@ -522,27 +523,40 @@ export default function VedaNavbar({
               if (item.id === "mantra-stotra") {
                 return (
                   <div key={item.id}>
-                    <button
-                      type="button"
-                      aria-expanded={isMantraMenuOpen}
-                      aria-controls="mobile-mantra-stotra-menu"
-                      onClick={() => setIsMantraMenuOpen((open) => !open)}
-                      className={`w-full min-h-[44px] flex items-center justify-between px-4 py-3 rounded-xl ${NAV_TEXT} transition-colors ${
-                        isActive || isMantraMenuOpen
+                    <div
+                      className={`w-full min-h-[44px] flex items-center justify-between rounded-xl transition-colors ${
+                        isActive
                           ? "bg-[#FFD21F] text-[#111111] font-bold"
                           : "text-[#111111] hover:bg-[#FAF8F2]"
                       }`}
                     >
-                      <span className="flex items-center gap-2.5">
+                      {/* Link par click karne par All Mantra & Stotra khulega */}
+                      <Link
+                        to={item.path}
+                        onClick={(e) => handleNavClick(item.id, item.path, e)}
+                        className={`flex-1 flex items-center gap-2.5 px-4 py-3 ${NAV_TEXT}`}
+                      >
                         <BookOpen className="w-4 h-4 text-[#111111]" />
-                        {item.label}
-                      </span>
-                      <ChevronDown
-                        className={`w-4 h-4 text-[#555555] transition-transform duration-200 ${
-                          isMantraMenuOpen ? "rotate-180" : ""
-                        }`}
-                      />
-                    </button>
+                        <span>{item.label}</span>
+                      </Link>
+
+                      {/* Arrow button par click karne par submenu khulega/band hoga */}
+                      <button
+                        type="button"
+                        aria-label="Toggle Mantra & Stotra Submenu"
+                        aria-expanded={isMantraMenuOpen}
+                        aria-controls="mobile-mantra-stotra-menu"
+                        onClick={() => setIsMantraMenuOpen((open) => !open)}
+                        className="px-4 py-3 flex items-center justify-center border-l border-black/10"
+                      >
+                        <ChevronDown
+                          className={`w-4 h-4 text-[#111111] transition-transform duration-200 ${
+                            isMantraMenuOpen ? "rotate-180" : ""
+                          }`}
+                        />
+                      </button>
+                    </div>
+
                     {isMantraMenuOpen && (
                       <div
                         id="mobile-mantra-stotra-menu"

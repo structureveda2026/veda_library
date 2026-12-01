@@ -52,6 +52,7 @@ import {
 } from "lucide-react";
 import VedicLibraryService from "../services/vedicLibraryService.js";
 import { getMantraById, ALL_VEDIC_MANTRAS } from "../data/vedicMantrasData.js";
+import { playTempleChime } from "../lib/playTempleChime.js";
 import { findNodeById } from "../data/vedaHierarchyTree.js";
 import VedicEntityImage from "../components/common/VedicEntityImage.jsx";
 import bannerRigveda from "../assets/images/library/banners/banner-rigveda.jpg";
@@ -276,44 +277,6 @@ function findFirstMantraId(node) {
     if (mantraId) return mantraId;
   }
   return null;
-}
-
-// Web Audio API Temple Bell Chime
-function playTempleChime(freq = 528, count = 1) {
-  try {
-    const AudioCtx = window.AudioContext || window.webkitAudioContext;
-    if (!AudioCtx) return;
-    const ctx = new AudioCtx();
-    const now = ctx.currentTime;
-
-    const playTone = (frequency, delay = 0, duration = 1.4) => {
-      const osc = ctx.createOscillator();
-      const gain = ctx.createGain();
-      osc.type = "sine";
-      osc.frequency.setValueAtTime(frequency, now + delay);
-
-      // Bell decay envelope
-      gain.gain.setValueAtTime(0.001, now + delay);
-      gain.gain.linearRampToValueAtTime(0.28, now + delay + 0.04);
-      gain.gain.exponentialRampToValueAtTime(0.0001, now + delay + duration);
-
-      osc.connect(gain);
-      gain.connect(ctx.destination);
-      osc.start(now + delay);
-      osc.stop(now + delay + duration);
-    };
-
-    if (count >= 108) {
-      // 3-tone auspicious chord for completing 108 Mala
-      playTone(528, 0.0, 1.8);
-      playTone(660, 0.15, 2.0);
-      playTone(792, 0.3, 2.4);
-    } else {
-      playTone(freq, 0, 1.2);
-    }
-  } catch {
-    // AudioContext blocked or not supported
-  }
 }
 
 export default function MantraReaderPage({ onOpenSearch }) {

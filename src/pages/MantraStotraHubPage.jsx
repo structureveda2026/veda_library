@@ -1,5 +1,10 @@
 import React, { useState, useMemo, useEffect, useRef } from "react";
-import { Link, useSearchParams, useLocation, useParams } from "react-router-dom";
+import {
+  Link,
+  useSearchParams,
+  useLocation,
+  useParams,
+} from "react-router-dom";
 import {
   Search,
   Sparkles,
@@ -25,7 +30,10 @@ import {
   MANTRAS_STOTRAS_LIST,
   MANTRA_CATEGORIES,
 } from "../data/mantraStotraData.js";
-import { FALLBACK_BLOG_CATEGORIES, FALLBACK_BLOGS } from "../data/blogFallbackData.js";
+import {
+  FALLBACK_BLOG_CATEGORIES,
+  FALLBACK_BLOGS,
+} from "../data/blogFallbackData.js";
 import AstromantraSidebar from "../components/blog/AstromantraSidebar.jsx";
 import VedicLibraryService, {
   normalizeCategorySlugInput,
@@ -40,11 +48,36 @@ import { useLanguage } from "../context/LanguageContext.jsx";
 
 const DEITIES = [
   { id: "all", labelHi: "समस्त देव", labelEn: "All Deities", imageUrl: "" },
-  { id: "shiva", labelHi: "भगवान शिव", labelEn: "Lord Shiva", imageUrl: resolveLibraryImage([], "Lord Shiva", "deity") },
-  { id: "vishnu", labelHi: "भगवान विष्णु", labelEn: "Lord Vishnu", imageUrl: resolveLibraryImage([], "Lord Vishnu", "deity") },
-  { id: "devi", labelHi: "देवी (दुर्गा व लक्ष्मी)", labelEn: "Maa Lakshmi & Durga", imageUrl: resolveLibraryImage([], "Maa Durga Lakshmi Devi", "deity") },
-  { id: "surya", labelHi: "सूर्य देव", labelEn: "Surya Deva", imageUrl: resolveLibraryImage([], "Surya Deva", "deity") },
-  { id: "vedic", labelHi: "वैदिक / ब्रह्माण्डीय", labelEn: "Vedic Rites", imageUrl: resolveLibraryImage([], "Vedic Agni Yajna", "deity") },
+  {
+    id: "shiva",
+    labelHi: "भगवान शिव",
+    labelEn: "Lord Shiva",
+    imageUrl: resolveLibraryImage([], "Lord Shiva", "deity"),
+  },
+  {
+    id: "vishnu",
+    labelHi: "भगवान विष्णु",
+    labelEn: "Lord Vishnu",
+    imageUrl: resolveLibraryImage([], "Lord Vishnu", "deity"),
+  },
+  {
+    id: "devi",
+    labelHi: "देवी (दुर्गा व लक्ष्मी)",
+    labelEn: "Maa Lakshmi & Durga",
+    imageUrl: resolveLibraryImage([], "Maa Durga Lakshmi Devi", "deity"),
+  },
+  {
+    id: "surya",
+    labelHi: "सूर्य देव",
+    labelEn: "Surya Deva",
+    imageUrl: resolveLibraryImage([], "Surya Deva", "deity"),
+  },
+  {
+    id: "vedic",
+    labelHi: "वैदिक / ब्रह्माण्डीय",
+    labelEn: "Vedic Rites",
+    imageUrl: resolveLibraryImage([], "Vedic Agni Yajna", "deity"),
+  },
 ];
 
 export default function MantraStotraHubPage() {
@@ -62,26 +95,35 @@ export default function MantraStotraHubPage() {
     pathname.startsWith("/stotram")
       ? "stotra"
       : normalizedPathname === "/library/sukti" ||
-        normalizedPathname === "/library/suktis" ||
-        pathname.startsWith("/sukti") ||
-        pathname.startsWith("/suktis")
+          normalizedPathname === "/library/suktis" ||
+          pathname.startsWith("/sukti") ||
+          pathname.startsWith("/suktis")
         ? "sukti"
         : normalizedPathname === "/library/mantra" ||
-          normalizedPathname === "/library/mantras" ||
-          pathname.startsWith("/mantras")
+            normalizedPathname === "/library/mantras" ||
+            pathname.startsWith("/mantras")
           ? "mantra"
           : "all";
 
   // If :type param is present from route (or query param type), use it dynamically as currentType!
   const routeType = params.type ? String(params.type).trim().toLowerCase() : "";
-  const queryType = searchParams.get("type") ? String(searchParams.get("type")).trim().toLowerCase() : "";
+  const queryType = searchParams.get("type")
+    ? String(searchParams.get("type")).trim().toLowerCase()
+    : "";
   const effectiveRawType = queryType || routeType || defaultType || "all";
-  const normalizedCategorySlug = effectiveRawType !== "all" ? normalizeCategorySlugInput(effectiveRawType) : "all";
+  const normalizedCategorySlug =
+    effectiveRawType !== "all"
+      ? normalizeCategorySlugInput(effectiveRawType)
+      : "all";
   const currentType = normalizedCategorySlug || "all";
 
   // Dynamic type label capitalization and formatting for hero & breadcrumbs
   const capitalizedType = useMemo(() => {
-    if (!currentType || currentType === "all" || currentType === "mantra-stotra") {
+    if (
+      !currentType ||
+      currentType === "all" ||
+      currentType === "mantra-stotra"
+    ) {
       return "";
     }
     return currentType
@@ -91,7 +133,11 @@ export default function MantraStotraHubPage() {
   }, [currentType]);
 
   const typeDisplayLabel = useMemo(() => {
-    if (!currentType || currentType === "all" || currentType === "mantra-stotra") {
+    if (
+      !currentType ||
+      currentType === "all" ||
+      currentType === "mantra-stotra"
+    ) {
       return isHindi ? "मंत्र एवं स्तोत्र साधना" : "Mantra & Stotra Sanctuary";
     }
     const TYPE_LABELS = {
@@ -108,23 +154,32 @@ export default function MantraStotraHubPage() {
       namavali: { hi: "नामावली", en: "Namavali" },
     };
     if (TYPE_LABELS[currentType]) {
-      return isHindi ? TYPE_LABELS[currentType].hi : TYPE_LABELS[currentType].en;
+      return isHindi
+        ? TYPE_LABELS[currentType].hi
+        : TYPE_LABELS[currentType].en;
     }
     return isHindi ? `${capitalizedType} संग्रह` : capitalizedType;
   }, [currentType, capitalizedType, isHindi]);
 
   const heroHeading = useMemo(() => {
-    if (!currentType || currentType === "all" || currentType === "mantra-stotra") {
-      return isHindi ? "वैदिक मन्त्र, स्तोत्र एवं सूक्त" : "Vedic Mantras, Stotras & Suktas";
+    if (
+      !currentType ||
+      currentType === "all" ||
+      currentType === "mantra-stotra"
+    ) {
+      return isHindi
+        ? "वैदिक मन्त्र, स्तोत्र एवं सूक्त"
+        : "Vedic Mantras, Stotras & Suktas";
     }
     return typeDisplayLabel;
   }, [currentType, capitalizedType, typeDisplayLabel, isHindi]);
 
   const getItemDetailUrl = (m) => {
     if (!m) return "/library/mantra-stotra";
-    const itemType = (currentType && currentType !== "all" && currentType !== "mantra-stotra")
-      ? currentType
-      : (m.type || "mantra-stotra");
+    const itemType =
+      currentType && currentType !== "all" && currentType !== "mantra-stotra"
+        ? currentType
+        : m.type || "mantra-stotra";
     return `/library/${itemType}/${m.slug}`;
   };
 
@@ -135,7 +190,11 @@ export default function MantraStotraHubPage() {
       { id: "stotra", labelHi: "स्तोत्र (Stotras)", labelEn: "Stotras" },
       { id: "sukti", labelHi: "सूक्त (Suktis)", labelEn: "Suktis" },
     ];
-    if (currentType && currentType !== "all" && !base.some((b) => b.id === currentType)) {
+    if (
+      currentType &&
+      currentType !== "all" &&
+      !base.some((b) => b.id === currentType)
+    ) {
       base.push({
         id: currentType,
         labelHi: typeDisplayLabel,
@@ -161,6 +220,8 @@ export default function MantraStotraHubPage() {
   const [copiedId, setCopiedId] = useState(null);
   const [playingAudioId, setPlayingAudioId] = useState(null);
   const audioRef = useRef(null);
+  const categoryScrollRef = useRef(null);
+  const deityScrollRef = useRef(null);
 
   const [viewMode, setViewMode] = useState("grid"); // "grid" | "list"
   const [toastMessage, setToastMessage] = useState(null);
@@ -192,26 +253,36 @@ export default function MantraStotraHubPage() {
 
     Promise.all([
       VedicLibraryService.getMantraStotras({
-        type: currentType !== "all" && currentType !== "mantra-stotra" ? currentType : undefined,
+        type:
+          currentType !== "all" && currentType !== "mantra-stotra"
+            ? currentType
+            : undefined,
         limit: 100,
       }),
       VedicLibraryService.getLibraryBranches(branchCat),
     ])
       .then(([itemsRes, branchesRes]) => {
         if (cancelled) return;
-        const fetchedItems = Array.isArray(itemsRes?.items) ? itemsRes.items : [];
+        const fetchedItems = Array.isArray(itemsRes?.items)
+          ? itemsRes.items
+          : [];
         if (fetchedItems.length > 0) {
-          const scopedItems = currentType === "all" || currentType === "mantra-stotra"
-            ? fetchedItems
-            : fetchedItems.filter((item) => normalizeCategorySlugInput(item.type) === currentType);
+          const scopedItems =
+            currentType === "all" || currentType === "mantra-stotra"
+              ? fetchedItems
+              : fetchedItems.filter(
+                  (item) =>
+                    normalizeCategorySlugInput(item.type) === currentType,
+                );
           setItems(scopedItems);
         } else {
           const fallbackItems = MANTRAS_STOTRAS_LIST.map(
-            VedicLibraryService.normalizeMantraStotraItem
+            VedicLibraryService.normalizeMantraStotraItem,
           )
             .filter(Boolean)
             .filter((i) => {
-              if (currentType === "all" || currentType === "mantra-stotra") return true;
+              if (currentType === "all" || currentType === "mantra-stotra")
+                return true;
               const ct = currentType.toLowerCase();
               return normalizeCategorySlugInput(i.type) === ct;
             });
@@ -227,11 +298,12 @@ export default function MantraStotraHubPage() {
       .catch(() => {
         if (cancelled) return;
         const fallbackItems = MANTRAS_STOTRAS_LIST.map(
-          VedicLibraryService.normalizeMantraStotraItem
+          VedicLibraryService.normalizeMantraStotraItem,
         )
           .filter(Boolean)
           .filter((i) => {
-            if (currentType === "all" || currentType === "mantra-stotra") return true;
+            if (currentType === "all" || currentType === "mantra-stotra")
+              return true;
             const ct = currentType.toLowerCase();
             return normalizeCategorySlugInput(i.type) === ct;
           });
@@ -247,14 +319,21 @@ export default function MantraStotraHubPage() {
 
   // Deduplicated deity filter pills built dynamically from live branches (with static fallback)
   const deityOptions = useMemo(() => {
-    const allOption = { id: "all", labelHi: "समस्त देव", labelEn: "All Deities", imageUrl: "" };
+    const allOption = {
+      id: "all",
+      labelHi: "समस्त देव",
+      labelEn: "All Deities",
+      imageUrl: "",
+    };
     if (!liveBranches || liveBranches.length === 0) {
       return DEITIES;
     }
     const seen = new Set();
     const dynamicList = [];
     for (const b of liveBranches) {
-      const slug = String(b.slug || b.id || "").trim().toLowerCase();
+      const slug = String(b.slug || b.id || "")
+        .trim()
+        .toLowerCase();
       if (!slug || seen.has(slug)) continue;
       seen.add(slug);
       dynamicList.push({
@@ -265,7 +344,7 @@ export default function MantraStotraHubPage() {
           [b.resolvedImageUrl, b.imageKey, b.featuredImage],
           b.enName || b.name || slug,
           b.badge || "deity",
-          DEFAULT_ALTAR_FALLBACK
+          DEFAULT_ALTAR_FALLBACK,
         ),
       });
     }
@@ -277,7 +356,11 @@ export default function MantraStotraHubPage() {
     if (currentType === "mantra") {
       return [
         { id: "all", nameEn: "All Mantras", nameHi: "समस्त मंत्र" },
-        { id: "vedic-mantra", nameEn: "Vedic Mantras", nameHi: "वैदिक महामंत्र" },
+        {
+          id: "vedic-mantra",
+          nameEn: "Vedic Mantras",
+          nameHi: "वैदिक महामंत्र",
+        },
         { id: "sukta", nameEn: "Vedic Suktas", nameHi: "वेद सूक्त" },
         { id: "beej-mantra", nameEn: "Beej Mantras", nameHi: "बीज मंत्र" },
         { id: "kavach", nameEn: "Kavach & Raksha", nameHi: "रक्षा कवच" },
@@ -300,6 +383,50 @@ export default function MantraStotraHubPage() {
     return MANTRA_CATEGORIES;
   }, [currentType]);
 
+  // Smoothly scroll the selected Category pill into the horizontal center of the strip
+  useEffect(() => {
+    const container = categoryScrollRef.current;
+    if (!container) return;
+
+    const activeBtn = container.querySelector('[data-active-category="true"]');
+    if (!activeBtn) return;
+
+    const containerRect = container.getBoundingClientRect();
+    const btnRect = activeBtn.getBoundingClientRect();
+    const targetScrollLeft =
+      container.scrollLeft +
+      (btnRect.left - containerRect.left) -
+      containerRect.width / 2 +
+      btnRect.width / 2;
+
+    container.scrollTo({
+      left: Math.max(0, targetScrollLeft),
+      behavior: "smooth",
+    });
+  }, [currentCategory, visibleCategories]);
+
+  // Smoothly scroll the selected Deity chip into the horizontal center of the strip
+  useEffect(() => {
+    const container = deityScrollRef.current;
+    if (!container) return;
+
+    const activeBtn = container.querySelector('[data-active-deity="true"]');
+    if (!activeBtn) return;
+
+    const containerRect = container.getBoundingClientRect();
+    const btnRect = activeBtn.getBoundingClientRect();
+    const targetScrollLeft =
+      container.scrollLeft +
+      (btnRect.left - containerRect.left) -
+      containerRect.width / 2 +
+      btnRect.width / 2;
+
+    container.scrollTo({
+      left: Math.max(0, targetScrollLeft),
+      behavior: "smooth",
+    });
+  }, [currentDeity, deityOptions]);
+
   // Clean Web Speech API and Audio element cleanup
 
   // Update query params helper
@@ -314,7 +441,12 @@ export default function MantraStotraHubPage() {
         next.set("type", "all");
         return;
       }
-      if (value === null || value === undefined || value === "" || value === "all") {
+      if (
+        value === null ||
+        value === undefined ||
+        value === "" ||
+        value === "all"
+      ) {
         next.delete(key);
       } else {
         next.set(key, value);
@@ -376,7 +508,7 @@ export default function MantraStotraHubPage() {
       triggerToast(
         isHindi
           ? "ब्राउज़र में स्पीच सिंथेसिस उपलब्ध नहीं है।"
-          : "Speech synthesis is not supported in this browser."
+          : "Speech synthesis is not supported in this browser.",
       );
       setPlayingAudioId(null);
       return;
@@ -450,21 +582,36 @@ export default function MantraStotraHubPage() {
 
       // Category filter (supports both granular static categories & live backend types)
       if (currentCategory !== "all") {
-        const titleBlob = `${item.slug || ""} ${item.title?.en || ""} ${item.title?.hi || ""} ${(item.tags || []).join(" ")}`.toLowerCase();
+        const titleBlob =
+          `${item.slug || ""} ${item.title?.en || ""} ${item.title?.hi || ""} ${(item.tags || []).join(" ")}`.toLowerCase();
         if (currentCategory === "vedic-mantra") {
-          if (item.category !== "vedic-mantra" && item.type !== "mantra") return false;
+          if (item.category !== "vedic-mantra" && item.type !== "mantra")
+            return false;
         } else if (currentCategory === "stotra") {
-          if (item.category !== "stotra" && item.type !== "stotra") return false;
+          if (item.category !== "stotra" && item.type !== "stotra")
+            return false;
         } else if (currentCategory === "sukta") {
-          if (item.category !== "sukta" && !titleBlob.includes("sukta") && !titleBlob.includes("सूक्त")) {
+          if (
+            item.category !== "sukta" &&
+            !titleBlob.includes("sukta") &&
+            !titleBlob.includes("सूक्त")
+          ) {
             return false;
           }
         } else if (currentCategory === "beej-mantra") {
-          if (item.category !== "beej-mantra" && !titleBlob.includes("beej") && !titleBlob.includes("बीज")) {
+          if (
+            item.category !== "beej-mantra" &&
+            !titleBlob.includes("beej") &&
+            !titleBlob.includes("बीज")
+          ) {
             return false;
           }
         } else if (currentCategory === "kavach") {
-          if (item.category !== "kavach" && !titleBlob.includes("kavach") && !titleBlob.includes("कवच")) {
+          if (
+            item.category !== "kavach" &&
+            !titleBlob.includes("kavach") &&
+            !titleBlob.includes("कवच")
+          ) {
             return false;
           }
         } else if (item.category !== currentCategory) {
@@ -479,10 +626,14 @@ export default function MantraStotraHubPage() {
         const branchId = (item.branchId || "").toLowerCase();
         const itemBranchSlug = (item.branch?.slug || "").toLowerCase();
         const itemBranchId = (item.branch?.id || "").toLowerCase();
-        const deityText = `${item.deity?.en || ""} ${item.deity?.hi || ""}`.toLowerCase();
-        const titleText = `${item.title?.en || ""} ${item.title?.hi || ""}`.toLowerCase();
+        const deityText =
+          `${item.deity?.en || ""} ${item.deity?.hi || ""}`.toLowerCase();
+        const titleText =
+          `${item.title?.en || ""} ${item.title?.hi || ""}`.toLowerCase();
         const tagsMatch = (item.tags || []).some(
-          (t) => String(t).toLowerCase() === dq || String(t).toLowerCase().includes(dq)
+          (t) =>
+            String(t).toLowerCase() === dq ||
+            String(t).toLowerCase().includes(dq),
         );
         const directMatch =
           branchSlug === dq ||
@@ -491,27 +642,88 @@ export default function MantraStotraHubPage() {
           itemBranchId === dq ||
           (branchSlug && dq.includes(branchSlug)) ||
           (branchId && dq.includes(branchId)) ||
-          (deityText.trim() && (deityText.includes(dq) || dq.includes(deityText.trim()))) ||
+          (deityText.trim() &&
+            (deityText.includes(dq) || dq.includes(deityText.trim()))) ||
           tagsMatch;
 
         if (!directMatch) {
           const isSpecialMatch =
-            (dq.includes("shiva") && (deityText.includes("शिव") || deityText.includes("tryambaka") || deityText.includes("rudra") || titleText.includes("shiva") || titleText.includes("शिव"))) ||
-            (dq.includes("vishnu") && (deityText.includes("विष्णु") || deityText.includes("purusha") || deityText.includes("narayan") || titleText.includes("vishnu") || titleText.includes("विष्णु"))) ||
-            ((dq.includes("devi") || dq.includes("durga") || dq.includes("lakshmi")) && (deityText.includes("lakshmi") || deityText.includes("लक्ष्मी") || deityText.includes("savitri") || deityText.includes("गायत्री") || deityText.includes("दुर्गा") || deityText.includes("durga") || deityText.includes("देवी") || titleText.includes("durga") || titleText.includes("lakshmi"))) ||
-            ((dq.includes("gayatri") || dq.includes("savitri")) && (deityText.includes("gayatri") || deityText.includes("गायत्री") || titleText.includes("gayatri") || titleText.includes("गायत्री"))) ||
-            (dq.includes("surya") && (deityText.includes("सूर्य") || deityText.includes("aditya") || deityText.includes("आदित्य") || titleText.includes("surya") || titleText.includes("सूर्य"))) ||
-            ((dq.includes("ganesh") || dq.includes("ganapati")) && (deityText.includes("गणेश") || deityText.includes("ganapati") || titleText.includes("ganesh") || titleText.includes("गणेश"))) ||
-            (dq.includes("hanuman") && (deityText.includes("हनुमान") || titleText.includes("hanuman") || titleText.includes("हनुमान"))) ||
-            (dq.includes("saraswati") && (deityText.includes("सरस्वती") || titleText.includes("saraswati") || titleText.includes("सरस्वती") || deityText.includes("lakshmi") || titleText.includes("lakshmi") || branchSlug === "saraswati")) ||
-            ((dq.includes("navagraha") || dq.includes("planet")) && (deityText.includes("planet") || deityText.includes("navagraha") || deityText.includes("ग्रह") || branchSlug.includes("navgrah") || titleText.includes("planetry") || titleText.includes("navagraha"))) ||
-            ((dq.includes("vedic") || dq.includes("agni")) && (deityText.includes("virat") || deityText.includes("विराट्") || deityText.includes("purusha") || deityText.includes("agni") || titleText.includes("agni") || titleText.includes("अग्नि")));
+            (dq.includes("shiva") &&
+              (deityText.includes("शिव") ||
+                deityText.includes("tryambaka") ||
+                deityText.includes("rudra") ||
+                titleText.includes("shiva") ||
+                titleText.includes("शिव"))) ||
+            (dq.includes("vishnu") &&
+              (deityText.includes("विष्णु") ||
+                deityText.includes("purusha") ||
+                deityText.includes("narayan") ||
+                titleText.includes("vishnu") ||
+                titleText.includes("विष्णु"))) ||
+            ((dq.includes("devi") ||
+              dq.includes("durga") ||
+              dq.includes("lakshmi")) &&
+              (deityText.includes("lakshmi") ||
+                deityText.includes("लक्ष्मी") ||
+                deityText.includes("savitri") ||
+                deityText.includes("गायत्री") ||
+                deityText.includes("दुर्गा") ||
+                deityText.includes("durga") ||
+                deityText.includes("देवी") ||
+                titleText.includes("durga") ||
+                titleText.includes("lakshmi"))) ||
+            ((dq.includes("gayatri") || dq.includes("savitri")) &&
+              (deityText.includes("gayatri") ||
+                deityText.includes("गायत्री") ||
+                titleText.includes("gayatri") ||
+                titleText.includes("गायत्री"))) ||
+            (dq.includes("surya") &&
+              (deityText.includes("सूर्य") ||
+                deityText.includes("aditya") ||
+                deityText.includes("आदित्य") ||
+                titleText.includes("surya") ||
+                titleText.includes("सूर्य"))) ||
+            ((dq.includes("ganesh") || dq.includes("ganapati")) &&
+              (deityText.includes("गणेश") ||
+                deityText.includes("ganapati") ||
+                titleText.includes("ganesh") ||
+                titleText.includes("गणेश"))) ||
+            (dq.includes("hanuman") &&
+              (deityText.includes("हनुमान") ||
+                titleText.includes("hanuman") ||
+                titleText.includes("हनुमान"))) ||
+            (dq.includes("saraswati") &&
+              (deityText.includes("सरस्वती") ||
+                titleText.includes("saraswati") ||
+                titleText.includes("सरस्वती") ||
+                deityText.includes("lakshmi") ||
+                titleText.includes("lakshmi") ||
+                branchSlug === "saraswati")) ||
+            ((dq.includes("navagraha") || dq.includes("planet")) &&
+              (deityText.includes("planet") ||
+                deityText.includes("navagraha") ||
+                deityText.includes("ग्रह") ||
+                branchSlug.includes("navgrah") ||
+                titleText.includes("planetry") ||
+                titleText.includes("navagraha"))) ||
+            ((dq.includes("vedic") || dq.includes("agni")) &&
+              (deityText.includes("virat") ||
+                deityText.includes("विराट्") ||
+                deityText.includes("purusha") ||
+                deityText.includes("agni") ||
+                titleText.includes("agni") ||
+                titleText.includes("अग्नि")));
           if (!isSpecialMatch) return false;
         }
       }
 
       // Tag filter
-      if (currentTag && !(item.tags || []).some((t) => String(t).toLowerCase() === currentTag.toLowerCase())) {
+      if (
+        currentTag &&
+        !(item.tags || []).some(
+          (t) => String(t).toLowerCase() === currentTag.toLowerCase(),
+        )
+      ) {
         return false;
       }
 
@@ -536,7 +748,7 @@ export default function MantraStotraHubPage() {
           (item.canonAnga?.rishi?.en || "").toLowerCase().includes(q) ||
           (item.canonAnga?.rishi?.hi || "").toLowerCase().includes(q);
         const matchesTags = (item.tags || []).some((t) =>
-          String(t).toLowerCase().includes(q)
+          String(t).toLowerCase().includes(q),
         );
         return (
           matchesTitle ||
@@ -550,7 +762,14 @@ export default function MantraStotraHubPage() {
 
       return true;
     });
-  }, [items, currentType, currentCategory, currentDeity, currentSearch, currentTag]);
+  }, [
+    items,
+    currentType,
+    currentCategory,
+    currentDeity,
+    currentSearch,
+    currentTag,
+  ]);
 
   return (
     <div className="bg-white min-h-screen pb-20 text-[#111111]">
@@ -576,7 +795,11 @@ export default function MantraStotraHubPage() {
               <span>{isHindi ? "पुस्तकालय" : "Library"}</span>
             </Link>
             <span className="text-[#D9A441]">›</span>
-            <span className="text-[#111111] font-bold">{isHindi ? "मंत्र एवं स्तोत्र साधना" : "Mantra & Stotra Sanctuary"}</span>
+            <span className="text-[#111111] font-bold">
+              {isHindi
+                ? "मंत्र एवं स्तोत्र साधना"
+                : "Mantra & Stotra Sanctuary"}
+            </span>
           </nav>
         </div>
       </div>
@@ -602,19 +825,30 @@ export default function MantraStotraHubPage() {
             {isHindi ? (
               <>
                 शुद्ध देवनागरी संस्कृत मन्त्र, षडङ्ग विधान एवं सस्वर जप पाठ।
-                <span className="hidden sm:inline"> (ऋषि, छन्द, देवता, बीज, शक्ति, कीलकम्) एवं प्रमाणिक साधना विधि।</span>
+                <span className="hidden sm:inline">
+                  {" "}
+                  (ऋषि, छन्द, देवता, बीज, शक्ति, कीलकम्) एवं प्रमाणिक साधना
+                  विधि।
+                </span>
               </>
             ) : (
               <>
                 Pristine Devanagari Sanskrit mantras with authentic chanting.
-                <span className="hidden sm:inline"> Includes 6-fold Shadanga canon, audio pronunciation, and traditional Japa rules.</span>
+                <span className="hidden sm:inline">
+                  {" "}
+                  Includes 6-fold Shadanga canon, audio pronunciation, and
+                  traditional Japa rules.
+                </span>
               </>
             )}
           </p>
 
           {/* Search Box */}
           <div className="max-w-2xl mx-auto pt-1 sm:pt-3">
-            <form onSubmit={handleSearchSubmit} className="relative flex items-center shadow-lg rounded-2xl">
+            <form
+              onSubmit={handleSearchSubmit}
+              className="relative flex items-center shadow-lg rounded-2xl"
+            >
               <div className="absolute left-4 text-[#D9A441] pointer-events-none">
                 <Search className="w-5 h-5" />
               </div>
@@ -622,7 +856,11 @@ export default function MantraStotraHubPage() {
                 type="text"
                 value={searchInput}
                 onChange={(e) => setSearchInput(e.target.value)}
-                placeholder={isHindi ? "मंत्र या स्तोत्र खोजें..." : "Search mantras or stotras..."}
+                placeholder={
+                  isHindi
+                    ? "मंत्र या स्तोत्र खोजें..."
+                    : "Search mantras or stotras..."
+                }
                 className="w-full pl-12 pr-24 sm:pr-28 py-3 sm:py-3.5 rounded-2xl bg-white/95 backdrop-blur-sm border border-[#E5E5E5] text-xs sm:text-sm text-[#111111] placeholder:text-[#555555] focus:outline-none focus:ring-2 focus:ring-[#FFD21F] focus:border-[#D9A441] transition-all shadow-md font-devanagari"
               />
               {searchInput && (
@@ -642,34 +880,6 @@ export default function MantraStotraHubPage() {
               </button>
             </form>
           </div>
-
-          {/* Deity Filter Pills in Hero (Hidden on Mobile to Prevent Clutter; In-Stream Chips available below) */}
-          <div className="hidden sm:flex flex-wrap items-center justify-center gap-2 pt-2">
-            {deityOptions.map((deity) => {
-              const isActive = currentDeity.toLowerCase() === String(deity.id).toLowerCase();
-              return (
-                <button
-                  key={deity.id}
-                  onClick={() => updateParams({ deity: deity.id })}
-                  className={`inline-flex items-center gap-1.5 text-xs font-semibold px-3.5 py-1.5 rounded-full transition-all duration-200 cursor-pointer backdrop-blur-sm ${
-                    isActive
-                      ? "bg-[#FFD21F] text-[#111111] shadow-md border border-[#FFD21F] ring-2 ring-[#FFD21F]/40 font-bold"
-                      : "bg-[#111111]/80 border border-white/20 text-white/90 hover:bg-white/10 hover:text-white"
-                  }`}
-                >
-                  {deity.imageUrl && (
-                    <img
-                      src={deity.imageUrl}
-                      alt=""
-                      className="w-4 h-4 rounded-full object-cover shrink-0 border border-[#FFD21F]"
-                      loading="lazy"
-                    />
-                  )}
-                  <span>{isHindi ? deity.labelHi : deity.labelEn}</span>
-                </button>
-              );
-            })}
-          </div>
         </div>
       </section>
 
@@ -684,16 +894,30 @@ export default function MantraStotraHubPage() {
                 <div className="inline-flex items-center gap-1 p-1 rounded-xl bg-stone-50 border border-[#E5E5E5] text-xs">
                   {[
                     { id: "all", labelHi: "सभी (All)", labelEn: "All" },
-                    { id: "mantra", labelHi: "मंत्र (Mantras)", labelEn: "Mantras" },
-                    { id: "stotra", labelHi: "स्तोत्र (Stotras)", labelEn: "Stotras" },
-                    { id: "sukti", labelHi: "सूक्त (Suktis)", labelEn: "Suktis" },
+                    {
+                      id: "mantra",
+                      labelHi: "मंत्र (Mantras)",
+                      labelEn: "Mantras",
+                    },
+                    {
+                      id: "stotra",
+                      labelHi: "स्तोत्र (Stotras)",
+                      labelEn: "Stotras",
+                    },
+                    {
+                      id: "sukti",
+                      labelHi: "सूक्त (Suktis)",
+                      labelEn: "Suktis",
+                    },
                   ].map((tab) => {
                     const isActive = currentType === tab.id;
                     return (
                       <button
                         key={tab.id}
                         type="button"
-                        onClick={() => updateParams({ type: tab.id, category: "all" })}
+                        onClick={() =>
+                          updateParams({ type: tab.id, category: "all" })
+                        }
                         className={`px-3.5 py-1.5 rounded-lg font-bold transition-all cursor-pointer ${
                           isActive
                             ? "bg-[#FFD21F] text-[#111111] shadow-2xs border border-[#FFD21F]"
@@ -710,8 +934,12 @@ export default function MantraStotraHubPage() {
                 <div className="flex items-center gap-3 shrink-0">
                   <div className="text-xs font-semibold text-[#555555]">
                     <span>{isHindi ? "उपलब्ध: " : "Available: "}</span>
-                    <strong className="text-[#111111] font-bold">{filteredMantras.length}</strong>
-                    <span>{isHindi ? " पावन मंत्र व स्तोत्र" : " Mantras & Stotras"}</span>
+                    <strong className="text-[#111111] font-bold">
+                      {filteredMantras.length}
+                    </strong>
+                    <span>
+                      {isHindi ? " पावन मंत्र व स्तोत्र" : " Mantras & Stotras"}
+                    </span>
                   </div>
 
                   {/* Grid / List Switcher */}
@@ -744,15 +972,20 @@ export default function MantraStotraHubPage() {
                 </div>
               </div>
 
-              {/* Category Pills (Filtered by Active Type to Prevent Conflict) */}
-              <div className="flex items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0 scrollbar-none text-xs">
+              {/* Category Pills (Filtered by Active Type, Auto-Centers Active Pill on Click) */}
+              <div
+                ref={categoryScrollRef}
+                className="flex items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0 scrollbar-none scroll-smooth text-xs"
+              >
                 {visibleCategories.map((cat) => {
                   const isActive = currentCategory === cat.id;
                   return (
                     <button
                       key={cat.id}
+                      type="button"
+                      data-active-category={isActive ? "true" : "false"}
                       onClick={() => updateParams({ category: cat.id })}
-                      className={`px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition-all duration-200 cursor-pointer border ${
+                      className={`px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition-all duration-200 cursor-pointer border shrink-0 ${
                         isActive
                           ? "bg-[#FFD21F] text-[#111111] border-[#FFD21F] shadow-2xs font-bold ring-2 ring-[#FFD21F]/30"
                           : "bg-white text-[#555555] hover:text-[#111111] hover:border-[#D9A441] border-[#E5E5E5]"
@@ -765,19 +998,25 @@ export default function MantraStotraHubPage() {
               </div>
             </div>
 
-            {/* In-Stream Deity Filter Chips (Single-Click Filtering) */}
-            <div className="flex items-center gap-1.5 overflow-x-auto pb-1 scrollbar-none text-xs">
+            {/* In-Stream Deity Filter Chips (Auto-Centers Active Chip on Click) */}
+            <div
+              ref={deityScrollRef}
+              className="flex items-center gap-1.5 overflow-x-auto pb-1 scrollbar-none scroll-smooth text-xs"
+            >
               <span className="text-[#555555] font-bold mr-1 shrink-0 flex items-center gap-1">
                 <Flame className="w-3.5 h-3.5 text-[#C62828]" />
                 <span>{isHindi ? "देवता:" : "Deity:"}</span>
               </span>
               {deityOptions.map((deity) => {
-                const isActive = currentDeity.toLowerCase() === String(deity.id).toLowerCase();
+                const isActive =
+                  currentDeity.toLowerCase() === String(deity.id).toLowerCase();
                 return (
                   <button
                     key={deity.id}
+                    type="button"
+                    data-active-deity={isActive ? "true" : "false"}
                     onClick={() => updateParams({ deity: deity.id })}
-                    className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-all duration-200 cursor-pointer border ${
+                    className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-all duration-200 cursor-pointer border shrink-0 ${
                       isActive
                         ? "bg-[#FFD21F] text-[#111111] border-[#FFD21F] shadow-2xs font-bold ring-2 ring-[#FFD21F]/30"
                         : "bg-white text-[#555555] hover:text-[#111111] hover:border-[#D9A441] border-[#E5E5E5]"
@@ -798,7 +1037,11 @@ export default function MantraStotraHubPage() {
             </div>
 
             {/* Active Filters Bar (if active) */}
-            {(currentSearch || currentTag || currentType !== "all" || currentCategory !== "all" || currentDeity !== "all") && (
+            {(currentSearch ||
+              currentTag ||
+              currentType !== "all" ||
+              currentCategory !== "all" ||
+              currentDeity !== "all") && (
               <div className="flex flex-wrap items-center gap-2 p-3 rounded-xl bg-stone-50 border border-[#E5E5E5] text-xs">
                 <span className="font-bold text-[#111111] flex items-center gap-1">
                   <Filter className="w-3.5 h-3.5 text-[#D9A441]" />
@@ -808,8 +1051,21 @@ export default function MantraStotraHubPage() {
                 {currentType !== "all" && (
                   <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-white border border-[#E5E5E5] font-semibold text-[#111111]">
                     {isHindi ? "प्रकार: " : "Type: "}
-                    {currentType === "stotra" ? (isHindi ? "स्तोत्र" : "Stotra") : currentType === "sukti" ? (isHindi ? "सूक्त" : "Sukti") : (isHindi ? "मंत्र" : "Mantra")}
-                    <button onClick={() => updateParams({ type: "all" })} className="text-stone-400 hover:text-stone-800 ml-1">
+                    {currentType === "stotra"
+                      ? isHindi
+                        ? "स्तोत्र"
+                        : "Stotra"
+                      : currentType === "sukti"
+                        ? isHindi
+                          ? "सूक्त"
+                          : "Sukti"
+                        : isHindi
+                          ? "मंत्र"
+                          : "Mantra"}
+                    <button
+                      onClick={() => updateParams({ type: "all" })}
+                      className="text-stone-400 hover:text-stone-800 ml-1"
+                    >
                       <X className="w-3 h-3" />
                     </button>
                   </span>
@@ -820,11 +1076,18 @@ export default function MantraStotraHubPage() {
                     {isHindi ? "श्रेणी: " : "Category: "}
                     {(() => {
                       const cat =
-                        visibleCategories.find((c) => c.id === currentCategory) ||
+                        visibleCategories.find(
+                          (c) => c.id === currentCategory,
+                        ) ||
                         MANTRA_CATEGORIES.find((c) => c.id === currentCategory);
-                      return isHindi ? (cat?.nameHi || currentCategory) : (cat?.nameEn || cat?.nameHi || currentCategory);
+                      return isHindi
+                        ? cat?.nameHi || currentCategory
+                        : cat?.nameEn || cat?.nameHi || currentCategory;
                     })()}
-                    <button onClick={() => updateParams({ category: "all" })} className="text-stone-400 hover:text-stone-800 ml-1">
+                    <button
+                      onClick={() => updateParams({ category: "all" })}
+                      className="text-stone-400 hover:text-stone-800 ml-1"
+                    >
                       <X className="w-3 h-3" />
                     </button>
                   </span>
@@ -835,11 +1098,18 @@ export default function MantraStotraHubPage() {
                     {isHindi ? "देवता: " : "Deity: "}
                     {(() => {
                       const deity = deityOptions.find(
-                        (d) => String(d.id).toLowerCase() === currentDeity.toLowerCase()
+                        (d) =>
+                          String(d.id).toLowerCase() ===
+                          currentDeity.toLowerCase(),
                       );
-                      return isHindi ? (deity?.labelHi || currentDeity) : (deity?.labelEn || deity?.labelHi || currentDeity);
+                      return isHindi
+                        ? deity?.labelHi || currentDeity
+                        : deity?.labelEn || deity?.labelHi || currentDeity;
                     })()}
-                    <button onClick={() => updateParams({ deity: "all" })} className="text-stone-400 hover:text-stone-800 ml-1">
+                    <button
+                      onClick={() => updateParams({ deity: "all" })}
+                      className="text-stone-400 hover:text-stone-800 ml-1"
+                    >
                       <X className="w-3 h-3" />
                     </button>
                   </span>
@@ -848,7 +1118,10 @@ export default function MantraStotraHubPage() {
                 {currentSearch && (
                   <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-white border border-[#E5E5E5] font-semibold text-[#111111]">
                     {isHindi ? "खोज: " : "Search: "} "{currentSearch}"
-                    <button onClick={handleClearSearch} className="text-stone-400 hover:text-stone-800 ml-1">
+                    <button
+                      onClick={handleClearSearch}
+                      className="text-stone-400 hover:text-stone-800 ml-1"
+                    >
                       <X className="w-3 h-3" />
                     </button>
                   </span>
@@ -881,10 +1154,14 @@ export default function MantraStotraHubPage() {
               <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 text-center space-y-3">
                 <BookOpen className="w-10 h-10 text-[#D9A441] mx-auto opacity-70" />
                 <h3 className="font-serif text-lg font-bold text-[#111111]">
-                  {isHindi ? "कोई मंत्र या स्तोत्र नहीं मिला" : "No Mantras or Stotras Found"}
+                  {isHindi
+                    ? "कोई मंत्र या स्तोत्र नहीं मिला"
+                    : "No Mantras or Stotras Found"}
                 </h3>
                 <p className="text-xs text-[#555555] max-w-sm mx-auto">
-                  {isHindi ? "कृपया भिन्न कीवर्ड अथवा श्रेणी का चयन करें।" : "Please select a different keyword or category."}
+                  {isHindi
+                    ? "कृपया भिन्न कीवर्ड अथवा श्रेणी का चयन करें।"
+                    : "Please select a different keyword or category."}
                 </p>
                 <button
                   onClick={() => setSearchParams({})}
@@ -906,16 +1183,20 @@ export default function MantraStotraHubPage() {
                     ],
                     `${mantra.deity?.en || ""} ${mantra.slug || ""}`,
                     mantra.categoryLabel?.en || mantra.type,
-                    DEFAULT_ALTAR_FALLBACK
+                    DEFAULT_ALTAR_FALLBACK,
                   );
                   const primaryTitle = isHindi
                     ? mantra.title?.hi || mantra.title?.en
                     : mantra.title?.en || mantra.title?.hi;
-                  const secondaryTitle = isHindi ? mantra.title?.en : mantra.title?.hi;
+                  const secondaryTitle = isHindi
+                    ? mantra.title?.en
+                    : mantra.title?.hi;
                   const showSecondaryTitle =
                     secondaryTitle &&
                     secondaryTitle.trim().toLowerCase() !==
-                      String(primaryTitle || "").trim().toLowerCase();
+                      String(primaryTitle || "")
+                        .trim()
+                        .toLowerCase();
 
                   return (
                     <article
@@ -940,8 +1221,10 @@ export default function MantraStotraHubPage() {
                         <div className="absolute top-2.5 left-2.5 right-2.5 flex items-center justify-between pointer-events-none">
                           <span className="px-2 py-0.5 rounded-md bg-[#FFD21F] text-[#111111] font-bold text-[10px] uppercase tracking-wider shadow-xs">
                             {isHindi
-                              ? (mantra.categoryLabel?.hi || mantra.category)
-                              : (mantra.categoryLabel?.en || mantra.categoryLabel?.hi || mantra.category)}
+                              ? mantra.categoryLabel?.hi || mantra.category
+                              : mantra.categoryLabel?.en ||
+                                mantra.categoryLabel?.hi ||
+                                mantra.category}
                           </span>
                           <span className="px-2 py-0.5 rounded-md bg-black/60 backdrop-blur-xs text-white text-[10px] font-semibold">
                             {mantra.verses?.length > 1
@@ -954,8 +1237,8 @@ export default function MantraStotraHubPage() {
                         <span className="absolute bottom-2 left-2.5 text-[11px] font-bold text-white flex items-center gap-1 drop-shadow-md">
                           <Flame className="w-3.5 h-3.5 text-[#FFD21F]" />
                           {isHindi
-                            ? (mantra.deity?.hi || mantra.deity?.en)
-                            : (mantra.deity?.en || mantra.deity?.hi)}
+                            ? mantra.deity?.hi || mantra.deity?.en
+                            : mantra.deity?.en || mantra.deity?.hi}
                         </span>
                       </Link>
 
@@ -984,7 +1267,8 @@ export default function MantraStotraHubPage() {
                         <div className="pt-2.5 border-t border-[#E5E5E5] flex items-center justify-between text-xs">
                           <span className="text-[11px] font-medium text-[#777777] flex items-center gap-1">
                             <Eye className="w-3 h-3 text-[#D9A441]" />
-                            {mantra.viewsCount?.toLocaleString()} {isHindi ? "पाठ" : "chants"}
+                            {mantra.viewsCount?.toLocaleString()}{" "}
+                            {isHindi ? "पाठ" : "chants"}
                           </span>
 
                           <Link
@@ -1013,16 +1297,20 @@ export default function MantraStotraHubPage() {
                     ],
                     `${mantra.deity?.en || ""} ${mantra.slug || ""}`,
                     mantra.categoryLabel?.en || mantra.type,
-                    DEFAULT_ALTAR_FALLBACK
+                    DEFAULT_ALTAR_FALLBACK,
                   );
                   const primaryTitle = isHindi
                     ? mantra.title?.hi || mantra.title?.en
                     : mantra.title?.en || mantra.title?.hi;
-                  const secondaryTitle = isHindi ? mantra.title?.en : mantra.title?.hi;
+                  const secondaryTitle = isHindi
+                    ? mantra.title?.en
+                    : mantra.title?.hi;
                   const showSecondaryTitle =
                     secondaryTitle &&
                     secondaryTitle.trim().toLowerCase() !==
-                      String(primaryTitle || "").trim().toLowerCase();
+                      String(primaryTitle || "")
+                        .trim()
+                        .toLowerCase();
 
                   return (
                     <article
@@ -1043,8 +1331,10 @@ export default function MantraStotraHubPage() {
                         />
                         <span className="absolute top-2 left-2 px-2 py-0.5 rounded-md bg-[#FFD21F] text-[#111111] font-bold text-[10px] uppercase tracking-wider">
                           {isHindi
-                            ? (mantra.categoryLabel?.hi || mantra.category)
-                            : (mantra.categoryLabel?.en || mantra.categoryLabel?.hi || mantra.category)}
+                            ? mantra.categoryLabel?.hi || mantra.category
+                            : mantra.categoryLabel?.en ||
+                              mantra.categoryLabel?.hi ||
+                              mantra.category}
                         </span>
                       </Link>
 
@@ -1055,14 +1345,15 @@ export default function MantraStotraHubPage() {
                             <span className="font-bold text-[#C62828] flex items-center gap-1 text-[11px]">
                               <Flame className="w-3.5 h-3.5 text-[#C62828]" />
                               {isHindi
-                                ? (mantra.deity?.hi || mantra.deity?.en)
-                                : (mantra.deity?.en || mantra.deity?.hi)}
+                                ? mantra.deity?.hi || mantra.deity?.en
+                                : mantra.deity?.en || mantra.deity?.hi}
                             </span>
                             {mantra.verses?.length > 1 && (
                               <>
                                 <span className="text-[#E5E5E5]">•</span>
                                 <span className="text-[10px] text-[#777777] font-semibold">
-                                  {mantra.verses.length} {isHindi ? "श्लोक" : "Verses"}
+                                  {mantra.verses.length}{" "}
+                                  {isHindi ? "श्लोक" : "Verses"}
                                 </span>
                               </>
                             )}
@@ -1086,12 +1377,15 @@ export default function MantraStotraHubPage() {
                           {mantra.sourceRef ? (
                             <span className="text-[10px] font-semibold text-[#888888] flex items-center gap-1">
                               <BookOpen className="w-3 h-3 text-[#D9A441]" />
-                              <span className="truncate max-w-[200px]">{mantra.sourceRef}</span>
+                              <span className="truncate max-w-[200px]">
+                                {mantra.sourceRef}
+                              </span>
                             </span>
                           ) : (
                             <span className="text-[11px] text-[#777777] flex items-center gap-1">
                               <Eye className="w-3 h-3 text-[#D9A441]" />
-                              {mantra.viewsCount?.toLocaleString()} {isHindi ? "पाठ" : "chants"}
+                              {mantra.viewsCount?.toLocaleString()}{" "}
+                              {isHindi ? "पाठ" : "chants"}
                             </span>
                           )}
 

@@ -464,9 +464,10 @@ export default function CategoryLandingPage({ onOpenSearch }) {
       return () => { isMounted = false; };
     }
 
-    setVedaLoading(true);
-    VedicLibraryService.getVedas()
-      .then(async (result) => {
+    const loadVedas = async (showLoading = false) => {
+      if (showLoading) setVedaLoading(true);
+      try {
+        const result = await VedicLibraryService.getVedas();
         if (!result?.isLive || !Array.isArray(result.vedas)) {
           if (isMounted) setLiveVedas([]);
           return;
@@ -478,15 +479,20 @@ export default function CategoryLandingPage({ onOpenSearch }) {
             : { ...veda, children: [] };
         }));
         if (isMounted) setLiveVedas(detailedVedas);
-      })
-      .catch(() => {
+      } catch {
         if (isMounted) setLiveVedas([]);
-      })
-      .finally(() => {
+      } finally {
         if (isMounted) setVedaLoading(false);
-      });
+      }
+    };
 
-    return () => { isMounted = false; };
+    void loadVedas();
+    const refreshVedas = () => { void loadVedas(true); };
+    window.addEventListener("focus", refreshVedas);
+    return () => {
+      isMounted = false;
+      window.removeEventListener("focus", refreshVedas);
+    };
   }, [isVedaCategory]);
 
   useEffect(() => {

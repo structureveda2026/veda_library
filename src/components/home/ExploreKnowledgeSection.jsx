@@ -183,7 +183,6 @@ export default function ExploreKnowledgeSection({ onSelectCategory, onNavigateKn
             const subTitle = isHindi ? card.englishTitle : card.hindiTitle;
             const subtitleList = isHindi ? card.hindiSubtitle : card.enSubtitle;
             const description = isHindi ? card.desc : card.enDesc;
-            const pillText = isHindi ? card.pillCounter : card.enPillCounter;
             const tags = isHindi ? card.keyTags : card.enKeyTags;
 
             return (
@@ -195,14 +194,10 @@ export default function ExploreKnowledgeSection({ onSelectCategory, onNavigateKn
                 <div>
                   {/* Card Header: Icon Badge & Pill Counter */}
                   <div className="flex items-start justify-between gap-2 mb-2 sm:mb-2.5 relative z-10">
-                    <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl flex items-center justify-center transition-all duration-300 group-hover:scale-105 border border-[#E5E5E5] bg-white text-[#111111] shadow-2xs">
-                      <IconComponent className="w-4 h-4 sm:w-5 sm:h-5 text-[#111111]" />
-                    </div>
-
-                    <span className="text-[10px] sm:text-[11px] font-bold px-2 py-0.5 rounded-full border border-[#FFD21F] bg-[#FFD21F] text-[#111111] shadow-2xs">
-                      {pillText}
-                    </span>
-                  </div>
+                     <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl flex items-center justify-center transition-all duration-300 group-hover:scale-105 border border-[#E5E5E5] bg-white text-[#111111] shadow-2xs">
+                       <IconComponent className="w-4 h-4 sm:w-5 sm:h-5 text-[#D9A441]" />
+                     </div>
+                   </div>
 
                   {/* Title */}
                   <div className="relative z-10">
@@ -295,7 +290,7 @@ export default function ExploreKnowledgeSection({ onSelectCategory, onNavigateKn
                     className="group relative flex flex-col items-center justify-between text-center p-3.5 sm:p-4 rounded-xl bg-white border border-[#E5E5E5] hover:border-[#D9A441] shadow-xs hover:shadow-sm transition-all duration-300 hover:-translate-y-0.5 cursor-pointer w-full"
                   >
                     <div className="w-10 h-10 rounded-full flex items-center justify-center mb-2.5 transition-transform duration-300 group-hover:scale-105 border border-[#E5E5E5] bg-white text-[#111111]">
-                      <IconComponent className="w-5 h-5 text-[#111111]" />
+                      <IconComponent className="w-5 h-5 text-[#D9A441]" />
                     </div>
 
                     <h4
@@ -347,3 +342,5 @@ export default function ExploreKnowledgeSection({ onSelectCategory, onNavigateKn
     </section>
   );
 }
+
+
