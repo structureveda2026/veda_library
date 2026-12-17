@@ -70,7 +70,9 @@ export default function VedaFooter({ onOpenSearch }) {
       >
         <img
           src={footerTempleLeft}
-          alt=""
+          alt={isHindi ? "प्राचीन भारतीय मंदिर वास्तुकला" : "Traditional Sandstone Temple Architecture"}
+          loading="lazy"
+          decoding="async"
           className="w-full h-full object-cover object-bottom sepia-[0.45] saturate-[1.3] brightness-105 contrast-110"
         />
       </div>
@@ -88,7 +90,9 @@ export default function VedaFooter({ onOpenSearch }) {
       >
         <img
           src={footerTempleRight}
-          alt=""
+          alt={isHindi ? "वैदिक मंदिर शिखर कलाकृति" : "Sacred Sandstone Temple Spire"}
+          loading="lazy"
+          decoding="async"
           className="w-full h-full object-cover object-bottom sepia-[0.45] saturate-[1.3] brightness-105 contrast-110"
         />
       </div>
@@ -112,7 +116,7 @@ export default function VedaFooter({ onOpenSearch }) {
               />
             </Link>
 
-            <p className="text-xs font-devanagari text-[#FBE9D0]/90 leading-relaxed max-w-sm">
+            <p className="text-[13px] font-devanagari text-[#FBE9D0]/95 leading-relaxed max-w-sm">
               {isHindi
                 ? "भारतीय वैदिक एवं शास्त्रीय ज्ञान का डिजिटल संग्रह।"
                 : "Digital preservation of Vedic & classical Indian wisdom traditions."}
@@ -120,16 +124,16 @@ export default function VedaFooter({ onOpenSearch }) {
 
             {/* Trust Badges */}
             <div className="space-y-1.5 pt-0.5">
-              <div className="flex items-center gap-1.5 text-[11px] sm:text-xs font-medium text-[#FBE9D0]">
-                <CheckCircle2 className="w-3.5 h-3.5 text-[#D9A441] flex-shrink-0" />
+              <div className="flex items-center gap-1.5 text-[13px] font-medium text-[#FBE9D0]">
+                <CheckCircle2 className="w-4 h-4 text-[#D9A441] flex-shrink-0" aria-hidden="true" />
                 <span>
                   {isHindi
                     ? "१००% प्रामाणिक संस्कृत एवं वैदिक मूल स्रोत"
                     : "100% Source-Verified Sanskrit Corpus"}
                 </span>
               </div>
-              <div className="flex items-center gap-1.5 text-[11px] sm:text-xs font-medium text-[#FBE9D0]">
-                <CheckCircle2 className="w-3.5 h-3.5 text-[#D9A441] flex-shrink-0" />
+              <div className="flex items-center gap-1.5 text-[13px] font-medium text-[#FBE9D0]">
+                <CheckCircle2 className="w-4 h-4 text-[#D9A441] flex-shrink-0" aria-hidden="true" />
                 <span>
                   {isHindi
                     ? "पद-पाठ एवं शास्त्रीय संरचना आधारित"
@@ -143,11 +147,11 @@ export default function VedaFooter({ onOpenSearch }) {
               <button
                 type="button"
                 onClick={onOpenSearch}
-                className="mt-2 inline-flex items-center gap-2 px-3.5 py-2 rounded-[8px] bg-[#FFF9EF]/10 border border-[#D9A441]/45 hover:bg-[#D9A441] hover:text-[#2A1A12] text-[#FBE9D0] transition-all text-xs font-semibold cursor-pointer group"
+                className="mt-2 min-h-[44px] inline-flex items-center gap-2 px-4 py-2 rounded-[8px] bg-[#FFF9EF]/10 border border-[#D9A441]/45 hover:bg-[#D9A441] hover:text-[#2A1A12] text-[#FBE9D0] transition-all text-[13px] font-semibold cursor-pointer group"
               >
-                <Search className="w-3.5 h-3.5 text-[#D9A441] group-hover:text-[#2A1A12] transition-colors" />
+                <Search className="w-4 h-4 text-[#D9A441] group-hover:text-[#2A1A12] transition-colors" aria-hidden="true" />
                 <span>{isHindi ? "पुस्तकालय में खोजें" : "Quick Search"}</span>
-                <kbd className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-[#570104] text-[#D9A441] border border-[#D9A441]/30">
+                <kbd className="text-[13px] font-mono px-1.5 py-0.5 rounded bg-[#570104] text-[#FBE9D0] border border-[#D9A441]/30">
                   ⌘K
                 </kbd>
               </button>
@@ -156,19 +160,19 @@ export default function VedaFooter({ onOpenSearch }) {
 
           {/* Column 2: Explore */}
           <div className="col-span-1 md:col-span-1 lg:col-span-3 space-y-2">
-            <h3 className="text-xs font-extrabold uppercase tracking-widest text-[#D9A441] border-b border-[#D9A441]/30 pb-1.5 flex items-center gap-1.5">
-              <BookOpen className="w-3.5 h-3.5 text-[#D9A441]" />
+            <h3 className="text-[13px] font-extrabold uppercase tracking-widest text-[#F5C662] border-b border-[#D9A441]/30 pb-1.5 flex items-center gap-1.5">
+              <BookOpen className="w-4 h-4 text-[#F5C662]" aria-hidden="true" />
               <span>{isHindi ? "ज्ञान शाखाएँ" : "Explore"}</span>
             </h3>
-            <ul className="space-y-1 text-xs font-medium">
+            <ul className="space-y-1 text-[13px] font-medium">
               {exploreLinks.map((link, idx) => (
                 <li key={idx}>
                   <Link
                     to={link.path}
                     onClick={(e) => handleLinkClick(link.path, e)}
-                    className="hover:text-[#FFD21F] hover:translate-x-0.5 transition-all duration-200 cursor-pointer flex items-center gap-1.5 text-[#FBE9D0]/90 py-0.5"
+                    className="hover:text-[#FFD21F] hover:translate-x-0.5 transition-all duration-200 cursor-pointer flex items-center gap-1.5 text-[#FBE9D0]/95 py-1 min-h-[36px]"
                   >
-                    <span className="text-[#D9A441] font-bold text-xs flex-shrink-0">›</span>
+                    <span className="text-[#D9A441] font-bold text-[13px] flex-shrink-0" aria-hidden="true">›</span>
                     <span className="leading-snug">{link.label}</span>
                   </Link>
                 </li>
@@ -178,19 +182,19 @@ export default function VedaFooter({ onOpenSearch }) {
 
           {/* Column 3: Resources */}
           <div className="col-span-1 md:col-span-1 lg:col-span-3 space-y-2">
-            <h3 className="text-xs font-extrabold uppercase tracking-widest text-[#D9A441] border-b border-[#D9A441]/30 pb-1.5 flex items-center gap-1.5">
-              <Scroll className="w-3.5 h-3.5 text-[#D9A441]" />
+            <h3 className="text-[13px] font-extrabold uppercase tracking-widest text-[#F5C662] border-b border-[#D9A441]/30 pb-1.5 flex items-center gap-1.5">
+              <Scroll className="w-4 h-4 text-[#F5C662]" aria-hidden="true" />
               <span>{isHindi ? "संसाधन" : "Resources"}</span>
             </h3>
-            <ul className="space-y-1 text-xs font-medium">
+            <ul className="space-y-1 text-[13px] font-medium">
               {resourceLinks.map((link, idx) => (
                 <li key={idx}>
                   <Link
                     to={link.path}
                     onClick={(e) => handleLinkClick(link.path, e)}
-                    className="hover:text-[#FFD21F] hover:translate-x-0.5 transition-all duration-200 cursor-pointer flex items-center gap-1.5 text-[#FBE9D0]/90 py-0.5"
+                    className="hover:text-[#FFD21F] hover:translate-x-0.5 transition-all duration-200 cursor-pointer flex items-center gap-1.5 text-[#FBE9D0]/95 py-1 min-h-[36px]"
                   >
-                    <span className="text-[#D9A441] font-bold text-xs flex-shrink-0">›</span>
+                    <span className="text-[#D9A441] font-bold text-[13px] flex-shrink-0" aria-hidden="true">›</span>
                     <span className="leading-snug">{link.label}</span>
                   </Link>
                 </li>
@@ -200,19 +204,19 @@ export default function VedaFooter({ onOpenSearch }) {
 
           {/* Column 4: About Us */}
           <div className="col-span-2 md:col-span-2 lg:col-span-3 space-y-2 pt-4 md:pt-0 border-t md:border-t-0 border-[#D9A441]/25">
-            <h3 className="text-xs font-extrabold uppercase tracking-widest text-[#D9A441] border-b border-[#D9A441]/30 pb-1.5 flex items-center gap-1.5">
-              <Sparkles className="w-3.5 h-3.5 text-[#D9A441]" />
+            <h3 className="text-[13px] font-extrabold uppercase tracking-widest text-[#F5C662] border-b border-[#D9A441]/30 pb-1.5 flex items-center gap-1.5">
+              <Sparkles className="w-4 h-4 text-[#F5C662]" aria-hidden="true" />
               <span>{isHindi ? "हमारे बारे में" : "About Us"}</span>
             </h3>
-            <ul className="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-1 gap-x-3 gap-y-1 text-xs font-medium text-[#FBE9D0]/90">
+            <ul className="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-1 gap-x-3 gap-y-1 text-[13px] font-medium text-[#FBE9D0]/95">
               {aboutLinks.map((link, idx) => (
                 <li key={idx}>
                   <Link
                     to={link.path}
                     onClick={(e) => handleLinkClick(link.path, e)}
-                    className="hover:text-[#FFD21F] hover:translate-x-0.5 transition-all duration-200 cursor-pointer flex items-center gap-1.5 text-[#FBE9D0]/90 py-0.5"
+                    className="hover:text-[#FFD21F] hover:translate-x-0.5 transition-all duration-200 cursor-pointer flex items-center gap-1.5 text-[#FBE9D0]/95 py-1 min-h-[36px]"
                   >
-                    <span className="text-[#D9A441] font-bold text-xs flex-shrink-0">›</span>
+                    <span className="text-[#D9A441] font-bold text-[13px] flex-shrink-0" aria-hidden="true">›</span>
                     <span className="leading-snug">{link.label}</span>
                   </Link>
                 </li>
@@ -274,26 +278,26 @@ export default function VedaFooter({ onOpenSearch }) {
         </div>
 
         {/* Bottom Copyright & Back to Top Bar */}
-        <div className="pt-4 flex flex-col md:flex-row items-center justify-between text-xs gap-3 text-center md:text-left">
-          <p className="text-[#FBE9D0]/90 font-medium text-[11px] sm:text-xs">
+        <div className="pt-4 flex flex-col md:flex-row items-center justify-between text-[13px] gap-3 text-center md:text-left">
+          <p className="text-[#FBE9D0]/95 font-medium text-[13px]">
             {isHindi
               ? "© 2026 Veda Structure • सर्वाधिकार सुरक्षित।"
               : "© 2026 Veda Structure Private Limited. All rights reserved."}
           </p>
 
           <div className="flex items-center gap-4">
-            <span className="font-serif text-[#D9A441] tracking-wide">
+            <span className="font-serif text-[#F5C662] tracking-wide">
               || ॐ तत् सत् ||
             </span>
             <button
               type="button"
               onClick={scrollToTop}
-              className="flex items-center justify-center gap-1.5 px-4 py-2 rounded-[8px] bg-[#FFF9EF]/10 hover:bg-[#D9A441] text-[#FBE9D0] hover:text-[#2A1A12] border border-[#D9A441]/40 transition-all cursor-pointer group"
+              className="min-h-[44px] flex items-center justify-center gap-1.5 px-4 py-2 rounded-[8px] bg-[#FFF9EF]/10 hover:bg-[#D9A441] text-[#FBE9D0] hover:text-[#2A1A12] border border-[#D9A441]/40 transition-all cursor-pointer group"
             >
-              <span className="font-bold text-xs">
+              <span className="font-bold text-[13px]">
                 {isHindi ? "शीर्ष पर जाएं" : "Back to Top"}
               </span>
-              <ArrowUp className="w-3.5 h-3.5 group-hover:-translate-y-0.5 transition-transform" />
+              <ArrowUp className="w-4 h-4 group-hover:-translate-y-0.5 transition-transform" aria-hidden="true" />
             </button>
           </div>
         </div>

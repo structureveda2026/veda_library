@@ -276,7 +276,7 @@ export default function ScriptureReaderView({ scripture, initialChapterId = null
               onClick={() => setViewMode("reader")}
               className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all duration-200 cursor-pointer flex items-center gap-1.5 ${
                 viewMode === "reader"
-                  ? "bg-[#FFD21F] text-[#111111] font-bold shadow-2xs border border-[#FFD21F]"
+                  ? "bg-[#7E0F15] text-white text-[#111111] font-bold shadow-2xs border border-[#D9A441]"
                   : "text-[#555555] hover:text-[#111111] hover:bg-white"
               }`}
             >
@@ -288,7 +288,7 @@ export default function ScriptureReaderView({ scripture, initialChapterId = null
               onClick={() => setViewMode("chapters")}
               className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all duration-200 cursor-pointer flex items-center gap-1.5 ${
                 viewMode === "chapters"
-                  ? "bg-[#FFD21F] text-[#111111] font-bold shadow-2xs border border-[#FFD21F]"
+                  ? "bg-[#7E0F15] text-white text-[#111111] font-bold shadow-2xs border border-[#D9A441]"
                   : "text-[#555555] hover:text-[#111111] hover:bg-white"
               }`}
             >
@@ -333,7 +333,7 @@ export default function ScriptureReaderView({ scripture, initialChapterId = null
                   title={isHindi ? "छोटा अक्षर" : "Small Font"}
                   className={`px-2.5 py-1 rounded-lg text-xs font-bold transition-all duration-200 cursor-pointer ${
                     fontSize === "small"
-                      ? "bg-[#FFD21F] text-[#111111] shadow-2xs border border-[#FFD21F]"
+                      ? "bg-[#7E0F15] text-white text-[#111111] shadow-2xs border border-[#D9A441]"
                       : "text-[#555555] hover:text-[#111111] hover:bg-white"
                   }`}
                 >
@@ -345,7 +345,7 @@ export default function ScriptureReaderView({ scripture, initialChapterId = null
                   title={isHindi ? "सामान्य अक्षर" : "Default Font"}
                   className={`px-2.5 py-1 rounded-lg text-xs font-bold transition-all duration-200 cursor-pointer ${
                     fontSize === "default"
-                      ? "bg-[#FFD21F] text-[#111111] shadow-2xs border border-[#FFD21F]"
+                      ? "bg-[#7E0F15] text-white text-[#111111] shadow-2xs border border-[#D9A441]"
                       : "text-[#555555] hover:text-[#111111] hover:bg-white"
                   }`}
                 >
@@ -357,7 +357,7 @@ export default function ScriptureReaderView({ scripture, initialChapterId = null
                   title={isHindi ? "बड़ा अक्षर" : "Large Font"}
                   className={`px-2.5 py-1 rounded-lg text-xs font-bold transition-all duration-200 cursor-pointer ${
                     fontSize === "large"
-                      ? "bg-[#FFD21F] text-[#111111] shadow-2xs border border-[#FFD21F]"
+                      ? "bg-[#7E0F15] text-white text-[#111111] shadow-2xs border border-[#D9A441]"
                       : "text-[#555555] hover:text-[#111111] hover:bg-white"
                   }`}
                 >
@@ -444,7 +444,7 @@ export default function ScriptureReaderView({ scripture, initialChapterId = null
                         key={chapter.id}
                         className={`transition-colors duration-150 cursor-pointer ${
                           isCurrent
-                            ? "bg-[#FFD21F]/10 font-medium"
+                            ? "bg-[#FFF6E0]/70 font-medium"
                             : "hover:bg-amber-500/5 bg-white"
                         }`}
                         onClick={() => handleChapterTableSelect(chapter.id)}
@@ -454,7 +454,7 @@ export default function ScriptureReaderView({ scripture, initialChapterId = null
                           <span
                             className={`w-6 h-6 rounded-full inline-flex items-center justify-center text-xs ${
                               isCurrent
-                                ? "bg-[#FFD21F] text-[#111111] font-bold border border-[#FFD21F]"
+                                ? "bg-[#7E0F15] text-white text-[#111111] font-bold border border-[#D9A441]"
                                 : "bg-stone-100 text-[#555555]"
                             }`}
                           >
@@ -467,7 +467,7 @@ export default function ScriptureReaderView({ scripture, initialChapterId = null
                           <div className="flex items-center gap-2">
                             <span>{isHindi ? chapter.title : chapter.enTitle || chapter.title}</span>
                             {isCurrent && (
-                              <span className="px-2 py-0.5 rounded-full bg-[#FFD21F] text-[#111111] text-[10px] font-bold border border-[#FFD21F]">
+                              <span className="px-2 py-0.5 rounded-full bg-[#7E0F15] text-white text-[#111111] text-[10px] font-bold border border-[#D9A441]">
                                 {isHindi ? "सक्रिय" : "Active"}
                               </span>
                             )}
@@ -514,7 +514,7 @@ export default function ScriptureReaderView({ scripture, initialChapterId = null
                                   handleChapterTableSelect(chapter.id, verseInput);
                                 }
                               }}
-                              className="px-2.5 py-1 rounded-lg bg-[#FFD21F] hover:bg-[#ffe052] text-[#111111] font-bold text-xs shadow-2xs border border-[#FFD21F] cursor-pointer"
+                              className="px-2.5 py-1 rounded-lg bg-[#7E0F15] hover:bg-[#5A0A0F] text-white font-bold text-xs shadow-2xs border border-[#D9A441] cursor-pointer"
                             >
                               {isHindi ? "जाएँ" : "Go"}
                             </button>
@@ -526,7 +526,7 @@ export default function ScriptureReaderView({ scripture, initialChapterId = null
                           <button
                             type="button"
                             onClick={() => handleChapterTableSelect(chapter.id)}
-                            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white hover:bg-[#FFD21F] text-[#111111] font-bold text-xs border border-[#E5E5E5] hover:border-[#FFD21F] shadow-2xs transition-all cursor-pointer"
+                            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white hover:bg-[#7E0F15] text-white text-[#111111] font-bold text-xs border border-[#E5E5E5] hover:border-[#D9A441] shadow-2xs transition-all cursor-pointer"
                           >
                             <span>{isHindi ? "पाठ पढ़ें" : "Read"}</span>
                             <ArrowRight className="w-3.5 h-3.5 text-[#D9A441]" />
@@ -560,7 +560,7 @@ export default function ScriptureReaderView({ scripture, initialChapterId = null
                 </div>
               </div>
               <div className="flex items-center gap-2">
-                <span className="text-[11px] font-bold text-[#111111] bg-[#FFD21F] px-2.5 py-1 rounded-md border border-[#FFD21F]">
+                <span className="text-[11px] font-bold text-[#111111] bg-[#7E0F15] text-white px-2.5 py-1 rounded-md border border-[#D9A441]">
                   {isPaginated ? (isHindi ? "क्रमबद्ध पृष्ठीय वाचन" : "Paginated View") : (isHindi ? "सम्पूर्ण पाठांश दृश्य" : "Complete Chapter View")}
                 </span>
               </div>
@@ -608,7 +608,7 @@ export default function ScriptureReaderView({ scripture, initialChapterId = null
                   onClick={() => setReaderLanguage(lang.id)}
                   className={`px-3 py-1.5 rounded-lg transition-all duration-200 cursor-pointer whitespace-nowrap ${
                     readerLanguage === lang.id
-                      ? "bg-[#FFD21F] text-[#111111] shadow-2xs font-bold border border-[#FFD21F]"
+                      ? "bg-[#7E0F15] text-white text-[#111111] shadow-2xs font-bold border border-[#D9A441]"
                       : "text-[#555555] hover:text-[#111111] hover:bg-white"
                   }`}
                 >
@@ -659,7 +659,7 @@ export default function ScriptureReaderView({ scripture, initialChapterId = null
                 <button
                   type="button"
                   onClick={handleJump}
-                  className="rounded-xl bg-[#FFD21F] hover:bg-[#ffe052] px-3 py-1.5 text-xs font-bold text-[#111111] cursor-pointer shadow-2xs border border-[#FFD21F] transition-colors"
+                  className="rounded-xl bg-[#7E0F15] text-white hover:bg-[#ffe052] px-3 py-1.5 text-xs font-bold text-[#111111] cursor-pointer shadow-2xs border border-[#D9A441] transition-colors"
                 >
                   {isHindi ? "जाएँ" : "Go"}
                 </button>
@@ -693,7 +693,7 @@ export default function ScriptureReaderView({ scripture, initialChapterId = null
                     {/* Verse Header Row */}
                     <div className="flex items-center justify-between pb-3.5 border-b border-[#E5E5E5] gap-2">
                       <div className="flex items-center gap-2">
-                        <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-[#FFD21F] text-[#111111] text-xs font-bold border border-[#FFD21F] shadow-2xs">
+                        <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-[#7E0F15] text-white text-[#111111] text-xs font-bold border border-[#D9A441] shadow-2xs">
                           <Flame className="w-3 h-3 text-[#C62828]" />
                           <span>{isHindi ? `श्लोक / सूत्र ${item.number}` : `Verse / Sutra ${item.number}`}</span>
                         </span>
@@ -711,7 +711,7 @@ export default function ScriptureReaderView({ scripture, initialChapterId = null
                           title={isPlayingThis ? (isHindi ? "सस्वर उच्चारण रोकें" : "Stop chanting") : (isHindi ? "सस्वर वैदिक उच्चारण सुनें" : "Listen to Vedic recitation")}
                           className={`inline-flex items-center gap-1 px-3 py-1.5 rounded-xl text-xs font-bold transition-all duration-200 cursor-pointer shadow-2xs ${
                             isPlayingThis
-                              ? "bg-[#FFD21F] text-[#111111] border border-[#FFD21F] animate-pulse"
+                              ? "bg-[#7E0F15] text-white text-[#111111] border border-[#D9A441] animate-pulse"
                               : "bg-white hover:bg-stone-50 text-[#111111] border border-[#E5E5E5] hover:border-[#D9A441]"
                           }`}
                         >
@@ -792,7 +792,7 @@ export default function ScriptureReaderView({ scripture, initialChapterId = null
                       {item.hindi && (readerLanguage === "all" || readerLanguage === "hindi") && (
                         <div className="p-4 rounded-xl bg-stone-50/70 border border-[#E5E5E5] text-xs sm:text-sm text-[#111111] font-devanagari leading-relaxed shadow-2xs">
                           <div className="flex items-center gap-1.5 mb-1.5">
-                            <span className="px-2.5 py-0.5 rounded-full bg-[#FFD21F] text-[#111111] font-bold text-[10px] border border-[#FFD21F]">
+                            <span className="px-2.5 py-0.5 rounded-full bg-[#7E0F15] text-white text-[#111111] font-bold text-[10px] border border-[#D9A441]">
                               {isHindi ? "हिन्दी भावार्थ" : "Hindi Meaning"}
                             </span>
                           </div>
@@ -804,7 +804,7 @@ export default function ScriptureReaderView({ scripture, initialChapterId = null
                       {item.english && (readerLanguage === "all" || readerLanguage === "english") && (
                         <div className="p-4 rounded-xl bg-stone-50/70 border border-[#E5E5E5] text-xs sm:text-sm text-[#111111] leading-relaxed shadow-2xs font-serif">
                           <div className="flex items-center gap-1.5 mb-1.5">
-                            <span className="px-2.5 py-0.5 rounded-full bg-[#FFD21F] text-[#111111] font-bold text-[10px] border border-[#FFD21F] font-sans">
+                            <span className="px-2.5 py-0.5 rounded-full bg-[#7E0F15] text-white text-[#111111] font-bold text-[10px] border border-[#D9A441] font-sans">
                               {isHindi ? "English अनुवाद" : "English Translation"}
                             </span>
                           </div>
@@ -816,7 +816,7 @@ export default function ScriptureReaderView({ scripture, initialChapterId = null
                       {(item.hinglish || item.hindi) && (readerLanguage === "all" || readerLanguage === "hinglish") && (
                         <div className="p-4 rounded-xl bg-stone-50/70 border border-[#E5E5E5] text-xs sm:text-sm text-[#111111] leading-relaxed font-sans shadow-2xs">
                           <div className="flex items-center gap-1.5 mb-1.5">
-                            <span className="px-2.5 py-0.5 rounded-full bg-[#FFD21F] text-[#111111] font-bold text-[10px] border border-[#FFD21F]">
+                            <span className="px-2.5 py-0.5 rounded-full bg-[#7E0F15] text-white text-[#111111] font-bold text-[10px] border border-[#D9A441]">
                               {isHindi ? "सरल हिंग्लिश व्याख्या" : "Hinglish Guide"}
                             </span>
                           </div>
@@ -877,7 +877,7 @@ export default function ScriptureReaderView({ scripture, initialChapterId = null
                       }}
                       className={`min-w-[36px] min-h-[36px] rounded-xl text-xs font-bold cursor-pointer transition-all flex items-center justify-center ${
                         currentPage === pageNo
-                          ? "bg-[#FFD21F] text-[#111111] shadow-2xs border border-[#FFD21F] font-extrabold"
+                          ? "bg-[#7E0F15] text-white text-[#111111] shadow-2xs border border-[#D9A441] font-extrabold"
                           : "bg-white text-[#555555] hover:bg-stone-50 hover:text-[#111111] hover:border-[#D9A441] border border-[#E5E5E5]"
                       }`}
                     >

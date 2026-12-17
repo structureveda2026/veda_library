@@ -107,22 +107,22 @@ const THEMES = {
     name: "सात्विक",
     subName: "Vedic Pure White",
     icon: Sun,
-    pageBg: "bg-white text-[#111111]",
-    headerBg: "bg-white border-[#E5E5E5] text-[#111111]",
-    cardBg: "bg-white border-[#E5E5E5] shadow-xs text-[#111111]",
-    cardSubtle: "bg-white border-[#E5E5E5] text-[#555555]",
-    sanctuaryBg: "bg-white border-[#E5E5E5] shadow-xs",
-    sanctuaryText: "text-[#111111]",
-    transliterationColor: "text-[#555555]",
+    pageBg: "bg-[#FFF9EF] text-[#2A1A12]",
+    headerBg: "bg-white border-[#E3D3B3] text-[#2A1A12]",
+    cardBg: "bg-white border-[#E3D3B3] shadow-xs text-[#2A1A12]",
+    cardSubtle: "bg-white border-[#E3D3B3] text-[#6B5A4A]",
+    sanctuaryBg: "bg-white border-[#E3D3B3] shadow-xs",
+    sanctuaryText: "text-[#2A1A12]",
+    transliterationColor: "text-[#6B5A4A]",
     accent: "text-[#D9A441]",
-    accentBg: "bg-[#FFD21F] text-[#111111] font-bold",
-    badge: "bg-[#FFD21F] text-[#111111] border-[#FFD21F] font-bold",
-    buttonPrimary: "bg-[#FFD21F] hover:bg-[#D9A441] text-[#111111] font-bold shadow-xs",
-    buttonSecondary: "bg-white hover:bg-stone-50 text-[#111111] border-[#E5E5E5] hover:border-[#D9A441] shadow-xs",
-    chipBg: "bg-white hover:bg-[#FFD21F]/15 border-[#E5E5E5] text-[#555555]",
-    chipActive: "bg-[#FFD21F] border-[#FFD21F] text-[#111111] font-bold ring-2 ring-[#FFD21F]/40 shadow-xs",
-    highlightWord: "bg-[#FFD21F]/30 text-[#111111] ring-2 ring-[#FFD21F] shadow-xs rounded px-1",
-    subtleBorder: "border-[#E5E5E5]",
+    accentBg: "bg-[#7E0F15] text-white font-bold",
+    badge: "bg-[#7E0F15] text-white border-[#D9A441] font-bold",
+    buttonPrimary: "bg-[#7E0F15] text-white hover:bg-[#D9A441] text-[#2A1A12] font-bold shadow-xs",
+    buttonSecondary: "bg-white hover:bg-stone-50 text-[#2A1A12] border-[#E3D3B3] hover:border-[#D9A441] shadow-xs",
+    chipBg: "bg-white hover:bg-[#FFF6E0] border-[#E3D3B3] text-[#6B5A4A]",
+    chipActive: "bg-[#7E0F15] text-white border-[#D9A441] text-[#2A1A12] font-bold ring-2 ring-[#D9A441]/40 shadow-xs",
+    highlightWord: "bg-[#7E0F15] text-white/30 text-[#2A1A12] ring-2 ring-[#D9A441] shadow-xs rounded px-1",
+    subtleBorder: "border-[#E3D3B3]",
     isDark: false
   },
   dhyana: {
@@ -176,7 +176,7 @@ const THEMES = {
     name: "सुस्पष्ट",
     subName: "High Contrast Clean White",
     icon: Eye,
-    pageBg: "bg-[#ffffff] text-[#111827]",
+    pageBg: "bg-[#FEF7E7] text-[#111827]",
     headerBg: "bg-[#f9fafb] border-gray-200 text-[#111827]",
     cardBg: "bg-white border-gray-200 shadow-2xs text-[#111827]",
     cardSubtle: "bg-[#f9fafb] border-gray-200 text-[#374151]",
@@ -1039,7 +1039,7 @@ ${mantra.hinglishTranslation || ""}
 
   if (isVedaMantraRoute && (!liveMantra || !liveReferenceMatches)) {
     return (
-      <main className="grid min-h-[60vh] place-items-center bg-white px-4 py-12 text-[#111111]">
+      <main className="grid min-h-[60vh] place-items-center bg-white px-4 py-12 text-[#2A1A12]">
         <section className="max-w-lg text-center" role={mantraLoading ? "status" : "alert"}>
           <h1 className="font-serif text-2xl font-bold">
             {mantraLoading
@@ -1047,7 +1047,7 @@ ${mantra.hinglishTranslation || ""}
               : (isHindi ? "वेद पाठ उपलब्ध नहीं है" : "Veda text not found")}
           </h1>
           {!mantraLoading && (
-            <p className="mt-2 text-sm leading-6 text-[#555555]">
+            <p className="mt-2 text-sm leading-6 text-[#6B5A4A]">
               {isHindi
                 ? "यह पाठ लाइब्रेरी API में नहीं मिला। उपलब्ध वेद संरचना से दूसरा पाठ चुनें।"
                 : "This text was not found in the library API. Choose another text from the available Veda structure."}
@@ -1056,7 +1056,7 @@ ${mantra.hinglishTranslation || ""}
           <button
             type="button"
             onClick={() => navigate(`/library/veda/${liveMantra?.vedaId || subject || ""}`)}
-            className="mt-5 inline-flex rounded-lg bg-[#FFD21F] px-4 py-2 text-sm font-bold hover:bg-[#ffe052]"
+            className="mt-5 inline-flex rounded-lg bg-[#7E0F15] text-white px-4 py-2 text-sm font-bold hover:bg-[#ffe052]"
           >
             {isHindi ? "वेद संरचना पर लौटें" : "Back to Veda structure"}
           </button>
@@ -1129,7 +1129,7 @@ ${mantra.hinglishTranslation || ""}
                         }
                         navigate(`/library/veda/${subject}/mantra/${firstMantraId}`);
                       }}
-                      className="min-h-10 w-full rounded-lg border border-[#E5E5E5] bg-white px-2 text-xs font-semibold text-[#333]"
+                      className="min-h-10 w-full rounded-lg border border-[#E3D3B3] bg-white px-2 text-xs font-semibold text-[#333]"
                     >
                       {sectionContextOptions.map((node) => (
                         <option key={node.id} value={node.id}>
@@ -1167,7 +1167,7 @@ ${mantra.hinglishTranslation || ""}
                         }
                         navigate(`/library/veda/${subject}/mantra/${firstMantraId}`);
                       }}
-                      className="min-h-10 w-full rounded-lg border border-[#E5E5E5] bg-white px-2 text-xs font-semibold text-[#333]"
+                      className="min-h-10 w-full rounded-lg border border-[#E3D3B3] bg-white px-2 text-xs font-semibold text-[#333]"
                     >
                       {sectionOptions.map((node) => (
                         <option key={node.id} value={node.id}>
@@ -1200,7 +1200,7 @@ ${mantra.hinglishTranslation || ""}
           <div className="flex items-center justify-between gap-3">
             <Link
               to={`/library/veda/${mantra.vedaId || "rigveda"}`}
-              className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-[#E5E5E5] bg-white px-3 text-sm font-semibold text-[#333] hover:border-[#D9A441]"
+              className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-[#E3D3B3] bg-white px-3 text-sm font-semibold text-[#333] hover:border-[#D9A441]"
             >
               <ArrowLeft className="h-4 w-4" />
               {isHindi ? "वेद परिचय" : "Veda overview"}
@@ -1234,7 +1234,7 @@ ${mantra.hinglishTranslation || ""}
                   onClick={() => setFontSizeIndex((size) => Math.max(0, size - 1))}
                   disabled={fontSizeIndex <= 0}
                   aria-label={isHindi ? "अक्षर छोटे करें" : "Decrease text size"}
-                  className="h-9 w-9 rounded-lg border border-[#E5E5E5] font-bold disabled:opacity-40"
+                  className="h-9 w-9 rounded-lg border border-[#E3D3B3] font-bold disabled:opacity-40"
                 >
                   A−
                 </button>
@@ -1245,7 +1245,7 @@ ${mantra.hinglishTranslation || ""}
                   }
                   disabled={fontSizeIndex >= FONT_SIZES.length - 1}
                   aria-label={isHindi ? "अक्षर बड़े करें" : "Increase text size"}
-                  className="h-9 w-9 rounded-lg border border-[#E5E5E5] font-bold disabled:opacity-40"
+                  className="h-9 w-9 rounded-lg border border-[#E3D3B3] font-bold disabled:opacity-40"
                 >
                   A+
                 </button>
@@ -1290,7 +1290,7 @@ ${mantra.hinglishTranslation || ""}
               <button
                 type="button"
                 onClick={handleToggleSpeech}
-                className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-[#FFD21F] px-4 text-sm font-bold text-[#171717] hover:bg-[#f4c900]"
+                className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-[#7E0F15] text-white px-4 text-sm font-bold text-[#171717] hover:bg-[#f4c900]"
               >
                 {isPlayingSpeech && !isPausedSpeech ? (
                   <Pause className="h-4 w-4" />
@@ -1302,7 +1302,7 @@ ${mantra.hinglishTranslation || ""}
               <button
                 type="button"
                 onClick={handleCopyMantra}
-                className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-[#E5E5E5] bg-white px-4 text-sm font-semibold text-[#333] hover:border-[#D9A441]"
+                className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-[#E3D3B3] bg-white px-4 text-sm font-semibold text-[#333] hover:border-[#D9A441]"
               >
                 {copied ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}
                 {copied
@@ -1431,7 +1431,7 @@ ${mantra.hinglishTranslation || ""}
                       if (firstMantraId) navigate(`/library/veda/${subject}/mantra/${firstMantraId}`);
                       else triggerToast("No mantras are available in this section yet.");
                     }}
-                    className="min-h-10 w-full rounded-lg border border-[#E5E5E5] bg-white px-2 text-xs font-semibold text-[#333]"
+                    className="min-h-10 w-full rounded-lg border border-[#E3D3B3] bg-white px-2 text-xs font-semibold text-[#333]"
                   >
                     {sectionContextOptions.map((node) => (
                       <option key={node.id} value={node.id}>{getVedaNavigationLabel(node)}</option>
@@ -1452,7 +1452,7 @@ ${mantra.hinglishTranslation || ""}
                       if (firstMantraId) navigate(`/library/veda/${subject}/mantra/${firstMantraId}`);
                       else triggerToast("No mantras are available in this section yet.");
                     }}
-                    className="min-h-10 w-full rounded-lg border border-[#E5E5E5] bg-white px-2 text-xs font-semibold text-[#333]"
+                    className="min-h-10 w-full rounded-lg border border-[#E3D3B3] bg-white px-2 text-xs font-semibold text-[#333]"
                   >
                     {sectionOptions.map((node) => (
                       <option key={node.id} value={node.id}>{getVedaNavigationLabel(node)}</option>
@@ -1732,7 +1732,7 @@ ${mantra.hinglishTranslation || ""}
 
               {/* Deity Filter Chips */}
               <div className="flex items-center gap-1.5 overflow-x-auto pb-1 scrollbar-none text-xs">
-                <span className="text-[11px] font-bold text-[#555555] shrink-0 mr-1">
+                <span className="text-[11px] font-bold text-[#6B5A4A] shrink-0 mr-1">
                   {isHindi ? "देवता (Deity):" : "Deity:"}
                 </span>
                 {[
@@ -1749,7 +1749,7 @@ ${mantra.hinglishTranslation || ""}
                     onClick={() => setFinderDeity(chip.id)}
                     className={`px-3 py-1 rounded-full text-xs font-bold transition-all cursor-pointer whitespace-nowrap border ${
                       finderDeity === chip.id
-                        ? "bg-[#FFD21F] text-[#111111] border-[#FFD21F] shadow-2xs font-extrabold"
+                        ? "bg-[#7E0F15] text-white border-[#D9A441] shadow-2xs font-extrabold"
                         : themeObj.chipBg
                     }`}
                   >
@@ -1890,7 +1890,7 @@ ${mantra.hinglishTranslation || ""}
 
           <div className="relative z-10 max-w-7xl mx-auto space-y-3.5">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FFD21F] text-[#111111] text-xs font-bold shadow-xs">
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#7E0F15] text-white text-xs font-bold shadow-xs">
                 <Sparkles className="w-3.5 h-3.5 text-[#D9A441]" />
                 <span>{vedaDisplayName}</span>
               </span>
@@ -1906,7 +1906,7 @@ ${mantra.hinglishTranslation || ""}
             </div>
 
             <p className="text-xs sm:text-sm text-amber-100/90 max-w-3xl leading-relaxed">
-              {isHindi ? "ऋषि:" : "Rishi:"} <strong className="text-white font-semibold">{mantra.rishi || (isHindi ? "वैदिक ऋषि" : "Vedic seer")}</strong> • {isHindi ? "देवता:" : "Deity:"} <strong className="text-white font-semibold">{mantra.devata || (isHindi ? "परमेश्वर / अग्नि" : "Agni")}</strong> • {isHindi ? "छन्द:" : "Metre:"} <strong className="text-[#FFD21F] font-bold">{mantra.chhanda || (isHindi ? "गायत्री" : "Gayatri")}</strong> • {isHindi ? "स्वर:" : "Accent:"} <span className="text-amber-200">{mantra.svara || (isHindi ? "उदात्त-अनुदात्त-स्वरित" : "Udatta, Anudatta, Svarita")}</span>
+              {isHindi ? "ऋषि:" : "Rishi:"} <strong className="text-white font-semibold">{mantra.rishi || (isHindi ? "वैदिक ऋषि" : "Vedic seer")}</strong> • {isHindi ? "देवता:" : "Deity:"} <strong className="text-white font-semibold">{mantra.devata || (isHindi ? "परमेश्वर / अग्नि" : "Agni")}</strong> • {isHindi ? "छन्द:" : "Metre:"} <strong className="text-[#D9A441] font-bold">{mantra.chhanda || (isHindi ? "गायत्री" : "Gayatri")}</strong> • {isHindi ? "स्वर:" : "Accent:"} <span className="text-amber-200">{mantra.svara || (isHindi ? "उदात्त-अनुदात्त-स्वरित" : "Udatta, Anudatta, Svarita")}</span>
             </p>
           </div>
         </section>
@@ -1976,7 +1976,7 @@ ${mantra.hinglishTranslation || ""}
               <div className="absolute top-4 left-5 text-[#D9A441] text-base font-serif select-none font-bold">
                 ॥ ॐ ॥
               </div>
-              <div className="absolute top-4 right-5 text-xs font-mono font-bold px-2.5 py-1 rounded-full bg-stone-100 dark:bg-stone-800 text-[#111111] dark:text-stone-300 border border-[#E5E5E5] select-none">
+              <div className="absolute top-4 right-5 text-xs font-mono font-bold px-2.5 py-1 rounded-full bg-stone-100 dark:bg-stone-800 text-[#2A1A12] dark:text-stone-300 border border-[#E3D3B3] select-none">
                 ऋचा {mantra.mantraNumber}
               </div>
 
@@ -2147,17 +2147,17 @@ ${mantra.hinglishTranslation || ""}
             {/* ============================================================== */}
             {showJapa && (
               <div
-                className={`p-6 sm:p-8 rounded-3xl border border-[#E5E5E5] border-t-4 border-t-[#D9A441] shadow-xs transition-all space-y-6 ${
+                className={`p-6 sm:p-8 rounded-3xl border border-[#E3D3B3] border-t-4 border-t-[#D9A441] shadow-xs transition-all space-y-6 ${
                   themeObj.cardBg
                 }`}
               >
-                <div className="flex items-center justify-between border-b pb-3 border-[#E5E5E5]">
+                <div className="flex items-center justify-between border-b pb-3 border-[#E3D3B3]">
                   <div className="flex items-center gap-2">
-                    <div className="w-8 h-8 rounded-xl bg-[#FFD21F] text-[#111111] flex items-center justify-center font-bold text-sm shadow-2xs">
+                    <div className="w-8 h-8 rounded-xl bg-[#7E0F15] text-white flex items-center justify-center font-bold text-sm shadow-2xs">
                       ॐ
                     </div>
                     <div>
-                      <h3 className="font-serif text-base sm:text-lg font-bold text-[#111111] dark:text-amber-300">
+                      <h3 className="font-serif text-base sm:text-lg font-bold text-[#2A1A12] dark:text-amber-300">
                         {isHindi ? "डिजिटल जप माला काउंटर" : "Digital Japa Mala Counter"}
                       </h3>
                       <p className="text-[11px] opacity-75">
@@ -2201,7 +2201,7 @@ ${mantra.hinglishTranslation || ""}
                         }}
                         className={`px-3 py-1 rounded-xl text-xs font-bold transition-all cursor-pointer border ${
                           japaTarget === target
-                            ? "bg-[#FFD21F] text-[#111111] border-[#FFD21F] shadow-2xs font-extrabold"
+                            ? "bg-[#7E0F15] text-white border-[#D9A441] shadow-2xs font-extrabold"
                             : themeObj.chipBg
                         }`}
                       >
@@ -2242,7 +2242,7 @@ ${mantra.hinglishTranslation || ""}
                     </svg>
 
                     <div className="absolute text-center flex flex-col items-center justify-center">
-                      <span className="text-3xl font-extrabold font-mono text-[#111111] dark:text-amber-300 leading-none">
+                      <span className="text-3xl font-extrabold font-mono text-[#2A1A12] dark:text-amber-300 leading-none">
                         {japaCount}
                       </span>
                       <span className="text-[10px] font-bold opacity-60 uppercase mt-0.5">
@@ -2259,7 +2259,7 @@ ${mantra.hinglishTranslation || ""}
                     <button
                       type="button"
                       onClick={handleIncrementJapa}
-                      className="group px-8 py-4 rounded-2xl bg-[#FFD21F] hover:bg-[#D9A441] text-[#111111] font-serif text-lg font-bold shadow-md hover:shadow-lg hover:scale-105 active:scale-95 transition-all cursor-pointer flex items-center gap-3 border border-[#D9A441]"
+                      className="group px-8 py-4 rounded-2xl bg-[#7E0F15] text-white hover:bg-[#D9A441] text-[#2A1A12] font-serif text-lg font-bold shadow-md hover:shadow-lg hover:scale-105 active:scale-95 transition-all cursor-pointer flex items-center gap-3 border border-[#D9A441]"
                     >
                       <Bell className="w-5 h-5 text-[#C62828] group-hover:rotate-12 transition-transform" />
                       <span>{isHindi ? "॥ जप करें (+१) ॥" : "॥ Count Japa (+1) ॥"}</span>
@@ -2290,8 +2290,8 @@ ${mantra.hinglishTranslation || ""}
 
                 {/* Completion Banner */}
                 {japaCount >= japaTarget && (
-                  <div className="p-4 rounded-2xl bg-[#FFD21F]/15 border border-[#FFD21F] text-center space-y-1.5 animate-bounce">
-                    <div className="font-serif text-lg font-bold text-[#111111] flex items-center justify-center gap-2">
+                  <div className="p-4 rounded-2xl bg-[#FFF6E0] border border-[#D9A441] text-center space-y-1.5 animate-bounce">
+                    <div className="font-serif text-lg font-bold text-[#2A1A12] flex items-center justify-center gap-2">
                       <Sparkles className="w-5 h-5 text-[#D9A441]" />
                       <span>{isHindi ? `॥ ${japaTarget} जप संकल्प पूर्ण • ॐ तत्सत् ॥` : `॥ ${japaTarget} Chants Completed • Om Tat Sat ॥`}</span>
                       <Sparkles className="w-5 h-5 text-[#D9A441]" />
@@ -2340,7 +2340,7 @@ ${mantra.hinglishTranslation || ""}
                         }}
                         className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl transition-all cursor-pointer whitespace-nowrap border ${
                           isActive
-                            ? "bg-[#FFD21F] text-[#111111] border-[#FFD21F] shadow-xs font-bold"
+                            ? "bg-[#7E0F15] text-white border-[#D9A441] shadow-xs font-bold"
                             : themeObj.chipBg
                         }`}
                       >
@@ -2357,7 +2357,7 @@ ${mantra.hinglishTranslation || ""}
                   onClick={() => setViewAllTranslations((p) => !p)}
                   className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold border transition-all cursor-pointer shrink-0 ${
                     viewAllTranslations
-                      ? "bg-[#FFD21F] text-[#111111] border-[#FFD21F] shadow-xs font-bold ring-2 ring-[#FFD21F]/40"
+                      ? "bg-[#7E0F15] text-white border-[#D9A441] shadow-xs font-bold ring-2 ring-[#D9A441]/40"
                       : themeObj.buttonSecondary
                   }`}
                 >

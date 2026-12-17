@@ -1,16 +1,20 @@
 import React, { useEffect } from "react";
 import { useLocation } from "react-router-dom";
 import SEO from "../components/common/SEO.jsx";
+import { useLanguage } from "../context/LanguageContext.jsx";
 import HeroSection from "../components/home/HeroSection.jsx";
 import FourVedasSection from "../components/home/FourVedasSection.jsx";
-import VedicLiteratureSection from "../components/home/VedicLiteratureSection.jsx";
 import DailyShlokaSection from "../components/home/DailyShlokaSection.jsx";
+import PopularMantrasSection from "../components/home/PopularMantrasSection.jsx";
+import BrowseLibrarySection from "../components/home/BrowseLibrarySection.jsx";
 import RishiDevataSection from "../components/home/RishiDevataSection.jsx";
+import WhyTrustUsSection from "../components/home/WhyTrustUsSection.jsx";
 import BottomFeatureGrid from "../components/home/BottomFeatureGrid.jsx";
-import ExtendedLibrarySections from "../components/home/ExtendedLibrarySections.jsx";
+import StickyMobileCta from "../components/home/StickyMobileCta.jsx";
 
 export default function HomePage({ onOpenSearch }) {
   const location = useLocation();
+  const { isHindi } = useLanguage();
 
   useEffect(() => {
     if (location.pathname === "/about") {
@@ -48,8 +52,16 @@ export default function HomePage({ onOpenSearch }) {
   return (
     <div className="bg-[#FEF7E7] min-h-screen text-[#3A2A1E]">
       <SEO
-        title="Veda Library — Digital Vedic Knowledge | Veda Structure"
-        description="Explore the timeless wisdom of the Vedas, mantras and ancient knowledge. Rigveda, Yajurveda, Samaveda, Atharvaveda, Upanishads & Vedic Literature."
+        title={
+          isHindi
+            ? "वेद लाइब्रेरी — वैदिक ज्ञान एवं मंत्रों का डिजिटल संग्रह | Veda Structure"
+            : "Veda Library — Digital Vedic Knowledge | Veda Structure"
+        }
+        description={
+          isHindi
+            ? "ऋग्वेद, यजुर्वेद, सामवेद, अथर्ववेद, उपनिषद, वैदिक मंत्र एवं स्तोत्रों का प्रामाणिक डिजिटल संग्रह।"
+            : "Explore the timeless wisdom of the Vedas, mantras and ancient knowledge. Rigveda, Yajurveda, Samaveda, Atharvaveda, Upanishads & Vedic Literature."
+        }
         canonical="/"
         schema={homeSchema}
         keywords={[
@@ -66,26 +78,32 @@ export default function HomePage({ onOpenSearch }) {
         ]}
       />
 
-      {/* 1. Hero Banner & Search */}
+      {/* a. Hero Banner, Search, Quick Chips & Primary CTA */}
       <HeroSection onOpenSearch={onOpenSearch} />
 
-      {/* 2. Explore Four Vedas */}
+      {/* b. Explore Four Vedas */}
       <FourVedasSection />
 
-      {/* 3. Browse by Vedic Literature */}
-      <VedicLiteratureSection />
-
-      {/* 4. Featured Mantra */}
+      {/* c. Featured Mantra / Mantra of the Day */}
       <DailyShlokaSection />
 
-      {/* 5. Explore by Rishi & Devata */}
+      {/* d. Popular Mantras & Stotras (6 cards -> individual detail pages) */}
+      <PopularMantrasSection />
+
+      {/* e. Browse Library (Tabbed: Vedic Literature | Granth | Topics) */}
+      <BrowseLibrarySection />
+
+      {/* f. Explore by Rishi & Devata */}
       <RishiDevataSection />
 
-      {/* 6. Recently Added | Join Veda Library | Quick Links */}
+      {/* g. Why Trust Veda Library */}
+      <WhyTrustUsSection />
+
+      {/* h. Newsletter + Recently Added (side by side on desktop) */}
       <BottomFeatureGrid />
 
-      {/* 7. Merged & Restyled Existing Library Sections */}
-      <ExtendedLibrarySections />
+      {/* Mobile Sticky Bottom Search / Start Reading Bar */}
+      <StickyMobileCta onOpenSearch={onOpenSearch} />
     </div>
   );
 }

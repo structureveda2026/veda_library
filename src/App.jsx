@@ -3,9 +3,10 @@ import { BrowserRouter, Routes, Route, useLocation, useParams, useNavigate } fro
 import VedaNavbar from "./components/navbar/VedaNavbar.jsx";
 import SearchModal from "./components/common/SearchModal.jsx";
 import GlobalLoading from "./components/common/GlobalLoading.jsx";
-import LanguageSelectModal from "./components/common/LanguageSelectModal.jsx";
+import LanguageBanner from "./components/common/LanguageBanner.jsx";
 import BackToTopButton from "./components/common/BackToTopButton.jsx";
 import VedaFooter from "./components/footer/VedaFooter.jsx";
+import VedicTextSectionStubPage from "./pages/VedicTextSectionStubPage.jsx";
 
 // Pages
 import HomePage from "./pages/HomePage.jsx";
@@ -166,7 +167,7 @@ function MainLayout() {
       />
 
       {/* First-time Language Selection Modal */}
-      <LanguageSelectModal />
+      <LanguageBanner />
 
       {/* Sticky Global Header with Direct Clean Page Navigation */}
       <VedaNavbar onOpenSearch={handleOpenSearch} />
@@ -261,6 +262,7 @@ function MainLayout() {
           />
 
           {/* 4. Text / Grantha Detail: Route: /texts/{text-slug} */}
+          <Route path="/texts/charaka-samhita" element={<VedicTextSectionStubPage sectionKey="charaka-samhita" />} />
           <Route path="/texts/:article" element={<ArticleDetailPage />} />
           <Route path="/texts/:subject/:article" element={<ArticleDetailPage />} />
           <Route path="/texts/:category/:subject/:article" element={<ArticleDetailPage />} />
@@ -372,6 +374,10 @@ function MainLayout() {
           {/* Specific Library Category Routes (prevent dynamic collision) */}
           <Route path="/library/vedas" element={<CategoryLandingPage onOpenSearch={() => setIsSearchOpen(true)} />} />
           <Route path="/library/veda" element={<CategoryLandingPage onOpenSearch={() => setIsSearchOpen(true)} />} />
+          <Route path="/library/brahmana" element={<VedicTextSectionStubPage sectionKey="brahmana" />} />
+          <Route path="/library/aranyaka" element={<VedicTextSectionStubPage sectionKey="aranyaka" />} />
+          <Route path="/library/shakha" element={<VedicTextSectionStubPage sectionKey="shakha" />} />
+          <Route path="/library/devata/:slug" element={<VedicTextSectionStubPage sectionKey="devata" />} />
           <Route path="/library/samhitas" element={<CategoryLandingPage onOpenSearch={() => setIsSearchOpen(true)} />} />
           <Route path="/library/samhita" element={<CategoryLandingPage onOpenSearch={() => setIsSearchOpen(true)} />} />
           <Route path="/library/upanishads" element={<UpanishadDarshanaPage onOpenSearch={handleOpenSearch} />} />

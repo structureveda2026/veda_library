@@ -1,10 +1,9 @@
-import React, { useState, useEffect, useRef } from "react";
+import React, { useState, useEffect, useRef, useMemo } from "react";
 import { useNavigate } from "react-router-dom";
 import {
   Play,
   Pause,
   Volume2,
-  MoreVertical,
   Headphones,
   Copy,
   Share2,
@@ -22,34 +21,111 @@ import featuredMantraDiya from "../../assets/images/library/cards/featured-mantr
 import { playTempleChime } from "../../lib/playTempleChime.js";
 import { useLanguage } from "../../context/LanguageContext.jsx";
 
-const FEATURED_MANTRA = {
-  slug: "agni-sukta-1-1",
-  path: "/library/veda/rigveda",
-  sanskritLine1: "अग्निमीळे पुरोहितं यज्ञस्य देवमृत्विजम् ।",
-  sanskritLine2: "होतारं रत्नधातमम् ॥",
-  meaningHi:
-    "अर्थ : मैं अग्नि की स्तुति करता हूँ, जो यज्ञ के पुरोहित, देवता और ऋत्विज हैं तथा श्रेष्ठ रत्नों को प्रदान करने वाले हैं।",
-  meaningEn:
-    "I praise Agni, the priest of the yajna, the divine ritvij who invokes the gods and bestows the finest treasures.",
-  metadata: [
-    { label: "वेद : ऋग्वेद", labelEn: "Veda: Rigveda", Icon: BookOpen },
-    { label: "मण्डल : 1", labelEn: "Mandala: 1", Icon: Layers },
-    { label: "सूक्त : 1", labelEn: "Sukta: 1", Icon: Music },
-    { label: "ऋषि : मधुच्छन्दा वैश्वामित्र", labelEn: "Rishi: Madhuchhanda Vaishvamitra", Icon: User },
-    { label: "देवता : अग्नि", labelEn: "Devata: Agni", Icon: Flame },
-    { label: "छन्द : गायत्री", labelEn: "Chhanda: Gayatri", Icon: Sparkles },
-  ],
-};
+const DAILY_MANTRAS = [
+  {
+    id: "agni-sukta-1-1",
+    path: "/library/veda/rigveda",
+    sanskritLine1: "अग्निमीळे पुरोहितं यज्ञस्य देवमृत्विजम् ।",
+    sanskritLine2: "होतारं रत्नधातमम् ॥",
+    iast: "agnim īḷe purohitaṃ yajñasya devam ṛtvijam | hotāraṃ ratnadhātamam ||",
+    meaningHi:
+      "अर्थ : मैं अग्नि की स्तुति करता हूँ, जो यज्ञ के पुरोहित, देवता और ऋत्विज हैं तथा श्रेष्ठ रत्नों को प्रदान करने वाले हैं।",
+    meaningEn:
+      "I praise Agni, the priest of the yajna, the divine ritvij who invokes the gods and bestows the finest treasures.",
+    metadata: [
+      { hi: "वेद : ऋग्वेद", en: "Veda: Rigveda", Icon: BookOpen },
+      { hi: "मण्डल : 1", en: "Mandala: 1", Icon: Layers },
+      { hi: "सूक्त : 1", en: "Sukta: 1", Icon: Music },
+      { hi: "ऋषि : मधुच्छन्दा", en: "Rishi: Madhuchhanda", Icon: User },
+      { hi: "देवता : अग्नि", en: "Devata: Agni", Icon: Flame },
+      { hi: "छन्द : गायत्री", en: "Chhanda: Gayatri", Icon: Sparkles },
+    ],
+  },
+  {
+    id: "gayatri",
+    path: "/mantra/gayatri",
+    sanskritLine1: "तत्सवितुर्वरेण्यं भर्गो देवस्य धीमहि ।",
+    sanskritLine2: "धियो यो नः प्रचोदयात् ॥",
+    iast: "tat savitur vareṇyaṃ bhargo devasya dhīmahi | dhiyo yo naḥ pracodayāt ||",
+    meaningHi:
+      "अर्थ : हम उस सविता देव के वरेण्य तेज का ध्यान करते हैं, जो हमारी बुद्धि को सन्मार्ग की ओर प्रेरित करें।",
+    meaningEn:
+      "We meditate upon the supreme radiance of Savitur; may He inspire and illuminate our intellect.",
+    metadata: [
+      { hi: "वेद : ऋग्वेद", en: "Veda: Rigveda", Icon: BookOpen },
+      { hi: "मण्डल : 3", en: "Mandala: 3", Icon: Layers },
+      { hi: "सूक्त : 62", en: "Sukta: 62", Icon: Music },
+      { hi: "ऋषि : विश्वामित्र", en: "Rishi: Vishwamitra", Icon: User },
+      { hi: "देवता : सविता", en: "Devata: Savitur", Icon: Flame },
+      { hi: "छन्द : गायत्री", en: "Chhanda: Gayatri", Icon: Sparkles },
+    ],
+  },
+  {
+    id: "mahamrityunjaya",
+    path: "/mantra/mahamrityunjaya",
+    sanskritLine1: "त्र्यम्बकं यजामहे सुगन्धिं पुष्टिवर्धनम् ।",
+    sanskritLine2: "उर्वारुकमिव बन्धनान्मृत्योर्मुक्षीय माऽमृतात् ॥",
+    iast: "tryambakaṃ yajāmahe sugandhiṃ puṣṭivardhanam | urvārukam iva bandhanān mṛtyor mukṣīya māmṛtāt ||",
+    meaningHi:
+      "अर्थ : हम त्रिनेत्र शिव की आराधना करते हैं जो जीवन में सुगंधि व पुष्टि बढ़ाते हैं; वे हमें मृत्यु के बंधन से मुक्त करें, अमृत से नहीं।",
+    meaningEn:
+      "We worship the three-eyed Rudra who nourishes and fragrances life; may He liberate us from mortality, not from immortality.",
+    metadata: [
+      { hi: "वेद : ऋग्वेद", en: "Veda: Rigveda", Icon: BookOpen },
+      { hi: "मण्डल : 7", en: "Mandala: 7", Icon: Layers },
+      { hi: "सूक्त : 59", en: "Sukta: 59", Icon: Music },
+      { hi: "ऋषि : वसिष्ठ", en: "Rishi: Vasishtha", Icon: User },
+      { hi: "देवता : रुद्र", en: "Devata: Rudra", Icon: Flame },
+      { hi: "छन्द : अनुष्टुप्", en: "Chhanda: Anushtup", Icon: Sparkles },
+    ],
+  },
+  {
+    id: "shanti-path",
+    path: "/mantra/shanti-path",
+    sanskritLine1: "द्यौः शान्तिरन्तरिक्षं शान्तिः पृथिवी शान्तिरापः ।",
+    sanskritLine2: "ओषधयः शान्तिः वनस्पतयः शान्तिर्विश्वे देवाः शान्तिः ॥",
+    iast: "dyauḥ śāntir antarikṣaṃ śāntiḥ pṛthivī śāntir āpaḥ | oṣadhayaḥ śāntiḥ vanaspatayaḥ śāntir viśve devāḥ śāntiḥ ||",
+    meaningHi:
+      "अर्थ : द्युलोक, अंतरिक्ष, पृथ्वी, जल, औषधियाँ, वनस्पतियाँ और समस्त विश्वेदेवों में शांति व्याप्त हो।",
+    meaningEn:
+      "May peace pervade the heavens, sky, earth, waters, herbs, trees, and all cosmic forces.",
+    metadata: [
+      { hi: "वेद : यजुर्वेद", en: "Veda: Yajurveda", Icon: BookOpen },
+      { hi: "अध्याय : 36", en: "Adhyaya: 36", Icon: Layers },
+      { hi: "मंत्र : 17", en: "Mantra: 17", Icon: Music },
+      { hi: "ऋषि : वैदिक परंपरा", en: "Rishi: Vedic Tradition", Icon: User },
+      { hi: "देवता : विश्वेदेवाः", en: "Devata: Vishvedevas", Icon: Flame },
+      { hi: "छन्द : वैदिक", en: "Chhanda: Vedic", Icon: Sparkles },
+    ],
+  },
+];
+
+function getDayOfYearIndex(len) {
+  const now = new Date();
+  const start = new Date(now.getFullYear(), 0, 0);
+  const diff = now - start;
+  const oneDay = 1000 * 60 * 60 * 24;
+  const day = Math.floor(diff / oneDay);
+  return day % len;
+}
 
 export default function DailyShlokaSection() {
   const navigate = useNavigate();
-  const { isHindi } = useLanguage();
+  const { isHindi, t } = useLanguage();
+  const mantra = useMemo(() => DAILY_MANTRAS[getDayOfYearIndex(DAILY_MANTRAS.length)], []);
+
   const [isPlaying, setIsPlaying] = useState(false);
   const [elapsedSeconds, setElapsedSeconds] = useState(0);
   const [copied, setCopied] = useState(false);
-  const [saved, setSaved] = useState(false);
+  const [saved, setSaved] = useState(() => {
+    try {
+      return localStorage.getItem(`veda_saved_${mantra.id}`) === "true";
+    } catch {
+      return false;
+    }
+  });
   const timerRef = useRef(null);
-  const totalSeconds = 72; // 1:12
+  const totalSeconds = 24;
 
   useEffect(() => {
     return () => {
@@ -83,16 +159,15 @@ export default function DailyShlokaSection() {
       return;
     }
 
+    setElapsedSeconds(0);
     setIsPlaying(true);
     try {
       playTempleChime();
-    } catch {
-      // Ignore Web Audio errors if blocked
-    }
+    } catch {}
 
     if (typeof window !== "undefined" && "speechSynthesis" in window) {
       window.speechSynthesis.cancel();
-      const text = `${FEATURED_MANTRA.sanskritLine1} ${FEATURED_MANTRA.sanskritLine2}`;
+      const text = `${mantra.sanskritLine1} ${mantra.sanskritLine2}`;
       const utterance = new SpeechSynthesisUtterance(text);
       utterance.lang = "hi-IN";
       utterance.rate = 0.82;
@@ -112,29 +187,33 @@ export default function DailyShlokaSection() {
     }, 1000);
   };
 
+  const handleToggleSave = () => {
+    const next = !saved;
+    setSaved(next);
+    try {
+      localStorage.setItem(`veda_saved_${mantra.id}`, String(next));
+    } catch {}
+  };
+
   const handleCopy = async () => {
-    const text = `${FEATURED_MANTRA.sanskritLine1}\n${FEATURED_MANTRA.sanskritLine2}\n\n${isHindi ? FEATURED_MANTRA.meaningHi : FEATURED_MANTRA.meaningEn}`;
+    const text = `${mantra.sanskritLine1}\n${mantra.sanskritLine2}\n\n${isHindi ? mantra.meaningHi : mantra.meaningEn}`;
     try {
       await navigator.clipboard.writeText(text);
       setCopied(true);
       setTimeout(() => setCopied(false), 1800);
-    } catch {
-      // Ignore clipboard failures
-    }
+    } catch {}
   };
 
   const handleShare = async () => {
-    const text = `${FEATURED_MANTRA.sanskritLine1} ${FEATURED_MANTRA.sanskritLine2}`;
+    const text = `${mantra.sanskritLine1} ${mantra.sanskritLine2}`;
     if (navigator.share) {
       try {
         await navigator.share({
-          title: "Featured Mantra — Veda Library",
+          title: t("home.featuredMantraHeading"),
           text,
           url: window.location.href,
         });
-      } catch {
-        // User cancelled
-      }
+      } catch {}
     } else {
       handleCopy();
     }
@@ -143,139 +222,158 @@ export default function DailyShlokaSection() {
   const progressPct = Math.min(100, (elapsedSeconds / totalSeconds) * 100);
 
   return (
-    <section className="mt-6 px-4 sm:px-6 max-w-[1200px] mx-auto">
+    <section className="mt-8 px-4 sm:px-6 max-w-[1200px] mx-auto">
       <div className="rounded-[10px] border border-[#D9A441]/75 p-1 bg-[#FFF9EF] shadow-[0_2px_8px_rgba(120,60,10,0.08)]">
         <div className="rounded-[8px] border border-[#F1DDBB] bg-[#FFF9EF] p-4 sm:p-5">
           <div className="flex flex-col lg:flex-row gap-5 items-stretch">
-            {/* LEFT (~28%): Manuscript & Diya Image with thin gold inner frame */}
-            <div className="lg:w-[28%] shrink-0 rounded-[8px] overflow-hidden border border-[#D9A441]/80 p-0.5 bg-[#FFF6E0] min-h-[190px]">
+            {/* LEFT: Manuscript & Diya Image with fixed aspect-ratio placeholder */}
+            <div className="lg:w-[28%] shrink-0 rounded-[8px] overflow-hidden border border-[#D9A441]/80 p-0.5 bg-[#F5E8CE] aspect-[16/10] lg:aspect-auto min-h-[180px]">
               <img
                 src={featuredMantraDiya}
-                alt="Ancient Rigveda Manuscript with Lit Brass Diya"
+                alt={isHindi ? "प्राचीन वैदिक पांडुलिपि और प्रज्वलित दीपक" : "Ancient Rigveda Manuscript with Lit Brass Diya"}
+                loading="lazy"
+                decoding="async"
                 className="w-full h-full object-cover rounded-[6px]"
               />
             </div>
 
             {/* MIDDLE & RIGHT */}
             <div className="flex-1 flex flex-col justify-between gap-3">
-              {/* Top Row: Mantra Text (left) + Metadata List (right) */}
-              <div className="grid grid-cols-1 md:grid-cols-12 gap-4 items-start">
-                {/* Mantra & Meaning */}
-                <div className="md:col-span-7 space-y-2">
-                  <h2 className="font-serif text-[20px] font-bold text-[#7E0F15] leading-snug">
-                    Featured Mantra
-                  </h2>
-
-                  <div className="font-serif text-[20px] sm:text-[23px] font-bold text-[#7E0F15] leading-snug">
-                    <p className="text-[#7E0F15] font-bold text-[20px] sm:text-[23px] leading-snug">{FEATURED_MANTRA.sanskritLine1}</p>
-                    <p className="text-[#7E0F15] font-bold text-[20px] sm:text-[23px] leading-snug">{FEATURED_MANTRA.sanskritLine2}</p>
+              <div className="grid grid-cols-1 xl:grid-cols-[1.45fr_1fr] gap-4 items-start">
+                <div>
+                  <div className="flex items-center gap-2 flex-wrap">
+                    <span className="inline-block px-3 py-1 rounded-full bg-[#F7E5B7] border border-[#D9A441]/70 text-[#7E0F15] text-[13px] font-bold">
+                      {t("home.featuredMantraBadge")}
+                    </span>
+                    <h2 className="font-serif text-[20px] sm:text-[22px] font-bold text-[#7E0F15] leading-snug">
+                      {t("home.featuredMantraHeading")}
+                    </h2>
                   </div>
 
-                  {isHindi ? (
-                    <p className="font-devanagari text-[14px] sm:text-[15px] text-[#3A2A1E] leading-relaxed">
-                      <span className="font-bold text-[#7E0F15]">अर्थ :</span> मैं अग्नि की स्तुति करता हूँ, जो यज्ञ के पुरोहित, देवता और ऋत्विज हैं तथा श्रेष्ठ रत्नों को प्रदान करने वाले हैं।
-                    </p>
-                  ) : (
-                    <p className="text-[14px] sm:text-[15px] text-[#3A2A1E] leading-relaxed">
-                      <span className="font-bold text-[#7E0F15]">Meaning:</span> {FEATURED_MANTRA.meaningEn}
+                  {/* Devanagari Verse (always Devanagari) */}
+                  <p className="mt-2.5 font-shloka text-[21px] sm:text-[24px] font-semibold text-[#3A2A1E] leading-[1.6]">
+                    {mantra.sanskritLine1}
+                    <br />
+                    {mantra.sanskritLine2}
+                  </p>
+
+                  {/* IAST Transliteration in EN mode */}
+                  {!isHindi && (
+                    <p className="mt-1.5 text-[13.5px] italic text-[#6B5A48] leading-relaxed">
+                      {mantra.iast}
                     </p>
                   )}
 
-                  <div className="pt-0.5">
-                    <button
-                      type="button"
-                      onClick={() => navigate(FEATURED_MANTRA.path)}
-                      className="inline-flex items-center gap-1.5 px-5 py-1.5 rounded-full bg-[#7E0F15] hover:bg-[#5A0A0F] text-white text-xs sm:text-[13px] font-semibold shadow-xs transition-colors cursor-pointer"
-                    >
-                      <span>Read More</span>
-                      <ArrowRight className="w-3.5 h-3.5" />
-                    </button>
-                  </div>
+                  {/* Meaning */}
+                  <p className="mt-2 text-[14px] text-[#3A2A1E] leading-relaxed">
+                    {isHindi ? mantra.meaningHi : mantra.meaningEn}
+                  </p>
                 </div>
 
-                {/* Right Metadata List */}
-                <div className="md:col-span-5 md:border-l md:border-[#F1DDBB] md:pl-5 space-y-1.5 text-[13px] text-[#3A2A1E] font-devanagari">
-                  {FEATURED_MANTRA.metadata.map(({ label, labelEn, Icon }) => (
-                    <div key={label} className="flex items-center gap-2.5">
-                      <Icon className="w-3.5 h-3.5 text-[#7E0F15] shrink-0" />
-                      <span className="font-medium">{isHindi ? label : labelEn}</span>
+                {/* Audio Player + Metadata Pills */}
+                <div className="flex flex-col gap-3">
+                  <div className="rounded-[10px] border border-[#F1DDBB] bg-[#FFF6E0] p-2.5 shadow-xs">
+                    <div className="flex items-center gap-2.5">
+                      <button
+                        type="button"
+                        onClick={handleTogglePlay}
+                        aria-label={isPlaying ? t("home.pauseLabel") : t("home.audioLabel")}
+                        className="min-w-[44px] min-h-[44px] rounded-full bg-[#7E0F15] hover:bg-[#5A0A0F] text-white flex items-center justify-center shrink-0 transition-colors cursor-pointer shadow-xs"
+                      >
+                        {isPlaying ? (
+                          <Pause className="w-4 h-4 fill-current" />
+                        ) : (
+                          <Play className="w-4 h-4 fill-current ml-0.5" />
+                        )}
+                      </button>
+
+                      <span className="text-[13px] font-medium text-[#3A2A1E] tabular-nums shrink-0">
+                        {formatTime(elapsedSeconds)} / {formatTime(totalSeconds)}
+                      </span>
+
+                      <div className="flex-1 h-2 bg-[#F1DDBB] rounded-full overflow-hidden">
+                        <div
+                          className="h-full bg-[#7E0F15] rounded-full transition-all duration-300"
+                          style={{ width: `${progressPct}%` }}
+                        />
+                      </div>
+
+                      <Volume2 className="w-4 h-4 text-[#6B5A48] shrink-0" aria-hidden="true" />
                     </div>
-                  ))}
+                  </div>
+
+                  {/* 6 Metadata Pills (>= 13px font) */}
+                  <div className="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-2 gap-1.5">
+                    {mantra.metadata.map(({ hi, en, Icon }) => (
+                      <div
+                        key={en}
+                        className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-[6px] border border-[#F1DDBB] bg-[#FFF6E0]/75 text-[13px] font-medium text-[#3A2A1E]"
+                      >
+                        <Icon className="w-3.5 h-3.5 text-[#7E0F15] shrink-0" aria-hidden="true" />
+                        <span className="truncate">{isHindi ? hi : en}</span>
+                      </div>
+                    ))}
+                  </div>
                 </div>
               </div>
 
-              {/* Bottom Row: Audio Player Bar + Action Icons */}
-              <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 pt-1">
-                {/* Audio Player Pill */}
-                <div className="flex-1 flex items-center gap-3 bg-[#FFF6E0] border border-[#F1DDBB] rounded-full px-3.5 py-1.5">
+              {/* Action Bar (>=44px tap targets) */}
+              <div className="pt-2.5 border-t border-[#F1DDBB] flex flex-wrap items-center justify-between gap-2.5">
+                <div className="flex flex-wrap items-center gap-2">
                   <button
                     type="button"
                     onClick={handleTogglePlay}
-                    aria-label={isPlaying ? "Pause mantra audio" : "Play mantra audio"}
-                    className="w-8 h-8 rounded-full bg-[#3A2A1E] hover:bg-[#7E0F15] text-white flex items-center justify-center shrink-0 transition-colors cursor-pointer"
+                    className={`min-h-[44px] inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-[13px] font-semibold border transition-colors cursor-pointer ${
+                      isPlaying
+                        ? "bg-[#7E0F15] text-white border-[#7E0F15]"
+                        : "bg-[#FFF6E0] text-[#7E0F15] border-[#F1DDBB] hover:border-[#D9A441]"
+                    }`}
                   >
-                    {isPlaying ? (
-                      <Pause className="w-3.5 h-3.5" />
-                    ) : (
-                      <Play className="w-3.5 h-3.5 ml-0.5" />
-                    )}
-                  </button>
-
-                  <span className="text-[12px] font-medium text-[#3A2A1E] tabular-nums shrink-0">
-                    {formatTime(elapsedSeconds)} / 1:12
-                  </span>
-
-                  {/* Progress Track */}
-                  <div className="flex-1 h-1.5 bg-[#F1DDBB] rounded-full overflow-hidden">
-                    <div
-                      className="h-full bg-[#7E0F15] rounded-full transition-all duration-300"
-                      style={{ width: `${progressPct}%` }}
-                    />
-                  </div>
-
-                  <Volume2 className="w-4 h-4 text-[#6B5A48] shrink-0" />
-                  <MoreVertical className="w-4 h-4 text-[#6B5A48] shrink-0" />
-                </div>
-
-                {/* Action Buttons: Listen, Copy, Share */}
-                <div className="flex items-center justify-around sm:justify-end gap-3 px-1">
-                  <button
-                    type="button"
-                    onClick={handleTogglePlay}
-                    className="flex flex-col items-center gap-0.5 text-[12px] font-medium text-[#6B5A48] hover:text-[#7E0F15] transition-colors cursor-pointer"
-                  >
-                    <span className="w-9 h-9 rounded-full border border-[#F1DDBB] bg-[#FFF9EF] flex items-center justify-center">
-                      <Headphones className="w-3.5 h-3.5" />
-                    </span>
-                    <span>{isHindi ? "सुनें" : "Listen"}</span>
+                    <Headphones className="w-4 h-4" aria-hidden="true" />
+                    <span>{isPlaying ? t("home.pauseLabel") : t("home.audioLabel")}</span>
                   </button>
 
                   <button
                     type="button"
                     onClick={handleCopy}
-                    className="flex flex-col items-center gap-0.5 text-[12px] font-medium text-[#6B5A48] hover:text-[#7E0F15] transition-colors cursor-pointer"
+                    className="min-h-[44px] inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-[13px] font-medium bg-[#FFF6E0] text-[#3A2A1E] border border-[#F1DDBB] hover:border-[#D9A441] transition-colors cursor-pointer"
                   >
-                    <span className="w-9 h-9 rounded-full border border-[#F1DDBB] bg-[#FFF9EF] flex items-center justify-center">
-                      {copied ? (
-                        <Check className="w-3.5 h-3.5 text-emerald-700" />
-                      ) : (
-                        <Copy className="w-3.5 h-3.5" />
-                      )}
-                    </span>
-                    <span>{copied ? (isHindi ? "कॉपी हुआ" : "Copied") : (isHindi ? "कॉपी" : "Copy")}</span>
+                    {copied ? <Check className="w-4 h-4 text-emerald-700" /> : <Copy className="w-4 h-4" />}
+                    <span>{copied ? t("home.copiedLabel") : t("home.copyLabel")}</span>
                   </button>
 
                   <button
                     type="button"
                     onClick={handleShare}
-                    className="flex flex-col items-center gap-0.5 text-[12px] font-medium text-[#6B5A48] hover:text-[#7E0F15] transition-colors cursor-pointer"
+                    className="min-h-[44px] inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-[13px] font-medium bg-[#FFF6E0] text-[#3A2A1E] border border-[#F1DDBB] hover:border-[#D9A441] transition-colors cursor-pointer"
                   >
-                    <span className="w-9 h-9 rounded-full border border-[#F1DDBB] bg-[#FFF9EF] flex items-center justify-center">
-                      <Share2 className="w-3.5 h-3.5" />
-                    </span>
-                    <span>{isHindi ? "शेयर" : "Share"}</span>
+                    <Share2 className="w-4 h-4" aria-hidden="true" />
+                    <span>{t("home.shareLabel")}</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={handleToggleSave}
+                    aria-pressed={saved}
+                    className={`min-h-[44px] inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-[13px] font-medium border transition-colors cursor-pointer ${
+                      saved
+                        ? "bg-[#7E0F15]/10 text-[#7E0F15] border-[#7E0F15]/40"
+                        : "bg-[#FFF6E0] text-[#3A2A1E] border-[#F1DDBB] hover:border-[#D9A441]"
+                    }`}
+                  >
+                    <Bookmark className={`w-4 h-4 ${saved ? "fill-[#7E0F15] text-[#7E0F15]" : ""}`} aria-hidden="true" />
+                    <span>{saved ? t("actions.saved") : t("actions.save")}</span>
                   </button>
                 </div>
+
+                <button
+                  type="button"
+                  onClick={() => navigate(mantra.path)}
+                  className="min-h-[44px] inline-flex items-center gap-1.5 px-5 py-2 rounded-full bg-[#7E0F15] hover:bg-[#5A0A0F] text-white text-[13px] font-semibold shadow-xs transition-colors cursor-pointer"
+                >
+                  <span>{t("home.readMoreBtn")}</span>
+                  <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                </button>
               </div>
             </div>
           </div>

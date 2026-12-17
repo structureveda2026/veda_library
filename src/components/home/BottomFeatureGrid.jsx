@@ -1,202 +1,211 @@
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
-import {
-  ArrowRight,
-  BookOpen,
-  Flame,
-  User,
-  GitBranch,
-  Library,
-  Music2,
-  Info,
-  PhoneCall,
-  Check,
-} from "lucide-react";
+import { ArrowRight, BookOpen, Check, AlertCircle } from "lucide-react";
+import { useLanguage } from "../../context/LanguageContext.jsx";
 import yagyaFireImg from "../../assets/images/library/cards/card-yagya-fire.jpg";
 import templeGhatImg from "../../assets/images/library/banners/banner-temple-ghat.jpg";
+import bannerSanctum from "../../assets/images/library/banners/banner-sanctum.png";
+import bannerFireRitual from "../../assets/images/library/banners/banner-fire-ritual.png";
+import bannerKashiGhat from "../../assets/images/library/banners/banner-kashi-ghat.png";
 
 const RECENTLY_ADDED = [
   {
-    id: "navagraha-shanti",
-    title: "नवग्रह शांति सूक्त",
-    titleEn: "Navagraha Shanti Sukta",
-    meta: "Rigveda · Mandala 1",
-    type: "Sukta",
+    id: "gayatri-mantra",
+    titleHi: "गायत्री महामंत्र (पद-पाठ सहित)",
+    titleEn: "Gayatri Mahamantra (with Pada-Patha)",
+    metaHi: "ऋग्वेद ३.६२.१०",
+    metaEn: "Rigveda 3.62.10",
+    dateHi: "१५ दिसम्बर २०२६",
+    dateEn: "Dec 15, 2026",
     image: yagyaFireImg,
-    path: "/library/sukti",
+    path: "/mantra/gayatri",
   },
   {
     id: "shri-suktam",
-    title: "श्री सूक्तम्",
-    titleEn: "Sri Suktam",
-    meta: "Rigveda · Mandala 10",
-    type: "Sukta",
+    titleHi: "श्री सूक्तम् (१६ ऋचाएँ)",
+    titleEn: "Sri Suktam (16 Verses)",
+    metaHi: "ऋग्वेद खिल सूक्त",
+    metaEn: "Rigveda Khila",
+    dateHi: "१२ दिसम्बर २०२६",
+    dateEn: "Dec 12, 2026",
     image: templeGhatImg,
-    path: "/library/sukti",
+    path: "/mantra/shri-sukta",
+  },
+  {
+    id: "purusha-sukta",
+    titleHi: "पुरुष सूक्तम् (भाष्य व अर्थ)",
+    titleEn: "Purusha Suktam (Meaning & Notes)",
+    metaHi: "ऋग्वेद १०.९०",
+    metaEn: "Rigveda 10.90",
+    dateHi: "०९ दिसम्बर २०२६",
+    dateEn: "Dec 09, 2026",
+    image: bannerSanctum,
+    path: "/mantra/purusha-sukta",
+  },
+  {
+    id: "shanti-path",
+    titleHi: "शुक्ल यजुर्वेद शान्ति पाठ",
+    titleEn: "Shukla Yajurveda Shanti Path",
+    metaHi: "यजुर्वेद ३६.१७",
+    metaEn: "Yajurveda 36.17",
+    dateHi: "०५ दिसम्बर २०२६",
+    dateEn: "Dec 05, 2026",
+    image: bannerFireRitual,
+    path: "/mantra/shanti-path",
+  },
+  {
+    id: "charaka-samhita",
+    titleHi: "चरक संहिता परिचय एवं सूत्रस्थान",
+    titleEn: "Charaka Samhita & Sutrasthana",
+    metaHi: "आयुर्वेद ग्रंथ",
+    metaEn: "Classical Ayurveda",
+    dateHi: "०२ दिसम्बर २०२६",
+    dateEn: "Dec 02, 2026",
+    image: bannerKashiGhat,
+    path: "/texts/charaka-samhita",
   },
 ];
 
-const QUICK_LINKS = [
-  { label: "Four Vedas", path: "/library/veda", Icon: BookOpen },
-  { label: "Vedic Literature", path: "/library/knowledge", Icon: Library },
-  { label: "Mantras", path: "/library/mantra", Icon: Flame },
-  { label: "Audio Library", path: "/library/mantra-stotra/all", Icon: Music2 },
-  { label: "Rishis", path: "/scholars", Icon: User },
-  { label: "About Veda", path: "/about", Icon: Info },
-  { label: "Vedic Branches", path: "/library/veda", Icon: GitBranch },
-  { label: "Contact Us", path: "/contact", Icon: PhoneCall },
-];
-
 export default function BottomFeatureGrid() {
-  const [showSubscribeInput, setShowSubscribeInput] = useState(false);
+  const { isHindi, t } = useLanguage();
   const [email, setEmail] = useState("");
-  const [subscribed, setSubscribed] = useState(false);
+  const [status, setStatus] = useState("idle"); // idle | success | error
 
   const handleSubscribe = (e) => {
     e.preventDefault();
-    if (!email.trim()) return;
-    setSubscribed(true);
-    setTimeout(() => {
-      setShowSubscribeInput(false);
-    }, 2000);
+    const trimmed = email.trim();
+    const isValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmed);
+    if (!isValid) {
+      setStatus("error");
+      return;
+    }
+    try {
+      localStorage.setItem("veda_newsletter_email", trimmed);
+    } catch {}
+    setStatus("success");
+    setEmail("");
   };
 
   return (
-    <section className="mt-6 px-4 sm:px-6 max-w-[1200px] mx-auto">
-      <div className="grid grid-cols-1 lg:grid-cols-[38fr_30fr_32fr] gap-4 items-stretch">
-        {/* LEFT (38%): Recently Added */}
-        <div className="rounded-[10px] border border-[#F1DDBB] bg-[#FFF9EF] p-4 shadow-[0_2px_8px_rgba(120,60,10,0.08)] flex flex-col justify-between">
-          <div className="flex items-center justify-between mb-2.5">
-            <h3 className="font-serif text-[18px] font-bold text-[#7E0F15]">
-              Recently Added
-            </h3>
-            <Link
-              to="/library/sukti"
-              className="inline-flex items-center gap-1 text-xs font-medium text-[#6B5A48] hover:text-[#7E0F15] transition-colors"
-            >
-              <span>View All</span>
-              <ArrowRight className="w-3 h-3" />
-            </Link>
-          </div>
-
-          <div className="divide-y divide-[#F1DDBB] flex-1 flex flex-col justify-center">
-            {RECENTLY_ADDED.map((item) => (
-              <Link
-                key={item.id}
-                to={item.path}
-                className="group flex items-center justify-between gap-3 py-2.5 first:pt-1 last:pb-1 hover:bg-[#FFF6E0]/70 -mx-2 px-2 rounded-lg transition-colors"
-              >
-                <div className="flex items-center gap-3 min-w-0">
-                  <img
-                    src={item.image}
-                    alt={item.title}
-                    className="w-[88px] sm:w-[110px] h-[48px] rounded-[6px] object-cover border border-[#F1DDBB] shrink-0"
-                  />
-                  <div className="min-w-0">
-                    <p className="font-devanagari text-[15px] font-bold text-[#3A2A1E] group-hover:text-[#7E0F15] truncate">
-                      {item.title}
-                    </p>
-                    <p className="text-[12.5px] text-[#6B5A48] truncate">
-                      {`${item.titleEn} · `}
-                      {item.meta}
-                    </p>
-                  </div>
-                </div>
-                <span className="hidden sm:inline text-[11px] font-semibold uppercase tracking-wide px-2 py-0.5 rounded-full bg-[#FFF6E0] border border-[#F1DDBB] text-[#7E0F15] shrink-0">
-                  {item.type}
-                </span>
-              </Link>
-            ))}
-          </div>
-        </div>
-
-        {/* CENTER (30%): Join Veda Library */}
-        <div className="relative rounded-[10px] border border-[#D9A441]/70 bg-gradient-to-b from-[#FFF6E0] to-[#F9E3C0] p-5 shadow-[0_2px_8px_rgba(120,60,10,0.08)] overflow-hidden flex flex-col items-center justify-center text-center">
-          {/* Bottom-left Lotus Watermark */}
+    <section className="mt-8 sm:mt-10 pb-10 px-4 sm:px-6 max-w-[1200px] mx-auto">
+      <div className="grid grid-cols-1 lg:grid-cols-[42fr_58fr] gap-4 sm:gap-5 items-stretch">
+        {/* LEFT (42%): Newsletter with inline email input, promise, and success/error states */}
+        <div className="relative rounded-[10px] border border-[#D9A441]/70 bg-gradient-to-b from-[#FFF6E0] to-[#F9E3C0] p-5 sm:p-6 shadow-[0_2px_8px_rgba(120,60,10,0.08)] overflow-hidden flex flex-col items-center justify-center text-center">
           <svg
             viewBox="0 0 100 70"
-            className="pointer-events-none select-none absolute -left-3 -bottom-2 w-20 h-auto text-[#D9A441] opacity-30"
+            className="pointer-events-none select-none absolute -left-3 -bottom-2 w-20 h-auto text-[#D9A441] opacity-25"
             fill="currentColor"
             aria-hidden="true"
           >
             <path d="M50 10c-8 14-12 26-10 38 6-6 10-16 10-38zm-18 14c-10 8-16 20-16 32 10-4 18-14 16-32zm36 0c10 8 16 20 16 32-10-4-18-14-16-32zM8 46c10 4 22 10 30 18-14 0-26-8-30-18zm84 0c-10 4-22 10-30 18 14 0 26-8 30-18z" />
           </svg>
-          {/* Bottom-right Lotus Watermark */}
           <svg
             viewBox="0 0 100 70"
-            className="pointer-events-none select-none absolute -right-3 -bottom-2 w-20 h-auto text-[#D9A441] opacity-30"
+            className="pointer-events-none select-none absolute -right-3 -bottom-2 w-20 h-auto text-[#D9A441] opacity-25"
             fill="currentColor"
             aria-hidden="true"
           >
             <path d="M50 10c-8 14-12 26-10 38 6-6 10-16 10-38zm-18 14c-10 8-16 20-16 32 10-4 18-14 16-32zm36 0c10 8 16 20 16 32-10-4-18-14-16-32zM8 46c10 4 22 10 30 18-14 0-26-8-30-18zm84 0c-10 4-22 10-30 18 14 0 26-8 30-18z" />
           </svg>
 
-          <div className="relative z-10 flex flex-col items-center">
-            <BookOpen className="w-7 h-7 text-[#7E0F15] stroke-[1.8]" />
+          <div className="relative z-10 flex flex-col items-center w-full max-w-[360px]">
+            <BookOpen className="w-7 h-7 text-[#7E0F15] stroke-[1.8]" aria-hidden="true" />
 
-            <h3 className="font-serif text-[20px] font-bold text-[#7E0F15] mt-1.5 leading-snug">
-              Join Veda Library
-            </h3>
+            <h2 className="font-serif text-[20px] sm:text-[22px] font-bold text-[#7E0F15] mt-2 leading-snug">
+              {t("home.newsletterHeading")}
+            </h2>
 
-            <p className="text-[13px] text-[#3A2A1E] max-w-[250px] mt-1 leading-snug">
-              Get access to rare Vedic knowledge, mantras and insights.
+            <p className="text-[13.5px] text-[#3A2A1E] mt-1.5 leading-snug">
+              {t("home.newsletterPromise")}
             </p>
 
-            {subscribed ? (
-              <div className="mt-3.5 inline-flex items-center gap-1.5 px-5 py-1.5 rounded-full bg-emerald-800 text-white text-xs font-semibold">
-                <Check className="w-3.5 h-3.5" />
-                <span>Subscribed!</span>
-              </div>
-            ) : showSubscribeInput ? (
-              <form
-                onSubmit={handleSubscribe}
-                className="mt-3 flex items-center gap-1.5 bg-white rounded-full p-1 pl-3 border border-[#D9A441] shadow-xs w-full max-w-[250px]"
-              >
-                <input
-                  type="email"
-                  required
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  placeholder="Enter your email..."
-                  className="flex-1 min-w-0 bg-transparent text-xs text-[#3A2A1E] focus:outline-none"
-                />
-                <button
-                  type="submit"
-                  className="px-3.5 py-1.5 rounded-full bg-[#7E0F15] hover:bg-[#5A0A0F] text-white text-xs font-semibold shrink-0 cursor-pointer"
-                >
-                  Join
-                </button>
-              </form>
-            ) : (
+            <form
+              onSubmit={handleSubscribe}
+              noValidate
+              className="mt-4 flex flex-col sm:flex-row items-stretch sm:items-center gap-2 w-full"
+            >
+              <input
+                type="email"
+                value={email}
+                onChange={(e) => {
+                  setEmail(e.target.value);
+                  if (status !== "idle") setStatus("idle");
+                }}
+                placeholder={t("home.newsletterPlaceholder")}
+                aria-label={t("home.newsletterPlaceholder")}
+                className="flex-1 min-w-0 min-h-[44px] px-4 py-2 rounded-full bg-white border border-[#D9A441] text-[13.5px] text-[#3A2A1E] placeholder:text-[#7A6550] focus:outline-none focus:border-[#7E0F15]"
+              />
               <button
-                type="button"
-                onClick={() => setShowSubscribeInput(true)}
-                className="mt-3.5 inline-flex items-center gap-1.5 px-5 py-1.5 rounded-full bg-[#7E0F15] hover:bg-[#5A0A0F] text-white text-xs sm:text-[13px] font-semibold shadow-xs transition-colors cursor-pointer"
+                type="submit"
+                className="min-h-[44px] px-5 py-2 rounded-full bg-[#7E0F15] hover:bg-[#5A0A0F] text-white text-[13.5px] font-semibold shadow-xs transition-colors shrink-0 cursor-pointer"
               >
-                <span>Subscribe Now</span>
-                <ArrowRight className="w-3.5 h-3.5" />
+                {t("home.subscribeBtn")}
               </button>
+            </form>
+
+            {status === "success" && (
+              <p
+                role="status"
+                className="mt-2.5 inline-flex items-center gap-1.5 text-[13px] font-semibold text-emerald-800"
+              >
+                <Check className="w-4 h-4 shrink-0" aria-hidden="true" />
+                <span>{t("home.subscribeSuccess")}</span>
+              </p>
+            )}
+            {status === "error" && (
+              <p
+                role="alert"
+                className="mt-2.5 inline-flex items-center gap-1.5 text-[13px] font-semibold text-[#7E0F15]"
+              >
+                <AlertCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
+                <span>{t("home.subscribeError")}</span>
+              </p>
             )}
           </div>
         </div>
 
-        {/* RIGHT (32%): Quick Links */}
-        <div className="rounded-[10px] border border-[#F1DDBB] bg-[#FFF9EF] p-4 shadow-[0_2px_8px_rgba(120,60,10,0.08)] flex flex-col justify-between">
-          <h3 className="font-serif text-[18px] font-bold text-[#7E0F15] mb-3">
-            Quick Links
-          </h3>
+        {/* RIGHT (58%): Recently Added (5 items with dates) */}
+        <div className="rounded-[10px] border border-[#F1DDBB] bg-[#FFF9EF] p-4 sm:p-5 shadow-[0_2px_8px_rgba(120,60,10,0.08)] flex flex-col justify-between">
+          <div className="flex items-center justify-between mb-3">
+            <h2 className="font-serif text-[19px] font-bold text-[#7E0F15]">
+              {t("home.recentlyAddedHeading")}
+            </h2>
+            <Link
+              to="/library/mantra-stotra/all"
+              className="inline-flex items-center gap-1 min-h-[36px] text-[13.5px] font-bold text-[#7E0F15] hover:underline transition-colors"
+            >
+              <span>{t("home.viewAllBtn")}</span>
+              <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+            </Link>
+          </div>
 
-          <div className="grid grid-cols-2 gap-x-3 gap-y-2.5 flex-1 items-center">
-            {QUICK_LINKS.map(({ label, path, Icon }) => (
+          <div className="divide-y divide-[#F1DDBB] flex-1 flex flex-col justify-between">
+            {RECENTLY_ADDED.map((item) => (
               <Link
-                key={label}
-                to={path}
-                className="group flex items-center gap-2 py-1 text-[13px] font-medium text-[#3A2A1E] hover:text-[#7E0F15] transition-colors"
+                key={item.id}
+                to={item.path}
+                className="group flex items-center justify-between gap-3 py-2.5 first:pt-1 last:pb-1 hover:bg-[#FFF6E0]/70 -mx-2 px-2 rounded-lg transition-colors min-h-[44px]"
               >
-                <span className="w-7 h-7 rounded-md bg-[#FFF6E0] border border-[#F1DDBB] flex items-center justify-center text-[#7E0F15] group-hover:bg-[#7E0F15] group-hover:text-white transition-colors shrink-0">
-                  <Icon className="w-3.5 h-3.5" />
+                <div className="flex items-center gap-3 min-w-0">
+                  <img
+                    src={item.image}
+                    alt={isHindi ? item.titleHi : item.titleEn}
+                    loading="lazy"
+                    decoding="async"
+                    className="w-[72px] sm:w-[88px] h-[48px] rounded-[6px] object-cover border border-[#F1DDBB] bg-[#F5E8CE] shrink-0"
+                  />
+                  <div className="min-w-0">
+                    <p className="font-serif text-[14.5px] font-bold text-[#3A2A1E] group-hover:text-[#7E0F15] truncate">
+                      {isHindi ? item.titleHi : item.titleEn}
+                    </p>
+                    <p className="text-[13px] text-[#5A4634] truncate">
+                      {isHindi ? item.metaHi : item.metaEn}
+                    </p>
+                  </div>
+                </div>
+                <span className="hidden sm:inline text-[13px] font-medium text-[#6B5A48] shrink-0">
+                  {isHindi ? item.dateHi : item.dateEn}
                 </span>
-                <span className="truncate">{label}</span>
               </Link>
             ))}
           </div>

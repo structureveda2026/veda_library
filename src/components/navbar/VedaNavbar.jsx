@@ -20,7 +20,7 @@ export default function VedaNavbar({ onOpenSearch }) {
   const navRootRef = useRef(null);
   const location = useLocation();
   const navigate = useNavigate();
-  const { setLanguage, isHindi, isEnglish } = useLanguage();
+  const { setLanguage, isHindi, isEnglish, t } = useLanguage();
 
   useEffect(() => {
     let active = true;
@@ -221,30 +221,31 @@ export default function VedaNavbar({ onOpenSearch }) {
             })}
           </nav>
 
-          {/* RIGHT: Search Icon + HI/EN Switch + Gold Contact Us CTA + Mobile Toggle */}
+          {/* RIGHT: Search Icon + HI/EN Switch + Gold Start Reading CTA + Mobile Toggle */}
           <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
             <button
               type="button"
               onClick={() => onOpenSearch && onOpenSearch("")}
-              aria-label="Search library"
-              className="p-2 rounded-lg text-[#3A2A1E] hover:text-[#7E0F15] hover:bg-[#FFF6E0] transition-colors cursor-pointer"
+              aria-label={t("nav.searchPrompt")}
+              className="min-w-[44px] min-h-[44px] inline-flex items-center justify-center rounded-lg text-[#3A2A1E] hover:text-[#7E0F15] hover:bg-[#FFF6E0] transition-colors cursor-pointer"
             >
-              <Search className="w-[17px] h-[17px]" />
+              <Search className="w-[18px] h-[18px]" />
             </button>
 
-            {/* HI / EN Language Switcher in matching parchment-maroon-gold theme */}
+            {/* HI / EN Language Switcher — >=13px font & clear active state */}
             <div
-              className="hidden sm:flex items-center bg-[#FEF7E7] p-0.5 rounded-[8px] border border-[#E3D3B3]"
+              className="hidden sm:flex items-center bg-[#FEF7E7] p-0.5 rounded-[8px] border border-[#D9A441]/70"
               role="group"
               aria-label="Language switch"
             >
               <button
                 type="button"
                 onClick={() => setLanguage("hi")}
-                className={`px-2 py-1 rounded-[6px] text-[11px] font-bold transition-colors cursor-pointer ${
+                aria-pressed={isHindi}
+                className={`min-h-[36px] px-3 py-1 rounded-[6px] text-[13px] font-bold transition-all cursor-pointer ${
                   isHindi
-                    ? "bg-[#7E0F15] text-white"
-                    : "text-[#6B5A4A] hover:text-[#7E0F15]"
+                    ? "bg-[#7E0F15] text-white shadow-xs ring-1 ring-[#D9A441]"
+                    : "text-[#5C4433] hover:text-[#7E0F15]"
                 }`}
                 title="हिन्दी (HI)"
               >
@@ -253,10 +254,11 @@ export default function VedaNavbar({ onOpenSearch }) {
               <button
                 type="button"
                 onClick={() => setLanguage("en")}
-                className={`px-2 py-1 rounded-[6px] text-[11px] font-bold transition-colors cursor-pointer ${
+                aria-pressed={isEnglish}
+                className={`min-h-[36px] px-3 py-1 rounded-[6px] text-[13px] font-bold transition-all cursor-pointer ${
                   isEnglish
-                    ? "bg-[#7E0F15] text-white"
-                    : "text-[#6B5A4A] hover:text-[#7E0F15]"
+                    ? "bg-[#7E0F15] text-white shadow-xs ring-1 ring-[#D9A441]"
+                    : "text-[#5C4433] hover:text-[#7E0F15]"
                 }`}
                 title="English (EN)"
               >
@@ -267,15 +269,15 @@ export default function VedaNavbar({ onOpenSearch }) {
             <Link
               to="/contact"
               onClick={(e) => handleNavClick("/contact", e)}
-              className="hidden sm:inline-flex items-center justify-center px-3.5 py-1.5 rounded-[6px] bg-gradient-to-b from-[#DFAA3C] to-[#C98A12] hover:brightness-105 text-white text-[13px] font-semibold shadow-[0_2px_8px_rgba(120,60,10,0.08)] transition-all cursor-pointer whitespace-nowrap"
+              className="hidden sm:inline-flex items-center justify-center min-h-[44px] px-4 py-1.5 rounded-[6px] bg-gradient-to-b from-[#DFAA3C] to-[#C98A12] hover:brightness-105 text-white text-[13px] font-semibold shadow-[0_2px_8px_rgba(120,60,10,0.08)] transition-all cursor-pointer whitespace-nowrap"
             >
-              Contact Us
+              {isHindi ? "संपर्क करें" : "Contact Us"}
             </Link>
 
             <button
               type="button"
               onClick={() => setIsMobileMenuOpen((v) => !v)}
-              className="lg:hidden p-2 rounded-lg text-[#4A3423] hover:bg-[#F5E8C8]/60 transition-colors cursor-pointer"
+              className="lg:hidden min-w-[44px] min-h-[44px] inline-flex items-center justify-center rounded-lg text-[#4A3423] hover:bg-[#F5E8C8]/60 transition-colors cursor-pointer"
               aria-label="Toggle menu"
             >
               {isMobileMenuOpen ? (
@@ -300,8 +302,9 @@ export default function VedaNavbar({ onOpenSearch }) {
               <button
                 type="button"
                 onClick={() => setLanguage("hi")}
-                className={`px-2.5 py-1 rounded-md text-xs font-bold cursor-pointer ${
-                  isHindi ? "bg-[#6D1B18] text-white" : "text-[#5C4433]"
+                aria-pressed={isHindi}
+                className={`min-h-[36px] px-3 py-1 rounded-md text-[13px] font-bold cursor-pointer ${
+                  isHindi ? "bg-[#7E0F15] text-white ring-1 ring-[#D9A441]" : "text-[#5C4433]"
                 }`}
               >
                 HI
@@ -309,8 +312,9 @@ export default function VedaNavbar({ onOpenSearch }) {
               <button
                 type="button"
                 onClick={() => setLanguage("en")}
-                className={`px-2.5 py-1 rounded-md text-xs font-bold cursor-pointer ${
-                  isEnglish ? "bg-[#6D1B18] text-white" : "text-[#5C4433]"
+                aria-pressed={isEnglish}
+                className={`min-h-[36px] px-3 py-1 rounded-md text-[13px] font-bold cursor-pointer ${
+                  isEnglish ? "bg-[#7E0F15] text-white ring-1 ring-[#D9A441]" : "text-[#5C4433]"
                 }`}
               >
                 EN
@@ -323,7 +327,7 @@ export default function VedaNavbar({ onOpenSearch }) {
               <Link
                 to={item.path}
                 onClick={(e) => handleNavClick(item.path, e)}
-                className="flex items-center justify-between px-3 py-2.5 rounded-lg text-sm font-medium text-[#3D2719] hover:bg-[#F9EBC7] hover:text-[#6D1B18]"
+                className="flex items-center justify-between min-h-[44px] px-3 py-2.5 rounded-lg text-sm font-medium text-[#3D2719] hover:bg-[#F9EBC7] hover:text-[#6D1B18]"
               >
                 <span>{item.label}</span>
                 <ArrowRight className="w-4 h-4 opacity-50" />
@@ -335,7 +339,7 @@ export default function VedaNavbar({ onOpenSearch }) {
                       key={sub.id}
                       to={sub.path}
                       onClick={(e) => handleNavClick(sub.path, e)}
-                      className="block px-3 py-1.5 rounded-md text-xs font-medium text-[#5C4433] hover:bg-[#F9EBC7]"
+                      className="flex items-center min-h-[40px] px-3 py-1.5 rounded-md text-[13px] font-medium text-[#5C4433] hover:bg-[#F9EBC7]"
                     >
                       {sub.label}
                     </Link>
@@ -348,9 +352,9 @@ export default function VedaNavbar({ onOpenSearch }) {
           <Link
             to="/contact"
             onClick={(e) => handleNavClick("/contact", e)}
-            className="mt-2 w-full flex items-center justify-center px-4 py-2.5 rounded-md bg-gradient-to-b from-[#DFAA3C] to-[#BA8119] text-white text-sm font-semibold shadow-sm"
+            className="mt-2 w-full min-h-[44px] flex items-center justify-center px-4 py-2.5 rounded-md bg-gradient-to-b from-[#DFAA3C] to-[#BA8119] text-white text-sm font-semibold shadow-sm"
           >
-            Contact Us
+            {isHindi ? "संपर्क करें" : "Contact Us"}
           </Link>
         </div>
       )}

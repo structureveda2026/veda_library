@@ -6988,7 +6988,9 @@ export const MANTRA_ALIASES = {
   "guru-vandana": "stotra-guru-vandana",
   "karpura-gauram": "stotra-karpura-gauram",
   "mahishasura-mardini": "stotra-mahishasura-1",
-  "mahishasuramardini-stotram": "stotra-mahishasura-1"
+  "mahishasuramardini-stotram": "stotra-mahishasura-1",
+  "shiv-tandav": "stotra-shiva-tandava",
+  "shri-sukta": "rv-khila-shri-sukta"
 };
 
 export const VEDIC_MANTRAS = {};

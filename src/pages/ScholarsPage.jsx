@@ -161,6 +161,96 @@ const SCHOLARS_DIRECTORY = [
       { era: "२०१२ ई.", title: "ग्रन्थ संपादन एवं भाष्य प्रकाशन", desc: "रुद्राष्टाध्यायी एवं यजुर्वेद मंत्र रहस्य का विस्तृत शास्त्रीय संपादन।" },
       { era: "२०२२-वर्तमान", title: "Veda Library विद्वत परिषद अध्यक्ष", desc: "प्राचीन वैदिक पांडुलिपियों का शुद्ध देवनागरी में डिजिटल संरक्षण एवं समीक्षा।" }
     ]
+  },
+  {
+    slug: "vishwamitra",
+    name: "महर्षि विश्वामित्र (Maharishi Vishwamitra)",
+    title: "गायत्री महामंत्र के द्रष्टा एवं ऋग्वेद मण्डल ३ के ऋषि",
+    period: "वैदिक काल",
+    tradition: "ऋग्वेद मण्डल ३",
+    avatar: bannerSanctum,
+    bio: "ब्रह्मर्षि विश्वामित्र ऋग्वेद के तृतीय मण्डल के प्रमुख द्रष्टा ऋषि हैं, जिन्होंने मानवता को सविता देव की उपासना का सर्वोत्कृष्ट गायत्री महामंत्र प्रदान किया।",
+    disciplines: ["ऋग्वेद मण्डल ३", "गायत्री महामंत्र", "सविता उपासना", "नदी संवाद सूक्त"],
+    works: ["ऋग्वेद मण्डल ३ (६२ सूक्त)", "गायत्री महामंत्र (ऋग्वेद ३.६२.१०)", "विश्वामित्र-नदी संवाद (३.३३)"],
+    badge: "मण्डल ३ ऋषि",
+    timeline: [
+      { era: "वैदिक काल", title: "गायत्री महामंत्र का साक्षात्कार", desc: "तपोबल से सविता देव की वरेण्य ज्योति का मंत्र-दर्शन।" }
+    ]
+  },
+  {
+    slug: "vasishtha",
+    name: "महर्षि वसिष्ठ (Maharishi Vasishtha)",
+    title: "ऋग्वेद मण्डल ७ के द्रष्टा एवं महामृत्युंजय मंत्र ऋषि",
+    period: "वैदिक काल",
+    tradition: "ऋग्वेद मण्डल ७",
+    avatar: bannerSanctum,
+    bio: "सप्तर्षियों में प्रमुख महर्षि वसिष्ठ ऋग्वेद के सप्तम मण्डल के द्रष्टा हैं। वरुण सूक्त एवं महामृत्युंजय मंत्र (७.५९.१२) उनकी आध्यात्मिक परंपरा की अमूल्य धरोहर हैं।",
+    disciplines: ["ऋग्वेद मण्डल ७", "महामृत्युंजय मंत्र", "वरुण सूक्त", "सूर्य उपासना"],
+    works: ["ऋग्वेद मण्डल ७ (१०४ सूक्त)", "महामृत्युंजय मंत्र (७.५९.१२)", "वसिष्ठ धर्मसूत्र"],
+    badge: "मण्डल ७ ऋषि",
+    timeline: [
+      { era: "वैदिक काल", title: "सप्तम मण्डल दर्शन", desc: "वरुण देव की भक्ति और मृत्युंजय रुद्र उपासना के सूक्तों का प्रणयन।" }
+    ]
+  },
+  {
+    slug: "atri",
+    name: "महर्षि अत्रि (Maharishi Atri)",
+    title: "ऋग्वेद मण्डल ५ के प्रमुख द्रष्टा ऋषि",
+    period: "वैदिक काल",
+    tradition: "ऋग्वेद मण्डल ५",
+    avatar: bannerSanctum,
+    bio: "सप्तर्षियों में अन्यतम महर्षि अत्रि एवं आत्रेय वंश ने ऋग्वेद के पञ्चम मण्डल में अग्नि, इन्द्र, मरुत् एवं सूर्य विषयक गहन सूक्तों का साक्षात्कार किया।",
+    disciplines: ["ऋग्वेद मण्डल ५", "अग्नि व सूर्य सूक्त", "आयुर्वेद परंपरा"],
+    works: ["ऋग्वेद मण्डल ५ (८७ सूक्त)", "अत्रि संहिता"],
+    badge: "मण्डल ५ ऋषि",
+    timeline: [
+      { era: "वैदिक काल", title: "आत्रेय मंत्र परंपरा", desc: "अग्नि एवं सूर्य सूक्तों का वैदिक संरक्षण।" }
+    ]
+  },
+  {
+    slug: "bharadwaja",
+    name: "महर्षि भारद्वाज (Maharishi Bharadwaja)",
+    title: "ऋग्वेद मण्डल ६ के द्रष्टा एवं आयुर्वेद प्रवर्तक",
+    period: "वैदिक काल",
+    tradition: "ऋग्वेद मण्डल ६",
+    avatar: bannerSanctum,
+    bio: "महर्षि भारद्वाज ऋग्वेद के षष्ठ मण्डल के द्रष्टा ऋषि हैं। चरक संहिता के अनुसार आयुर्वेद ज्ञान को पृथ्वी पर लाने वाले आद्य आचार्यों में उनकी गणना होती है।",
+    disciplines: ["ऋग्वेद मण्डल ६", "इन्द्र व अग्नि सूक्त", "आयुर्वेद परंपरा"],
+    works: ["ऋग्वेद मण्डल ६ (७५ सूक्त)", "भारद्वाज श्रौतसूत्र"],
+    badge: "मण्डल ६ ऋषि",
+    timeline: [
+      { era: "वैदिक काल", title: "षष्ठ मण्डल एवं आयुर्वेद", desc: "वैदिक मंत्र-दृष्टि के साथ आरोग्य विज्ञान का संवर्धन।" }
+    ]
+  },
+  {
+    slug: "gautama",
+    name: "महर्षि गौतम (Maharishi Gautama)",
+    title: "ऋग्वेद मण्डल ४ व न्याय दर्शन परंपरा के ऋषि",
+    period: "वैदिक काल",
+    tradition: "ऋग्वेद मण्डल ४ / न्याय",
+    avatar: bannerSanctum,
+    bio: "वैदिक ऋषि गौतम (गौतम-वामदेव परंपरा) ने अग्नि, इन्द्र व ऋभु विषयक सूक्तों का दर्शन किया और भारतीय धर्मसूत्र एवं न्याय परंपरा को आधार प्रदान किया।",
+    disciplines: ["ऋग्वेद मण्डल १ व ४", "गौतम धर्मसूत्र", "न्याय प्रमाण मीमांसा"],
+    works: ["गौतम धर्मसूत्र", "वैदिक सूक्त संग्रह"],
+    badge: "वैदिक ऋषि",
+    timeline: [
+      { era: "वैदिक काल", title: "धर्मसूत्र एवं मंत्र परंपरा", desc: "सदाचार, प्रमाण और वैदिक अनुष्ठान का समन्वय।" }
+    ]
+  },
+  {
+    slug: "kashyapa",
+    name: "महर्षि कश्यप (Maharishi Kashyapa)",
+    title: "ऋग्वेद मण्डल ९ (पवमान सोम) व सृष्टि परंपरा के ऋषि",
+    period: "वैदिक काल",
+    tradition: "ऋग्वेद मण्डल ९",
+    avatar: bannerSanctum,
+    bio: "महर्षि कश्यप सप्तर्षियों में प्रमुख हैं तथा ऋग्वेद के नवम मण्डल (पवमान सोम) में उनके प्रसिद्ध सूक्त संकलित हैं। वे कौमारभृत्य एवं नीति परंपरा से भी जुड़े हैं।",
+    disciplines: ["ऋग्वेद मण्डल ९", "पवमान सोम सूक्त", "कश्यप संहिता"],
+    works: ["पवमान सोम सूक्त (ऋग्वेद ९)", "काश्यप संहिता"],
+    badge: "मण्डल ९ ऋषि",
+    timeline: [
+      { era: "वैदिक काल", title: "पवमान सोम सूक्त दर्शन", desc: "आत्मशुद्धि व सोम उपासना के मंत्रों का प्रणयन।" }
+    ]
   }
 ];
 
@@ -203,7 +293,7 @@ export default function ScholarsPage() {
   ];
 
   return (
-    <div className="bg-[#FFFFFF] min-h-screen text-[#111111] selection:bg-[#FFD21F] selection:text-[#111111]">
+    <div className="bg-[#FEF7E7] min-h-screen text-[#2A1A12] selection:bg-[#7E0F15] text-white selection:text-[#2A1A12]">
       <SEO
         title={
           selectedScholar
@@ -220,27 +310,27 @@ export default function ScholarsPage() {
       />
 
       {/* Standardized Breadcrumbs Bar */}
-      <div className="bg-white border-b border-[#E5E5E5] py-3.5 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-6xl mx-auto flex items-center gap-2 text-xs text-[#555555]">
-          <Link to="/library" className="hover:text-[#111111] flex items-center gap-1 font-medium transition-colors">
+      <div className="bg-white border-b border-[#E3D3B3] py-3.5 px-4 sm:px-6 lg:px-8">
+        <div className="max-w-6xl mx-auto flex items-center gap-2 text-xs text-[#6B5A4A]">
+          <Link to="/library" className="hover:text-[#2A1A12] flex items-center gap-1 font-medium transition-colors">
             <Home className="w-3.5 h-3.5 text-[#D9A441]" />
             <span>{isHindi ? "पुस्तकालय" : "Library"}</span>
           </Link>
           <span className="text-[#D9A441]">›</span>
-          <Link to="/scholars" className="hover:text-[#111111] font-medium transition-colors">
+          <Link to="/scholars" className="hover:text-[#2A1A12] font-medium transition-colors">
             {isHindi ? "विद्वान मंडल" : "Scholars Dossier"}
           </Link>
           {selectedScholar && (
             <>
               <span className="text-[#D9A441]">›</span>
-              <span className="text-[#111111] font-bold truncate max-w-xs">{selectedScholar.name}</span>
+              <span className="text-[#2A1A12] font-bold truncate max-w-xs">{selectedScholar.name}</span>
             </>
           )}
         </div>
       </div>
 
       {/* Hero */}
-      <section className="relative bg-[#111111] text-white py-5 sm:py-8 px-3.5 sm:px-6 lg:px-8 border-b-2 border-[#D9A441] overflow-hidden">
+      <section className="relative bg-[#FEF7E7] text-[#2A1A12] py-5 sm:py-8 px-3.5 sm:px-6 lg:px-8 border-b-2 border-[#D9A441] overflow-hidden">
         <div className="absolute inset-0 z-0">
           <img
             src={bannerSanctum}
@@ -252,7 +342,7 @@ export default function ScholarsPage() {
         </div>
 
         <div className="relative z-10 max-w-4xl mx-auto text-center space-y-3">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#1C1C1C] border border-[#D9A441]/50 text-[#FFD21F] text-xs font-bold uppercase tracking-wider">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#1C1C1C] border border-[#D9A441]/50 text-[#D9A441] text-xs font-bold uppercase tracking-wider">
             <Award className="w-3.5 h-3.5" />
             <span>{isHindi ? "विद्वान, भाष्यकार एवं शोध मंडल" : "Scholars, Commentators & Academic Board"}</span>
           </div>
@@ -282,48 +372,48 @@ export default function ScholarsPage() {
           <div className="space-y-8">
             <Link
               to="/scholars"
-              className="inline-flex items-center gap-1.5 text-xs font-bold text-[#111111] hover:text-[#D9A441] cursor-pointer"
+              className="inline-flex items-center gap-1.5 text-xs font-bold text-[#2A1A12] hover:text-[#D9A441] cursor-pointer"
             >
               <ChevronLeft className="w-4 h-4 text-[#D9A441]" />
               <span>समस्त विद्वान मंडल सूची पर लौटें</span>
             </Link>
 
-            <div className="px-3.5 sm:px-8 py-5 sm:py-8 rounded-xl sm:rounded-3xl bg-white border border-[#E5E5E5] shadow-xs grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div className="px-3.5 sm:px-8 py-5 sm:py-8 rounded-xl sm:rounded-3xl bg-white border border-[#E3D3B3] shadow-xs grid grid-cols-1 md:grid-cols-3 gap-8">
               {/* Scholar Side Column */}
               <div className="space-y-5">
                 <div className="relative">
                   <img
                     src={selectedScholar.avatar}
                     alt={selectedScholar.name}
-                    className="w-full aspect-square rounded-2xl object-cover border border-[#E5E5E5] shadow-sm ring-2 ring-[#FFD21F]"
+                    className="w-full aspect-square rounded-2xl object-cover border border-[#E3D3B3] shadow-sm ring-2 ring-[#D9A441]"
                   />
-                  <span className="absolute bottom-2 right-2 text-xs font-bold text-[#111111] bg-[#FFD21F] px-3 py-1 rounded-full shadow-2xs border border-[#FFD21F]">
+                  <span className="absolute bottom-2 right-2 text-xs font-bold text-[#2A1A12] bg-[#7E0F15] text-white px-3 py-1 rounded-full shadow-2xs border border-[#D9A441]">
                     {selectedScholar.badge}
                   </span>
                 </div>
 
-                <div className="p-4 rounded-2xl bg-stone-50 border border-[#E5E5E5] space-y-2 text-xs">
-                  <p className="text-[#555555]">
-                    <strong className="text-[#111111]">कालखंड:</strong> {selectedScholar.period}
+                <div className="p-4 rounded-2xl bg-stone-50 border border-[#E3D3B3] space-y-2 text-xs">
+                  <p className="text-[#6B5A4A]">
+                    <strong className="text-[#2A1A12]">कालखंड:</strong> {selectedScholar.period}
                   </p>
-                  <p className="text-[#555555]">
-                    <strong className="text-[#111111]">परंपरा:</strong> {selectedScholar.tradition}
+                  <p className="text-[#6B5A4A]">
+                    <strong className="text-[#2A1A12]">परंपरा:</strong> {selectedScholar.tradition}
                   </p>
-                  <p className="text-[#555555]">
-                    <strong className="text-[#111111]">प्रमाणन:</strong> Veda Library विद्वत समीक्षा परिषद
+                  <p className="text-[#6B5A4A]">
+                    <strong className="text-[#2A1A12]">प्रमाणन:</strong> Veda Library विद्वत समीक्षा परिषद
                   </p>
                 </div>
 
                 {/* Traditional Discipline Badges */}
                 <div className="space-y-2">
-                  <span className="text-[11px] font-bold text-[#555555] uppercase tracking-wider block">
+                  <span className="text-[11px] font-bold text-[#6B5A4A] uppercase tracking-wider block">
                     शास्त्रीय विद्याएँ एवं अधिकार:
                   </span>
                   <div className="flex flex-wrap gap-1.5">
                     {selectedScholar.disciplines.map((d, didx) => (
                       <span
                         key={didx}
-                        className="text-xs font-semibold px-2.5 py-1 rounded-full bg-[#FFD21F]/20 text-[#111111] border border-[#FFD21F]"
+                        className="text-xs font-semibold px-2.5 py-1 rounded-full bg-[#FFF6E0] text-[#2A1A12] border border-[#D9A441]"
                       >
                         {d}
                       </span>
@@ -335,7 +425,7 @@ export default function ScholarsPage() {
               {/* Scholar Main Details & Timeline */}
               <div className="md:col-span-2 space-y-6">
                 <div>
-                  <h2 className="font-serif text-2xl sm:text-3xl font-bold text-[#111111]">
+                  <h2 className="font-serif text-2xl sm:text-3xl font-bold text-[#2A1A12]">
                     {selectedScholar.name}
                   </h2>
                   <p className="text-sm font-semibold text-[#D9A441] mt-1">
@@ -345,17 +435,17 @@ export default function ScholarsPage() {
 
                 {/* Bio */}
                 <div className="space-y-2">
-                  <h3 className="font-serif text-base font-bold text-[#111111]">
+                  <h3 className="font-serif text-base font-bold text-[#2A1A12]">
                     जीवन परिचय एवं वैदिक योगदान
                   </h3>
-                  <p className="text-sm font-devanagari text-[#555555] leading-relaxed">
+                  <p className="text-sm font-devanagari text-[#6B5A4A] leading-relaxed">
                     {selectedScholar.bio}
                   </p>
                 </div>
 
                 {/* Accredited Works List */}
                 <div className="space-y-3 pt-2">
-                  <h3 className="font-serif text-base font-bold text-[#111111] flex items-center gap-2">
+                  <h3 className="font-serif text-base font-bold text-[#2A1A12] flex items-center gap-2">
                     <BookOpen className="w-4 h-4 text-[#D9A441]" />
                     <span>प्रमुख ग्रन्थ, संहिता भाष्य एवं अनुक्रमणी (Accredited Works)</span>
                   </h3>
@@ -363,7 +453,7 @@ export default function ScholarsPage() {
                     {selectedScholar.works.map((w, idx) => (
                       <div
                         key={idx}
-                        className="p-3.5 rounded-xl bg-white border border-[#E5E5E5] hover:border-[#D9A441] shadow-2xs text-xs font-semibold text-[#111111] flex items-center gap-2.5 transition-colors"
+                        className="p-3.5 rounded-xl bg-white border border-[#E3D3B3] hover:border-[#D9A441] shadow-2xs text-xs font-semibold text-[#2A1A12] flex items-center gap-2.5 transition-colors"
                       >
                         <span className="w-2 h-2 rounded-full bg-[#D9A441] shrink-0" />
                         <span>{w}</span>
@@ -374,24 +464,24 @@ export default function ScholarsPage() {
 
                 {/* Biographical Timeline */}
                 {selectedScholar.timeline && (
-                  <div className="space-y-4 pt-4 border-t border-[#E5E5E5]">
-                    <h3 className="font-serif text-lg font-bold text-[#111111] flex items-center gap-2">
+                  <div className="space-y-4 pt-4 border-t border-[#E3D3B3]">
+                    <h3 className="font-serif text-lg font-bold text-[#2A1A12] flex items-center gap-2">
                       <Milestone className="w-4 h-4 text-[#D9A441]" />
                       <span>ऐतिहासिक जीवन यात्रा एवं कालक्रम (Biographical Timeline)</span>
                     </h3>
                     <div className="relative pl-6 border-l-2 border-[#D9A441]/40 space-y-5">
                       {selectedScholar.timeline.map((item, tidx) => (
                         <div key={tidx} className="relative group">
-                          <div className="absolute -left-[31px] top-1.5 w-3.5 h-3.5 rounded-full bg-[#FFD21F] border-2 border-white shadow-2xs group-hover:scale-125 transition-transform" />
+                          <div className="absolute -left-[31px] top-1.5 w-3.5 h-3.5 rounded-full bg-[#7E0F15] text-white border-2 border-white shadow-2xs group-hover:scale-125 transition-transform" />
                           <div className="flex flex-wrap items-center gap-2">
-                            <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded bg-stone-100 text-[#111111] border border-[#E5E5E5]">
+                            <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded bg-stone-100 text-[#2A1A12] border border-[#E3D3B3]">
                               {item.era}
                             </span>
-                            <h4 className="font-serif text-sm font-bold text-[#111111]">
+                            <h4 className="font-serif text-sm font-bold text-[#2A1A12]">
                               {item.title}
                             </h4>
                           </div>
-                          <p className="text-xs text-[#555555] font-devanagari mt-1 leading-relaxed">
+                          <p className="text-xs text-[#6B5A4A] font-devanagari mt-1 leading-relaxed">
                             {item.desc}
                           </p>
                         </div>
@@ -409,7 +499,7 @@ export default function ScholarsPage() {
               <div
                 key={s.slug}
                 onClick={() => navigate(`/scholars/${s.slug}`)}
-                className="group p-6 rounded-2xl bg-white border border-[#E5E5E5] hover:border-[#D9A441] shadow-2xs hover:shadow-lg hover:-translate-y-1 transition-all cursor-pointer flex flex-col justify-between"
+                className="group p-6 rounded-2xl bg-white border border-[#E3D3B3] hover:border-[#D9A441] shadow-2xs hover:shadow-lg hover:-translate-y-1 transition-all cursor-pointer flex flex-col justify-between"
               >
                 <div className="space-y-4">
                   {/* Header Avatar & Name */}
@@ -417,38 +507,38 @@ export default function ScholarsPage() {
                     <img
                       src={s.avatar}
                       alt={s.name}
-                      className="w-16 h-16 rounded-full object-cover ring-2 ring-[#FFD21F] ring-offset-2 shrink-0 shadow-xs"
+                      className="w-16 h-16 rounded-full object-cover ring-2 ring-[#D9A441] ring-offset-2 shrink-0 shadow-xs"
                     />
                     <div>
-                      <h3 className="font-serif text-lg font-bold text-[#111111] group-hover:text-[#D9A441] transition-colors leading-snug">
+                      <h3 className="font-serif text-lg font-bold text-[#2A1A12] group-hover:text-[#D9A441] transition-colors leading-snug">
                         {s.name}
                       </h3>
-                      <span className="text-[10px] font-bold text-[#111111] bg-[#FFD21F]/20 border border-[#FFD21F] px-2.5 py-0.5 rounded-full inline-block mt-1">
+                      <span className="text-[10px] font-bold text-[#2A1A12] bg-[#FFF6E0] border border-[#D9A441] px-2.5 py-0.5 rounded-full inline-block mt-1">
                         {s.badge}
                       </span>
                     </div>
                   </div>
 
-                  <p className="text-xs text-[#555555] font-devanagari line-clamp-3 leading-relaxed">
+                  <p className="text-xs text-[#6B5A4A] font-devanagari line-clamp-3 leading-relaxed">
                     {s.bio}
                   </p>
 
                   {/* Traditional Discipline Badges */}
                   <div className="pt-1">
-                    <span className="text-[10px] font-bold uppercase tracking-wider text-[#555555] block mb-1">
+                    <span className="text-[10px] font-bold uppercase tracking-wider text-[#6B5A4A] block mb-1">
                       शास्त्रीय अधिकार:
                     </span>
                     <div className="flex flex-wrap gap-1">
                       {s.disciplines.slice(0, 2).map((d, didx) => (
                         <span
                           key={didx}
-                          className="text-[10px] px-2 py-0.5 rounded bg-stone-50 border border-[#E5E5E5] text-[#111111] font-semibold"
+                          className="text-[10px] px-2 py-0.5 rounded bg-stone-50 border border-[#E3D3B3] text-[#2A1A12] font-semibold"
                         >
                           {d}
                         </span>
                       ))}
                       {s.disciplines.length > 2 && (
-                        <span className="text-[10px] px-1.5 py-0.5 text-[#555555] font-semibold">
+                        <span className="text-[10px] px-1.5 py-0.5 text-[#6B5A4A] font-semibold">
                           +{s.disciplines.length - 2}
                         </span>
                       )}
@@ -457,8 +547,8 @@ export default function ScholarsPage() {
 
                   {/* Timeline Highlight */}
                   {s.timeline && s.timeline.length > 0 && (
-                    <div className="p-2.5 rounded-xl bg-stone-50/70 border border-[#E5E5E5] text-[11px] font-devanagari text-[#555555]">
-                      <span className="font-bold text-[#111111] block mb-0.5">
+                    <div className="p-2.5 rounded-xl bg-stone-50/70 border border-[#E3D3B3] text-[11px] font-devanagari text-[#6B5A4A]">
+                      <span className="font-bold text-[#2A1A12] block mb-0.5">
                         मुख्य कालक्रम ({s.timeline[0].era}):
                       </span>
                       <p className="line-clamp-1">{s.timeline[0].title}</p>
@@ -466,7 +556,7 @@ export default function ScholarsPage() {
                   )}
                 </div>
 
-                <div className="mt-5 pt-3 border-t border-[#E5E5E5] flex items-center justify-between text-xs font-bold text-[#111111] group-hover:text-[#D9A441]">
+                <div className="mt-5 pt-3 border-t border-[#E3D3B3] flex items-center justify-between text-xs font-bold text-[#2A1A12] group-hover:text-[#D9A441]">
                   <span>पूर्ण जीवन वृत्त व ग्रन्थ देखें</span>
                   <ArrowRight className="w-3.5 h-3.5 text-[#D9A441] group-hover:translate-x-1 transition-transform" />
                 </div>

@@ -45,46 +45,238 @@ export const TRANSLATIONS = {
     canonicalStructure: { en: "Text-First Canonical Structure & Pada-Patha", hi: "पद-पाठ एवं शास्त्रीय संरचना आधारित", hinglish: "Text-First Canonical Structure" },
     digitalHeritage: { en: "Open Digital Heritage for Practitioners & Scholars", hi: "साधकों व शोधार्थियों हेतु मुक्त डिजिटल धरोहर", hinglish: "Open Digital Heritage" }
   },
+  home: {
+    bannerPrompt: {
+      hi: "Read in English?",
+      en: "हिन्दी में पढ़ें?",
+    },
+    bannerSwitch: {
+      hi: "Switch to English",
+      en: "हिन्दी चुनें",
+    },
+    bannerDismiss: {
+      hi: "बंद करें",
+      en: "Dismiss",
+    },
+    startReading: {
+      hi: "पढ़ना शुरू करें",
+      en: "Start Reading",
+    },
+    contact: {
+      hi: "संपर्क",
+      en: "Contact",
+    },
+    heroTitle: {
+      hi: "वेद लाइब्रेरी",
+      en: "Veda Library",
+    },
+    heroSubtitle: {
+      hi: "डिजिटल वैदिक ज्ञान संग्रह",
+      en: "Digital Vedic Knowledge",
+    },
+    heroMotto: {
+      hi: "वेदाः सर्वज्ञानस्य आधारः ॥",
+      en: "वेदाः सर्वज्ञानस्य आधारः ॥",
+    },
+    heroDesc: {
+      hi: "वेदों, उपनिषदों, मंत्रों और प्राचीन भारतीय ज्ञान परंपरा का प्रामाणिक संग्रह।",
+      en: "Explore the timeless wisdom of the Vedas, mantras and ancient knowledge.",
+    },
+    heroSearchPlaceholder: {
+      hi: "मंत्र, सूक्त, ऋषि खोजें (जैसे गायत्री, ऋग्वेद, अग्नि)...",
+      en: "Search mantra, sukta, rishi (e.g. Gayatri, Rigveda, Agni)...",
+    },
+    searchBtn: {
+      hi: "खोजें",
+      en: "Search",
+    },
+    popularSearches: {
+      hi: "लोकप्रिय खोज",
+      en: "Popular Searches",
+    },
+    instantMatches: {
+      hi: "त्वरित परिणाम",
+      en: "Instant Matches",
+    },
+    searching: {
+      hi: "खोज रहे हैं...",
+      en: "Searching...",
+    },
+    viewAllResults: {
+      hi: "सभी परिणाम देखें",
+      en: "View all results",
+    },
+    noInstantMatches: {
+      hi: "कोई त्वरित परिणाम नहीं मिला। सभी ग्रंथों में खोजने के लिए Enter दबाएँ।",
+      en: "No instant matches found. Press Enter or Search to browse all scriptures.",
+    },
+    fourVedasHeading: {
+      hi: "चतुर्वेद अन्वेषण",
+      en: "Explore Four Vedas",
+    },
+    exploreBtn: {
+      hi: "पढ़ें",
+      en: "Explore",
+    },
+    readMoreBtn: {
+      hi: "अधिक पढ़ें",
+      en: "Read More",
+    },
+    viewAllBtn: {
+      hi: "सभी देखें",
+      en: "View All",
+    },
+    featuredMantraHeading: {
+      hi: "आज का प्रमुख मंत्र",
+      en: "Mantra of the Day",
+    },
+    featuredMantraBadge: {
+      hi: "दैनिक स्वाध्याय",
+      en: "Daily Study",
+    },
+    audioLabel: {
+      hi: "श्रवण करें",
+      en: "Listen",
+    },
+    pauseLabel: {
+      hi: "रोकें",
+      en: "Pause",
+    },
+    copyLabel: {
+      hi: "कॉपी",
+      en: "Copy",
+    },
+    copiedLabel: {
+      hi: "कॉपी हुआ",
+      en: "Copied",
+    },
+    shareLabel: {
+      hi: "साझा करें",
+      en: "Share",
+    },
+    popularMantrasHeading: {
+      hi: "प्रमुख मंत्र एवं स्तोत्र",
+      en: "Popular Mantras & Stotras",
+    },
+    browseLibraryHeading: {
+      hi: "पुस्तकालय अन्वेषण",
+      en: "Browse Library",
+    },
+    tabVedicLit: {
+      hi: "वैदिक वाङ्मय",
+      en: "Vedic Literature",
+    },
+    tabGranth: {
+      hi: "प्रमुख ग्रंथ",
+      en: "Granth",
+    },
+    tabTopics: {
+      hi: "प्रमुख विषय",
+      en: "Topics",
+    },
+    rishiDevataHeading: {
+      hi: "ऋषि एवं देवता के अनुसार खोजें",
+      en: "Explore by Rishi & Devata",
+    },
+    whyTrustHeading: {
+      hi: "हमारी प्रामाणिकता",
+      en: "Why Trust Veda Library",
+    },
+    newsletterHeading: {
+      hi: "वेद लाइब्रेरी से जुड़ें",
+      en: "Join Veda Library",
+    },
+    newsletterPromise: {
+      hi: "हर सप्ताह एक मंत्र, अर्थ सहित — सीधे आपके इनबॉक्स में।",
+      en: "One mantra every week, with meaning — straight to your inbox.",
+    },
+    newsletterPlaceholder: {
+      hi: "अपना ईमेल लिखें...",
+      en: "Enter your email...",
+    },
+    subscribeBtn: {
+      hi: "सदस्य बनें",
+      en: "Subscribe Now",
+    },
+    subscribeSuccess: {
+      hi: "धन्यवाद! साप्ताहिक मंत्र के लिए पंजीकरण सफल हुआ।",
+      en: "Subscribed! You will receive weekly mantras with meaning.",
+    },
+    subscribeError: {
+      hi: "कृपया सही ईमेल पता दर्ज करें।",
+      en: "Please enter a valid email address.",
+    },
+    recentlyAddedHeading: {
+      hi: "नवीनतम संकलन",
+      en: "Recently Added",
+    },
+  },
 };
 
+const LANG_PREF_KEY = "veda_lang_pref";
+const LANG_BANNER_DISMISSED_KEY = "veda_lang_banner_dismissed";
+
+function detectInitialLanguage() {
+  try {
+    const saved =
+      localStorage.getItem(LANG_PREF_KEY) ||
+      localStorage.getItem("veda_language");
+    if (saved === "hi" || saved === "en") return saved;
+    if (typeof navigator !== "undefined" && navigator.language) {
+      return navigator.language.toLowerCase().startsWith("hi") ? "hi" : "en";
+    }
+  } catch {}
+  return "hi";
+}
+
 export function LanguageProvider({ children }) {
-  const [language, setLanguage] = useState(() => {
+  const [language, setLanguageState] = useState(detectInitialLanguage);
+  const [isLanguageModalOpen, setIsLanguageModalOpen] = useState(false);
+  const [showLanguageBanner, setShowLanguageBanner] = useState(() => {
     try {
-      const saved = localStorage.getItem("veda_language");
-      return saved === "en" ? "en" : "hi";
+      return !localStorage.getItem(LANG_BANNER_DISMISSED_KEY);
     } catch {
-      return "hi";
+      return true;
     }
   });
 
-  const [isLanguageModalOpen, setIsLanguageModalOpen] = useState(false);
-
-  useEffect(() => {
+  const persistLanguage = (lang) => {
+    const valid = lang === "en" ? "en" : "hi";
+    setLanguageState(valid);
     try {
-      const chosen = localStorage.getItem("veda_language_chosen");
-      if (!chosen) {
-        // Open modal on first visit
-        const timer = setTimeout(() => {
-          setIsLanguageModalOpen(true);
-        }, 300);
-        return () => clearTimeout(timer);
-      }
-    } catch {}
-  }, []);
-
-  const selectLanguage = (selectedLang) => {
-    const valid = selectedLang === "en" ? "en" : "hi";
-    setLanguage(valid);
-    try {
+      localStorage.setItem(LANG_PREF_KEY, valid);
       localStorage.setItem("veda_language", valid);
       localStorage.setItem("veda_language_chosen", "true");
     } catch {}
+    return valid;
+  };
+
+  const setLanguage = (nextLang) => {
+    persistLanguage(nextLang);
+  };
+
+  const dismissLanguageBanner = () => {
+    setShowLanguageBanner(false);
+    try {
+      localStorage.setItem(LANG_BANNER_DISMISSED_KEY, "true");
+      if (!localStorage.getItem(LANG_PREF_KEY)) {
+        localStorage.setItem(LANG_PREF_KEY, language);
+      }
+    } catch {}
+  };
+
+  const selectLanguage = (selectedLang) => {
+    persistLanguage(selectedLang);
+    setIsLanguageModalOpen(false);
+  };
+
+  const skipLanguageSelection = () => {
+    persistLanguage("hi");
     setIsLanguageModalOpen(false);
   };
 
   useEffect(() => {
     try {
-      localStorage.setItem("veda_language", language);
       if (typeof document !== "undefined") {
         document.documentElement.lang = language === "hi" ? "hi" : "en";
       }
@@ -93,8 +285,11 @@ export function LanguageProvider({ children }) {
 
   useEffect(() => {
     const handleStorage = (e) => {
-      if (e.key === "veda_language" && (e.newValue === "hi" || e.newValue === "en")) {
-        setLanguage(e.newValue);
+      if (
+        (e.key === LANG_PREF_KEY || e.key === "veda_language") &&
+        (e.newValue === "hi" || e.newValue === "en")
+      ) {
+        setLanguageState(e.newValue);
       }
     };
     window.addEventListener("storage", handleStorage);
@@ -102,7 +297,14 @@ export function LanguageProvider({ children }) {
   }, []);
 
   const toggleLanguage = () => {
-    setLanguage((prev) => (prev === "hi" ? "en" : "hi"));
+    setLanguageState((prev) => {
+      const next = prev === "hi" ? "en" : "hi";
+      try {
+        localStorage.setItem(LANG_PREF_KEY, next);
+        localStorage.setItem("veda_language", next);
+      } catch {}
+      return next;
+    });
   };
 
   /**
@@ -134,7 +336,10 @@ export function LanguageProvider({ children }) {
         toggleLanguage,
         isLanguageModalOpen,
         setIsLanguageModalOpen,
+        showLanguageBanner,
+        dismissLanguageBanner,
         selectLanguage,
+        skipLanguageSelection,
         isHindi: language === "hi",
         isEnglish: language === "en",
         isHinglish: language === "hinglish",
@@ -156,6 +361,8 @@ export function useLanguage() {
       toggleLanguage: () => {},
       isLanguageModalOpen: false,
       setIsLanguageModalOpen: () => {},
+      showLanguageBanner: false,
+      dismissLanguageBanner: () => {},
       selectLanguage: () => {},
       isHindi: true,
       isEnglish: false,
