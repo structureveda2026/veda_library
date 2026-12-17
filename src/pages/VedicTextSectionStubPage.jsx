@@ -1,7 +1,8 @@
 import React from "react";
 import { Link, useParams } from "react-router-dom";
-import { ArrowLeft, ArrowRight, BookOpen, Flame, Scroll, Sparkles } from "lucide-react";
+import { ArrowRight, BookOpen, Flame, Scroll, Sparkles } from "lucide-react";
 import SEO from "../components/common/SEO.jsx";
+import Breadcrumb from "../components/library/Breadcrumb.jsx";
 import { useLanguage } from "../context/LanguageContext.jsx";
 
 const SECTION_CONTENT = {
@@ -81,13 +82,15 @@ export default function VedicTextSectionStubPage({ sectionKey }) {
       <SEO title={`${pageTitle} | Veda Library`} description={pageDesc} />
 
       <div className="max-w-[1000px] mx-auto">
-        <Link
-          to="/"
-          className="inline-flex items-center gap-1.5 min-h-[44px] text-[14px] font-semibold text-[#7E0F15] hover:underline mb-4"
-        >
-          <ArrowLeft className="w-4 h-4" aria-hidden="true" />
-          <span>{isHindi ? "होम पेज पर लौटें" : "Back to Home"}</span>
-        </Link>
+        <div className="mb-5">
+          <Breadcrumb
+            items={[
+              { label: isHindi ? "होम" : "Home", path: "/" },
+              { label: isHindi ? "वेद" : "The Vedas", path: "/library/veda" },
+              { label: pageTitle },
+            ]}
+          />
+        </div>
 
         <div className="rounded-[12px] border border-[#D9A441]/70 bg-[#FFF9EF] p-6 sm:p-8 shadow-[0_4px_16px_rgba(120,60,10,0.08)]">
           <div className="flex items-center gap-2 text-[#8A5A00] text-[13px] font-bold uppercase tracking-wider mb-2">

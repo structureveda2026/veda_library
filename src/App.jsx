@@ -21,6 +21,7 @@ import BlogListPage, { VedaArticlesPage } from "./pages/VedaArticlesPage.jsx";
 import BlogDetailPage from "./pages/BlogDetailPage.jsx";
 import PuranaItihasaPage from "./pages/PuranaItihasaPage.jsx";
 import UpanishadDarshanaPage from "./pages/UpanishadDarshanaPage.jsx";
+import VedaUpanishadSubjectRoute from "./pages/VedaUpanishadSubjectRoute.jsx";
 import ScriptureChapterIndexPage from "./pages/ScriptureChapterIndexPage.jsx";
 import BhagavataChapterDetailPage from "./pages/BhagavataChapterDetailPage.jsx";
 import ScriptureReaderPage from "./pages/ScriptureReaderPage.jsx";
@@ -383,15 +384,15 @@ function MainLayout() {
           <Route path="/library/upanishads" element={<UpanishadDarshanaPage onOpenSearch={handleOpenSearch} />} />
           <Route path="/library/puranas" element={<PuranaItihasaPage onOpenSearch={handleOpenSearch} />} />
           <Route path="/library/darshanas" element={<UpanishadDarshanaPage onOpenSearch={handleOpenSearch} />} />
-          <Route path="/library/vedas/:subject" element={<SubjectDetailPage onOpenSearch={() => setIsSearchOpen(true)} />} />
-          <Route path="/library/veda/:subject" element={<SubjectDetailPage onOpenSearch={() => setIsSearchOpen(true)} />} />
+          <Route path="/library/vedas/:subject" element={<VedaUpanishadSubjectRoute kind="veda" onOpenSearch={() => setIsSearchOpen(true)} />} />
+          <Route path="/library/veda/:subject" element={<VedaUpanishadSubjectRoute kind="veda" onOpenSearch={() => setIsSearchOpen(true)} />} />
           <Route path="/library/samhitas/:subject" element={<SubjectDetailPage onOpenSearch={() => setIsSearchOpen(true)} />} />
           <Route path="/library/samhita/:subject" element={<SubjectDetailPage onOpenSearch={() => setIsSearchOpen(true)} />} />
           <Route path="/library/puranas/:subject" element={<SubjectDetailPage onOpenSearch={() => setIsSearchOpen(true)} />} />
           <Route path="/library/purana/:subject" element={<SubjectDetailPage onOpenSearch={() => setIsSearchOpen(true)} />} />
           <Route path="/library/itihasa/:subject" element={<SubjectDetailPage onOpenSearch={() => setIsSearchOpen(true)} />} />
-          <Route path="/library/upanishads/:subject" element={<SubjectDetailPage onOpenSearch={() => setIsSearchOpen(true)} />} />
-          <Route path="/library/upanishad/:subject" element={<SubjectDetailPage onOpenSearch={() => setIsSearchOpen(true)} />} />
+          <Route path="/library/upanishads/:subject" element={<VedaUpanishadSubjectRoute kind="upanishad" onOpenSearch={() => setIsSearchOpen(true)} />} />
+          <Route path="/library/upanishad/:subject" element={<VedaUpanishadSubjectRoute kind="upanishad" onOpenSearch={() => setIsSearchOpen(true)} />} />
           <Route path="/library/darshanas/:subject" element={<SubjectDetailPage onOpenSearch={() => setIsSearchOpen(true)} />} />
           <Route path="/library/darshana/:subject" element={<SubjectDetailPage onOpenSearch={() => setIsSearchOpen(true)} />} />
 
