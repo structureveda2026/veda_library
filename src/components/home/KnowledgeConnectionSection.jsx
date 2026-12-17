@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { ArrowRight, ChevronRight } from "lucide-react";
 import { useLanguage } from "../../context/LanguageContext.jsx";
+import { OrnamentalSectionHeading } from "../common/VedaOrnaments.jsx";
 
 const CONNECTION_NODES = [
   {
@@ -117,145 +118,110 @@ export default function KnowledgeConnectionSection() {
   const insightText = isHindi ? activeNode.insight : activeNode.insightEn;
 
   return (
-    <section id="connections" className="py-6 sm:py-7 bg-white border-y border-[#E5E5E5]">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-        <span className="text-[11px] font-bold uppercase tracking-widest text-[#111111] bg-[#FFD21F] px-2.5 py-0.5 rounded-full border border-[#FFD21F] shadow-2xs">
-          {isHindi ? "शास्त्रीय ज्ञान अंतर्संबंध" : "CONNECTED SHASTRA MATRIX"}
-        </span>
-        <h2 className="font-serif text-2xl sm:text-3xl font-bold text-[#111111] mt-2">
-          {isHindi ? "ज्ञान अंतर्संबंध रेखाचित्र" : "Discover Knowledge Connections"}
-        </h2>
-        <p className={`text-xs sm:text-sm text-[#555555] mt-1 max-w-2xl mx-auto leading-relaxed ${isHindi ? "font-devanagari" : ""}`}>
-          {isHindi
-            ? "परंपरा में ज्ञान एकाकी नहीं, अपितु परस्पर संबद्ध है। किसी भी केंद्र-बिंदु को चुनकर उसके वेद, मंत्र, ऋषि, देवता, छंद एवं दार्शनिक संबंध को समझें:"
-            : "In traditional Indian scholarship, knowledge is interlinked across Vedas, Mantras, Rishis, Deities, Metres, and Ritual practices. Select any node to trace its connections:"}
-        </p>
+    <section id="connections" className="mt-12 px-4 sm:px-6 max-w-[1200px] mx-auto">
+      <OrnamentalSectionHeading
+        title={isHindi ? "ज्ञान अंतर्संबंध रेखाचित्र" : "Discover Knowledge Connections"}
+      />
 
-        {/* 5 Interactive Selectable Canonical Nodes */}
-        <div className="flex flex-wrap items-center justify-center gap-1.5 sm:gap-2 mt-4 sm:mt-5 mb-5">
-          {CONNECTION_NODES.map((node) => {
-            const isSelected = node.id === selectedNodeId;
-            const btnLabel = isHindi ? node.label : node.englishLabel;
-            return (
-              <button
-                key={node.id}
-                type="button"
-                onClick={() => setSelectedNodeId(node.id)}
-                className={`px-2.5 sm:px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold transition-all duration-200 cursor-pointer ${
-                  isSelected
-                    ? "bg-[#FFD21F] text-[#111111] border border-[#FFD21F] shadow-xs scale-102"
-                    : "bg-white text-[#555555] border border-[#E5E5E5] hover:border-[#FFD21F] hover:bg-[#FFD21F]/15 hover:text-[#111111]"
-                }`}
-              >
-                {btnLabel}
-              </button>
-            );
-          })}
+      {/* 5 Interactive Selectable Canonical Nodes */}
+      <div className="flex flex-wrap items-center justify-center gap-2 mb-4">
+        {CONNECTION_NODES.map((node) => {
+          const isSelected = node.id === selectedNodeId;
+          const btnLabel = isHindi ? node.label : node.englishLabel;
+          return (
+            <button
+              key={node.id}
+              type="button"
+              onClick={() => setSelectedNodeId(node.id)}
+              className={`px-3.5 py-1.5 rounded-full text-xs sm:text-[13px] font-semibold transition-colors cursor-pointer ${
+                isSelected
+                  ? "bg-[#7E0F15] text-white border border-[#7E0F15] shadow-xs"
+                  : "bg-[#FFF9EF] text-[#3A2A1E] border border-[#F1DDBB] hover:border-[#D9A441] hover:bg-[#FFF6E0]"
+              }`}
+            >
+              {btnLabel}
+            </button>
+          );
+        })}
+      </div>
+
+      {/* Dynamic Connected Node Visualization Card */}
+      <div className="bg-[#FFF9EF] rounded-[10px] border border-[#D9A441]/75 shadow-[0_2px_8px_rgba(120,60,10,0.08)] p-4 sm:p-5 text-left">
+        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between pb-3 border-b border-[#F1DDBB] gap-2.5">
+          <div>
+            <span className="text-[10px] font-bold uppercase tracking-wider text-[#D9A441] block">
+              {isHindi ? "प्रधान ग्रंथ संदर्भ" : "PRIMARY CORPUS ROOT"}
+            </span>
+            <h3 className="font-serif text-lg font-bold text-[#7E0F15] mt-0.5">
+              {rootText}
+            </h3>
+            <p className="text-xs text-[#6B5A48] font-medium mt-0.5">{nodeLabel}</p>
+          </div>
+
+          <button
+            type="button"
+            onClick={() => navigate(activeNode.targetRoute)}
+            className="self-start sm:self-auto inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-[#7E0F15] hover:bg-[#5A0A0F] text-white font-semibold text-xs transition-colors cursor-pointer"
+          >
+            <span>{isHindi ? "सम्बद्ध ग्रंथ पढ़ें" : "Read Connected Text"}</span>
+            <ArrowRight className="w-3.5 h-3.5" />
+          </button>
         </div>
 
-        {/* Dynamic Connected Node Visualization Box */}
-        <div className="bg-white rounded-2xl border border-[#E5E5E5] shadow-xs p-3.5 sm:p-5 text-left relative overflow-hidden">
-          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between pb-3 sm:pb-3.5 border-b border-[#E5E5E5] gap-2.5 sm:gap-3">
-            <div>
-              <span className="text-[10px] font-bold uppercase tracking-wider text-[#D9A441] block">
-                {isHindi ? "प्रधान ग्रंथ संदर्भ" : "PRIMARY CORPUS ROOT"}
-              </span>
-              <h3 className={`font-serif text-lg sm:text-xl font-bold text-[#111111] mt-0.5 ${isHindi ? "font-devanagari" : ""}`}>
-                {rootText}
-              </h3>
-              <p className="text-xs text-[#555555] font-semibold mt-0.5">
-                {nodeLabel}
-              </p>
-            </div>
-
-            <button
-              type="button"
-              onClick={() => navigate(activeNode.targetRoute)}
-              className="self-start sm:self-auto inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#FFD21F] hover:bg-[#D9A441] text-[#111111] font-bold text-xs shadow-xs transition-all cursor-pointer"
-            >
-              <span>{isHindi ? "सम्बद्ध ग्रंथ पढ़ें" : "Read Connected Text"}</span>
-              <ArrowRight className="w-3.5 h-3.5" />
-            </button>
+        {/* Central Connecting Grid: 4 Pillars */}
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 my-3.5">
+          <div className="p-3 rounded-[10px] bg-gradient-to-b from-[#FFF6E0] to-[#F9E3C0] border border-[#F1DDBB] border-t-2 border-t-[#7E0F15]">
+            <span className="text-[10px] font-bold uppercase text-[#7E0F15] block mb-1">
+              {isHindi ? "मंत्र / ऋचा" : "Vedic Mantra"}
+            </span>
+            <p className="font-devanagari text-xs sm:text-sm font-bold text-[#7E0F15] leading-snug line-clamp-2">
+              "{activeNode.mantra}"
+            </p>
           </div>
 
-          {/* Central Connecting Grid: 4 Pillars in a compact 2x2 on mobile, 4-col on desktop */}
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 my-4">
-            {/* 1. Mantra (Authentic Devanagari preserved in both modes) */}
-            <div className="p-3 sm:p-4 rounded-xl bg-white border border-[#E5E5E5] border-t-2 border-t-[#D9A441] shadow-2xs">
-              <span className="text-[10px] font-bold uppercase text-[#D9A441] block mb-1">
-                {isHindi ? "मंत्र / ऋचा" : "Vedic Mantra / Verse"}
-              </span>
-              <p className="font-devanagari text-xs sm:text-sm font-bold text-[#111111] leading-snug line-clamp-2">
-                "{activeNode.mantra}"
-              </p>
-              <span className="text-[10px] sm:text-[11px] text-[#555555] block mt-1.5 truncate">
-                {isHindi ? "मूल स्वर व पदच्छेद विधान" : "Original Swara & Padapatha"}
-              </span>
-            </div>
-
-            {/* 2. Rishi */}
-            <div className="p-3 sm:p-4 rounded-xl bg-white border border-[#E5E5E5] border-t-2 border-t-[#FFD21F] shadow-2xs">
-              <span className="text-[10px] font-bold uppercase text-[#555555] block mb-1">
-                {isHindi ? "ऋषि / द्रष्टा" : "Vedic Seer (Rishi)"}
-              </span>
-              <p className={`text-xs sm:text-sm font-bold text-[#111111] leading-snug truncate ${isHindi ? "font-devanagari" : ""}`}>
-                {rishiText}
-              </p>
-              <span className="text-[10px] sm:text-[11px] text-[#555555] block mt-1.5 truncate">
-                {isHindi ? "मंत्र के द्रष्टा एवं परंपरा" : "Revealer & Lineage"}
-              </span>
-            </div>
-
-            {/* 3. Devata */}
-            <div className="p-3 sm:p-4 rounded-xl bg-white border border-[#E5E5E5] border-t-2 border-t-[#D9A441] shadow-2xs">
-              <span className="text-[10px] font-bold uppercase text-[#D9A441] block mb-1">
-                {isHindi ? "उपास्य देवता" : "Presiding Deity"}
-              </span>
-              <p className={`text-xs sm:text-sm font-bold text-[#111111] leading-snug truncate ${isHindi ? "font-devanagari" : ""}`}>
-                {devataText}
-              </p>
-              <span className="text-[10px] sm:text-[11px] text-[#555555] block mt-1.5 truncate">
-                {isHindi ? "उपास्य स्वरूप व चैतन्य" : "Consciousness & Form"}
-              </span>
-            </div>
-
-            {/* 4. Chandas */}
-            <div className="p-3 sm:p-4 rounded-xl bg-white border border-[#E5E5E5] border-t-2 border-t-[#FFD21F] shadow-2xs">
-              <span className="text-[10px] font-bold uppercase text-[#555555] block mb-1">
-                {isHindi ? "वैदिक छंद" : "Vedic Metre (Chhandas)"}
-              </span>
-              <p className={`text-xs sm:text-sm font-bold text-[#111111] leading-snug truncate ${isHindi ? "font-devanagari" : ""}`}>
-                {chandasText}
-              </p>
-              <span className="text-[10px] sm:text-[11px] text-[#555555] block mt-1.5 truncate">
-                {isHindi ? "स्वर-लय व मात्रा विज्ञान" : "Rhythm & Syllables"}
-              </span>
-            </div>
+          <div className="p-3 rounded-[10px] bg-gradient-to-b from-[#FFF6E0] to-[#F9E3C0] border border-[#F1DDBB] border-t-2 border-t-[#D9A441]">
+            <span className="text-[10px] font-bold uppercase text-[#6B5A48] block mb-1">
+              {isHindi ? "ऋषि / द्रष्टा" : "Vedic Seer (Rishi)"}
+            </span>
+            <p className="text-xs sm:text-sm font-bold text-[#3A2A1E] leading-snug truncate">
+              {rishiText}
+            </p>
           </div>
 
-          {/* Bottom Subject & Philosophical Synthesis */}
-          <div className="p-3.5 sm:p-5 rounded-xl bg-white border border-[#E5E5E5] text-[#111111] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
-            <div>
-              <span className="text-[10px] font-bold uppercase tracking-wider text-[#D9A441]">
-                {isHindi ? "विषय एवं दार्शनिक तत्त्व" : "UNIVERSAL SUBJECT & ESSENCE"}
-              </span>
-              <h4 className={`font-serif text-lg font-bold text-[#111111] mt-0.5 ${isHindi ? "font-devanagari" : ""}`}>
-                {subjectText}
-              </h4>
-              <p className={`text-xs text-[#555555] mt-1 max-w-2xl leading-relaxed ${isHindi ? "font-devanagari" : ""}`}>
-                {insightText}
-              </p>
-            </div>
-
-            <button
-              type="button"
-              onClick={() => navigate(activeNode.targetRoute)}
-              className="flex-shrink-0 text-xs font-bold text-[#111111] hover:text-[#D9A441] flex items-center gap-1 cursor-pointer transition-colors"
-            >
-              <span>{isHindi ? "अध्याय देखें" : "Explore Chapter"}</span>
-              <ChevronRight className="w-4 h-4" />
-            </button>
+          <div className="p-3 rounded-[10px] bg-gradient-to-b from-[#FFF6E0] to-[#F9E3C0] border border-[#F1DDBB] border-t-2 border-t-[#7E0F15]">
+            <span className="text-[10px] font-bold uppercase text-[#7E0F15] block mb-1">
+              {isHindi ? "उपास्य देवता" : "Presiding Deity"}
+            </span>
+            <p className="text-xs sm:text-sm font-bold text-[#3A2A1E] leading-snug truncate">
+              {devataText}
+            </p>
           </div>
+
+          <div className="p-3 rounded-[10px] bg-gradient-to-b from-[#FFF6E0] to-[#F9E3C0] border border-[#F1DDBB] border-t-2 border-t-[#D9A441]">
+            <span className="text-[10px] font-bold uppercase text-[#6B5A48] block mb-1">
+              {isHindi ? "वैदिक छंद" : "Vedic Metre"}
+            </span>
+            <p className="text-xs sm:text-sm font-bold text-[#3A2A1E] leading-snug truncate">
+              {chandasText}
+            </p>
+          </div>
+        </div>
+
+        {/* Bottom Subject & Philosophical Synthesis */}
+        <div className="p-3.5 rounded-[10px] bg-[#FEF7E7] border border-[#F1DDBB] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+          <div>
+            <h4 className="font-serif text-base font-bold text-[#7E0F15]">{subjectText}</h4>
+            <p className="text-xs text-[#6B5A48] mt-0.5 max-w-2xl line-clamp-2">{insightText}</p>
+          </div>
+
+          <button
+            type="button"
+            onClick={() => navigate(activeNode.targetRoute)}
+            className="shrink-0 text-xs font-bold text-[#7E0F15] hover:text-[#5A0A0F] flex items-center gap-1 cursor-pointer transition-colors"
+          >
+            <span>{isHindi ? "अध्याय देखें" : "Explore Chapter"}</span>
+            <ChevronRight className="w-4 h-4" />
+          </button>
         </div>
       </div>
     </section>

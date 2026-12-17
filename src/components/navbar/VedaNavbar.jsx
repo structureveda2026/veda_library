@@ -4,436 +4,194 @@ import {
   Search,
   Menu,
   X,
-  BookOpen,
-  ArrowRight,
+  Home,
   ChevronDown,
+  ArrowRight,
   Globe,
 } from "lucide-react";
 import { useLanguage } from "../../context/LanguageContext.jsx";
 import VedicLibraryService from "../../services/vedicLibraryService.js";
-import { getMantraById as getVedicMantraById } from "../../data/vedicMantrasData.js";
 
-/* ------------------------------------------------------------------
-   Row 2 (nav links) styling — compact two-tone header
-------------------------------------------------------------------- */
-const NAV_BAR_BG = "bg-[#FAF6EB]/95"; // warm parchment cream contrast
-const NAV_BAR_HEIGHT = "h-10"; // compact row 2 height (40px)
-const NAV_FONT = "font-sans";
-const NAV_TEXT = "text-[12.5px] font-semibold uppercase tracking-[0.1em]";
-
-export default function VedaNavbar({
-  currentView = "home",
-  onNavigate,
-  onOpenSearch,
-}) {
+export default function VedaNavbar({ onOpenSearch }) {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const [isMantraMenuOpen, setIsMantraMenuOpen] = useState(false);
-  const [mantraTypes, setMantraTypes] = useState(["mantra", "stotra"]);
-  const [librarySections, setLibrarySections] = useState([
-    {
-      id: "section-mantra",
-      slug: "mantra",
-      label: "Mantras",
-      labelHi: "मंत्र",
-      path: "/mantras",
-    },
-    {
-      id: "section-stotra",
-      slug: "stotra",
-      label: "Stotras",
-      labelHi: "स्तोत्र",
-      path: "/stotras",
-    },
-  ]);
-  const navRootRef = useRef(null);
+  const [isLibraryMenuOpen, setIsLibraryMenuOpen] = useState(false);
+  const [librarySections, setLibrarySections] = useState([]);
   const [isScrolled, setIsScrolled] = useState(false);
+  const navRootRef = useRef(null);
   const location = useLocation();
   const navigate = useNavigate();
   const { setLanguage, isHindi, isEnglish } = useLanguage();
 
   useEffect(() => {
     let active = true;
-    const refreshLibraryNavigation = () => {
-      VedicLibraryService.getLibrarySections().then((sections) => {
+    VedicLibraryService.getLibrarySections()
+      .then((sections) => {
         if (active && Array.isArray(sections)) {
           setLibrarySections(sections);
         }
-      });
-      VedicLibraryService.getMantraStotraTypes().then((types) => {
-        if (active && Array.isArray(types)) setMantraTypes(types);
-      });
-    };
-
-    refreshLibraryNavigation();
-    window.addEventListener("focus", refreshLibraryNavigation);
+      })
+      .catch(() => {});
     return () => {
       active = false;
-      window.removeEventListener("focus", refreshLibraryNavigation);
     };
   }, []);
 
   useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 15);
-    };
+    const handleScroll = () => setIsScrolled(window.scrollY > 12);
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
   useEffect(() => {
-    if (!isMantraMenuOpen) return undefined;
-    const closeOnEscape = (event) => {
-      if (event.key === "Escape") setIsMantraMenuOpen(false);
+    if (!isLibraryMenuOpen) return undefined;
+    const closeOnEscape = (e) => {
+      if (e.key === "Escape") setIsLibraryMenuOpen(false);
     };
-    const closeOnOutsideClick = (event) => {
-      if (!navRootRef.current?.contains(event.target))
-        setIsMantraMenuOpen(false);
+    const closeOnOutside = (e) => {
+      if (!navRootRef.current?.contains(e.target)) {
+        setIsLibraryMenuOpen(false);
+      }
     };
     window.addEventListener("keydown", closeOnEscape);
-    document.addEventListener("pointerdown", closeOnOutsideClick);
+    document.addEventListener("pointerdown", closeOnOutside);
     return () => {
       window.removeEventListener("keydown", closeOnEscape);
-      document.removeEventListener("pointerdown", closeOnOutsideClick);
+      document.removeEventListener("pointerdown", closeOnOutside);
     };
-  }, [isMantraMenuOpen]);
+  }, [isLibraryMenuOpen]);
 
-  const getActiveTab = () => {
-    const path = location.pathname;
-    if (path === "/" || path === "/library" || path === "/library/")
-      return "home";
-    const mantraRouteMatch = path.match(/^\/library\/mantra\/([^/]+)$/);
-    if (mantraRouteMatch && getVedicMantraById(mantraRouteMatch[1]))
-      return "veda-upanishad";
-    if (
-      path.startsWith("/library/blogs") ||
-      path.startsWith("/library/articles") ||
-      path.startsWith("/blogs") ||
-      path.startsWith("/articles")
-    )
-      return "articles";
-    if (
-      path.startsWith("/library/veda") ||
-      path.startsWith("/category/veda") ||
-      path.startsWith("/library/samhita") ||
-      path.startsWith("/samhita")
-    )
-      return "veda";
-    if (path.startsWith("/library/upanishad") || path.startsWith("/upanishad"))
-      return "upanishad";
-    if (
-      path.startsWith("/library/mantra-stotra") ||
-      path.startsWith("/library/mantra") ||
-      path.startsWith("/library/purana") ||
-      path.startsWith("/puranas") ||
-      path.startsWith("/purana") ||
-      (mantraTypes.some((type) => path === "/library/" + type) &&
-        path !== "/library/mantra-stotra") ||
-      path.startsWith("/library/sukti") ||
-      path.startsWith("/mantras") ||
-      path.startsWith("/stotram") ||
-      path.startsWith("/stotras") ||
-      path.startsWith("/sukti") ||
-      path.startsWith("/suktis") ||
-      librarySections.some(
-        (sec) => sec.path && (path === sec.path || path.startsWith(sec.path)),
-      )
-    )
-      return "mantra-stotra";
-    if (
-      path.startsWith("/library/jyotish") ||
-      path.startsWith("/category/jyotish") ||
-      path.startsWith("/category/vedanga") ||
-      path.startsWith("/library/vedanga")
-    )
-      return "jyotish-shastra";
-    if (path.startsWith("/about")) return "about";
-    if (
-      path.startsWith("/library/knowledge") ||
-      path.startsWith("/library/collections")
-    )
-      return "explore";
-    return currentView || "home";
-  };
+  const libraryDropdownItems = useMemo(() => {
+    const base = [
+      { id: "mantra", label: isHindi ? "मंत्र" : "Mantras", path: "/library/mantra" },
+      { id: "stotra", label: isHindi ? "स्तोत्र" : "Stotras", path: "/library/stotra" },
+      { id: "sukti", label: isHindi ? "सूक्त" : "Suktis", path: "/library/sukti" },
+    ];
+    const seen = new Set(["all", "mantra-stotra", ...base.map((b) => b.id)]);
+    librarySections.forEach((sec) => {
+      const slug = (sec.slug || sec.id || "").toLowerCase();
+      if (!slug || seen.has(slug)) return;
+      seen.add(slug);
+      base.push({
+        id: slug,
+        label: isHindi
+          ? sec.labelHi || sec.name || sec.label || slug
+          : sec.enName || sec.label || slug.charAt(0).toUpperCase() + slug.slice(1),
+        path: sec.path || `/library/${slug}`,
+      });
+    });
+    return base;
+  }, [librarySections, isHindi]);
 
-  const activeTab = getActiveTab();
-
-  const handleNavClick = (view, path, e) => {
-    if (e) e.preventDefault();
-    if (onNavigate) onNavigate(view);
-    if (navigate && path) navigate(path);
-    window.scrollTo({ top: 0, behavior: "smooth" });
-    setIsMobileMenuOpen(false);
-    setIsMantraMenuOpen(false);
-  };
-
-  const navItems = [
-    {
-      id: "veda",
-      label: isHindi ? "वेद" : "Vedas",
-      path: "/library/veda",
-    },
-    {
-      id: "upanishad",
-      label: isHindi ? "उपनिषद" : "Upanishads",
-      path: "/library/upanishad",
-    },
+  const navLinks = [
+    { id: "veda", label: isHindi ? "वेद" : "Vedas", path: "/library/veda" },
+    { id: "upanishad", label: isHindi ? "उपनिषद" : "Upanishads", path: "/library/upanishad" },
     {
       id: "mantra-stotra",
       label: isHindi ? "मंत्र व स्तोत्र" : "Mantra & Stotra",
       path: "/library/mantra-stotra/all",
+      hasDropdown: true,
     },
-    {
-      id: "jyotish-shastra",
-      label: isHindi ? "ज्योतिष व शास्त्र" : "Jyotish & Shastra",
-      path: "/library/jyotisha",
-    },
-    {
-      id: "articles",
-      label: isHindi ? "आलेख" : "Articles",
-      path: "/library/articles",
-    },
+    { id: "jyotish-shastra", label: isHindi ? "ज्योतिष व शास्त्र" : "Jyotish & Shastra", path: "/library/jyotisha" },
+    { id: "articles", label: isHindi ? "आलेख" : "Articles", path: "/library/articles" },
   ];
 
-  const typeLabels = {
-    mantra: isHindi ? "मंत्र" : "Mantras",
-    stotra: isHindi ? "स्तोत्र" : "Stotras",
-    sukti: isHindi ? "सूक्त" : "Suktis",
-    sukta: isHindi ? "सूक्त" : "Suktas",
-    purana: isHindi ? "पुराण" : "Puranas",
-    puranas: isHindi ? "पुराण" : "Puranas",
-    chalisa: isHindi ? "चालीसा" : "Chalisas",
-    kavach: isHindi ? "कवच" : "Kavach",
-    aarti: isHindi ? "आरती" : "Aartis",
-    stuti: isHindi ? "स्तुति" : "Stutis",
-    ashtakam: isHindi ? "अष्टकम" : "Ashtakams",
+  const isLinkActive = (item) => {
+    const p = location.pathname;
+    if (item.id === "veda") return p.startsWith("/library/veda") || p.startsWith("/category/veda") || p.startsWith("/samhita");
+    if (item.id === "upanishad") return p.startsWith("/library/upanishad") || p.startsWith("/upanishad");
+    if (item.id === "mantra-stotra") {
+      return (
+        p.startsWith("/library/mantra") ||
+        p.startsWith("/mantra") ||
+        p.startsWith("/stotra") ||
+        p.startsWith("/sukti") ||
+        p.startsWith("/library/sukti") ||
+        p.startsWith("/library/stotra")
+      );
+    }
+    if (item.id === "jyotish-shastra") return p.includes("jyotish") || p.includes("vedanga") || p.includes("vastu") || p.includes("shastra");
+    if (item.id === "articles") return p.includes("article") || p.includes("blog");
+    return false;
   };
 
-  // Dropdown se "All" item remove kar diya gaya hai; sirf specific categories rahengi
-  const mantraSubmenuItems = useMemo(() => {
-    const items = [
-      {
-        id: "mantra",
-        label: typeLabels.mantra,
-        path: "/library/mantra",
-      },
-      {
-        id: "stotra",
-        label: typeLabels.stotra,
-        path: "/library/stotra",
-      },
-      {
-        id: "sukti",
-        label: typeLabels.sukti,
-        path: "/library/sukti",
-      },
-    ];
-
-    const seenSlugs = new Set([
-      "all",
-      "mantra-stotra",
-      "mantra",
-      "stotra",
-      "sukti",
-    ]);
-
-    librarySections.forEach((sec) => {
-      const slug = (sec.slug || sec.id || "").toLowerCase();
-      if (!slug || seenSlugs.has(slug)) return;
-      seenSlugs.add(slug);
-
-      const label = isHindi
-        ? sec.labelHi || typeLabels[slug] || sec.name || sec.label
-        : sec.enName ||
-          typeLabels[slug] ||
-          sec.label ||
-          slug.charAt(0).toUpperCase() + slug.slice(1);
-
-      let path = sec.path;
-      if (!path) {
-        if (slug === "purana" || slug === "puranas") path = "/library/purana";
-        else if (slug === "mantra") path = "/mantras";
-        else if (slug === "stotra") path = "/stotras";
-        else if (slug === "sukti") path = "/suktis";
-        else path = `/library/${slug}`;
-      }
-
-      items.push({
-        id: slug,
-        label,
-        path,
-      });
-    });
-
-    return items;
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [librarySections, isHindi]);
+  const handleNavClick = (path, e) => {
+    if (e) e.preventDefault();
+    navigate(path);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+    setIsMobileMenuOpen(false);
+    setIsLibraryMenuOpen(false);
+  };
 
   return (
     <header
       ref={navRootRef}
-      className={`sticky top-0 z-40 transition-all duration-300 bg-white/95 backdrop-blur-md border-b border-[#EAE4D3] ${
-        isScrolled ? "shadow-[0_6px_24px_-8px_rgba(17,17,17,0.12)]" : ""
+      className={`sticky top-0 z-40 transition-all duration-300 bg-[#FFFDF7]/95 backdrop-blur-md border-b border-[#F1DDBB] ${
+        isScrolled ? "shadow-[0_2px_8px_rgba(120,60,10,0.08)]" : ""
       }`}
     >
-      {/* ============ ROW 1: Logo (left) + Search (center) + Language (right) ============ */}
-      <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
-        <div
-          className={`flex items-center justify-between gap-4 transition-all duration-300 ${
-            isScrolled ? "py-1" : "py-1.5"
-          }`}
-        >
-          {/* LEFT: Transparent Logo */}
+      <div className="max-w-[1200px] mx-auto px-4 sm:px-6">
+        <div className="flex items-center justify-between h-[56px] lg:h-[64px] gap-4">
+          {/* LEFT: Existing Veda Structure Logo (~40px mobile, ~50px laptop/desktop) */}
           <Link
-            to="/library"
-            onClick={(e) => handleNavClick("home", "/library", e)}
-            className="flex items-center gap-2.5 group focus:outline-none shrink-0 cursor-pointer select-none whitespace-nowrap"
+            to="/"
+            onClick={(e) => handleNavClick("/", e)}
+            className="flex items-center group focus:outline-none shrink-0 cursor-pointer select-none"
           >
             <img
               src="/veda-structure-logo.avif"
               alt="Veda Structure Logo"
-              className={`w-auto object-contain transition-all duration-300 group-hover:scale-[1.03] ${
-                isScrolled ? "h-9 sm:h-11" : "h-11 sm:h-13"
-              }`}
+              className="h-[40px] lg:h-[50px] w-auto object-contain transition-transform duration-200 group-hover:scale-[1.03]"
             />
           </Link>
 
-          {/* CENTER: Compact Wide Search Bar */}
-          <div className="hidden sm:flex flex-1 justify-center min-w-0 px-2 lg:px-8">
-            <button
-              type="button"
-              onClick={onOpenSearch}
-              aria-label={isHindi ? "खोजें" : "Search"}
-              className="group w-full max-w-2xl flex items-center gap-3 px-4 py-2 rounded-xl bg-[#FFFDF7] hover:bg-[#FFF9E2] border border-[#E6D7A3] hover:border-[#FFD21F] shadow-[0_2px_10px_-4px_rgba(217,164,65,0.22)] text-left transition-all duration-200 cursor-pointer"
-            >
-              <Search className="w-4 h-4 shrink-0 text-[#9E7722] group-hover:text-[#111111] transition-colors" />
-              <span className="flex-1 truncate text-sm font-medium text-[#666055] group-hover:text-[#111111] transition-colors">
-                {isHindi
-                  ? "वेद, ग्रंथ, मंत्र खोजें..."
-                  : "Search Veda, Grantha, Mantra..."}
-              </span>
-            </button>
-          </div>
+          {/* CENTER: Single-Row Uppercase Navigation Links */}
+          <nav className="hidden lg:flex items-center gap-5">
+            {navLinks.map((item) => {
+              const active = isLinkActive(item);
 
-          {/* RIGHT: Language + Mobile toggles */}
-          <div className="flex items-center gap-2 shrink-0">
-            {/* HI / EN switcher */}
-            <div className="flex items-center bg-[#F8F6F0] p-0.5 rounded-xl border border-[#E6E1D6] shrink-0">
-              <button
-                type="button"
-                onClick={() => setLanguage("hi")}
-                className={`min-h-[28px] px-2.5 py-1 rounded-lg text-xs font-bold transition-all duration-200 cursor-pointer ${
-                  isHindi
-                    ? "bg-[#111111] text-[#FFD21F] shadow-xs"
-                    : "text-[#5C574E] hover:text-[#111111]"
-                }`}
-                title="हिन्दी (HI)"
-              >
-                HI
-              </button>
-              <button
-                type="button"
-                onClick={() => setLanguage("en")}
-                className={`min-h-[28px] px-2.5 py-1 rounded-lg text-xs font-bold transition-all duration-200 cursor-pointer ${
-                  isEnglish
-                    ? "bg-[#111111] text-[#FFD21F] shadow-xs"
-                    : "text-[#5C574E] hover:text-[#111111]"
-                }`}
-                title="English (EN)"
-              >
-                EN
-              </button>
-            </div>
-
-            {/* Mobile Search */}
-            <button
-              type="button"
-              onClick={onOpenSearch}
-              className="sm:hidden min-h-[38px] min-w-[38px] flex items-center justify-center rounded-xl bg-[#FFD21F] hover:bg-[#F2C200] shadow-2xs transition-colors cursor-pointer"
-              aria-label="Search"
-            >
-              <Search className="w-4 h-4 text-[#111111]" />
-            </button>
-
-            {/* Mobile Menu Toggle */}
-            <button
-              type="button"
-              onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-              className="lg:hidden min-h-[38px] min-w-[38px] flex items-center justify-center rounded-xl border border-transparent hover:border-[#E6E1D6] hover:bg-[#F8F6F0] transition-colors cursor-pointer"
-              aria-label="Toggle menu"
-            >
-              {isMobileMenuOpen ? (
-                <X className="w-5 h-5 text-[#111111]" />
-              ) : (
-                <Menu className="w-5 h-5 text-[#111111]" />
-              )}
-            </button>
-          </div>
-        </div>
-      </div>
-
-      {/* ============ ROW 2: Nav links (desktop only, warm cream contrast) ============ */}
-      <div
-        className={`hidden lg:block border-t border-[#ECE5D3] ${NAV_BAR_BG}`}
-      >
-        <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
-          <nav
-            className={`flex items-center justify-center gap-2 ${NAV_BAR_HEIGHT} ${NAV_FONT}`}
-          >
-            {navItems.map((item) => {
-              const isActive = activeTab === item.id;
-
-              if (item.id === "mantra-stotra") {
+              if (item.hasDropdown) {
                 return (
                   <div
                     key={item.id}
-                    className="relative group"
-                    onMouseEnter={() => setIsMantraMenuOpen(true)}
-                    onMouseLeave={() => setIsMantraMenuOpen(false)}
+                    className="relative"
+                    onMouseEnter={() => setIsLibraryMenuOpen(true)}
+                    onMouseLeave={() => setIsLibraryMenuOpen(false)}
                   >
-                    {/* Click karne par seedha All Mantra & Stotra page khulega, hover par dropdown */}
-                    <Link
-                      to={item.path}
+                    <button
+                      type="button"
+                      onClick={() => setIsLibraryMenuOpen((v) => !v)}
                       aria-haspopup="menu"
-                      aria-expanded={isMantraMenuOpen}
-                      aria-controls="desktop-mantra-stotra-menu"
-                      onClick={(e) => handleNavClick(item.id, item.path, e)}
-                      className={`inline-flex items-center gap-1.5 px-3.5 h-8 ${NAV_TEXT} rounded-lg transition-all duration-200 whitespace-nowrap cursor-pointer ${
-                        isActive
-                          ? "bg-[#FFD21F] text-[#111111] font-bold shadow-[0_2px_8px_-2px_rgba(255,210,31,0.7)]"
-                          : "text-[#222222] hover:bg-[#FFF0B3]/70 hover:text-[#111111]"
+                      aria-expanded={isLibraryMenuOpen}
+                      className={`inline-flex items-center gap-1 py-1.5 text-[12.5px] uppercase tracking-[0.06em] font-semibold transition-colors cursor-pointer ${
+                        active
+                          ? "text-[#7E0F15] font-bold"
+                          : "text-[#3A2A1E] hover:text-[#7E0F15]"
                       }`}
                     >
                       <span>{item.label}</span>
                       <ChevronDown
                         className={`w-3.5 h-3.5 transition-transform duration-200 ${
-                          isMantraMenuOpen ? "rotate-180" : ""
+                          isLibraryMenuOpen ? "rotate-180" : ""
                         }`}
                       />
-                    </Link>
+                    </button>
 
-                    {isMantraMenuOpen && (
+                    {isLibraryMenuOpen && (
                       <div
-                        id="desktop-mantra-stotra-menu"
                         role="menu"
-                        className="absolute left-0 top-full z-50 pt-1.5 w-60"
+                        className="absolute left-0 top-full pt-1.5 w-52 z-50"
                       >
-                        <div className="overflow-hidden rounded-2xl border border-[#EAE4D3] bg-white/98 backdrop-blur-md p-1.5 shadow-xl ring-1 ring-black/5">
-                          {mantraSubmenuItems.map((subItem) => (
+                        <div className="rounded-[10px] border border-[#F1DDBB] bg-[#FFF9EF] p-1.5 shadow-[0_8px_20px_rgba(120,60,10,0.12)]">
+                          {libraryDropdownItems.map((sub) => (
                             <Link
-                              key={subItem.id}
+                              key={sub.id}
+                              to={sub.path}
                               role="menuitem"
-                              to={subItem.path}
-                              onClick={(event) =>
-                                handleNavClick(
-                                  "mantra-stotra",
-                                  subItem.path,
-                                  event,
-                                )
-                              }
-                              className={`flex min-h-[40px] items-center justify-between rounded-xl px-3.5 py-2 text-xs font-semibold uppercase tracking-[0.08em] text-[#2B2925] transition-all duration-150 hover:bg-[#FFF7D1] hover:text-[#111111] hover:pl-4 ${NAV_FONT}`}
+                              onClick={(e) => handleNavClick(sub.path, e)}
+                              className="flex items-center justify-between px-3 py-2 rounded-lg text-[13px] font-medium text-[#3A2A1E] hover:bg-[#FFF6E0] hover:text-[#7E0F15] transition-colors"
                             >
-                              <span>{subItem.label}</span>
-                              <ArrowRight className="w-3.5 h-3.5 opacity-40" />
+                              <span>{sub.label}</span>
+                              <ArrowRight className="w-3.5 h-3.5 opacity-45" />
                             </Link>
                           ))}
                         </div>
@@ -447,38 +205,103 @@ export default function VedaNavbar({
                 <Link
                   key={item.id}
                   to={item.path}
-                  onClick={(e) => handleNavClick(item.id, item.path, e)}
-                  className={`inline-flex items-center px-3.5 h-8 ${NAV_TEXT} rounded-lg transition-all duration-200 whitespace-nowrap cursor-pointer ${
-                    isActive
-                      ? "bg-[#FFD21F] text-[#111111] font-bold shadow-[0_2px_8px_-2px_rgba(255,210,31,0.7)]"
-                      : "text-[#222222] hover:bg-[#FFF0B3]/70 hover:text-[#111111]"
+                  onClick={(e) => handleNavClick(item.path, e)}
+                  className={`inline-flex items-center gap-1.5 py-1.5 text-[12.5px] uppercase tracking-[0.06em] font-semibold transition-colors whitespace-nowrap ${
+                    active
+                      ? "text-[#7E0F15] font-bold"
+                      : "text-[#3A2A1E] hover:text-[#7E0F15]"
                   }`}
                 >
-                  {item.label}
+                  {item.hasHomeIcon && (
+                    <Home className="w-3.5 h-3.5 text-[#3A2A1E]" />
+                  )}
+                  <span>{item.label}</span>
                 </Link>
               );
             })}
           </nav>
-        </div>
-      </div>
 
-      {/* Mobile Navigation Drawer */}
-      {isMobileMenuOpen && (
-        <div className="lg:hidden border-t border-[#EAE6DF] bg-[#FFFFFF] px-4 py-4 space-y-3 animate-fadeIn shadow-xl">
-          {/* Mobile Language Switcher */}
-          <div className="flex items-center justify-between p-2.5 rounded-xl bg-[#FAF8F2] border border-[#EAE4D3]">
-            <span className="text-xs font-bold text-[#111111] flex items-center gap-1.5">
-              <Globe className="w-4 h-4 text-[#C59227]" />
-              <span>{isHindi ? "भाषा चयन:" : "Language:"}</span>
-            </span>
-            <div className="flex items-center bg-[#FFFFFF] p-0.5 rounded-lg border border-[#E5E0D3] whitespace-nowrap flex-shrink-0">
+          {/* RIGHT: Search Icon + HI/EN Switch + Gold Contact Us CTA + Mobile Toggle */}
+          <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
+            <button
+              type="button"
+              onClick={() => onOpenSearch && onOpenSearch("")}
+              aria-label="Search library"
+              className="p-2 rounded-lg text-[#3A2A1E] hover:text-[#7E0F15] hover:bg-[#FFF6E0] transition-colors cursor-pointer"
+            >
+              <Search className="w-[17px] h-[17px]" />
+            </button>
+
+            {/* HI / EN Language Switcher in matching parchment-maroon-gold theme */}
+            <div
+              className="hidden sm:flex items-center bg-[#FEF7E7] p-0.5 rounded-[8px] border border-[#E3D3B3]"
+              role="group"
+              aria-label="Language switch"
+            >
               <button
                 type="button"
                 onClick={() => setLanguage("hi")}
-                className={`min-h-[34px] px-3 py-1 rounded-md text-xs font-bold transition cursor-pointer flex items-center justify-center whitespace-nowrap ${
+                className={`px-2 py-1 rounded-[6px] text-[11px] font-bold transition-colors cursor-pointer ${
                   isHindi
-                    ? "bg-[#111111] text-[#FFD21F] shadow-2xs"
-                    : "text-[#555555] hover:text-[#111111]"
+                    ? "bg-[#7E0F15] text-white"
+                    : "text-[#6B5A4A] hover:text-[#7E0F15]"
+                }`}
+                title="हिन्दी (HI)"
+              >
+                HI
+              </button>
+              <button
+                type="button"
+                onClick={() => setLanguage("en")}
+                className={`px-2 py-1 rounded-[6px] text-[11px] font-bold transition-colors cursor-pointer ${
+                  isEnglish
+                    ? "bg-[#7E0F15] text-white"
+                    : "text-[#6B5A4A] hover:text-[#7E0F15]"
+                }`}
+                title="English (EN)"
+              >
+                EN
+              </button>
+            </div>
+
+            <Link
+              to="/contact"
+              onClick={(e) => handleNavClick("/contact", e)}
+              className="hidden sm:inline-flex items-center justify-center px-3.5 py-1.5 rounded-[6px] bg-gradient-to-b from-[#DFAA3C] to-[#C98A12] hover:brightness-105 text-white text-[13px] font-semibold shadow-[0_2px_8px_rgba(120,60,10,0.08)] transition-all cursor-pointer whitespace-nowrap"
+            >
+              Contact Us
+            </Link>
+
+            <button
+              type="button"
+              onClick={() => setIsMobileMenuOpen((v) => !v)}
+              className="lg:hidden p-2 rounded-lg text-[#4A3423] hover:bg-[#F5E8C8]/60 transition-colors cursor-pointer"
+              aria-label="Toggle menu"
+            >
+              {isMobileMenuOpen ? (
+                <X className="w-5 h-5" />
+              ) : (
+                <Menu className="w-5 h-5" />
+              )}
+            </button>
+          </div>
+        </div>
+      </div>
+
+      {/* Mobile Drawer */}
+      {isMobileMenuOpen && (
+        <div className="lg:hidden border-t border-[#E8D8B3] bg-[#FFFDF7] px-4 py-4 space-y-2 shadow-xl">
+          <div className="flex items-center justify-between p-2.5 rounded-xl bg-[#FAF2DE] border border-[#E8D8B3] mb-2">
+            <span className="text-xs font-semibold text-[#5C1412] flex items-center gap-1.5">
+              <Globe className="w-4 h-4 text-[#B77F18]" />
+              <span>{isHindi ? "भाषा:" : "Language:"}</span>
+            </span>
+            <div className="flex items-center gap-1 bg-white p-0.5 rounded-lg border border-[#E8D8B3]">
+              <button
+                type="button"
+                onClick={() => setLanguage("hi")}
+                className={`px-2.5 py-1 rounded-md text-xs font-bold cursor-pointer ${
+                  isHindi ? "bg-[#6D1B18] text-white" : "text-[#5C4433]"
                 }`}
               >
                 HI
@@ -486,10 +309,8 @@ export default function VedaNavbar({
               <button
                 type="button"
                 onClick={() => setLanguage("en")}
-                className={`min-h-[34px] px-3 py-1 rounded-md text-xs font-bold transition cursor-pointer flex items-center justify-center whitespace-nowrap ${
-                  isEnglish
-                    ? "bg-[#111111] text-[#FFD21F] shadow-2xs"
-                    : "text-[#555555] hover:text-[#111111]"
+                className={`px-2.5 py-1 rounded-md text-xs font-bold cursor-pointer ${
+                  isEnglish ? "bg-[#6D1B18] text-white" : "text-[#5C4433]"
                 }`}
               >
                 EN
@@ -497,112 +318,40 @@ export default function VedaNavbar({
             </div>
           </div>
 
-          {/* Mobile Search Button */}
-          <button
-            type="button"
-            onClick={() => {
-              setIsMobileMenuOpen(false);
-              onOpenSearch();
-            }}
-            className="w-full min-h-[44px] flex items-center justify-between px-4 py-3 rounded-xl bg-[#FFD21F] text-[#111111] text-sm font-semibold shadow-xs hover:bg-[#F2C200] cursor-pointer transition-colors"
-          >
-            <span className="flex items-center gap-2">
-              <Search className="w-4 h-4 text-[#111111]" />
-              {isHindi
-                ? "पुस्तकालय में खोजें..."
-                : "Search Veda, Grantha, Mantra..."}
-            </span>
-            <kbd className="text-[10px] px-2 py-0.5 rounded-md bg-[#111111] text-[#FFD21F] font-bold">
-              ⌘K
-            </kbd>
-          </button>
-
-          <div className={`space-y-1.5 pt-1 ${NAV_FONT}`}>
-            {navItems.map((item) => {
-              const isActive = activeTab === item.id;
-              if (item.id === "mantra-stotra") {
-                return (
-                  <div key={item.id}>
-                    <div
-                      className={`w-full min-h-[44px] flex items-center justify-between rounded-xl transition-colors ${
-                        isActive
-                          ? "bg-[#FFD21F] text-[#111111] font-bold"
-                          : "text-[#111111] hover:bg-[#FAF8F2]"
-                      }`}
+          {navLinks.map((item) => (
+            <div key={item.id}>
+              <Link
+                to={item.path}
+                onClick={(e) => handleNavClick(item.path, e)}
+                className="flex items-center justify-between px-3 py-2.5 rounded-lg text-sm font-medium text-[#3D2719] hover:bg-[#F9EBC7] hover:text-[#6D1B18]"
+              >
+                <span>{item.label}</span>
+                <ArrowRight className="w-4 h-4 opacity-50" />
+              </Link>
+              {item.hasDropdown && (
+                <div className="ml-4 pl-3 border-l border-[#E6D3A3] space-y-1 mt-1">
+                  {libraryDropdownItems.slice(0, 5).map((sub) => (
+                    <Link
+                      key={sub.id}
+                      to={sub.path}
+                      onClick={(e) => handleNavClick(sub.path, e)}
+                      className="block px-3 py-1.5 rounded-md text-xs font-medium text-[#5C4433] hover:bg-[#F9EBC7]"
                     >
-                      {/* Link par click karne par All Mantra & Stotra khulega */}
-                      <Link
-                        to={item.path}
-                        onClick={(e) => handleNavClick(item.id, item.path, e)}
-                        className={`flex-1 flex items-center gap-2.5 px-4 py-3 ${NAV_TEXT}`}
-                      >
-                        <BookOpen className="w-4 h-4 text-[#111111]" />
-                        <span>{item.label}</span>
-                      </Link>
+                      {sub.label}
+                    </Link>
+                  ))}
+                </div>
+              )}
+            </div>
+          ))}
 
-                      {/* Arrow button par click karne par submenu khulega/band hoga */}
-                      <button
-                        type="button"
-                        aria-label="Toggle Mantra & Stotra Submenu"
-                        aria-expanded={isMantraMenuOpen}
-                        aria-controls="mobile-mantra-stotra-menu"
-                        onClick={() => setIsMantraMenuOpen((open) => !open)}
-                        className="px-4 py-3 flex items-center justify-center border-l border-black/10"
-                      >
-                        <ChevronDown
-                          className={`w-4 h-4 text-[#111111] transition-transform duration-200 ${
-                            isMantraMenuOpen ? "rotate-180" : ""
-                          }`}
-                        />
-                      </button>
-                    </div>
-
-                    {isMantraMenuOpen && (
-                      <div
-                        id="mobile-mantra-stotra-menu"
-                        className="ml-4 mt-1.5 space-y-0.5 border-l-2 border-[#FFD21F] pl-3"
-                      >
-                        {mantraSubmenuItems.map((subItem) => (
-                          <Link
-                            key={subItem.id}
-                            to={subItem.path}
-                            onClick={(event) =>
-                              handleNavClick(
-                                "mantra-stotra",
-                                subItem.path,
-                                event,
-                              )
-                            }
-                            className="flex min-h-[42px] items-center rounded-lg px-3 py-2 text-xs font-semibold uppercase tracking-[0.08em] text-[#333333] transition-colors hover:bg-[#FFF7D1]"
-                          >
-                            {subItem.label}
-                          </Link>
-                        ))}
-                      </div>
-                    )}
-                  </div>
-                );
-              }
-              return (
-                <Link
-                  key={item.id}
-                  to={item.path}
-                  onClick={(e) => handleNavClick(item.id, item.path, e)}
-                  className={`w-full min-h-[44px] flex items-center justify-between px-4 py-3 rounded-xl ${NAV_TEXT} cursor-pointer transition-colors ${
-                    isActive
-                      ? "bg-[#FFD21F] text-[#111111] font-bold"
-                      : "text-[#111111] hover:bg-[#FAF8F2]"
-                  }`}
-                >
-                  <div className="flex items-center gap-2.5">
-                    <BookOpen className="w-4 h-4 text-[#111111]" />
-                    <span>{item.label}</span>
-                  </div>
-                  <ArrowRight className="w-4 h-4 text-[#555555]" />
-                </Link>
-              );
-            })}
-          </div>
+          <Link
+            to="/contact"
+            onClick={(e) => handleNavClick("/contact", e)}
+            className="mt-2 w-full flex items-center justify-center px-4 py-2.5 rounded-md bg-gradient-to-b from-[#DFAA3C] to-[#BA8119] text-white text-sm font-semibold shadow-sm"
+          >
+            Contact Us
+          </Link>
         </div>
       )}
     </header>

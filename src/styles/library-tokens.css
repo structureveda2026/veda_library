@@ -1,0 +1,56 @@
+/* Master Design Tokens for Veda Library (UI Only) */
+:root {
+  --veda-bg: #FEF7E7;
+  --veda-surface: #FFF9EF;
+  --veda-tint: #F1E6CF;
+  --veda-card-warm-start: #FFF6E0;
+  --veda-card-warm-end: #F9E3C0;
+
+  --veda-maroon: #7E0F15;
+  --veda-maroon-dark: #5A0A0F;
+  --veda-gold: #D9A441;
+  --veda-gold-deep: #B8893A;
+
+  --veda-text: #2A1A12;
+  --veda-muted: #6B5A4A;
+  --veda-border: #E3D3B3;
+  --veda-border-warm: #F1DDBB;
+
+  --veda-footer-start: #6A0E14;
+  --veda-footer-end: #570104;
+  --veda-footer-text: #FBE9D0;
+
+  --veda-radius-card: 12px;
+  --veda-radius-btn: 8px;
+  --veda-radius-chip: 9999px;
+  --veda-shadow-soft: 0 1px 2px rgba(60, 30, 10, 0.06);
+}
+
+.veda-page-canvas {
+  background-color: var(--veda-bg);
+  color: var(--veda-text);
+  min-height: 100vh;
+}
+
+.veda-card {
+  background-color: var(--veda-surface);
+  border: 1px solid var(--veda-border);
+  border-radius: var(--veda-radius-card);
+  box-shadow: var(--veda-shadow-soft);
+  transition: border-color 180ms ease, transform 180ms ease;
+}
+
+.veda-card:hover {
+  border-color: var(--veda-gold-deep);
+}
+
+.veda-btn-primary {
+  background-color: var(--veda-maroon);
+  color: #ffffff;
+  border-radius: var(--veda-radius-btn);
+  transition: background-color 180ms ease;
+}
+
+.veda-btn-primary:hover {
+  background-color: var(--veda-maroon-dark);
+}

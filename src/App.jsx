@@ -4,6 +4,7 @@ import VedaNavbar from "./components/navbar/VedaNavbar.jsx";
 import SearchModal from "./components/common/SearchModal.jsx";
 import GlobalLoading from "./components/common/GlobalLoading.jsx";
 import LanguageSelectModal from "./components/common/LanguageSelectModal.jsx";
+import BackToTopButton from "./components/common/BackToTopButton.jsx";
 import VedaFooter from "./components/footer/VedaFooter.jsx";
 
 // Pages
@@ -433,6 +434,7 @@ function MainLayout() {
 
       {/* Global Scholarly Footer */}
       <VedaFooter onOpenSearch={() => setIsSearchOpen(true)} />
+      <BackToTopButton />
     </div>
   );
 }

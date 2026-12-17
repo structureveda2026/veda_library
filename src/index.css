@@ -1,10 +1,20 @@
 @import "tailwindcss";
+@import "./styles/library-tokens.css";
 
 @theme {
   --font-sans: "Inter", "Manrope", system-ui, -apple-system, sans-serif;
   --font-devanagari: "Noto Sans Devanagari", "Inter", system-ui, sans-serif;
-  --font-serif: "Noto Serif Devanagari", "Cormorant Garamond", Georgia, serif;
-  --font-shloka: "Noto Serif Devanagari", "Cormorant Garamond", Georgia, serif;
+  --font-serif: "Noto Serif", "Noto Serif Devanagari", "Cormorant Garamond", Georgia, serif;
+  --font-shloka: "Noto Serif Devanagari", "Noto Serif", Georgia, serif;
+
+  --bg: #FEF7E7;
+  --surface: #FFF9EF;
+  --maroon: #7E0F15;
+  --maroon-dark: #5A0A0F;
+  --gold: #D9A441;
+  --border: #F1DDBB;
+  --text: #3A2A1E;
+  --muted: #6B5A48;
 
   --color-primary-yellow: #FFD21F;
   --color-premium-gold: #D9A441;
@@ -157,6 +167,7 @@
 
 .font-display {
   font-family: "Rozha One", "Cormorant Garamond", Georgia, serif;
+  line-height: 1.625;
 }
 
 /* Subtle clean scrollbars */

@@ -45,12 +45,12 @@ export default function NewsletterSection() {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder={isHindi ? "आपका ईमेल पता" : "Your Email Address"}
-              className="w-full pl-9 pr-3.5 py-2.5 rounded-xl bg-white border border-[#E5E5E5] focus:border-[#D9A441] focus:outline-none text-xs sm:text-sm text-[#111111] shadow-2xs font-medium"
+              className="w-full min-h-[44px] pl-9 pr-3.5 py-2.5 rounded-xl bg-white border border-[#E5E5E5] focus:border-[#D9A441] focus:outline-none text-xs sm:text-sm text-[#111111] shadow-2xs font-medium"
             />
           </div>
           <button
             type="submit"
-            className="px-5 py-2.5 rounded-xl bg-[#FFD21F] hover:bg-[#D9A441] text-[#111111] font-bold text-xs sm:text-sm shadow-xs transition-all cursor-pointer flex-shrink-0"
+            className="min-h-[44px] px-5 py-2.5 rounded-xl bg-[#FFD21F] hover:bg-[#D9A441] text-[#111111] font-bold text-xs sm:text-sm shadow-xs transition-all cursor-pointer flex-shrink-0"
           >
             {isHindi ? "सदस्यता लें" : "Subscribe"}
           </button>
