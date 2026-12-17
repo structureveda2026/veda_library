@@ -27,7 +27,7 @@ import { playTempleChime } from "../../lib/playTempleChime.js";
 
 // Existing Vedic manuscript illustrations (mapped 1:1 per Upanishad, zero repetition on page 1)
 import bannerVedaHeroClean from "../../assets/images/library/banners/banner-veda-hero-clean.jpg";
-import devataSurya from "../../assets/images/library/rishis/devata-surya.jpg";
+import cardIshaUpanishad from "../../assets/images/library/cards/card-isha-upanishad.jpg";
 import deitySaraswati from "../../assets/images/library/deities/deity-saraswati.jpg";
 import cardGita from "../../assets/images/library/cards/card-gita.jpg";
 import rishiBharadwaja from "../../assets/images/library/rishis/rishi-bharadwaja.jpg";
@@ -42,7 +42,7 @@ import rishiVishwamitra from "../../assets/images/library/rishis/rishi-vishwamit
 import cardMahabharata from "../../assets/images/library/cards/card-mahabharata.jpg";
 
 const UPANISHAD_IMAGES = {
-  "isha-upanishad": devataSurya,
+  "isha-upanishad": cardIshaUpanishad,
   "kena-upanishad": deitySaraswati,
   "katha-upanishad": cardGita,
   "prashna-upanishad": rishiBharadwaja,

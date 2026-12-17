@@ -1600,10 +1600,10 @@ export default function SubjectDetailPage({
       <div className="bg-[#FEF7E7] border-b border-[#E3D3B3] py-4 px-4 sm:px-6 lg:px-8 shadow-xs">
         <div className="max-w-7xl mx-auto grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3.5 text-xs">
           {/* Pillar 1: Veda */}
-          <div className="p-3.5 rounded-2xl bg-white border border-[#E3D3B3] hover:border-[#D9A441] shadow-2xs transition-all duration-200 flex flex-col justify-between group">
+          <div className="p-3.5 rounded-2xl bg-[#FFF9EF] border border-[#E3D3B3] hover:border-[#D9A441] shadow-2xs transition-all duration-200 flex flex-col justify-between group">
             <div>
               <div className="flex items-center justify-between mb-1">
-                <span className="text-[10px] font-bold uppercase tracking-wider text-[#6B5A4A]">
+                <span className="text-[13px] font-bold uppercase tracking-wider text-[#6B5A4A]">
                   {isHindi ? "१. वेद • Veda" : "1. Veda • Shruti"}
                 </span>
                 <BookOpen className="w-3.5 h-3.5 text-[#D9A441] group-hover:scale-110 transition-transform" />
@@ -1612,16 +1612,16 @@ export default function SubjectDetailPage({
                 {pillars.veda}
               </span>
             </div>
-            <span className="text-[10px] text-[#6B5A4A] mt-1 font-devanagari">
+            <span className="text-[13px] text-[#6B5A4A] mt-1 font-devanagari">
               {isHindi ? "मूल श्रुति वांग्मय" : "Primary Shruti Corpus"}
             </span>
           </div>
 
           {/* Pillar 2: Shakha */}
-          <div className="p-3.5 rounded-2xl bg-white border border-[#E3D3B3] hover:border-[#D9A441] shadow-2xs transition-all duration-200 flex flex-col justify-between group">
+          <div className="p-3.5 rounded-2xl bg-[#FFF9EF] border border-[#E3D3B3] hover:border-[#D9A441] shadow-2xs transition-all duration-200 flex flex-col justify-between group">
             <div>
               <div className="flex items-center justify-between mb-1">
-                <span className="text-[10px] font-bold uppercase tracking-wider text-[#6B5A4A]">
+                <span className="text-[13px] font-bold uppercase tracking-wider text-[#6B5A4A]">
                   {isHindi ? "२. शाखा • Shakha" : "2. Shakha • Recension"}
                 </span>
                 <Layers className="w-3.5 h-3.5 text-[#D9A441] group-hover:scale-110 transition-transform" />
@@ -1630,16 +1630,16 @@ export default function SubjectDetailPage({
                 {pillars.shakha}
               </span>
             </div>
-            <span className="text-[10px] text-[#6B5A4A] mt-1 font-devanagari">
+            <span className="text-[13px] text-[#6B5A4A] mt-1 font-devanagari">
               {isHindi ? "प्रामाणिक परम्परा पाठ" : "Canonical Recension Text"}
             </span>
           </div>
 
           {/* Pillar 3: Rishi */}
-          <div className="p-3.5 rounded-2xl bg-white border border-[#E3D3B3] hover:border-[#D9A441] shadow-2xs transition-all duration-200 flex flex-col justify-between group">
+          <div className="p-3.5 rounded-2xl bg-[#FFF9EF] border border-[#E3D3B3] hover:border-[#D9A441] shadow-2xs transition-all duration-200 flex flex-col justify-between group">
             <div>
               <div className="flex items-center justify-between mb-1">
-                <span className="text-[10px] font-bold uppercase tracking-wider text-[#6B5A4A]">
+                <span className="text-[13px] font-bold uppercase tracking-wider text-[#6B5A4A]">
                   {isHindi ? "३. ऋषि • Rishi" : "3. Rishi • Seer-Sage"}
                 </span>
                 <User className="w-3.5 h-3.5 text-[#D9A441] group-hover:scale-110 transition-transform" />
@@ -1648,16 +1648,16 @@ export default function SubjectDetailPage({
                 {pillars.rishi}
               </span>
             </div>
-            <span className="text-[10px] text-[#6B5A4A] mt-1 font-devanagari">
+            <span className="text-[13px] text-[#6B5A4A] mt-1 font-devanagari">
               {isHindi ? "मन्त्रदृष्टा आचार्य" : "Seer-Sage & Masters"}
             </span>
           </div>
 
           {/* Pillar 4: Chhandas */}
-          <div className="p-3.5 rounded-2xl bg-white border border-[#E3D3B3] hover:border-[#D9A441] shadow-2xs transition-all duration-200 flex flex-col justify-between group">
+          <div className="p-3.5 rounded-2xl bg-[#FFF9EF] border border-[#E3D3B3] hover:border-[#D9A441] shadow-2xs transition-all duration-200 flex flex-col justify-between group">
             <div>
               <div className="flex items-center justify-between mb-1">
-                <span className="text-[10px] font-bold uppercase tracking-wider text-[#6B5A4A]">
+                <span className="text-[13px] font-bold uppercase tracking-wider text-[#6B5A4A]">
                   {isHindi ? "४. छन्द • Chhandas" : "4. Chhandas • Metre"}
                 </span>
                 <Feather className="w-3.5 h-3.5 text-[#D9A441] group-hover:scale-110 transition-transform" />
@@ -1666,16 +1666,16 @@ export default function SubjectDetailPage({
                 {pillars.chhandas}
               </span>
             </div>
-            <span className="text-[10px] text-[#6B5A4A] mt-1 font-devanagari">
+            <span className="text-[13px] text-[#6B5A4A] mt-1 font-devanagari">
               {isHindi ? "स्वर-मात्रा छन्दोबद्ध" : "Metrical & Tonal Form"}
             </span>
           </div>
 
           {/* Pillar 5: Devata */}
-          <div className="p-3.5 rounded-2xl bg-white border border-[#E3D3B3] hover:border-[#D9A441] shadow-2xs transition-all duration-200 flex flex-col justify-between group col-span-2 sm:col-span-1">
+          <div className="p-3.5 rounded-2xl bg-[#FFF9EF] border border-[#E3D3B3] hover:border-[#D9A441] shadow-2xs transition-all duration-200 flex flex-col justify-between group col-span-2 sm:col-span-1">
             <div>
               <div className="flex items-center justify-between mb-1">
-                <span className="text-[10px] font-bold uppercase tracking-wider text-[#6B5A4A]">
+                <span className="text-[13px] font-bold uppercase tracking-wider text-[#6B5A4A]">
                   {isHindi ? "५. देवता • Devata" : "5. Devata • Presiding Deity"}
                 </span>
                 <Sun className="w-3.5 h-3.5 text-[#D9A441] group-hover:scale-110 transition-transform" />
@@ -1684,7 +1684,7 @@ export default function SubjectDetailPage({
                 {pillars.devata}
               </span>
             </div>
-            <span className="text-[10px] text-[#6B5A4A] mt-1 font-devanagari">
+            <span className="text-[13px] text-[#6B5A4A] mt-1 font-devanagari">
               {isHindi ? "उपास्य देव सत्ता" : "Presiding Divinity"}
             </span>
           </div>
@@ -1808,7 +1808,7 @@ export default function SubjectDetailPage({
                         replace: true,
                       })
                     }
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white hover:bg-stone-100 text-[#2A1A12] font-bold text-xs border border-[#E3D3B3] shadow-xs transition-colors cursor-pointer"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#FFF9EF] hover:bg-stone-100 text-[#2A1A12] font-bold text-xs border border-[#E3D3B3] shadow-xs transition-colors cursor-pointer"
                   >
                     <ArrowLeft className="w-3.5 h-3.5 text-[#D9A441]" />
                     <span>{isHindi ? "पीछे जाएं" : "Back"}</span>
@@ -1852,7 +1852,7 @@ export default function SubjectDetailPage({
                 </div>
 
                 <div className="flex items-center gap-2">
-                  <span className="text-[11px] font-semibold text-[#6B5A4A]">
+                  <span className="text-[13px] font-semibold text-[#6B5A4A]">
                     {isHindi
                       ? `स्तर ${drillPath.length + 1} • ${displayBranchCards.length} उपलब्ध`
                       : `Level ${drillPath.length + 1} • ${displayBranchCards.length} available`}
@@ -1863,10 +1863,10 @@ export default function SubjectDetailPage({
 
             {/* Dynamic Filter & Search Toolbar */}
             {allCurrentCards.length > 1 && (
-              <div className="mb-6 p-3 sm:p-4 rounded-2xl bg-white border border-[#E3D3B3] shadow-xs flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3">
+              <div className="mb-6 p-3 sm:p-4 rounded-2xl bg-[#FFF9EF] border border-[#E3D3B3] shadow-xs flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3">
                 {/* Type Filter Chips */}
                 <div className="flex items-center gap-1.5 overflow-x-auto pb-1 md:pb-0 scrollbar-none text-xs">
-                  <span className="text-[#6B5A4A] mr-1 flex items-center gap-1 text-[11px] font-semibold">
+                  <span className="text-[#6B5A4A] mr-1 flex items-center gap-1 text-[13px] font-semibold">
                     <Filter className="w-3.5 h-3.5 text-[#D9A441]" />
                     <span>{isHindi ? "फ़िल्टर:" : "Filter:"}</span>
                   </span>
@@ -1907,7 +1907,7 @@ export default function SubjectDetailPage({
                     value={localSearch}
                     onChange={(e) => setLocalSearch(e.target.value)}
                     placeholder={isHindi ? "इस स्तर में खोजें..." : "Search in this level..."}
-                    className="w-full pl-8 pr-7 py-1.5 rounded-xl text-xs bg-white border border-[#E3D3B3] focus:border-[#D9A441] focus:outline-none placeholder:text-[#6B5A4A]/60 font-devanagari text-[#2A1A12]"
+                    className="w-full pl-8 pr-7 py-1.5 rounded-xl text-xs bg-[#FFF9EF] border border-[#E3D3B3] focus:border-[#D9A441] focus:outline-none placeholder:text-[#6B5A4A]/60 font-devanagari text-[#2A1A12]"
                   />
                   {localSearch && (
                     <button
@@ -1998,19 +1998,19 @@ export default function SubjectDetailPage({
                         />
                         <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-transparent" />
                         {displayPriest && (
-                          <span className="absolute bottom-2 left-2.5 text-[10px] font-bold text-white bg-black/50 px-2 py-0.5 rounded backdrop-blur-xs">
+                          <span className="absolute bottom-2 left-2.5 text-[13px] font-bold text-white bg-black/50 px-2 py-0.5 rounded backdrop-blur-xs">
                             {displayPriest}
                           </span>
                         )}
                         {branch.badge ? (
-                          <span className="absolute top-2.5 right-2.5 text-[10px] font-bold text-[#2A1A12] bg-[#7E0F15] text-white border border-[#7E0F15] px-2 py-0.5 rounded-full shadow-xs flex items-center gap-1">
+                          <span className="absolute top-2.5 right-2.5 text-[13px] font-bold text-[#2A1A12] bg-[#7E0F15] text-white border border-[#7E0F15] px-2 py-0.5 rounded-full shadow-xs flex items-center gap-1">
                             <span>{displayBadge}</span>
                             {hasChildren && (
                               <span>({branch.children.length})</span>
                             )}
                           </span>
                         ) : hasChildren ? (
-                          <span className="absolute top-2.5 right-2.5 text-[10px] font-bold text-[#2A1A12] bg-[#7E0F15] text-white border border-[#7E0F15] px-2 py-0.5 rounded-full shadow-xs flex items-center gap-1">
+                          <span className="absolute top-2.5 right-2.5 text-[13px] font-bold text-[#2A1A12] bg-[#7E0F15] text-white border border-[#7E0F15] px-2 py-0.5 rounded-full shadow-xs flex items-center gap-1">
                             <Layers className="w-3 h-3 text-[#2A1A12]" />
                             <span>
                               {isHindi
@@ -2027,7 +2027,7 @@ export default function SubjectDetailPage({
                               {displayName}
                             </h3>
                             {branch.enName && isHindi && !branch.name.toLowerCase().includes(branch.enName.toLowerCase()) && (
-                              <span className="text-[10px] font-semibold px-2 py-0.5 rounded bg-[#FFF6E0] text-[#6B5A4A] border border-[#E3D3B3] shrink-0 max-w-[130px] truncate text-right">
+                              <span className="text-[13px] font-semibold px-2 py-0.5 rounded bg-[#FFF6E0] text-[#6B5A4A] border border-[#E3D3B3] shrink-0 max-w-[130px] truncate text-right">
                                 {branch.enName}
                               </span>
                             )}
@@ -2038,7 +2038,7 @@ export default function SubjectDetailPage({
                             </p>
                           )}
                           {displayStats && (
-                            <p className="text-[10px] text-[#D9A441] mt-2 font-medium">
+                            <p className="text-[13px] text-[#D9A441] mt-2 font-medium">
                               {displayStats}
                             </p>
                           )}
@@ -2082,7 +2082,7 @@ export default function SubjectDetailPage({
                       key={idx}
                       href={idx === 2 ? "#scripture-reader" : "#browse-texts"}
                       aria-label={`${isHindi ? st.title : (st.enTitle || st.title)}: ${isHindi ? st.desc : (st.enDesc || st.desc)}`}
-                      className="group rounded-2xl border border-[#E3D3B3] bg-white p-5 text-center shadow-xs transition-all hover:-translate-y-0.5 hover:border-[#D9A441] hover:shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D9A441] focus-visible:ring-offset-2"
+                      className="group rounded-2xl border border-[#E3D3B3] bg-[#FFF9EF] p-5 text-center shadow-xs transition-all hover:-translate-y-0.5 hover:border-[#D9A441] hover:shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D9A441] focus-visible:ring-offset-2"
                     >
                       <span className="mb-1 block font-serif text-3xl font-bold text-[#D9A441]">
                         {isHindi ? st.num : (st.enNum || st.num)}
@@ -2093,7 +2093,7 @@ export default function SubjectDetailPage({
                       <p className="mt-1 font-devanagari text-xs text-[#6B5A4A]">
                         {isHindi ? st.desc : (st.enDesc || st.desc)}
                       </p>
-                      <span className="mt-3 inline-flex items-center gap-1 text-[11px] font-bold text-[#2A1A12] group-hover:text-[#D9A441]">
+                      <span className="mt-3 inline-flex items-center gap-1 text-[13px] font-bold text-[#2A1A12] group-hover:text-[#D9A441]">
                         {isHindi ? "विवरण देखें" : "View Details"}{" "}
                         <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 text-[#D9A441]" />
                       </span>
@@ -2101,7 +2101,7 @@ export default function SubjectDetailPage({
                   ) : (
                     <div
                       key={idx}
-                      className="rounded-2xl border border-[#E3D3B3] bg-white p-5 text-center shadow-xs"
+                      className="rounded-2xl border border-[#E3D3B3] bg-[#FFF9EF] p-5 text-center shadow-xs"
                     >
                       <span className="mb-1 block font-serif text-3xl font-bold text-[#D9A441]">
                         {isHindi ? st.num : (st.enNum || st.num)}
@@ -2132,7 +2132,7 @@ export default function SubjectDetailPage({
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
                   <div>
                     <div className="flex items-center gap-2 mb-1">
-                      <span className="inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider text-[#2A1A12] bg-[#7E0F15] text-white border border-[#7E0F15] px-2.5 py-0.5 rounded-full shadow-xs">
+                      <span className="inline-flex items-center gap-1 text-[13px] font-bold uppercase tracking-wider text-[#2A1A12] bg-[#7E0F15] text-white border border-[#7E0F15] px-2.5 py-0.5 rounded-full shadow-xs">
                         <BookOpen className="w-3 h-3 text-[#2A1A12]" />
                         <span>Scripture Reader</span>
                       </span>
@@ -2185,7 +2185,7 @@ export default function SubjectDetailPage({
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div>
                 <div className="flex items-center gap-2 mb-1">
-                  <span className="inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider text-[#2A1A12] bg-[#7E0F15] text-white border border-[#7E0F15] px-2.5 py-0.5 rounded-full shadow-xs">
+                  <span className="inline-flex items-center gap-1 text-[13px] font-bold uppercase tracking-wider text-[#2A1A12] bg-[#7E0F15] text-white border border-[#7E0F15] px-2.5 py-0.5 rounded-full shadow-xs">
                     <Flame className="w-3 h-3 text-[#2A1A12]" />
                     <span>
                       {isMantraStotraBranchCategory
@@ -2224,7 +2224,7 @@ export default function SubjectDetailPage({
                 {[1, 2, 3].map((sk) => (
                   <div
                     key={sk}
-                    className="p-5 rounded-2xl bg-white border border-[#E3D3B3] animate-pulse space-y-3"
+                    className="p-5 rounded-2xl bg-[#FFF9EF] border border-[#E3D3B3] animate-pulse space-y-3"
                   >
                     <div className="h-36 rounded-xl bg-stone-100" />
                     <div className="h-4 w-2/3 rounded bg-stone-100" />
@@ -2267,7 +2267,7 @@ export default function SubjectDetailPage({
                     <div
                       key={item.id || item.slug || idx}
                       onClick={() => navigate(`/library/mantra-stotra/item/${item.slug}`)}
-                      className="rounded-2xl bg-white border border-[#E3D3B3] hover:border-[#D9A441] shadow-xs hover:shadow-sm transition-all duration-300 flex flex-col justify-between group cursor-pointer overflow-hidden"
+                      className="rounded-2xl bg-[#FFF9EF] border border-[#E3D3B3] hover:border-[#D9A441] shadow-xs hover:shadow-sm transition-all duration-300 flex flex-col justify-between group cursor-pointer overflow-hidden"
                     >
                       <div>
                         <div className="relative aspect-16/9 overflow-hidden bg-stone-900">
@@ -2279,18 +2279,18 @@ export default function SubjectDetailPage({
                             className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
                           />
                           <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent" />
-                          <span className="absolute top-2.5 left-2.5 text-[10px] font-bold text-[#2A1A12] bg-[#7E0F15] text-white border border-[#7E0F15] px-2.5 py-0.5 rounded-full">
+                          <span className="absolute top-2.5 left-2.5 text-[13px] font-bold text-[#2A1A12] bg-[#7E0F15] text-white border border-[#7E0F15] px-2.5 py-0.5 rounded-full">
                             {isHindi
                               ? item.categoryLabel?.hi || (item.type === "stotra" ? "स्तोत्र संग्रह" : "वैदिक महामंत्र")
                               : item.categoryLabel?.en || (item.type === "stotra" ? "Stotra" : "Mantra")}
                           </span>
                           {item.verses?.length > 1 && (
-                            <span className="absolute top-2.5 right-2.5 text-[10px] font-bold text-white bg-black/70 border border-white/20 px-2.5 py-0.5 rounded-full backdrop-blur-xs">
+                            <span className="absolute top-2.5 right-2.5 text-[13px] font-bold text-white bg-black/70 border border-white/20 px-2.5 py-0.5 rounded-full backdrop-blur-xs">
                               {item.verses.length} {isHindi ? "श्लोक" : "Verses"}
                             </span>
                           )}
                           {(item.deity?.hi || item.deity?.en) && (
-                            <span className="absolute bottom-2 left-2.5 text-[10px] font-semibold text-[#D9A441] bg-black/70 px-2 py-0.5 rounded backdrop-blur-xs truncate max-w-[85%]">
+                            <span className="absolute bottom-2 left-2.5 text-[13px] font-semibold text-[#D9A441] bg-black/70 px-2 py-0.5 rounded backdrop-blur-xs truncate max-w-[85%]">
                               {isHindi ? item.deity?.hi || item.deity?.en : item.deity?.en || item.deity?.hi}
                             </span>
                           )}
@@ -2301,12 +2301,12 @@ export default function SubjectDetailPage({
                             {displayTitle}
                           </h3>
                           {showSecondary && (
-                            <p className="text-[11px] text-[#6B5A4A] font-medium mt-0.5 truncate">
+                            <p className="text-[13px] text-[#6B5A4A] font-medium mt-0.5 truncate">
                               {secondaryTitle}
                             </p>
                           )}
                           {!isVedaHierarchyCategory && item.sourceRef && (
-                            <p className="text-[11px] text-[#D9A441] font-semibold mt-1 truncate">
+                            <p className="text-[13px] text-[#D9A441] font-semibold mt-1 truncate">
                               {item.sourceRef}
                             </p>
                           )}
@@ -2356,17 +2356,17 @@ export default function SubjectDetailPage({
                   <div
                     key={m.id || mIdx}
                     onClick={() => navigate(`/library/mantra/${m.id}`)}
-                    className="p-5 rounded-2xl bg-white border border-[#E3D3B3] hover:border-[#D9A441] shadow-xs hover:shadow-sm transition-all duration-300 flex flex-col justify-between group cursor-pointer"
+                    className="p-5 rounded-2xl bg-[#FFF9EF] border border-[#E3D3B3] hover:border-[#D9A441] shadow-xs hover:shadow-sm transition-all duration-300 flex flex-col justify-between group cursor-pointer"
                   >
                     <div>
                       {/* Top reference tags */}
                       <div className="flex items-center justify-between gap-2 mb-3">
-                        <span className="text-[10px] font-bold text-[#2A1A12] bg-[#7E0F15] text-white border border-[#7E0F15] px-2.5 py-0.5 rounded-full">
+                        <span className="text-[13px] font-bold text-[#2A1A12] bg-[#7E0F15] text-white border border-[#7E0F15] px-2.5 py-0.5 rounded-full">
                           {m.textName ? m.textName.split(" ")[0] : (isHindi ? "वेदमंत्र" : "Veda Mantra")} •{" "}
                           {m.mantraNumber || m.sectionRef}
                         </span>
                         {m.devata && (
-                          <span className="text-[10px] font-semibold text-[#6B5A4A] bg-stone-100 px-2 py-0.5 rounded-full truncate max-w-[120px]">
+                          <span className="text-[13px] font-semibold text-[#6B5A4A] bg-stone-100 px-2 py-0.5 rounded-full truncate max-w-[120px]">
                             {m.devata}
                           </span>
                         )}
@@ -2419,7 +2419,7 @@ export default function SubjectDetailPage({
               !branchLoading &&
               liveBranchItems.length === 0 &&
               associatedMantras.length === 0 && (
-                <div className="p-8 rounded-2xl bg-white border border-[#E3D3B3] text-center space-y-3 shadow-xs">
+                <div className="p-8 rounded-2xl bg-[#FFF9EF] border border-[#E3D3B3] text-center space-y-3 shadow-xs">
                   <BookOpen className="w-10 h-10 text-[#D9A441] mx-auto opacity-75" />
                   <h3 className="font-serif text-lg font-bold text-[#2A1A12]">
                     {isHindi
@@ -2441,7 +2441,7 @@ export default function SubjectDetailPage({
                     </Link>
                     <Link
                       to={`/library/${category}`}
-                      className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-white hover:bg-[#FFF6E0] text-[#2A1A12] text-xs font-bold border border-[#E3D3B3]"
+                      className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#FFF9EF] hover:bg-[#FFF6E0] text-[#2A1A12] text-xs font-bold border border-[#E3D3B3]"
                     >
                       <ArrowLeft className="w-3.5 h-3.5 text-[#D9A441]" />
                       <span>{isHindi ? "शाखा सूची पर लौटें" : "Back to Branches"}</span>
@@ -2473,7 +2473,7 @@ export default function SubjectDetailPage({
                     value={textSearch}
                     onChange={(e) => setTextSearch(e.target.value)}
                     placeholder={isHindi ? "सूक्त या पाठ खोजें..." : "Search suktas or texts..."}
-                    className="w-full pl-8 pr-7 py-1.5 rounded-xl text-xs bg-white border border-[#E3D3B3] focus:border-[#D9A441] focus:outline-none placeholder:text-[#6B5A4A]/60 font-devanagari shadow-xs text-[#2A1A12]"
+                    className="w-full pl-8 pr-7 py-1.5 rounded-xl text-xs bg-[#FFF9EF] border border-[#E3D3B3] focus:border-[#D9A441] focus:outline-none placeholder:text-[#6B5A4A]/60 font-devanagari shadow-xs text-[#2A1A12]"
                   />
                   {textSearch && (
                     <button
@@ -2517,7 +2517,7 @@ export default function SubjectDetailPage({
                         navigate(`/library/${category}/${subject}/agnisukta`);
                       }
                     }}
-                    className="p-4 rounded-xl bg-white border border-[#E3D3B3] hover:border-[#D9A441] shadow-xs hover:shadow-sm transition-all cursor-pointer flex items-center justify-between group"
+                    className="p-4 rounded-xl bg-[#FFF9EF] border border-[#E3D3B3] hover:border-[#D9A441] shadow-xs hover:shadow-sm transition-all cursor-pointer flex items-center justify-between group"
                   >
                     <div>
                       <h4 className="font-serif text-base font-bold text-[#2A1A12] group-hover:text-[#D9A441] transition-colors">
@@ -2564,7 +2564,7 @@ export default function SubjectDetailPage({
                          <div className="min-w-0">
                            <p className="text-xs font-bold leading-5">{name}</p>
                            {role && (
-                             <p className="mt-0.5 text-[10px] leading-4 text-[#6B5A4A]">
+                             <p className="mt-0.5 text-[13px] leading-4 text-[#6B5A4A]">
                                {role}
                              </p>
                            )}
@@ -2577,7 +2577,7 @@ export default function SubjectDetailPage({
             )}
 
             {(subjectData.devatas || subjectData.deities) && (
-              <div className="bg-white p-6 rounded-2xl border border-[#E3D3B3] shadow-xs">
+              <div className="bg-[#FFF9EF] p-6 rounded-2xl border border-[#E3D3B3] shadow-xs">
                 <h3 className="font-serif text-xl font-bold text-[#2A1A12] mb-3 flex items-center gap-2">
                   <Sun className="w-5 h-5 text-[#D9A441]" />
                   <span>{isHindi ? "उपास्य देवता" : "Vedic Devatas"}</span>
@@ -2599,7 +2599,7 @@ export default function SubjectDetailPage({
                          <div className="min-w-0">
                            <p className="text-xs font-bold leading-5">{name}</p>
                            {title && (
-                             <p className="mt-0.5 text-[10px] leading-4 text-[#6B5A4A]">
+                             <p className="mt-0.5 text-[13px] leading-4 text-[#6B5A4A]">
                                {title}
                              </p>
                            )}
@@ -2626,7 +2626,7 @@ export default function SubjectDetailPage({
                   onClick={() =>
                     navigate(`/library/${category}/${subject}/${art.slug}`)
                   }
-                  className="p-5 rounded-2xl bg-white border border-[#E3D3B3] shadow-xs hover:shadow-sm hover:border-[#D9A441] transition-all cursor-pointer flex flex-col justify-between"
+                  className="p-5 rounded-2xl bg-[#FFF9EF] border border-[#E3D3B3] shadow-xs hover:shadow-sm hover:border-[#D9A441] transition-all cursor-pointer flex flex-col justify-between"
                 >
                   <div>
                     <h3 className="font-serif text-lg font-bold text-[#2A1A12] group-hover:text-[#D9A441]">
@@ -2681,7 +2681,7 @@ export default function SubjectDetailPage({
                     className={`px-3 py-1 rounded-full text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap ${
                       granthaFilterType === "all"
                         ? "bg-[#7E0F15] text-white font-bold shadow-xs border border-[#7E0F15]"
-                        : "bg-white text-[#6B5A4A] hover:text-[#2A1A12] border border-[#E3D3B3]"
+                        : "bg-[#FFF9EF] text-[#6B5A4A] hover:text-[#2A1A12] border border-[#E3D3B3]"
                     }`}
                   >
                     {isHindi ? `सभी (${allRelatedGranthas.length})` : `All (${allRelatedGranthas.length})`}
@@ -2694,7 +2694,7 @@ export default function SubjectDetailPage({
                       className={`px-3 py-1 rounded-full text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap ${
                         granthaFilterType === gt
                           ? "bg-[#7E0F15] text-white font-bold shadow-xs border border-[#7E0F15]"
-                          : "bg-white text-[#6B5A4A] hover:text-[#2A1A12] border border-[#E3D3B3]"
+                          : "bg-[#FFF9EF] text-[#6B5A4A] hover:text-[#2A1A12] border border-[#E3D3B3]"
                       }`}
                     >
                       {TYPE_TRANSLATIONS[gt]
@@ -2712,7 +2712,7 @@ export default function SubjectDetailPage({
                     value={granthaSearch}
                     onChange={(e) => setGranthaSearch(e.target.value)}
                     placeholder={isHindi ? "ग्रंथ या भाष्य खोजें..." : "Search text or commentary..."}
-                    className="w-full pl-8 pr-7 py-1 rounded-lg text-xs bg-white border border-[#E3D3B3] focus:border-[#D9A441] focus:outline-none placeholder:text-[#6B5A4A]/60 font-devanagari text-[#2A1A12]"
+                    className="w-full pl-8 pr-7 py-1 rounded-lg text-xs bg-[#FFF9EF] border border-[#E3D3B3] focus:border-[#D9A441] focus:outline-none placeholder:text-[#6B5A4A]/60 font-devanagari text-[#2A1A12]"
                   />
                   {granthaSearch && (
                     <button
@@ -2759,11 +2759,11 @@ export default function SubjectDetailPage({
                         );
                       }
                     }}
-                    className="p-4 rounded-2xl bg-white border border-[#E3D3B3] hover:border-[#D9A441] shadow-xs hover:shadow-sm transition-all duration-300 cursor-pointer group flex flex-col justify-between"
+                    className="p-4 rounded-2xl bg-[#FFF9EF] border border-[#E3D3B3] hover:border-[#D9A441] shadow-xs hover:shadow-sm transition-all duration-300 cursor-pointer group flex flex-col justify-between"
                   >
                     <div>
                       <div className="flex items-center justify-between gap-2">
-                        <span className="text-[10px] font-bold text-[#2A1A12] uppercase px-2.5 py-0.5 rounded-full bg-[#7E0F15] text-white border border-[#7E0F15]">
+                        <span className="text-[13px] font-bold text-[#2A1A12] uppercase px-2.5 py-0.5 rounded-full bg-[#7E0F15] text-white border border-[#7E0F15]">
                           {isHindi ? g.type : (BADGE_MAP[g.type] || g.enType || g.type)}
                         </span>
                         <ArrowRight className="w-3.5 h-3.5 text-[#D9A441] group-hover:translate-x-0.5 transition-all" />

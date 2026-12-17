@@ -382,7 +382,7 @@ export default function VedasCategoryView({
           {/* Left Maroon VerseBlock Card */}
           <div className="lg:col-span-6 rounded-[12px] border border-[#D9A441]/50 bg-gradient-to-br from-[#6A0E14] to-[#570104] text-[#FBE9D0] p-5 sm:p-6 shadow-[0_1px_2px_rgba(60,30,10,0.06)] flex flex-col justify-between gap-5">
             <div>
-              <span className="text-[11px] font-bold uppercase tracking-widest text-[#D9A441] block">
+              <span className="text-[13px] font-bold uppercase tracking-widest text-[#D9A441] block">
                 FEATURED MANTRA
               </span>
               <h3 className="font-serif text-[22px] font-bold text-white mt-1">

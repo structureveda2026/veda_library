@@ -50,7 +50,7 @@ function TabsTrigger({ value, className, children, ...props }) {
       className={cn(
         "inline-flex items-center justify-center whitespace-nowrap rounded-lg px-3.5 py-1.5 text-xs font-semibold ring-offset-white transition-all focus-visible:outline-none cursor-pointer",
         isSelected
-          ? "bg-[#FFD21F] text-[#111111] shadow-xs font-bold"
+          ? "bg-[#7E0F15] text-white text-[#111111] shadow-xs font-bold"
           : "text-[#555555] hover:text-[#111111] hover:bg-white/70",
         className
       )}

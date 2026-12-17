@@ -102,7 +102,7 @@ export default function SourceAttributionPage() {
   ];
 
   return (
-    <div className="min-h-screen bg-[#FFFFFF] text-[#111111]">
+    <div className="min-h-screen bg-[#FEF7E7] text-[#2A1A12]">
       <SEO
         title={
           isHindi
@@ -119,25 +119,25 @@ export default function SourceAttributionPage() {
       />
 
       {/* Standardized Breadcrumbs Bar */}
-      <div className="bg-white border-b border-[#E5E5E5] py-3.5 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-7xl mx-auto flex items-center gap-2 text-xs text-[#555555]">
-          <Link to="/library" className="hover:text-[#111111] flex items-center gap-1 font-medium transition-colors">
+      <div className="bg-[#FFF9EF] border-b border-[#E3D3B3] py-3.5 px-4 sm:px-6 lg:px-8">
+        <div className="max-w-7xl mx-auto flex items-center gap-2 text-xs text-[#6B5A4A]">
+          <Link to="/library" className="hover:text-[#2A1A12] flex items-center gap-1 font-medium transition-colors">
             <Home className="w-3.5 h-3.5 text-[#D9A441]" />
             <span>{isHindi ? "पुस्तकालय" : "Library"}</span>
           </Link>
           <span className="text-[#D9A441]">›</span>
-          <Link to="/editorial-policy" className="hover:text-[#111111] transition-colors">
+          <Link to="/editorial-policy" className="hover:text-[#2A1A12] transition-colors">
             <span>{isHindi ? "संपादकीय नीति" : "Editorial"}</span>
           </Link>
           <span className="text-[#D9A441]">›</span>
-          <span className="text-[#111111] font-bold">
+          <span className="text-[#2A1A12] font-bold">
             {isHindi ? "स्रोत एवं उद्धरण नीति (Source & Attribution Policy)" : "Source & Attribution Policy"}
           </span>
         </div>
       </div>
 
       {/* Hero Section */}
-      <section className="relative overflow-hidden bg-[#111111] text-[#FFFFFF] py-5 sm:py-8 border-b-2 border-[#D9A441]">
+      <section className="relative overflow-hidden bg-[#7E0F15] text-[#FEF7E7] py-5 sm:py-8 border-b-2 border-[#D9A441]">
         <div className="absolute inset-0 z-0 pointer-events-none">
           <img
             src={bannerSanctum}
@@ -149,12 +149,12 @@ export default function SourceAttributionPage() {
         </div>
 
         <div className="relative z-10 max-w-5xl mx-auto px-3.5 sm:px-6 lg:px-8 text-center sm:text-left">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#1F1F1F] border border-[#D9A441]/40 text-[#FFD21F] text-xs font-semibold uppercase tracking-wider mb-4">
-            <Scroll className="w-4 h-4 text-[#FFD21F]" />
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#1F1F1F] border border-[#D9A441]/40 text-[#D9A441] text-xs font-semibold uppercase tracking-wider mb-4">
+            <Scroll className="w-4 h-4 text-[#D9A441]" />
             <span>{isHindi ? "शास्त्र प्रमाण एवं शोध मर्यादा" : "Bibliographic Integrity"}</span>
           </div>
 
-          <h1 className="text-3xl sm:text-4xl md:text-5xl font-serif font-bold text-[#FFFFFF] tracking-tight leading-tight">
+          <h1 className="text-3xl sm:text-4xl md:text-5xl font-serif font-bold text-[#FEF7E7] tracking-tight leading-tight">
             {isHindi ? "स्रोत एवं उद्धरण नीति" : "Source & Attribution Policy"}
           </h1>
 
@@ -166,11 +166,11 @@ export default function SourceAttributionPage() {
 
           <div className="mt-6 flex flex-wrap items-center gap-4 text-xs text-[#999999]">
             <span className="flex items-center gap-1.5">
-              <Sparkles className="w-3.5 h-3.5 text-[#FFD21F]" />
+              <Sparkles className="w-3.5 h-3.5 text-[#D9A441]" />
               {isHindi ? "दस्तावेज़ विनिर्देश धारा ८ अनुरूप" : "Compliant with Spec Section 8"}
             </span>
             <span className="hidden sm:inline">•</span>
-            <span className="text-[#FFD21F] font-semibold">
+            <span className="text-[#D9A441] font-semibold">
               {isHindi ? "१००% स्रोत-सत्यापित वैदिक संग्रह" : "100% Source-Verified Corpus"}
             </span>
           </div>
@@ -182,13 +182,13 @@ export default function SourceAttributionPage() {
         <div className="space-y-6 sm:space-y-10">
 
           {/* Principle Callout */}
-          <div className="bg-[#FFFFFF] border border-[#E5E5E5] rounded-xl sm:rounded-2xl px-3.5 sm:px-8 py-5 sm:py-8 shadow-xs">
+          <div className="bg-[#FEF7E7] border border-[#E3D3B3] rounded-xl sm:rounded-2xl px-3.5 sm:px-8 py-5 sm:py-8 shadow-xs">
             <div className="flex flex-col sm:flex-row items-start gap-4">
-              <div className="w-12 h-12 rounded-xl bg-[#FFD21F]/20 border border-[#FFD21F] flex items-center justify-center text-[#111111] flex-shrink-0">
+              <div className="w-12 h-12 rounded-xl bg-[#FFF6E0] border border-[#D9A441] flex items-center justify-center text-[#2A1A12] flex-shrink-0">
                 <ShieldCheck className="w-6 h-6 text-[#D9A441]" />
               </div>
               <div className="space-y-2">
-                <h2 className="text-lg sm:text-xl font-serif font-bold text-[#111111]">
+                <h2 className="text-lg sm:text-xl font-serif font-bold text-[#2A1A12]">
                   {isHindi
                     ? "सर्वोच्च नियम: बिना स्रोत संदर्भ कोई उद्धरण नहीं"
                     : "Golden Rule: No Quotation Without Authoritative Attribution"}
@@ -203,22 +203,22 @@ export default function SourceAttributionPage() {
           </div>
 
           {/* Section 1: Standard Metadata Fields */}
-          <section className="bg-[#FFFFFF] border border-[#E5E5E5] rounded-2xl px-3.5 sm:px-8 py-5 sm:py-8 shadow-xs space-y-6">
-            <div className="flex items-center gap-3 border-b border-[#E5E5E5] pb-4">
+          <section className="bg-[#FEF7E7] border border-[#E3D3B3] rounded-2xl px-3.5 sm:px-8 py-5 sm:py-8 shadow-xs space-y-6">
+            <div className="flex items-center gap-3 border-b border-[#E3D3B3] pb-4">
               <Database className="w-5 h-5 text-[#D9A441]" />
-              <h3 className="text-lg sm:text-xl font-serif font-bold text-[#111111]">
+              <h3 className="text-lg sm:text-xl font-serif font-bold text-[#2A1A12]">
                 {isHindi ? "१. अनिवार्य स्रोत मेटाडेटा प्रक्षेत्र (Standard Source Metadata Fields)" : "1. Standard Source Metadata Fields"}
               </h3>
             </div>
 
-            <div className="divide-y divide-[#E5E5E5]">
+            <div className="divide-y divide-[#E3D3B3]">
               {sourceFields.map((item, idx) => (
                 <div key={idx} className="py-3.5 first:pt-0 last:pb-0 flex flex-col sm:flex-row sm:items-start justify-between gap-2">
-                  <span className="font-serif font-bold text-sm text-[#111111] sm:w-1/3 flex items-center gap-2">
+                  <span className="font-serif font-bold text-sm text-[#2A1A12] sm:w-1/3 flex items-center gap-2">
                     <CheckCircle2 className="w-4 h-4 text-[#D9A441] flex-shrink-0" />
                     <span>{item.field}</span>
                   </span>
-                  <p className="text-xs sm:text-sm text-[#555555] sm:w-2/3 leading-relaxed">
+                  <p className="text-xs sm:text-sm text-[#6B5A4A] sm:w-2/3 leading-relaxed">
                     {item.desc}
                   </p>
                 </div>
@@ -227,10 +227,10 @@ export default function SourceAttributionPage() {
           </section>
 
           {/* Section 2: Shakha Distinction */}
-          <section className="bg-[#FFFFFF] border border-[#E5E5E5] rounded-2xl px-3.5 sm:px-8 py-5 sm:py-8 shadow-xs space-y-4">
-            <div className="flex items-center gap-3 border-b border-[#E5E5E5] pb-4">
+          <section className="bg-[#FEF7E7] border border-[#E3D3B3] rounded-2xl px-3.5 sm:px-8 py-5 sm:py-8 shadow-xs space-y-4">
+            <div className="flex items-center gap-3 border-b border-[#E3D3B3] pb-4">
               <GitBranch className="w-5 h-5 text-[#D9A441]" />
-              <h3 className="text-lg sm:text-xl font-serif font-bold text-[#111111]">
+              <h3 className="text-lg sm:text-xl font-serif font-bold text-[#2A1A12]">
                 {isHindi ? "२. शाखा भेद एवं पाठान्तर नीति (Recensions & Textual Variants)" : "2. Recensions & Textual Variants Policy"}
               </h3>
             </div>
@@ -244,52 +244,52 @@ export default function SourceAttributionPage() {
           </section>
 
           {/* Section 3: Recognized Critical Editions */}
-          <section className="bg-[#FFFFFF] border border-[#E5E5E5] rounded-2xl px-3.5 sm:px-8 py-5 sm:py-8 shadow-xs space-y-4">
-            <div className="flex items-center gap-3 border-b border-[#E5E5E5] pb-4">
+          <section className="bg-[#FEF7E7] border border-[#E3D3B3] rounded-2xl px-3.5 sm:px-8 py-5 sm:py-8 shadow-xs space-y-4">
+            <div className="flex items-center gap-3 border-b border-[#E3D3B3] pb-4">
               <BookOpen className="w-5 h-5 text-[#D9A441]" />
-              <h3 className="text-lg sm:text-xl font-serif font-bold text-[#111111]">
+              <h3 className="text-lg sm:text-xl font-serif font-bold text-[#2A1A12]">
                 {isHindi ? "३. मान्यता प्राप्त आधार ग्रंथ एवं प्रकाशन" : "3. Recognized Authoritative Editions"}
               </h3>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
-              <div className="p-4 rounded-xl bg-[#FAF7F2] border border-[#E5E5E5]">
-                <span className="font-semibold text-xs text-[#C62828] uppercase tracking-wider block mb-1">
+              <div className="p-4 rounded-xl bg-[#FAF7F2] border border-[#E3D3B3]">
+                <span className="font-semibold text-xs text-[#7E0F15] uppercase tracking-wider block mb-1">
                   वैदिक संशोधन मण्डल (पुणे)
                 </span>
-                <p className="text-xs text-[#555555]">
+                <p className="text-xs text-[#6B5A4A]">
                   {isHindi
                     ? "ऋग्वेद संहिता सायण-भाष्य critical edition एवं वैदिक पदानुक्रम कोष।"
                     : "Rigveda Samhita with Sayana Bhashya critical edition & Pada concordance."}
                 </p>
               </div>
 
-              <div className="p-4 rounded-xl bg-[#FAF7F2] border border-[#E5E5E5]">
-                <span className="font-semibold text-xs text-[#111111] uppercase tracking-wider block mb-1">
+              <div className="p-4 rounded-xl bg-[#FAF7F2] border border-[#E3D3B3]">
+                <span className="font-semibold text-xs text-[#2A1A12] uppercase tracking-wider block mb-1">
                   चौखम्बा संस्कृत संस्थान (वाराणसी)
                 </span>
-                <p className="text-xs text-[#555555]">
+                <p className="text-xs text-[#6B5A4A]">
                   {isHindi
                     ? "यजुर्वेद, सामवेद, वेदांग, धर्मसूत्र, गृह्यसूत्र एवं व्याकरण महाभाष्य।"
                     : "Yajurveda, Samaveda, Vedanga Sutras, and classical Sanskrit grammar."}
                 </p>
               </div>
 
-              <div className="p-4 rounded-xl bg-[#FAF7F2] border border-[#E5E5E5]">
+              <div className="p-4 rounded-xl bg-[#FAF7F2] border border-[#E3D3B3]">
                 <span className="font-semibold text-xs text-[#D9A441] uppercase tracking-wider block mb-1">
                   गीता प्रेस (गोरखपुर)
                 </span>
-                <p className="text-xs text-[#555555]">
+                <p className="text-xs text-[#6B5A4A]">
                   {isHindi
                     ? "श्रीमद्भगवद्गीता, १८ महापुराण, वाल्मीकि रामायण एवं मुख्य उपनिषद।"
                     : "Shrimad Bhagavad Gita, 18 Mahapuranas, Valmiki Ramayana & Principal Upanishads."}
                 </p>
               </div>
 
-              <div className="p-4 rounded-xl bg-[#FAF7F2] border border-[#E5E5E5]">
-                <span className="font-semibold text-xs text-[#111111] uppercase tracking-wider block mb-1">
+              <div className="p-4 rounded-xl bg-[#FAF7F2] border border-[#E3D3B3]">
+                <span className="font-semibold text-xs text-[#2A1A12] uppercase tracking-wider block mb-1">
                   भंडारकर ओरिएंटल रिसर्च इंस्टीट्यूट (BORI)
                 </span>
-                <p className="text-xs text-[#555555]">
+                <p className="text-xs text-[#6B5A4A]">
                   {isHindi
                     ? "महाभारत क्रिटिकल एडिशन एवं प्राचीन प्राच्यविद्या पांडुलिपि संदर्भ।"
                     : "Mahabharata Critical Edition and classical Indological manuscript concordances."}
@@ -299,9 +299,9 @@ export default function SourceAttributionPage() {
           </section>
 
           {/* Bottom Action Strip */}
-          <div className="p-6 rounded-2xl bg-[#111111] text-[#FFFFFF] border border-[#333333] flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div className="p-6 rounded-2xl bg-[#7E0F15] text-[#FEF7E7] border border-[#333333] flex flex-col sm:flex-row items-center justify-between gap-4">
             <div>
-              <h4 className="font-serif font-bold text-base text-[#FFFFFF]">
+              <h4 className="font-serif font-bold text-base text-[#FEF7E7]">
                 {isHindi ? "संपादकीय नीति व समीक्षा प्रक्रिया देखें" : "Explore Editorial Workflow"}
               </h4>
               <p className="text-xs text-[#AAAAAA] mt-0.5">
@@ -310,10 +310,10 @@ export default function SourceAttributionPage() {
             </div>
             <Link
               to="/editorial-policy"
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#FFD21F] text-[#111111] hover:bg-[#D9A441] transition-colors text-xs font-bold shadow-xs cursor-pointer"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#7E0F15] text-white hover:bg-[#D9A441] transition-colors text-xs font-bold shadow-xs cursor-pointer"
             >
               <span>{isHindi ? "संपादकीय नीति पढ़ें" : "Read Editorial Policy"}</span>
-              <ChevronRight className="w-3.5 h-3.5 text-[#111111]" />
+              <ChevronRight className="w-3.5 h-3.5 text-[#2A1A12]" />
             </Link>
           </div>
 

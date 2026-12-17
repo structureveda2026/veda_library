@@ -54,7 +54,7 @@ export default function TermsOfServicePage() {
   ];
 
   return (
-    <div className="min-h-screen bg-[#FFFFFF] text-[#111111]">
+    <div className="min-h-screen bg-[#FEF7E7] text-[#2A1A12]">
       <SEO
         title={
           isHindi
@@ -71,20 +71,20 @@ export default function TermsOfServicePage() {
       />
 
       {/* Top Breadcrumb Navigation */}
-      <div className="bg-[#FFFFFF] border-b border-[#E5E5E5] py-3 px-4 sm:px-6 lg:px-8">
+      <div className="bg-[#FEF7E7] border-b border-[#E3D3B3] py-3 px-4 sm:px-6 lg:px-8">
         <div className="max-w-5xl mx-auto flex items-center gap-2 text-xs text-[#666666]">
           <Link to="/" className="hover:text-[#991B1B] transition-colors">
             {isHindi ? "होम" : "Home"}
           </Link>
           <ChevronRight className="w-3.5 h-3.5 text-[#999999]" />
-          <span className="text-[#111111] font-semibold">
+          <span className="text-[#2A1A12] font-semibold">
             {isHindi ? "नियम एवं शर्तें" : "Terms of Service"}
           </span>
         </div>
       </div>
 
       {/* Hero Section */}
-      <section className="relative overflow-hidden bg-[#111111] text-[#FFFFFF] py-5 sm:py-8 border-b-4 border-[#D9A441]">
+      <section className="relative overflow-hidden bg-[#7E0F15] text-[#FEF7E7] py-5 sm:py-8 border-b-4 border-[#D9A441]">
         <div className="absolute inset-0 z-0 pointer-events-none">
           <img
             src={bannerSanctum}
@@ -96,12 +96,12 @@ export default function TermsOfServicePage() {
         </div>
 
         <div className="relative z-10 max-w-5xl mx-auto px-3.5 sm:px-6 lg:px-8 text-center sm:text-left">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#1F1F1F] border border-[#D9A441]/40 text-[#FFD21F] text-xs font-semibold uppercase tracking-wider mb-4">
-            <Scale className="w-4 h-4 text-[#FFD21F]" />
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#1F1F1F] border border-[#D9A441]/40 text-[#D9A441] text-xs font-semibold uppercase tracking-wider mb-4">
+            <Scale className="w-4 h-4 text-[#D9A441]" />
             <span>{isHindi ? "सेवा नियम एवं उद्धरण संहिता" : "Terms & Citation Code"}</span>
           </div>
 
-          <h1 className="text-3xl sm:text-4xl md:text-5xl font-serif font-bold text-[#FFFFFF] tracking-tight leading-tight">
+          <h1 className="text-3xl sm:text-4xl md:text-5xl font-serif font-bold text-[#FEF7E7] tracking-tight leading-tight">
             {isHindi ? "नियम एवं शर्तें" : "Terms of Service"}
           </h1>
 
@@ -113,7 +113,7 @@ export default function TermsOfServicePage() {
 
           <div className="mt-6 flex flex-wrap items-center gap-4 text-xs text-[#999999]">
             <span className="flex items-center gap-1.5">
-              <Sparkles className="w-3.5 h-3.5 text-[#FFD21F]" />
+              <Sparkles className="w-3.5 h-3.5 text-[#D9A441]" />
               {isHindi ? "प्रभावी तिथि: अक्टूबर २०२६" : "Effective Date: October 2026"}
             </span>
             <span className="hidden sm:inline">•</span>
@@ -129,10 +129,10 @@ export default function TermsOfServicePage() {
         <div className="space-y-6 sm:space-y-10">
 
           {/* Section 1: Scope & Acceptance */}
-          <section className="bg-[#FFFFFF] border border-[#E5E5E5] rounded-xl sm:rounded-2xl px-3.5 sm:px-8 py-5 sm:py-8 shadow-xs space-y-4">
+          <section className="bg-[#FEF7E7] border border-[#E3D3B3] rounded-xl sm:rounded-2xl px-3.5 sm:px-8 py-5 sm:py-8 shadow-xs space-y-4">
             <div className="flex items-center gap-3 border-b border-[#F0EBE1] pb-4">
               <BookOpen className="w-5 h-5 text-[#991B1B]" />
-              <h2 className="text-lg sm:text-xl font-serif font-bold text-[#111111]">
+              <h2 className="text-lg sm:text-xl font-serif font-bold text-[#2A1A12]">
                 {isHindi ? "१. स्वीकृति एवं उपयोग का उद्देश्य" : "1. Acceptance & Permitted Usage"}
               </h2>
             </div>
@@ -146,15 +146,15 @@ export default function TermsOfServicePage() {
           </section>
 
           {/* Section 2: Intellectual Property & Public Domain */}
-          <section className="bg-[#FFFFFF] border border-[#E5E5E5] rounded-2xl px-3.5 sm:px-8 py-5 sm:py-8 shadow-xs space-y-4">
+          <section className="bg-[#FEF7E7] border border-[#E3D3B3] rounded-2xl px-3.5 sm:px-8 py-5 sm:py-8 shadow-xs space-y-4">
             <div className="flex items-center gap-3 border-b border-[#F0EBE1] pb-4">
               <Award className="w-5 h-5 text-[#B45309]" />
-              <h2 className="text-lg sm:text-xl font-serif font-bold text-[#111111]">
+              <h2 className="text-lg sm:text-xl font-serif font-bold text-[#2A1A12]">
                 {isHindi ? "२. बौद्धिक संपदा एवं सार्वजनिक धरोहर (Public Domain)" : "2. Intellectual Property & Public Domain Rights"}
               </h2>
             </div>
             <div className="space-y-4 text-sm text-[#444444] leading-relaxed">
-              <div className="p-4 rounded-xl bg-[#FAF7F2] border border-[#E5E5E5] space-y-2">
+              <div className="p-4 rounded-xl bg-[#FAF7F2] border border-[#E3D3B3] space-y-2">
                 <span className="font-semibold text-xs text-[#991B1B] uppercase tracking-wider block">
                   {isHindi ? "क. मूल संस्कृत श्लोक एवं मंत्र" : "A. Canonical Sanskrit Corpus"}
                 </span>
@@ -165,7 +165,7 @@ export default function TermsOfServicePage() {
                 </p>
               </div>
 
-              <div className="p-4 rounded-xl bg-[#FAF7F2] border border-[#E5E5E5] space-y-2">
+              <div className="p-4 rounded-xl bg-[#FAF7F2] border border-[#E3D3B3] space-y-2">
                 <span className="font-semibold text-xs text-[#B45309] uppercase tracking-wider block">
                   {isHindi ? "ख. आधुनिक अनुवाद, भाष्य एवं आलेख" : "B. Translations, Editorial Annotations & Articles"}
                 </span>
@@ -179,10 +179,10 @@ export default function TermsOfServicePage() {
           </section>
 
           {/* Section 3: Citation Guidelines */}
-          <section className="bg-[#FFFFFF] border border-[#E5E5E5] rounded-2xl px-3.5 sm:px-8 py-5 sm:py-8 shadow-xs space-y-4">
+          <section className="bg-[#FEF7E7] border border-[#E3D3B3] rounded-2xl px-3.5 sm:px-8 py-5 sm:py-8 shadow-xs space-y-4">
             <div className="flex items-center gap-3 border-b border-[#F0EBE1] pb-4">
               <FileText className="w-5 h-5 text-[#10B981]" />
-              <h2 className="text-lg sm:text-xl font-serif font-bold text-[#111111]">
+              <h2 className="text-lg sm:text-xl font-serif font-bold text-[#2A1A12]">
                 {isHindi ? "३. अकादमिक शोध एवं उद्धरण नीति (Academic Citation)" : "3. Scholarly Citation Guidelines"}
               </h2>
             </div>
@@ -193,8 +193,8 @@ export default function TermsOfServicePage() {
                   : "Scholars, university researchers, and authors quoting from Veda Library should cite using the canonical format:"}
               </p>
 
-              <div className="p-4 rounded-xl bg-[#111111] text-[#FFFFFF] font-mono text-xs overflow-x-auto border border-[#333333]">
-                <p className="text-[#FFD21F] font-semibold mb-1">
+              <div className="p-4 rounded-xl bg-[#7E0F15] text-[#FEF7E7] font-mono text-xs overflow-x-auto border border-[#333333]">
+                <p className="text-[#D9A441] font-semibold mb-1">
                   {isHindi ? "// अनुशंसित उद्धरण प्रारूप:" : "// Recommended Academic Citation Format:"}
                 </p>
                 <code>
@@ -206,10 +206,10 @@ export default function TermsOfServicePage() {
           </section>
 
           {/* Section 4: Prohibited Uses */}
-          <section className="bg-[#FFFFFF] border border-[#E5E5E5] rounded-2xl px-3.5 sm:px-8 py-5 sm:py-8 shadow-xs space-y-4">
+          <section className="bg-[#FEF7E7] border border-[#E3D3B3] rounded-2xl px-3.5 sm:px-8 py-5 sm:py-8 shadow-xs space-y-4">
             <div className="flex items-center gap-3 border-b border-[#F0EBE1] pb-4">
               <ShieldAlert className="w-5 h-5 text-[#991B1B]" />
-              <h2 className="text-lg sm:text-xl font-serif font-bold text-[#111111]">
+              <h2 className="text-lg sm:text-xl font-serif font-bold text-[#2A1A12]">
                 {isHindi ? "४. निषिद्ध गतिविधियां" : "4. Prohibited Activities"}
               </h2>
             </div>
@@ -238,7 +238,7 @@ export default function TermsOfServicePage() {
           <section className="bg-[#FFFDF5] border-2 border-[#D9A441]/50 rounded-2xl px-3.5 sm:px-8 py-5 sm:py-8 shadow-xs space-y-4">
             <div className="flex items-center gap-3 border-b border-[#EAD5A0] pb-4">
               <AlertTriangle className="w-5 h-5 text-[#B45309]" />
-              <h2 className="text-lg sm:text-xl font-serif font-bold text-[#111111]">
+              <h2 className="text-lg sm:text-xl font-serif font-bold text-[#2A1A12]">
                 {isHindi ? "५. शास्त्रीय एवं ज्योतिषीय अध्ययन अस्वीकरण (Disclaimer)" : "5. Scholarly & Astrological Study Disclaimer"}
               </h2>
             </div>
@@ -252,9 +252,9 @@ export default function TermsOfServicePage() {
           </section>
 
           {/* Section 6: Inquiries and Grievance */}
-          <div className="bg-[#FFFFFF] border border-[#E5E5E5] rounded-2xl px-3.5 sm:px-8 py-5 sm:py-8 flex items-center justify-between flex-wrap gap-4">
+          <div className="bg-[#FEF7E7] border border-[#E3D3B3] rounded-2xl px-3.5 sm:px-8 py-5 sm:py-8 flex items-center justify-between flex-wrap gap-4">
             <div>
-              <h3 className="font-serif font-bold text-base text-[#111111]">
+              <h3 className="font-serif font-bold text-base text-[#2A1A12]">
                 {isHindi ? "नियमों से संबंधित प्रश्न अथवा कॉपीराइट अनुमति" : "Questions Concerning Terms or Copyright Permissions"}
               </h3>
               <p className="text-xs text-[#666666] mt-1">
@@ -266,10 +266,10 @@ export default function TermsOfServicePage() {
             </div>
             <Link
               to="/editorial-policy"
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#111111] text-[#FFFFFF] hover:bg-[#991B1B] transition-colors text-xs font-semibold"
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#7E0F15] text-[#FEF7E7] hover:bg-[#991B1B] transition-colors text-xs font-semibold"
             >
               <span>{isHindi ? "संपादकीय नीति पढ़ें" : "Read Editorial Policy"}</span>
-              <ChevronRight className="w-3.5 h-3.5 text-[#FFD21F]" />
+              <ChevronRight className="w-3.5 h-3.5 text-[#D9A441]" />
             </Link>
           </div>
 

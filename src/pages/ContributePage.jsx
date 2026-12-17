@@ -71,7 +71,7 @@ export default function ContributePage() {
   };
 
   return (
-    <div className="bg-[#FFFFFF] min-h-screen text-[#111111] selection:bg-[#FFD21F] selection:text-[#111111]">
+    <div className="bg-[#FEF7E7] min-h-screen text-[#2A1A12] selection:bg-[#7E0F15] text-white selection:text-[#2A1A12]">
       <SEO
         title="Contribution Guidelines — वेद लाइब्रेरी में योगदान एवं पांडुलिपि सहयोग"
         description="वेद लाइब्रेरी में वैदिक विद्वानों, अनुवादकों और शोधार्थियों हेतु योगदान दिशानिर्देश: शुद्ध देवनागरी पाठ, सायण भाष्य संदर्भ, और संपादकीय समीक्षा प्रक्रिया।"
@@ -80,21 +80,21 @@ export default function ContributePage() {
       />
 
       {/* Standardized Breadcrumbs Bar */}
-      <div className="bg-white border-b border-[#E5E5E5] py-3.5 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-7xl mx-auto flex items-center gap-2 text-xs text-[#555555]">
-          <Link to="/library" className="hover:text-[#111111] flex items-center gap-1 font-medium transition-colors">
+      <div className="bg-[#FFF9EF] border-b border-[#E3D3B3] py-3.5 px-4 sm:px-6 lg:px-8">
+        <div className="max-w-7xl mx-auto flex items-center gap-2 text-xs text-[#6B5A4A]">
+          <Link to="/library" className="hover:text-[#2A1A12] flex items-center gap-1 font-medium transition-colors">
             <Home className="w-3.5 h-3.5 text-[#D9A441]" />
             <span>{isHindi ? "पुस्तकालय" : "Library"}</span>
           </Link>
           <span className="text-[#D9A441]">›</span>
-          <span className="text-[#111111] font-bold">
+          <span className="text-[#2A1A12] font-bold">
             {isHindi ? "योगदान निर्देशिका" : "Contribute Guidelines"}
           </span>
         </div>
       </div>
 
       {/* Hero */}
-      <section className="relative bg-[#111111] text-white py-5 sm:py-8 px-3.5 sm:px-6 lg:px-8 border-b-2 border-[#D9A441] overflow-hidden">
+      <section className="relative bg-[#FEF7E7] text-[#2A1A12] py-5 sm:py-8 px-3.5 sm:px-6 lg:px-8 border-b-2 border-[#D9A441] overflow-hidden">
         <div className="absolute inset-0 z-0">
           <img
             src={bannerFireRitual}
@@ -106,7 +106,7 @@ export default function ContributePage() {
         </div>
 
         <div className="relative z-10 max-w-4xl mx-auto text-center space-y-3">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#1C1C1C] border border-[#D9A441]/50 text-[#FFD21F] text-xs font-bold uppercase tracking-wider">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#1C1C1C] border border-[#D9A441]/50 text-[#D9A441] text-xs font-bold uppercase tracking-wider">
             <HeartHandshake className="w-3.5 h-3.5" />
             <span>{isHindi ? "विद्वान एवं स्वयंसेवक सहयोग" : "Scholarly Contribution & Volunteering"}</span>
           </div>
@@ -127,66 +127,66 @@ export default function ContributePage() {
       <div className="max-w-5xl mx-auto px-[0.3rem] sm:px-6 lg:px-8 py-5 sm:py-8 space-y-6 sm:space-y-8">
         {/* Guidelines Grid */}
         <section className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <div className="p-6 rounded-2xl bg-white border border-[#E5E5E5] shadow-xs space-y-2">
-            <div className="w-9 h-9 rounded-lg bg-[#FFD21F]/20 border border-[#FFD21F] flex items-center justify-center text-[#111111] mb-3">
+          <div className="p-6 rounded-2xl bg-[#FFF9EF] border border-[#E3D3B3] shadow-xs space-y-2">
+            <div className="w-9 h-9 rounded-lg bg-[#FFF6E0] border border-[#D9A441] flex items-center justify-center text-[#2A1A12] mb-3">
               <BookOpen className="w-4 h-4 text-[#D9A441]" />
             </div>
-            <h2 className="font-serif text-base font-bold text-[#111111]">
+            <h2 className="font-serif text-base font-bold text-[#2A1A12]">
               १. शुद्ध देवनागरी अनिवार्य
             </h2>
-            <p className="text-xs text-[#555555] font-devanagari leading-relaxed">
+            <p className="text-xs text-[#6B5A4A] font-devanagari leading-relaxed">
               मूल संस्कृत मंत्र एवं श्लोक केवल शुद्ध देवनागरी लिपि में होने चाहिए। रोमन/IAST लिप्यंतरण मूल पाठ में स्वीकृत नहीं है।
             </p>
           </div>
 
-          <div className="p-6 rounded-2xl bg-white border border-[#E5E5E5] shadow-xs space-y-2">
-            <div className="w-9 h-9 rounded-lg bg-[#FFD21F]/20 border border-[#FFD21F] flex items-center justify-center text-[#111111] mb-3">
+          <div className="p-6 rounded-2xl bg-[#FFF9EF] border border-[#E3D3B3] shadow-xs space-y-2">
+            <div className="w-9 h-9 rounded-lg bg-[#FFF6E0] border border-[#D9A441] flex items-center justify-center text-[#2A1A12] mb-3">
               <ShieldCheck className="w-4 h-4 text-[#D9A441]" />
             </div>
-            <h2 className="font-serif text-base font-bold text-[#111111]">
+            <h2 className="font-serif text-base font-bold text-[#2A1A12]">
               २. प्रामाणिक भाष्य प्रमाण
             </h2>
-            <p className="text-xs text-[#555555] font-devanagari leading-relaxed">
+            <p className="text-xs text-[#6B5A4A] font-devanagari leading-relaxed">
               सायण, शंकराचार्य, उव्वट, महीधर अथवा प्रतिष्ठित शास्त्रीय टीकाकारों के संस्करण व अध्याय संख्या का संदर्भ अनिवार्य है।
             </p>
           </div>
 
-          <div className="p-6 rounded-2xl bg-white border border-[#E5E5E5] shadow-xs space-y-2">
-            <div className="w-9 h-9 rounded-lg bg-[#FFD21F]/20 border border-[#FFD21F] flex items-center justify-center text-[#111111] mb-3">
+          <div className="p-6 rounded-2xl bg-[#FFF9EF] border border-[#E3D3B3] shadow-xs space-y-2">
+            <div className="w-9 h-9 rounded-lg bg-[#FFF6E0] border border-[#D9A441] flex items-center justify-center text-[#2A1A12] mb-3">
               <CheckCircle2 className="w-4 h-4 text-[#D9A441]" />
             </div>
-            <h2 className="font-serif text-base font-bold text-[#111111]">
+            <h2 className="font-serif text-base font-bold text-[#2A1A12]">
               ३. सहकर्मी समीक्षा (Peer Review)
             </h2>
-            <p className="text-xs text-[#555555] font-devanagari leading-relaxed">
+            <p className="text-xs text-[#6B5A4A] font-devanagari leading-relaxed">
               प्रत्येक प्रविष्टि को 'Approved' होने से पूर्व वेद विद्वान मंडल द्वारा सूक्ष्मता से परखा जाएगा।
             </p>
           </div>
         </section>
 
         {/* Submission Form */}
-        <section className="bg-white border border-[#E5E5E5] px-3.5 sm:px-8 py-5 sm:py-8 rounded-2xl space-y-6 shadow-xs">
+        <section className="bg-[#FFF9EF] border border-[#E3D3B3] px-3.5 sm:px-8 py-5 sm:py-8 rounded-2xl space-y-6 shadow-xs">
           <div className="space-y-1">
-            <span className="text-xs font-bold uppercase tracking-wider text-[#111111] bg-[#FFD21F] px-2.5 py-0.5 rounded border border-[#FFD21F]">
+            <span className="text-xs font-bold uppercase tracking-wider text-[#2A1A12] bg-[#7E0F15] text-white px-2.5 py-0.5 rounded border border-[#D9A441]">
               {isHindi ? "प्रस्ताव प्रपत्र" : "Proposal Form"}
             </span>
-            <h2 className="font-serif text-2xl font-bold text-[#111111]">
+            <h2 className="font-serif text-2xl font-bold text-[#2A1A12]">
               {isHindi ? "सामग्री प्रस्ताव या योगदान सबमिट करें" : "Submit a Contribution Proposal"}
             </h2>
-            <p className="text-xs sm:text-sm text-[#555555] font-devanagari">
+            <p className="text-xs sm:text-sm text-[#6B5A4A] font-devanagari">
               {isHindi ? "प्रस्ताव प्राप्त होने के उपरांत हमारी संपादकीय टीम ३ कार्यदिवसों में आपसे संपर्क करेगी।" : "Our editorial council will review your proposal and respond within 3 business days."}
             </p>
           </div>
 
           {submitted ? (
             <div className="p-8 rounded-xl bg-[#FAF7F2] border border-[#D9A441] text-center space-y-3 shadow-xs">
-              <div className="w-12 h-12 rounded-full bg-[#FFD21F] text-[#111111] flex items-center justify-center mx-auto shadow-xs">
-                <CheckCircle2 className="w-6 h-6 text-[#111111]" />
+              <div className="w-12 h-12 rounded-full bg-[#7E0F15] text-white flex items-center justify-center mx-auto shadow-xs">
+                <CheckCircle2 className="w-6 h-6 text-[#2A1A12]" />
               </div>
-              <h3 className="font-serif text-xl font-bold text-[#111111]">
+              <h3 className="font-serif text-xl font-bold text-[#2A1A12]">
                 {isHindi ? "धन्यवाद! आपका प्रस्ताव सफलतापूर्वक प्राप्त हो गया है।" : "Thank you! Proposal received successfully."}
               </h3>
-              <p className="text-xs sm:text-sm text-[#555555] font-devanagari max-w-md mx-auto">
+              <p className="text-xs sm:text-sm text-[#6B5A4A] font-devanagari max-w-md mx-auto">
                 {isHindi
                   ? "हमारे वरिष्ठ शास्त्रीय संपादक आपके द्वारा प्रस्तुत संदर्भों की जांच कर आपसे शीघ्र ईमेल द्वारा संपर्क करेंगे।"
                   : "Our senior Vedic editors will verify the submitted citations and get in touch via email shortly."}
@@ -194,7 +194,7 @@ export default function ContributePage() {
               <button
                 type="button"
                 onClick={() => setSubmitted(false)}
-                className="mt-3 px-5 py-2.5 rounded-lg bg-[#FFD21F] text-[#111111] text-xs font-bold cursor-pointer hover:bg-[#D9A441] transition-colors"
+                className="mt-3 px-5 py-2.5 rounded-lg bg-[#7E0F15] text-white text-xs font-bold cursor-pointer hover:bg-[#D9A441] transition-colors"
               >
                 {isHindi ? "अन्य सामग्री सबमिट करें" : "Submit Another Contribution"}
               </button>
@@ -203,7 +203,7 @@ export default function ContributePage() {
             <form onSubmit={handleSubmit} className="space-y-4">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-bold text-[#111111] mb-1">
+                  <label className="block text-xs font-bold text-[#2A1A12] mb-1">
                     {isHindi ? "आपका नाम (Full Name) *" : "Full Name *"}
                   </label>
                   <input
@@ -212,11 +212,11 @@ export default function ContributePage() {
                     value={formData.name}
                     onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                     placeholder="उदा. डॉ. विद्याधर शर्मा"
-                    className="w-full px-3.5 py-2 rounded-xl bg-white border border-[#E5E5E5] text-xs text-[#111111] focus:outline-none focus:border-[#FFD21F] focus:ring-1 focus:ring-[#FFD21F]"
+                    className="w-full px-3.5 py-2 rounded-xl bg-[#FFF9EF] border border-[#E3D3B3] text-xs text-[#2A1A12] focus:outline-none focus:border-[#D9A441] focus:ring-1 focus:ring-[#D9A441]"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-bold text-[#111111] mb-1">
+                  <label className="block text-xs font-bold text-[#2A1A12] mb-1">
                     {isHindi ? "ईमेल पता (Email Address) *" : "Email Address *"}
                   </label>
                   <input
@@ -225,20 +225,20 @@ export default function ContributePage() {
                     value={formData.email}
                     onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                     placeholder="vidyadhar@gurukul.org"
-                    className="w-full px-3.5 py-2 rounded-xl bg-white border border-[#E5E5E5] text-xs text-[#111111] focus:outline-none focus:border-[#FFD21F] focus:ring-1 focus:ring-[#FFD21F]"
+                    className="w-full px-3.5 py-2 rounded-xl bg-[#FFF9EF] border border-[#E3D3B3] text-xs text-[#2A1A12] focus:outline-none focus:border-[#D9A441] focus:ring-1 focus:ring-[#D9A441]"
                   />
                 </div>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-bold text-[#111111] mb-1">
+                  <label className="block text-xs font-bold text-[#2A1A12] mb-1">
                     {isHindi ? "योगदान का प्रकार (Contribution Role)" : "Contribution Role"}
                   </label>
                   <select
                     value={formData.contributionType}
                     onChange={(e) => setFormData({ ...formData, contributionType: e.target.value })}
-                    className="w-full px-3.5 py-2 rounded-xl bg-white border border-[#E5E5E5] text-xs text-[#111111] focus:outline-none focus:border-[#FFD21F] focus:ring-1 focus:ring-[#FFD21F]"
+                    className="w-full px-3.5 py-2 rounded-xl bg-[#FFF9EF] border border-[#E3D3B3] text-xs text-[#2A1A12] focus:outline-none focus:border-[#D9A441] focus:ring-1 focus:ring-[#D9A441]"
                   >
                     <option value="translation">संस्कृत से हिन्दी/अंग्रेजी अनुवाद</option>
                     <option value="manuscript">दुर्लभ पांडुलिपि प्रतिलेखन</option>
@@ -247,7 +247,7 @@ export default function ContributePage() {
                   </select>
                 </div>
                 <div>
-                  <label className="block text-xs font-bold text-[#111111] mb-1">
+                  <label className="block text-xs font-bold text-[#2A1A12] mb-1">
                     {isHindi ? "ग्रंथ एवं शाखा (Scripture & Shakha) *" : "Scripture & Shakha *"}
                   </label>
                   <input
@@ -256,13 +256,13 @@ export default function ContributePage() {
                     value={formData.scripture}
                     onChange={(e) => setFormData({ ...formData, scripture: e.target.value })}
                     placeholder="उदा. ऋग्वेद शाकल संहिता (मण्डल ७)"
-                    className="w-full px-3.5 py-2 rounded-xl bg-white border border-[#E5E5E5] text-xs text-[#111111] focus:outline-none focus:border-[#FFD21F] focus:ring-1 focus:ring-[#FFD21F]"
+                    className="w-full px-3.5 py-2 rounded-xl bg-[#FFF9EF] border border-[#E3D3B3] text-xs text-[#2A1A12] focus:outline-none focus:border-[#D9A441] focus:ring-1 focus:ring-[#D9A441]"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-[#111111] mb-1">
+                <label className="block text-xs font-bold text-[#2A1A12] mb-1">
                   {isHindi ? "मूल पाठ एवं विवरण (Original Devanagari Text & Translation) *" : "Original Devanagari Text & Translation *"}
                 </label>
                 <textarea
@@ -271,12 +271,12 @@ export default function ContributePage() {
                   value={formData.textData}
                   onChange={(e) => setFormData({ ...formData, textData: e.target.value })}
                   placeholder={isHindi ? "यहाँ देवनागरी पाठ, पदच्छेद अथवा भावार्थ लिखें..." : "Enter Devanagari verse, pada-patha, or commentary..."}
-                  className="w-full px-3.5 py-2 rounded-xl bg-white border border-[#E5E5E5] text-xs text-[#111111] focus:outline-none focus:border-[#FFD21F] focus:ring-1 focus:ring-[#FFD21F]"
+                  className="w-full px-3.5 py-2 rounded-xl bg-[#FFF9EF] border border-[#E3D3B3] text-xs text-[#2A1A12] focus:outline-none focus:border-[#D9A441] focus:ring-1 focus:ring-[#D9A441]"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-[#111111] mb-1">
+                <label className="block text-xs font-bold text-[#2A1A12] mb-1">
                   {isHindi ? "स्रोत संदर्भ एवं संस्करण (Publisher, Year, Volume reference) *" : "Publisher, Year & Volume Reference *"}
                 </label>
                 <input
@@ -285,15 +285,15 @@ export default function ContributePage() {
                   value={formData.sourceCitation}
                   onChange={(e) => setFormData({ ...formData, sourceCitation: e.target.value })}
                   placeholder="उदा. वैदिक संशोधन मण्डल, पुणे (१९३३), खण्ड ३, पृष्ठ ४१२"
-                  className="w-full px-3.5 py-2 rounded-xl bg-white border border-[#E5E5E5] text-xs text-[#111111] focus:outline-none focus:border-[#FFD21F] focus:ring-1 focus:ring-[#FFD21F]"
+                  className="w-full px-3.5 py-2 rounded-xl bg-[#FFF9EF] border border-[#E3D3B3] text-xs text-[#2A1A12] focus:outline-none focus:border-[#D9A441] focus:ring-1 focus:ring-[#D9A441]"
                 />
               </div>
 
               <button
                 type="submit"
-                className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-[#FFD21F] text-[#111111] font-bold text-xs hover:bg-[#D9A441] transition-all shadow-xs cursor-pointer"
+                className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-[#7E0F15] text-white font-bold text-xs hover:bg-[#D9A441] transition-all shadow-xs cursor-pointer"
               >
-                <Send className="w-3.5 h-3.5 text-[#111111]" />
+                <Send className="w-3.5 h-3.5 text-[#2A1A12]" />
                 <span>{isHindi ? "प्रस्ताव सबमिट करें" : "Submit Proposal"}</span>
               </button>
             </form>

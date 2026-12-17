@@ -239,9 +239,13 @@ export default function VedaSubjectView({ subject, isHindi = false }) {
       {/* HERO — same visual language as the home hero */}
       <section className="relative overflow-hidden border-b border-[#E3D3B3]">
         <div className="absolute inset-0" aria-hidden="true">
-          <img src={meta.banner} alt="" className="w-full h-full object-cover object-right" />
-          <div className="absolute inset-0 bg-[linear-gradient(90deg,#FEF7E7_0%,rgba(254,247,231,0.96)_38%,rgba(254,247,231,0.75)_62%,rgba(254,247,231,0.15)_100%)]" />
-          <div className="absolute inset-0 md:hidden bg-[#FEF7E7]/80" />
+          <img
+            src={meta.banner}
+            alt=""
+            className="w-full h-full object-cover object-right brightness-105 contrast-105"
+          />
+          <div className="hidden md:block absolute inset-0 bg-[linear-gradient(90deg,rgba(254,247,231,0.92)_0%,rgba(254,247,231,0.72)_34%,rgba(254,247,231,0.28)_60%,rgba(254,247,231,0.04)_100%)]" />
+          <div className="md:hidden absolute inset-0 bg-gradient-to-b from-[#FEF7E7]/78 via-[#FEF7E7]/65 to-[#FEF7E7]/45" />
         </div>
         <div className="relative max-w-[1200px] mx-auto px-4 sm:px-6 pt-5 pb-10 sm:pb-14">
           <Breadcrumb

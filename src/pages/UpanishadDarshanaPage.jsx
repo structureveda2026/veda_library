@@ -406,7 +406,7 @@ export default function UpanishadDarshanaPage({ onOpenSearch }) {
               </p>
 
               {/* Shanti Invocation Royal Banner with Audio & Copy */}
-              <div className="mt-4 p-4 rounded-2xl bg-white border border-[#E3D3B3] border-t-2 border-t-[#D9A441] text-[#2A1A12] text-xs sm:text-sm font-devanagari leading-relaxed shadow-lg">
+              <div className="mt-4 p-4 rounded-2xl bg-[#FFF9EF] border border-[#E3D3B3] border-t-2 border-t-[#D9A441] text-[#2A1A12] text-xs sm:text-sm font-devanagari leading-relaxed shadow-lg">
                 <div className="flex items-center justify-between gap-3 pb-2 mb-2 border-b border-[#E3D3B3]">
                   <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#2A1A12]">
                     <Sparkles className="w-3.5 h-3.5 text-[#D9A441]" />
@@ -421,7 +421,7 @@ export default function UpanishadDarshanaPage({ onOpenSearch }) {
                       className={`px-2.5 py-1 rounded-lg text-xs font-semibold flex items-center gap-1 transition-all cursor-pointer ${
                         playingId === "hero-shanti"
                           ? "bg-[#7E0F15] text-white shadow-xs animate-pulse font-bold"
-                          : "bg-white hover:bg-stone-50 text-[#2A1A12] border border-[#E3D3B3]"
+                          : "bg-[#FFF9EF] hover:bg-[#FFF6E0] text-[#2A1A12] border border-[#E3D3B3]"
                       }`}
                     >
                       {playingId === "hero-shanti" ? (
@@ -445,7 +445,7 @@ export default function UpanishadDarshanaPage({ onOpenSearch }) {
                         )
                       }
                       title={isHindi ? "मंत्र कॉपी करें" : "Copy Mantra"}
-                      className="p-1.5 rounded-lg bg-white hover:bg-stone-50 text-[#2A1A12] border border-[#E3D3B3] transition-colors cursor-pointer"
+                      className="p-1.5 rounded-lg bg-[#FFF9EF] hover:bg-[#FFF6E0] text-[#2A1A12] border border-[#E3D3B3] transition-colors cursor-pointer"
                     >
                       {copiedId === "hero-shanti" ? (
                         <Check className="w-3.5 h-3.5 text-emerald-600" />
@@ -479,7 +479,7 @@ export default function UpanishadDarshanaPage({ onOpenSearch }) {
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
                   <div className="absolute bottom-2.5 left-3 right-3 text-white">
-                    <span className="text-[10px] font-bold uppercase tracking-wider text-amber-300 bg-amber-950/70 px-2 py-0.5 rounded backdrop-blur-xs">
+                    <span className="text-[13px] font-bold uppercase tracking-wider text-amber-300 bg-amber-950/70 px-2 py-0.5 rounded backdrop-blur-xs">
                       {isHindi ? "ब्रह्मविद्या एवं ध्यान" : "Brahmavidya & Meditation"}
                     </span>
                     <p className="font-serif text-xs font-semibold text-amber-100 mt-1 line-clamp-1">
@@ -495,10 +495,10 @@ export default function UpanishadDarshanaPage({ onOpenSearch }) {
                   <div className="font-serif text-2xl font-black text-[#78350F]">
                     ११
                   </div>
-                  <div className="text-[11px] text-[#1E293B] font-bold uppercase tracking-wider">
+                  <div className="text-[13px] text-[#1E293B] font-bold uppercase tracking-wider">
                     {isHindi ? "मुख्य उपनिषद्" : "Principal Upanishads"}
                   </div>
-                  <div className="text-[10px] text-stone-600 mt-0.5 font-medium">
+                  <div className="text-[13px] text-stone-600 mt-0.5 font-medium">
                     {isHindi ? "शंकर भाष्य युक्त" : "With Shankara Bhashya"}
                   </div>
                 </div>
@@ -506,10 +506,10 @@ export default function UpanishadDarshanaPage({ onOpenSearch }) {
                   <div className="font-serif text-2xl font-black text-[#78350F]">
                     ४
                   </div>
-                  <div className="text-[11px] text-[#1E293B] font-bold uppercase tracking-wider">
+                  <div className="text-[13px] text-[#1E293B] font-bold uppercase tracking-wider">
                     {isHindi ? "महावाक्य" : "Mahavakyas"}
                   </div>
-                  <div className="text-[10px] text-stone-600 mt-0.5 font-medium">
+                  <div className="text-[13px] text-stone-600 mt-0.5 font-medium">
                     {isHindi ? "चार वेदों के सूत्र" : "Sutras of 4 Vedas"}
                   </div>
                 </div>
@@ -517,10 +517,10 @@ export default function UpanishadDarshanaPage({ onOpenSearch }) {
                   <div className="font-serif text-2xl font-black text-[#78350F]">
                     ६
                   </div>
-                  <div className="text-[11px] text-[#1E293B] font-bold uppercase tracking-wider">
+                  <div className="text-[13px] text-[#1E293B] font-bold uppercase tracking-wider">
                     {isHindi ? "षड्दर्शन" : "Shad-Darshanas"}
                   </div>
-                  <div className="text-[10px] text-stone-600 mt-0.5 font-medium">
+                  <div className="text-[13px] text-stone-600 mt-0.5 font-medium">
                     {isHindi ? "आस्तिक दर्शन परंपरा" : "Astika Traditions"}
                   </div>
                 </div>
@@ -528,10 +528,10 @@ export default function UpanishadDarshanaPage({ onOpenSearch }) {
                   <div className="font-serif text-2xl font-black text-[#78350F]">
                     १०८
                   </div>
-                  <div className="text-[11px] text-[#1E293B] font-bold uppercase tracking-wider">
+                  <div className="text-[13px] text-[#1E293B] font-bold uppercase tracking-wider">
                     {isHindi ? "मुक्तिक कोष" : "Muktika Canon"}
                   </div>
-                  <div className="text-[10px] text-stone-600 mt-0.5 font-medium">
+                  <div className="text-[13px] text-stone-600 mt-0.5 font-medium">
                     {isHindi ? "कल्याणकारी उपनिषद" : "108 Upanishads"}
                   </div>
                 </div>
@@ -606,7 +606,7 @@ export default function UpanishadDarshanaPage({ onOpenSearch }) {
 
           <button
             onClick={() => onOpenSearch && onOpenSearch("")}
-            className="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-xl border border-amber-200/80 text-stone-600 hover:text-[#1E293B] text-xs bg-white hover:bg-amber-50/60 transition-all cursor-pointer shadow-2xs"
+            className="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-xl border border-amber-200/80 text-stone-600 hover:text-[#1E293B] text-xs bg-[#FFF9EF] hover:bg-amber-50/60 transition-all cursor-pointer shadow-2xs"
           >
             <Search className="w-3.5 h-3.5 text-amber-700" />
             <span>{isHindi ? "त्वरित खोज (Ctrl+K)" : "Quick Search (Ctrl+K)"}</span>
@@ -622,7 +622,7 @@ export default function UpanishadDarshanaPage({ onOpenSearch }) {
         {activeTab === "reader" && (
           <div className="space-y-6 animate-fadeIn">
             {/* Reader Header Banner */}
-            <div className="bg-white rounded-xl sm:rounded-3xl border border-amber-200/70 px-3.5 sm:px-7 py-5 sm:py-7 shadow-xs flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+            <div className="bg-[#FFF9EF] rounded-xl sm:rounded-3xl border border-amber-200/70 px-3.5 sm:px-7 py-5 sm:py-7 shadow-xs flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
               <div>
                 <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-amber-50 text-[#78350F] border border-amber-200/80 mb-2 shadow-2xs">
                   <BookOpen className="w-3.5 h-3.5 text-amber-700" />
@@ -649,7 +649,7 @@ export default function UpanishadDarshanaPage({ onOpenSearch }) {
                   className={`px-3.5 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
                     readerCategory === "upanishads"
                       ? "bg-[#7E0F15] hover:bg-[#5A0A0F] text-white shadow-xs font-bold"
-                      : "text-stone-700 hover:text-[#78350F] hover:bg-white"
+                      : "text-stone-700 hover:text-[#78350F] hover:bg-[#FFF9EF]"
                   }`}
                 >
                   {isHindi ? "उपनिषद् (९ ग्रंथ)" : "Upanishads (9 Texts)"}
@@ -663,7 +663,7 @@ export default function UpanishadDarshanaPage({ onOpenSearch }) {
                   className={`px-3.5 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
                     readerCategory === "darshanas"
                       ? "bg-[#7E0F15] hover:bg-[#5A0A0F] text-white shadow-xs font-bold"
-                      : "text-stone-700 hover:text-[#78350F] hover:bg-white"
+                      : "text-stone-700 hover:text-[#78350F] hover:bg-[#FFF9EF]"
                   }`}
                 >
                   {isHindi ? "षड्दर्शन सूत्र (६ दर्शन)" : "Shad-Darshana Sutras (6 Schools)"}
@@ -672,14 +672,14 @@ export default function UpanishadDarshanaPage({ onOpenSearch }) {
             </div>
 
             {/* Scripture Selector Bar */}
-            <div className="bg-white p-4 sm:p-5 rounded-2xl border border-amber-200/70 shadow-xs space-y-3">
+            <div className="bg-[#FFF9EF] p-4 sm:p-5 rounded-2xl border border-amber-200/70 shadow-xs space-y-3">
               <div className="flex items-center justify-between">
                 <span className="text-xs font-bold uppercase tracking-wider text-stone-500 font-devanagari">
                   {readerCategory === "upanishads"
                     ? (isHindi ? "वाचन हेतु उपनिषद् चुनें:" : "Select Upanishad to Read:")
                     : (isHindi ? "वाचन हेतु दर्शन सूत्र चुनें:" : "Select Darshana Sutras to Read:")}
                 </span>
-                <span className="text-[11px] text-[#78350F] font-bold">
+                <span className="text-[13px] text-[#78350F] font-bold">
                   {isHindi ? "चयनित:" : "Selected:"} {currentReaderScripture?.label}
                 </span>
               </div>
@@ -695,12 +695,12 @@ export default function UpanishadDarshanaPage({ onOpenSearch }) {
                       className={`px-3.5 py-2 rounded-xl text-xs font-bold flex items-center gap-2 transition-all cursor-pointer border ${
                         isSelected
                           ? "bg-[#7E0F15] hover:bg-[#5A0A0F] text-white border-amber-800 shadow-xs"
-                          : "bg-[#FBF9F5] text-[#1E293B] hover:bg-white hover:text-[#78350F] border-amber-200/70 hover:-translate-y-0.5"
+                          : "bg-[#FBF9F5] text-[#1E293B] hover:bg-[#FFF9EF] hover:text-[#78350F] border-amber-200/70 hover:-translate-y-0.5"
                       }`}
                     >
                       <span>{item.name}</span>
                       <span
-                        className={`text-[10px] px-1.5 py-0.5 rounded-full ${
+                        className={`text-[13px] px-1.5 py-0.5 rounded-full ${
                           isSelected ? "bg-amber-900/60 text-amber-100" : "bg-amber-100/70 text-[#78350F]"
                         }`}
                       >
@@ -745,11 +745,11 @@ export default function UpanishadDarshanaPage({ onOpenSearch }) {
         {activeTab === "upanishad" && (
           <div className="space-y-8 animate-fadeIn">
             {/* Header & Filter Controls */}
-            <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4 bg-white p-5 sm:p-6 rounded-2xl border border-[#E3D3B3] shadow-xs">
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4 bg-[#FFF9EF] p-5 sm:p-6 rounded-2xl border border-[#E3D3B3] shadow-xs">
               <div>
                 <div className="flex items-center gap-2 mb-1">
                   <span className="w-2 h-2 rounded-full bg-[#D9A441]" />
-                  <span className="text-[11px] font-bold uppercase tracking-wider text-[#D9A441] font-devanagari">
+                  <span className="text-[13px] font-bold uppercase tracking-wider text-[#D9A441] font-devanagari">
                     {isHindi ? "प्रस्थानत्रयी • वेदान्त ज्ञानकाण्ड" : "Prasthanatrayi • Vedanta Jnana-Kanda"}
                   </span>
                 </div>
@@ -771,7 +771,7 @@ export default function UpanishadDarshanaPage({ onOpenSearch }) {
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder={isHindi ? "उपनिषद, वेद या सूत्र खोजें..." : "Search Upanishads, Vedas or Sutras..."}
-                  className="w-full pl-8 pr-7 py-2 rounded-xl text-xs bg-white border border-[#E3D3B3] focus:border-[#D9A441] focus:ring-1 focus:ring-[#D9A441] focus:outline-none placeholder:text-[#6B5A4A] font-devanagari text-[#2A1A12]"
+                  className="w-full pl-8 pr-7 py-2 rounded-xl text-xs bg-[#FFF9EF] border border-[#E3D3B3] focus:border-[#D9A441] focus:ring-1 focus:ring-[#D9A441] focus:outline-none placeholder:text-[#6B5A4A] font-devanagari text-[#2A1A12]"
                 />
                 {searchQuery && (
                   <button
@@ -786,7 +786,7 @@ export default function UpanishadDarshanaPage({ onOpenSearch }) {
 
             {/* Bento Research Overviews */}
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-              <div className="bg-white border border-[#E3D3B3] hover:border-[#D9A441] rounded-2xl p-5 shadow-xs hover:shadow-md transition-all">
+              <div className="bg-[#FFF9EF] border border-[#E3D3B3] hover:border-[#D9A441] rounded-2xl p-5 shadow-xs hover:shadow-md transition-all">
                 <div className="flex items-center gap-2 text-[#2A1A12] font-bold text-sm mb-2">
                   <Brain className="w-4 h-4 text-[#D9A441]" />
                   <span>{isHindi ? "दार्शनिक जिज्ञासा (Core Inquiry)" : "Core Philosophical Inquiry"}</span>
@@ -797,7 +797,7 @@ export default function UpanishadDarshanaPage({ onOpenSearch }) {
                     : "The Upanishadic quest: 'Who am I?', 'What is the ground of consciousness?', and 'What is the immortal truth beyond worldliness?'"}
                 </p>
               </div>
-              <div className="bg-white border border-[#E3D3B3] hover:border-[#D9A441] rounded-2xl p-5 shadow-xs hover:shadow-md transition-all">
+              <div className="bg-[#FFF9EF] border border-[#E3D3B3] hover:border-[#D9A441] rounded-2xl p-5 shadow-xs hover:shadow-md transition-all">
                 <div className="flex items-center gap-2 text-[#2A1A12] font-bold text-sm mb-2">
                   <Sparkles className="w-4 h-4 text-[#D9A441]" />
                   <span>{isHindi ? "साक्षी चेतना (Transcendence)" : "Witness Consciousness (Sakshi)"}</span>
@@ -808,7 +808,7 @@ export default function UpanishadDarshanaPage({ onOpenSearch }) {
                     : "Isha, Katha, Mandukya & Brihadaranyaka reveal the eternal truth of Atman, Brahman, Viveka, and Turiya witness awareness."}
                 </p>
               </div>
-              <div className="bg-white border border-[#E3D3B3] hover:border-[#D9A441] rounded-2xl p-5 shadow-xs hover:shadow-md transition-all">
+              <div className="bg-[#FFF9EF] border border-[#E3D3B3] hover:border-[#D9A441] rounded-2xl p-5 shadow-xs hover:shadow-md transition-all">
                 <div className="flex items-center gap-2 text-[#2A1A12] font-bold text-sm mb-2">
                   <CheckCircle2 className="w-4 h-4 text-[#D9A441]" />
                   <span>{isHindi ? "जीवन-मुक्ति साधना (Living Realization)" : "Living Realization (Jivanmukti)"}</span>
@@ -830,21 +830,21 @@ export default function UpanishadDarshanaPage({ onOpenSearch }) {
                   <div
                     key={u.id}
                     onClick={() => navigate(`/library/upanishad/${u.slug}`)}
-                    className={`bg-white rounded-2xl border border-[#E3D3B3] hover:border-[#D9A441] shadow-2xs hover:shadow-lg hover:-translate-y-1 transition-all duration-300 p-5 sm:p-6 flex flex-col justify-between group relative cursor-pointer ${
+                    className={`bg-[#FFF9EF] rounded-2xl border border-[#E3D3B3] hover:border-[#D9A441] shadow-2xs hover:shadow-lg hover:-translate-y-1 transition-all duration-300 p-5 sm:p-6 flex flex-col justify-between group relative cursor-pointer ${
                       u.slug === "brihadaranyaka-upanishad" ? "md:col-span-2 lg:col-span-2 border-[#D9A441]/70" : ""
                     }`}
                   >
                     <div>
                       {/* Top Badges */}
                       <div className="flex items-center justify-between gap-2 mb-2.5">
-                        <span className="text-[11px] font-mono font-bold px-2 py-0.5 rounded-md bg-stone-50 text-[#2A1A12] border border-[#E3D3B3]">
+                        <span className="text-[13px] font-mono font-bold px-2 py-0.5 rounded-md bg-[#FFF6E0] text-[#2A1A12] border border-[#E3D3B3]">
                           #{idx + 1}
                         </span>
                         <div className="flex items-center gap-1.5">
-                          <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#FFF6E0] text-[#2A1A12] border border-[#D9A441]">
+                          <span className="text-[13px] font-bold px-2 py-0.5 rounded-full bg-[#FFF6E0] text-[#2A1A12] border border-[#D9A441]">
                             {u.veda.split(" ")[0]}
                           </span>
-                          <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-stone-50 text-[#2A1A12] border border-[#E3D3B3]">
+                          <span className="text-[13px] font-bold px-2 py-0.5 rounded-full bg-[#FFF6E0] text-[#2A1A12] border border-[#E3D3B3]">
                             {u.mantrasCount}
                           </span>
                         </div>
@@ -864,15 +864,15 @@ export default function UpanishadDarshanaPage({ onOpenSearch }) {
                       </p>
 
                       {/* Shanti Mantra Snippet with Copy Button */}
-                      <div className="mt-3 p-3.5 rounded-xl bg-stone-50/80 border border-[#E3D3B3] text-xs font-devanagari text-[#2A1A12] relative group/shanti">
+                      <div className="mt-3 p-3.5 rounded-xl bg-[#FFF6E0]/80 border border-[#E3D3B3] text-xs font-devanagari text-[#2A1A12] relative group/shanti">
                         <div className="flex items-center justify-between gap-2 mb-1">
-                          <span className="text-[10px] font-bold uppercase tracking-wider text-[#D9A441]">
+                          <span className="text-[13px] font-bold uppercase tracking-wider text-[#D9A441]">
                             {isHindi ? "शान्ति पाठ:" : "Shanti Patha:"}
                           </span>
                           <button
                             onClick={(e) => handleCopyVerse(u.id, u.shantiMantra, e)}
                             title={isHindi ? "शान्ति पाठ कॉपी करें" : "Copy Shanti Patha"}
-                            className="p-1 rounded bg-white hover:bg-stone-100 text-[#2A1A12] border border-[#E3D3B3] transition-colors cursor-pointer"
+                            className="p-1 rounded bg-[#FFF9EF] hover:bg-stone-100 text-[#2A1A12] border border-[#E3D3B3] transition-colors cursor-pointer"
                           >
                             {copiedId === u.id ? (
                               <Check className="w-3 h-3 text-emerald-700" />
@@ -939,7 +939,7 @@ export default function UpanishadDarshanaPage({ onOpenSearch }) {
         {/* ========================================================================= */}
         {activeTab === "mahavakya" && (
           <div className="space-y-8 animate-fadeIn">
-            <div className="bg-white rounded-3xl border border-amber-200/70 shadow-xs p-6 sm:p-8">
+            <div className="bg-[#FFF9EF] rounded-3xl border border-amber-200/70 shadow-xs p-6 sm:p-8">
               <span className="text-xs font-bold uppercase tracking-wider text-[#78350F] bg-amber-50 px-3 py-1 rounded-full border border-amber-200/70">
                 {isHindi ? "VEDIC FOUNDATION • चार वेदों के सार-सूत्र" : "VEDIC FOUNDATION • 4 Vedas Quintessence"}
               </span>
@@ -957,7 +957,7 @@ export default function UpanishadDarshanaPage({ onOpenSearch }) {
               {MAHAVAKYAS_DATA.map((mv) => (
                 <div
                   key={mv.id}
-                  className="bg-white rounded-2xl border border-amber-200/70 hover:border-amber-400 p-6 shadow-xs hover:shadow-lg hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between"
+                  className="bg-[#FFF9EF] rounded-2xl border border-amber-200/70 hover:border-amber-400 p-6 shadow-xs hover:shadow-lg hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between"
                 >
                   <div>
                     <div className="flex items-center justify-between gap-2 mb-3">
@@ -1033,7 +1033,7 @@ export default function UpanishadDarshanaPage({ onOpenSearch }) {
         {activeTab === "darshana" && (
           <div className="space-y-8 animate-fadeIn">
             {/* Darshana Intro Card */}
-            <div className="bg-white rounded-3xl border border-amber-200/70 shadow-xs p-6 sm:p-8 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
+            <div className="bg-[#FFF9EF] rounded-3xl border border-amber-200/70 shadow-xs p-6 sm:p-8 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
               <div className="space-y-3 max-w-3xl">
                 <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-amber-50 text-[#78350F] border border-amber-200/70">
                   <Brain className="w-3.5 h-3.5 text-amber-700" />
@@ -1066,14 +1066,14 @@ export default function UpanishadDarshanaPage({ onOpenSearch }) {
                 <div
                   key={d.id}
                   onClick={() => navigate(`/library/darshana/${d.id}`)}
-                  className="bg-white rounded-2xl border border-amber-200/70 hover:border-amber-400 p-5 shadow-xs hover:shadow-lg hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between group cursor-pointer"
+                  className="bg-[#FFF9EF] rounded-2xl border border-amber-200/70 hover:border-amber-400 p-5 shadow-xs hover:shadow-lg hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between group cursor-pointer"
                 >
                   <div>
                     <div className="flex items-center justify-between gap-2 mb-2">
                       <span className="text-xs font-bold text-stone-500">
                         {isHindi ? "युग्म:" : "Paired with:"} {d.pairedWith}
                       </span>
-                      <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-50 text-[#78350F] border border-amber-200/70">
+                      <span className="text-[13px] font-bold px-2 py-0.5 rounded-full bg-amber-50 text-[#78350F] border border-amber-200/70">
                         {d.pramanas.length} {isHindi ? "प्रमाण" : "pramanas"}
                       </span>
                     </div>
@@ -1142,7 +1142,7 @@ export default function UpanishadDarshanaPage({ onOpenSearch }) {
             </div>
 
             {/* Comparison Matrix Table */}
-            <div className="bg-white rounded-3xl border border-amber-200/70 shadow-xs p-6 overflow-x-auto">
+            <div className="bg-[#FFF9EF] rounded-3xl border border-amber-200/70 shadow-xs p-6 overflow-x-auto">
               <h3 className="font-serif text-xl font-bold text-[#1E293B] mb-3">
                 {isHindi ? "षड्दर्शन तुलनात्मक सारणी" : "Comparative Philosophical Matrix of Shad-Darshanas"}
               </h3>
@@ -1195,12 +1195,12 @@ export default function UpanishadDarshanaPage({ onOpenSearch }) {
         {activeTab === "muktika" && (
           <div className="space-y-8 animate-fadeIn">
             {/* Header & Canonical Vedic Epistemology */}
-            <div className="bg-white rounded-3xl border border-[#E3D3B3] shadow-xs p-6 sm:p-8 space-y-4">
+            <div className="bg-[#FFF9EF] rounded-3xl border border-[#E3D3B3] shadow-xs p-6 sm:p-8 space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <span className="text-xs font-bold uppercase tracking-wider text-[#2A1A12] bg-[#7E0F15] text-white px-3.5 py-1 rounded-full shadow-2xs border border-[#D9A441]">
                   108 MUKTIKA CANON • {isHindi ? "भगवान श्रीराम-हनुमान संवाद" : "Lord Rama & Hanuman Dialogue"}
                 </span>
-                <span className="text-xs font-mono font-bold px-3 py-1 rounded-full bg-stone-50 border border-[#E3D3B3] text-[#2A1A12]">
+                <span className="text-xs font-mono font-bold px-3 py-1 rounded-full bg-[#FFF6E0] border border-[#E3D3B3] text-[#2A1A12]">
                   {isHindi ? "कुल १०८ उपनिषद संगणना" : "Total 108 Upanishads Canon"}
                 </span>
               </div>
@@ -1225,7 +1225,7 @@ export default function UpanishadDarshanaPage({ onOpenSearch }) {
                       className={`p-4 rounded-2xl border text-center transition-all cursor-pointer ${
                         isSelected
                           ? "bg-[#7E0F15] text-white border-[#D9A441] shadow-sm -translate-y-0.5 text-[#2A1A12]"
-                          : "bg-white hover:bg-stone-50 border-[#E3D3B3] hover:border-[#D9A441]"
+                          : "bg-[#FFF9EF] hover:bg-[#FFF6E0] border-[#E3D3B3] hover:border-[#D9A441]"
                       }`}
                     >
                       <div className="font-serif text-2xl font-black text-[#2A1A12]">
@@ -1234,7 +1234,7 @@ export default function UpanishadDarshanaPage({ onOpenSearch }) {
                       <div className="text-xs font-bold text-[#2A1A12] mt-0.5">
                         {bv.veda}
                       </div>
-                      <div className="text-[10px] text-[#6B5A4A] mt-1 line-clamp-1">
+                      <div className="text-[13px] text-[#6B5A4A] mt-1 line-clamp-1">
                         {bv.key.join(", ")}
                       </div>
                     </button>
@@ -1244,7 +1244,7 @@ export default function UpanishadDarshanaPage({ onOpenSearch }) {
             </div>
 
             {/* Filter & Search Bar for 108 Upanishads Bento Grid */}
-            <div className="bg-white rounded-2xl border border-[#E3D3B3] p-5 shadow-xs space-y-4">
+            <div className="bg-[#FFF9EF] rounded-2xl border border-[#E3D3B3] p-5 shadow-xs space-y-4">
               <div className="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4">
                 {/* Search */}
                 <div className="relative flex-1 max-w-md">
@@ -1254,7 +1254,7 @@ export default function UpanishadDarshanaPage({ onOpenSearch }) {
                     value={muktikaSearch}
                     onChange={(e) => setMuktikaSearch(e.target.value)}
                     placeholder={isHindi ? "१०८ उपनिषदों में नाम, वेद या विषय खोजें..." : "Search name, Veda or theme in 108 Upanishads..."}
-                    className="w-full pl-8 pr-7 py-2 rounded-xl text-xs bg-white border border-[#E3D3B3] focus:border-[#D9A441] focus:ring-1 focus:ring-[#D9A441] focus:outline-none placeholder:text-[#6B5A4A] font-devanagari text-[#2A1A12]"
+                    className="w-full pl-8 pr-7 py-2 rounded-xl text-xs bg-[#FFF9EF] border border-[#E3D3B3] focus:border-[#D9A441] focus:ring-1 focus:ring-[#D9A441] focus:outline-none placeholder:text-[#6B5A4A] font-devanagari text-[#2A1A12]"
                   />
                   {muktikaSearch && (
                     <button
@@ -1278,7 +1278,7 @@ export default function UpanishadDarshanaPage({ onOpenSearch }) {
                         setMuktikaCategoryFilter("all");
                         setMuktikaSearch("");
                       }}
-                      className="text-[11px] text-[#D9A441] hover:underline font-semibold cursor-pointer ml-1"
+                      className="text-[13px] text-[#D9A441] hover:underline font-semibold cursor-pointer ml-1"
                     >
                       {isHindi ? "फ़िल्टर रीसेट" : "Reset Filter"}
                     </button>
@@ -1288,7 +1288,7 @@ export default function UpanishadDarshanaPage({ onOpenSearch }) {
 
               {/* 7 Tradition Filter Chips */}
               <div className="flex items-center gap-1.5 overflow-x-auto pb-1 scrollbar-none text-xs">
-                <span className="text-[11px] font-bold text-[#6B5A4A] whitespace-nowrap mr-1">
+                <span className="text-[13px] font-bold text-[#6B5A4A] whitespace-nowrap mr-1">
                   {isHindi ? "परंपरा:" : "Tradition:"}
                 </span>
                 {[
@@ -1308,10 +1308,10 @@ export default function UpanishadDarshanaPage({ onOpenSearch }) {
                       key={cat.id}
                       type="button"
                       onClick={() => setMuktikaCategoryFilter(cat.id)}
-                      className={`px-3 py-1 rounded-full whitespace-nowrap font-medium text-[11px] border transition-all cursor-pointer ${
+                      className={`px-3 py-1 rounded-full whitespace-nowrap font-medium text-[13px] border transition-all cursor-pointer ${
                         isSelected
                           ? "bg-[#7E0F15] text-white border-[#D9A441] font-bold shadow-2xs"
-                          : "bg-white text-[#6B5A4A] border-[#E3D3B3] hover:border-[#D9A441] hover:text-[#2A1A12]"
+                          : "bg-[#FFF9EF] text-[#6B5A4A] border-[#E3D3B3] hover:border-[#D9A441] hover:text-[#2A1A12]"
                       }`}
                     >
                       {label}
@@ -1339,17 +1339,17 @@ export default function UpanishadDarshanaPage({ onOpenSearch }) {
                   <div
                     key={u.order}
                     onClick={() => navigate(`/library/upanishad/${uSlug}`)}
-                    className={`p-4 sm:p-5 rounded-2xl bg-white border border-[#E3D3B3] hover:border-[#D9A441] shadow-2xs hover:shadow-md hover:-translate-y-0.5 transition-all flex flex-col justify-between group cursor-pointer ${
-                      isMukhya ? "border-[#D9A441]/50 bg-stone-50/20" : ""
+                    className={`p-4 sm:p-5 rounded-2xl bg-[#FFF9EF] border border-[#E3D3B3] hover:border-[#D9A441] shadow-2xs hover:shadow-md hover:-translate-y-0.5 transition-all flex flex-col justify-between group cursor-pointer ${
+                      isMukhya ? "border-[#D9A441]/50 bg-[#FFF6E0]/20" : ""
                     }`}
                   >
                     <div>
                       {/* Top Badges */}
                       <div className="flex items-center justify-between gap-1 mb-2">
-                        <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded bg-stone-100 text-[#2A1A12] border border-[#E3D3B3]">
+                        <span className="text-[13px] font-mono font-bold px-2 py-0.5 rounded bg-stone-100 text-[#2A1A12] border border-[#E3D3B3]">
                           #{u.order}
                         </span>
-                        <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#FFF6E0] text-[#2A1A12] border border-[#D9A441] truncate max-w-[130px]">
+                        <span className="text-[13px] font-bold px-2 py-0.5 rounded-full bg-[#FFF6E0] text-[#2A1A12] border border-[#D9A441] truncate max-w-[130px]">
                           {u.veda}
                         </span>
                       </div>
@@ -1358,7 +1358,7 @@ export default function UpanishadDarshanaPage({ onOpenSearch }) {
                       <h4 className="font-serif text-lg font-bold text-[#2A1A12] group-hover:text-[#D9A441] transition-colors leading-snug">
                         {u.name}
                       </h4>
-                      <div className="text-[11px] font-medium text-[#D9A441] mt-0.5 font-sans">
+                      <div className="text-[13px] font-medium text-[#D9A441] mt-0.5 font-sans">
                         {u.enName} Upanishad • <span className="text-[#6B5A4A]">{u.category.split(" ")[0]}</span>
                       </div>
 
@@ -1369,8 +1369,8 @@ export default function UpanishadDarshanaPage({ onOpenSearch }) {
                     </div>
 
                     {/* Bottom Actions */}
-                    <div className="mt-4 pt-2.5 border-t border-[#E3D3B3] flex items-center justify-between gap-1 text-[11px]">
-                      <span className="text-[#6B5A4A] font-devanagari text-[10px]">
+                    <div className="mt-4 pt-2.5 border-t border-[#E3D3B3] flex items-center justify-between gap-1 text-[13px]">
+                      <span className="text-[#6B5A4A] font-devanagari text-[13px]">
                         {isHindi ? `मुक्तिक क्रम #${u.order}` : `Muktika #${u.order}`}
                       </span>
 
@@ -1383,13 +1383,13 @@ export default function UpanishadDarshanaPage({ onOpenSearch }) {
                             setSelectedReaderSlug(readerMatch.slug);
                             handleTabChange("reader", readerMatch.slug);
                           }}
-                          className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-[#7E0F15] text-white hover:bg-[#7E0F15] text-white/90 text-[#2A1A12] font-bold text-[10px] shadow-2xs border border-[#D9A441] cursor-pointer"
+                          className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-[#7E0F15] text-white hover:bg-[#7E0F15] text-white/90 text-[#2A1A12] font-bold text-[13px] shadow-2xs border border-[#D9A441] cursor-pointer"
                         >
                           <BookOpen className="w-3 h-3 text-[#2A1A12]" />
                           <span>{isHindi ? "मूल पाठ" : "Root Text"}</span>
                         </button>
                       ) : (
-                        <span className="text-[10px] font-semibold text-[#D9A441] group-hover:underline flex items-center gap-0.5">
+                        <span className="text-[13px] font-semibold text-[#D9A441] group-hover:underline flex items-center gap-0.5">
                           <span>{isHindi ? "संरचना" : "Structure"}</span>
                           <ArrowRight className="w-2.5 h-2.5 group-hover:translate-x-0.5 transition-transform" />
                         </span>
@@ -1401,7 +1401,7 @@ export default function UpanishadDarshanaPage({ onOpenSearch }) {
             </div>
 
             {filtered108Upanishads.length === 0 && (
-              <div className="p-6 sm:p-8 text-center bg-white rounded-2xl border border-[#E3D3B3] text-[#6B5A4A]">
+              <div className="p-6 sm:p-8 text-center bg-[#FFF9EF] rounded-2xl border border-[#E3D3B3] text-[#6B5A4A]">
                 <p className="text-sm font-devanagari">{isHindi ? "कोई उपनिषद नहीं मिला। कृपया अन्य शब्द या श्रेणी चुनें।" : "No Upanishad found. Please try another keyword or category."}</p>
               </div>
             )}

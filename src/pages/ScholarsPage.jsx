@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+﻿import React, { useState } from "react";
 import { useParams, Link, useNavigate } from "react-router-dom";
 import SEO from "../components/common/SEO.jsx";
 import { useLanguage } from "../context/LanguageContext.jsx";
@@ -310,7 +310,7 @@ export default function ScholarsPage() {
       />
 
       {/* Standardized Breadcrumbs Bar */}
-      <div className="bg-white border-b border-[#E3D3B3] py-3.5 px-4 sm:px-6 lg:px-8">
+      <div className="bg-[#FFF9EF] border-b border-[#E3D3B3] py-3.5 px-4 sm:px-6 lg:px-8">
         <div className="max-w-6xl mx-auto flex items-center gap-2 text-xs text-[#6B5A4A]">
           <Link to="/library" className="hover:text-[#2A1A12] flex items-center gap-1 font-medium transition-colors">
             <Home className="w-3.5 h-3.5 text-[#D9A441]" />
@@ -330,24 +330,22 @@ export default function ScholarsPage() {
       </div>
 
       {/* Hero */}
-      <section className="relative bg-[#FEF7E7] text-[#2A1A12] py-5 sm:py-8 px-3.5 sm:px-6 lg:px-8 border-b-2 border-[#D9A441] overflow-hidden">
-        <div className="absolute inset-0 z-0">
+      <section className="relative bg-[#FEF7E7] text-[#2A1A12] py-6 sm:py-9 px-4 sm:px-6 lg:px-8 border-b border-[#E3D3B3] overflow-hidden">
+        <div className="absolute inset-0 z-0 pointer-events-none">
           <img
             src={bannerSanctum}
             alt="Scholars"
-            className="w-full h-full object-cover object-center opacity-85 scale-102 transition-transform duration-1000"
+            className="w-full h-full object-cover object-right brightness-105 contrast-105"
           />
-          <div className="absolute inset-0 bg-gradient-to-b from-black/45 via-black/30 to-black/60" />
-          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-transparent via-black/20 to-black/40" />
         </div>
 
         <div className="relative z-10 max-w-4xl mx-auto text-center space-y-3">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#1C1C1C] border border-[#D9A441]/50 text-[#D9A441] text-xs font-bold uppercase tracking-wider">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FFE9B0] border border-[#D9A441] text-[#7E0F15] text-[13px] font-bold uppercase tracking-wider">
             <Award className="w-3.5 h-3.5" />
             <span>{isHindi ? "विद्वान, भाष्यकार एवं शोध मंडल" : "Scholars, Commentators & Academic Board"}</span>
           </div>
 
-          <h1 className="font-serif text-3xl sm:text-4xl font-bold tracking-tight text-white">
+          <h1 className="font-serif text-3xl sm:text-4xl font-bold tracking-tight text-[#7E0F15]">
             {selectedScholar
               ? selectedScholar.name
               : isHindi
@@ -355,7 +353,7 @@ export default function ScholarsPage() {
               : "Vedic Scholars, Commentators & Editorial Authority"}
           </h1>
 
-          <p className="max-w-2xl mx-auto font-devanagari text-sm sm:text-base text-stone-300">
+          <p className="max-w-2xl mx-auto font-devanagari text-[14px] sm:text-base text-[#FEF7E7]/95">
             {selectedScholar
               ? selectedScholar.title
               : isHindi
@@ -378,7 +376,7 @@ export default function ScholarsPage() {
               <span>समस्त विद्वान मंडल सूची पर लौटें</span>
             </Link>
 
-            <div className="px-3.5 sm:px-8 py-5 sm:py-8 rounded-xl sm:rounded-3xl bg-white border border-[#E3D3B3] shadow-xs grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div className="px-3.5 sm:px-8 py-5 sm:py-8 rounded-xl sm:rounded-3xl bg-[#FFF9EF] border border-[#E3D3B3] shadow-xs grid grid-cols-1 md:grid-cols-3 gap-8">
               {/* Scholar Side Column */}
               <div className="space-y-5">
                 <div className="relative">
@@ -392,7 +390,7 @@ export default function ScholarsPage() {
                   </span>
                 </div>
 
-                <div className="p-4 rounded-2xl bg-stone-50 border border-[#E3D3B3] space-y-2 text-xs">
+                <div className="p-4 rounded-2xl bg-[#FFF6E0] border border-[#E3D3B3] space-y-2 text-xs">
                   <p className="text-[#6B5A4A]">
                     <strong className="text-[#2A1A12]">कालखंड:</strong> {selectedScholar.period}
                   </p>
@@ -406,7 +404,7 @@ export default function ScholarsPage() {
 
                 {/* Traditional Discipline Badges */}
                 <div className="space-y-2">
-                  <span className="text-[11px] font-bold text-[#6B5A4A] uppercase tracking-wider block">
+                  <span className="text-[13px] font-bold text-[#6B5A4A] uppercase tracking-wider block">
                     शास्त्रीय विद्याएँ एवं अधिकार:
                   </span>
                   <div className="flex flex-wrap gap-1.5">
@@ -453,7 +451,7 @@ export default function ScholarsPage() {
                     {selectedScholar.works.map((w, idx) => (
                       <div
                         key={idx}
-                        className="p-3.5 rounded-xl bg-white border border-[#E3D3B3] hover:border-[#D9A441] shadow-2xs text-xs font-semibold text-[#2A1A12] flex items-center gap-2.5 transition-colors"
+                        className="p-3.5 rounded-xl bg-[#FFF9EF] border border-[#E3D3B3] hover:border-[#D9A441] shadow-2xs text-xs font-semibold text-[#2A1A12] flex items-center gap-2.5 transition-colors"
                       >
                         <span className="w-2 h-2 rounded-full bg-[#D9A441] shrink-0" />
                         <span>{w}</span>
@@ -474,7 +472,7 @@ export default function ScholarsPage() {
                         <div key={tidx} className="relative group">
                           <div className="absolute -left-[31px] top-1.5 w-3.5 h-3.5 rounded-full bg-[#7E0F15] text-white border-2 border-white shadow-2xs group-hover:scale-125 transition-transform" />
                           <div className="flex flex-wrap items-center gap-2">
-                            <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded bg-stone-100 text-[#2A1A12] border border-[#E3D3B3]">
+                            <span className="text-[13px] font-mono font-bold px-2 py-0.5 rounded bg-stone-100 text-[#2A1A12] border border-[#E3D3B3]">
                               {item.era}
                             </span>
                             <h4 className="font-serif text-sm font-bold text-[#2A1A12]">
@@ -499,7 +497,7 @@ export default function ScholarsPage() {
               <div
                 key={s.slug}
                 onClick={() => navigate(`/scholars/${s.slug}`)}
-                className="group p-6 rounded-2xl bg-white border border-[#E3D3B3] hover:border-[#D9A441] shadow-2xs hover:shadow-lg hover:-translate-y-1 transition-all cursor-pointer flex flex-col justify-between"
+                className="group p-6 rounded-2xl bg-[#FFF9EF] border border-[#E3D3B3] hover:border-[#D9A441] shadow-2xs hover:shadow-lg hover:-translate-y-1 transition-all cursor-pointer flex flex-col justify-between"
               >
                 <div className="space-y-4">
                   {/* Header Avatar & Name */}
@@ -513,7 +511,7 @@ export default function ScholarsPage() {
                       <h3 className="font-serif text-lg font-bold text-[#2A1A12] group-hover:text-[#D9A441] transition-colors leading-snug">
                         {s.name}
                       </h3>
-                      <span className="text-[10px] font-bold text-[#2A1A12] bg-[#FFF6E0] border border-[#D9A441] px-2.5 py-0.5 rounded-full inline-block mt-1">
+                      <span className="text-[13px] font-bold text-[#2A1A12] bg-[#FFF6E0] border border-[#D9A441] px-2.5 py-0.5 rounded-full inline-block mt-1">
                         {s.badge}
                       </span>
                     </div>
@@ -525,20 +523,20 @@ export default function ScholarsPage() {
 
                   {/* Traditional Discipline Badges */}
                   <div className="pt-1">
-                    <span className="text-[10px] font-bold uppercase tracking-wider text-[#6B5A4A] block mb-1">
+                    <span className="text-[13px] font-bold uppercase tracking-wider text-[#6B5A4A] block mb-1">
                       शास्त्रीय अधिकार:
                     </span>
                     <div className="flex flex-wrap gap-1">
                       {s.disciplines.slice(0, 2).map((d, didx) => (
                         <span
                           key={didx}
-                          className="text-[10px] px-2 py-0.5 rounded bg-stone-50 border border-[#E3D3B3] text-[#2A1A12] font-semibold"
+                          className="text-[13px] px-2 py-0.5 rounded bg-[#FFF6E0] border border-[#E3D3B3] text-[#2A1A12] font-semibold"
                         >
                           {d}
                         </span>
                       ))}
                       {s.disciplines.length > 2 && (
-                        <span className="text-[10px] px-1.5 py-0.5 text-[#6B5A4A] font-semibold">
+                        <span className="text-[13px] px-1.5 py-0.5 text-[#6B5A4A] font-semibold">
                           +{s.disciplines.length - 2}
                         </span>
                       )}
@@ -547,7 +545,7 @@ export default function ScholarsPage() {
 
                   {/* Timeline Highlight */}
                   {s.timeline && s.timeline.length > 0 && (
-                    <div className="p-2.5 rounded-xl bg-stone-50/70 border border-[#E3D3B3] text-[11px] font-devanagari text-[#6B5A4A]">
+                    <div className="p-2.5 rounded-xl bg-[#FFF6E0]/70 border border-[#E3D3B3] text-[13px] font-devanagari text-[#6B5A4A]">
                       <span className="font-bold text-[#2A1A12] block mb-0.5">
                         मुख्य कालक्रम ({s.timeline[0].era}):
                       </span>

@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, Suspense, lazy } from "react";
 import { BrowserRouter, Routes, Route, useLocation, useParams, useNavigate } from "react-router-dom";
 import VedaNavbar from "./components/navbar/VedaNavbar.jsx";
 import SearchModal from "./components/common/SearchModal.jsx";
@@ -6,37 +6,39 @@ import GlobalLoading from "./components/common/GlobalLoading.jsx";
 import LanguageBanner from "./components/common/LanguageBanner.jsx";
 import BackToTopButton from "./components/common/BackToTopButton.jsx";
 import VedaFooter from "./components/footer/VedaFooter.jsx";
-import VedicTextSectionStubPage from "./pages/VedicTextSectionStubPage.jsx";
 
-// Pages
+// Eager Home Page for instant initial render; lazy-load secondary routes
 import HomePage from "./pages/HomePage.jsx";
-import CategoryLandingPage from "./pages/CategoryLandingPage.jsx";
-import SubjectDetailPage from "./pages/SubjectDetailPage.jsx";
-import KnowledgePage from "./components/knowledge/KnowledgePage.jsx";
-import CollectionsPage from "./components/collections/CollectionsPage.jsx";
-import ArticleDetailPage from "./components/article/ArticleDetailPage.jsx";
-import ShuklaKalpaSutrasPage from "./pages/ShuklaKalpaSutrasPage.jsx";
-import MantraReaderPage from "./pages/MantraReaderPage.jsx";
-import BlogListPage, { VedaArticlesPage } from "./pages/VedaArticlesPage.jsx";
-import BlogDetailPage from "./pages/BlogDetailPage.jsx";
-import PuranaItihasaPage from "./pages/PuranaItihasaPage.jsx";
-import UpanishadDarshanaPage from "./pages/UpanishadDarshanaPage.jsx";
-import VedaUpanishadSubjectRoute from "./pages/VedaUpanishadSubjectRoute.jsx";
-import ScriptureChapterIndexPage from "./pages/ScriptureChapterIndexPage.jsx";
-import BhagavataChapterDetailPage from "./pages/BhagavataChapterDetailPage.jsx";
-import ScriptureReaderPage from "./pages/ScriptureReaderPage.jsx";
-import MantraStotraHubPage from "./pages/MantraStotraHubPage.jsx";
-import MantraStotraDetailPage from "./pages/MantraStotraDetailPage.jsx";
-import ShodashaSamskaraPage from "./pages/ShodashaSamskaraPage.jsx";
-import AboutPage from "./pages/AboutPage.jsx";
-import EditorialPolicyPage from "./pages/EditorialPolicyPage.jsx";
-import ContributePage from "./pages/ContributePage.jsx";
-import ScholarsPage from "./pages/ScholarsPage.jsx";
-import PrivacyPolicyPage from "./pages/PrivacyPolicyPage.jsx";
-import TermsOfServicePage from "./pages/TermsOfServicePage.jsx";
-import ContactPage from "./pages/ContactPage.jsx";
-import SourceAttributionPage from "./pages/SourceAttributionPage.jsx";
-import NotFoundPage from "./pages/NotFoundPage.jsx";
+const VedicTextSectionStubPage = lazy(() => import("./pages/VedicTextSectionStubPage.jsx"));
+const CategoryLandingPage = lazy(() => import("./pages/CategoryLandingPage.jsx"));
+const SubjectDetailPage = lazy(() => import("./pages/SubjectDetailPage.jsx"));
+const KnowledgePage = lazy(() => import("./components/knowledge/KnowledgePage.jsx"));
+const CollectionsPage = lazy(() => import("./components/collections/CollectionsPage.jsx"));
+const ArticleDetailPage = lazy(() => import("./components/article/ArticleDetailPage.jsx"));
+const ShuklaKalpaSutrasPage = lazy(() => import("./pages/ShuklaKalpaSutrasPage.jsx"));
+const MantraReaderPage = lazy(() => import("./pages/MantraReaderPage.jsx"));
+const VedaArticlesPage = lazy(() =>
+  import("./pages/VedaArticlesPage.jsx").then((m) => ({ default: m.VedaArticlesPage }))
+);
+const BlogDetailPage = lazy(() => import("./pages/BlogDetailPage.jsx"));
+const PuranaItihasaPage = lazy(() => import("./pages/PuranaItihasaPage.jsx"));
+const UpanishadDarshanaPage = lazy(() => import("./pages/UpanishadDarshanaPage.jsx"));
+const VedaUpanishadSubjectRoute = lazy(() => import("./pages/VedaUpanishadSubjectRoute.jsx"));
+const ScriptureChapterIndexPage = lazy(() => import("./pages/ScriptureChapterIndexPage.jsx"));
+const BhagavataChapterDetailPage = lazy(() => import("./pages/BhagavataChapterDetailPage.jsx"));
+const ScriptureReaderPage = lazy(() => import("./pages/ScriptureReaderPage.jsx"));
+const MantraStotraHubPage = lazy(() => import("./pages/MantraStotraHubPage.jsx"));
+const MantraStotraDetailPage = lazy(() => import("./pages/MantraStotraDetailPage.jsx"));
+const ShodashaSamskaraPage = lazy(() => import("./pages/ShodashaSamskaraPage.jsx"));
+const AboutPage = lazy(() => import("./pages/AboutPage.jsx"));
+const EditorialPolicyPage = lazy(() => import("./pages/EditorialPolicyPage.jsx"));
+const ContributePage = lazy(() => import("./pages/ContributePage.jsx"));
+const ScholarsPage = lazy(() => import("./pages/ScholarsPage.jsx"));
+const PrivacyPolicyPage = lazy(() => import("./pages/PrivacyPolicyPage.jsx"));
+const TermsOfServicePage = lazy(() => import("./pages/TermsOfServicePage.jsx"));
+const ContactPage = lazy(() => import("./pages/ContactPage.jsx"));
+const SourceAttributionPage = lazy(() => import("./pages/SourceAttributionPage.jsx"));
+const NotFoundPage = lazy(() => import("./pages/NotFoundPage.jsx"));
 import { getMantraById as getVedicMantraById } from "./data/vedicMantrasData.js";
 import { CATEGORIES_DATA } from "./data/categoryTemplatesData.js";
 import VedicLibraryService from "./services/vedicLibraryService.js";
@@ -72,11 +74,11 @@ function VedaSuktaDeepLinkRoute() {
     return <GlobalLoading label="Loading Veda structure…" />;
   }
   return (
-    <main className="grid min-h-[55vh] place-items-center bg-white px-4 py-12 text-[#111]">
+    <main className="grid min-h-[55vh] place-items-center bg-[#FFF9EF] px-4 py-12 text-[#111]">
       <section className="max-w-lg space-y-3 text-center" role="status">
         <h1 className="font-serif text-2xl font-bold">Veda text not available</h1>
         <p className="text-sm leading-6 text-[#555]">This section has no published reader content yet. Return to the Veda divisions to choose another section.</p>
-        <button type="button" onClick={() => navigate("/library/veda?veda=" + encodeURIComponent(subject))} className="rounded-lg bg-[#FFD21F] px-4 py-2 text-sm font-bold text-[#111]">Back to Veda divisions</button>
+        <button type="button" onClick={() => navigate("/library/veda?veda=" + encodeURIComponent(subject))} className="rounded-lg bg-[#7E0F15] text-white px-4 py-2 text-sm font-bold text-[#111]">Back to Veda divisions</button>
       </section>
     </main>
   );
@@ -156,7 +158,7 @@ function MainLayout() {
   }, []);
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#FFFFFF] text-[#111111] font-sans antialiased selection:bg-[#FFD21F]/30 selection:text-[#111111]">
+    <div className="min-h-screen flex flex-col bg-[#FEF7E7] text-[#2A1A12] font-sans antialiased selection:bg-[#D9A441]/30 selection:text-[#2A1A12]">
       {/* Scroll restoration */}
       <ScrollToTop />
 
@@ -175,7 +177,8 @@ function MainLayout() {
 
       {/* Dynamic View Router */}
       <main className="flex-1">
-        <Routes>
+        <Suspense fallback={<GlobalLoading />}>
+          <Routes>
           {/* ========================================================= */}
           {/* A. CANONICAL ROUTES (Official Veda Structure Specification) */}
           {/* ========================================================= */}
@@ -436,7 +439,8 @@ function MainLayout() {
           {/* 404 Not Found Handling */}
           <Route path="/404" element={<NotFoundPage onOpenSearch={handleOpenSearch} />} />
           <Route path="*" element={<NotFoundPage onOpenSearch={handleOpenSearch} />} />
-        </Routes>
+          </Routes>
+        </Suspense>
       </main>
 
       {/* Global Scholarly Footer */}

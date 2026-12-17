@@ -9,12 +9,12 @@ const badgeVariants = cva(
       variant: {
         // Master Yellow Brand Identity
         default:
-          "border-transparent bg-[#FFD21F] text-[#111111] shadow-2xs hover:bg-[#D9A441]",
+          "border-transparent bg-[#7E0F15] text-white text-[#111111] shadow-2xs hover:bg-[#D9A441]",
         primary:
-          "border-transparent bg-[#FFD21F] text-[#111111] shadow-2xs hover:bg-[#D9A441]",
+          "border-transparent bg-[#7E0F15] text-white text-[#111111] shadow-2xs hover:bg-[#D9A441]",
         // Secondary Black & Yellow
         secondary:
-          "border-transparent bg-[#111111] text-[#FFD21F] shadow-2xs hover:text-[#D9A441]",
+          "border-transparent bg-[#7E0F15] text-[#D9A441] shadow-2xs hover:text-[#D9A441]",
         // Clean Minimal Outline
         outline:
           "text-[#111111] border-[#E5E5E5] bg-[#FFFFFF] hover:border-[#D9A441]",
@@ -29,7 +29,7 @@ const badgeVariants = cva(
         approved:
           "border-emerald-200 bg-emerald-50 text-emerald-800",
         review:
-          "border-[#FFD21F] bg-[#FFD21F]/20 text-[#111111]",
+          "border-[#D9A441] bg-[#FFF6E0] text-[#111111]",
         // Premium Sacred Gold
         sacred:
           "border-[#D9A441]/40 bg-[#D9A441]/12 text-[#111111] font-bold",

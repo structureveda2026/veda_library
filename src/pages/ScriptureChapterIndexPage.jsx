@@ -84,14 +84,14 @@ export default function ScriptureChapterIndexPage() {
   }, [searchFilter]);
 
   return (
-    <div className="min-h-screen bg-white">
+    <div className="min-h-screen bg-[#FFF9EF]">
       <SEO
         title={isHindi ? "एकादश स्कंध — अध्याय सूची" : "Canto 11 — Chapter Index"}
         description={isHindi ? "श्रीमद्भागवत महापुराण के एकादश स्कंध के सभी अध्यायों की सूची और त्वरित नेविगेशन।" : "Chapter index and quick navigation for all chapters of Canto 11 of Srimad Bhagavata Purana."}
         canonical="/library/purana/shrimad-bhagavata/skandha-11"
       />
       {/* 1. Breadcrumb Ribbon */}
-      <div className="border-b border-[#E3D3B3] bg-white px-4 py-3 sm:px-6 lg:px-8">
+      <div className="border-b border-[#E3D3B3] bg-[#FFF9EF] px-4 py-3 sm:px-6 lg:px-8">
         <div className="mx-auto flex max-w-6xl items-center gap-2 text-xs font-medium text-[#6B5A4A]">
           <Link
             to="/"
@@ -138,7 +138,7 @@ export default function ScriptureChapterIndexPage() {
             <span className="px-3 py-1 rounded-full bg-white/15 border border-white/30 text-white/90 text-xs font-semibold backdrop-blur-xs">
               {isHindi ? "स्कन्ध ११ • मुक्ति लीला" : "Canto 11 • Path to Liberation"}
             </span>
-            <span className="px-3 py-1 rounded-full bg-[#C62828] text-white text-xs font-bold shadow-xs">
+            <span className="px-3 py-1 rounded-full bg-[#7E0F15] text-white text-xs font-bold shadow-xs">
               {isHindi ? "३१ अध्याय" : "31 Chapters"}
             </span>
           </div>
@@ -167,7 +167,7 @@ export default function ScriptureChapterIndexPage() {
 
           <div className="flex flex-wrap items-center gap-3">
             {/* Font Sizing Controls (A-, A, A+) */}
-            <div className="inline-flex items-center gap-1 rounded-xl border border-[#E3D3B3] bg-white p-0.5 text-xs font-semibold shadow-2xs">
+            <div className="inline-flex items-center gap-1 rounded-xl border border-[#E3D3B3] bg-[#FFF9EF] p-0.5 text-xs font-semibold shadow-2xs">
               <span className="px-2 text-[#6B5A4A] font-bold flex items-center gap-1">
                 <Type className="w-3 h-3 text-[#D9A441]" />
                 <span>{isHindi ? "आकार:" : "Size:"}</span>
@@ -184,7 +184,7 @@ export default function ScriptureChapterIndexPage() {
                   className={`rounded-lg px-2.5 py-1 transition-colors cursor-pointer font-bold ${
                     fontSize === sz.id
                       ? "bg-[#7E0F15] text-white"
-                      : "text-[#6B5A4A] hover:bg-stone-50"
+                      : "text-[#6B5A4A] hover:bg-[#FFF6E0]"
                   }`}
                 >
                   {sz.label}
@@ -193,7 +193,7 @@ export default function ScriptureChapterIndexPage() {
             </div>
 
             {/* 3 Languages Switcher (Hindi, English, Hinglish) */}
-            <div className="inline-flex items-center gap-1 rounded-xl border border-[#E3D3B3] bg-white p-0.5 text-xs font-semibold shadow-2xs">
+            <div className="inline-flex items-center gap-1 rounded-xl border border-[#E3D3B3] bg-[#FFF9EF] p-0.5 text-xs font-semibold shadow-2xs">
               {["hindi", "english", "hinglish"].map((option) => (
                 <button
                   key={option}
@@ -203,7 +203,7 @@ export default function ScriptureChapterIndexPage() {
                   className={`rounded-lg px-3 py-1 transition-colors cursor-pointer font-bold ${
                     language === option
                       ? "bg-[#7E0F15] text-white shadow-2xs"
-                      : "text-[#6B5A4A] hover:bg-stone-50"
+                      : "text-[#6B5A4A] hover:bg-[#FFF6E0]"
                   }`}
                 >
                   {option === "hindi"
@@ -233,7 +233,7 @@ export default function ScriptureChapterIndexPage() {
               value={searchFilter}
               onChange={(e) => setSearchFilter(e.target.value)}
               placeholder={isHindi ? "अध्याय संख्या या शीर्षक खोजें..." : "Search chapter number or title..."}
-              className="w-full pl-9 pr-8 py-2 rounded-xl text-xs border border-[#E3D3B3] bg-white focus:outline-none focus:ring-2 focus:ring-[#D9A441] focus:border-[#D9A441] font-devanagari transition-all"
+              className="w-full pl-9 pr-8 py-2 rounded-xl text-xs border border-[#E3D3B3] bg-[#FFF9EF] focus:outline-none focus:ring-2 focus:ring-[#D9A441] focus:border-[#D9A441] font-devanagari transition-all"
             />
             {searchFilter && (
               <button
@@ -248,12 +248,12 @@ export default function ScriptureChapterIndexPage() {
         </div>
 
         {/* Chapters Ordered List */}
-        <ol className="divide-y divide-[#E5E5E5] border border-[#E3D3B3] bg-white rounded-2xl overflow-hidden shadow-2xs">
+        <ol className="divide-y divide-[#E3D3B3] border border-[#E3D3B3] bg-[#FFF9EF] rounded-2xl overflow-hidden shadow-2xs">
           {filteredChapters.map((chapter) => (
             <li key={chapter.number}>
               <Link
                 to={`${chapterPath}/${chapter.number}`}
-                className="group flex min-h-16 items-center justify-between gap-3 sm:gap-4 px-3 sm:px-6 py-3.5 sm:py-4 transition-colors hover:bg-stone-50 border-l-4 border-l-transparent hover:border-l-[#D9A441]"
+                className="group flex min-h-16 items-center justify-between gap-3 sm:gap-4 px-3 sm:px-6 py-3.5 sm:py-4 transition-colors hover:bg-[#FFF6E0] border-l-4 border-l-transparent hover:border-l-[#D9A441]"
               >
                 <span className="flex items-center gap-3.5">
                   <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-[#7E0F15] text-white text-xs font-black text-[#2A1A12] shadow-2xs group-hover:scale-105 transition-transform">
@@ -285,7 +285,7 @@ export default function ScriptureChapterIndexPage() {
         </ol>
 
         {/* Comprehensive Source & Bibliographic Reference Card */}
-        <section className="bg-white rounded-2xl border border-[#E3D3B3] p-5 sm:p-6 shadow-xs space-y-4">
+        <section className="bg-[#FFF9EF] rounded-2xl border border-[#E3D3B3] p-5 sm:p-6 shadow-xs space-y-4">
           <div className="flex items-center justify-between pb-3 border-b border-[#E3D3B3]">
             <div className="flex items-center gap-2">
               <BookOpen className="w-4 h-4 text-[#D9A441]" />
@@ -293,14 +293,14 @@ export default function ScriptureChapterIndexPage() {
                 {isHindi ? "स्रोत, संस्करण एवं संदर्भ विवरण" : "Source & Bibliographic Citation"}
               </h3>
             </div>
-            <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-[#7E0F15] text-white border border-[#D9A441]">
+            <span className="text-[13px] font-bold px-2.5 py-0.5 rounded-full bg-[#7E0F15] text-white border border-[#D9A441]">
               {isHindi ? "महापुराण प्रामाण्य" : "Mahapurana Canonical Evidence"}
             </span>
           </div>
 
-          <div className="border border-[#E3D3B3] rounded-xl overflow-hidden shadow-2xs bg-white">
-            <table className="w-full text-xs font-devanagari divide-y divide-[#E5E5E5]">
-              <tbody className="divide-y divide-[#E5E5E5]">
+          <div className="border border-[#E3D3B3] rounded-xl overflow-hidden shadow-2xs bg-[#FFF9EF]">
+            <table className="w-full text-xs font-devanagari divide-y divide-[#E3D3B3]">
+              <tbody className="divide-y divide-[#E3D3B3]">
                 <tr className="bg-[#F9F9F9]">
                   <td className="px-3.5 py-2.5 font-bold text-[#6B5A4A] w-1/3 shrink-0">{isHindi ? "मूल महापुराण" : "Scriptural Corpus"}</td>
                   <td className="px-3.5 py-2.5 text-[#2A1A12] font-bold">{isHindi ? "श्रीमद्भागवत महापुराण (१८,००० श्लोक)" : "Srimad Bhagavata Mahapurana (18,000 Verses)"}</td>

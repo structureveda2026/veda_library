@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from "react";
+﻿import React, { useState, useMemo } from "react";
 import { useNavigate, useSearchParams, Link } from "react-router-dom";
 import {
   BookOpen,
@@ -177,66 +177,63 @@ export default function PuranaItihasaPage({ onOpenSearch }) {
   }, [gunaFilter, searchQuery]);
 
   return (
-    <div className="bg-white min-h-screen text-[#111111] pb-24">
+    <div className="bg-[#FEF7E7] min-h-screen text-[#2A1A12] pb-24">
       <SEO
         title={isHindi ? "पुराण एवं इतिहास" : "Purana & Itihasa"}
         description={isHindi ? "पुराण, रामायण, महाभारत और भारतीय ऐतिहासिक ग्रंथों का प्रामाणिक संग्रह।" : "Authentic collection of Puranas, Ramayana, Mahabharata, and Indian historical texts."}
         canonical="/library/purana-itihasa"
       />
-      {/* 1. Scholarly Hero Section */}
-      <section className="relative overflow-hidden bg-gradient-to-r from-[#170e06] via-[#221308] to-[#120a04] text-white py-5 sm:py-8 md:py-10 px-3.5 sm:px-6 lg:px-8 border-b border-amber-900/60 shadow-xl">
-        {/* Sacred Entity-Matched Purana / Itihasa Banner with 80-85% Opacity and Luminous Overlay */}
-        <div className="absolute inset-0 z-0">
+      {/* 1. Warm Editorial Parchment Hero */}
+      <section className="relative overflow-hidden bg-[#FEF7E7] text-[#2A1A12] py-6 sm:py-8 md:py-10 px-4 sm:px-6 lg:px-8 border-b border-[#E3D3B3]">
+        <div className="absolute inset-0 z-0 pointer-events-none">
           <img
             src={TAB_BANNERS[activeTab] || bannerTempleGhat}
             alt="Vedic Temple Heritage"
-            className="w-full h-full object-cover object-center opacity-80 sm:opacity-85 scale-102 transition-transform duration-1000"
+            className="w-full h-full object-cover object-right brightness-105 contrast-105"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#120a04] via-[#1a0e06]/60 to-transparent" />
-          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-amber-600/20 via-transparent to-[#120a04]/80" />
         </div>
 
         <div className="relative z-10 max-w-7xl mx-auto">
           {/* Breadcrumb */}
-          <div className="flex items-center gap-2 text-xs text-amber-200/90 mb-4 font-serif">
-            <Link to="/" className="hover:text-[#FFD21F] transition-colors">
+          <div className="flex items-center gap-2 text-[13px] text-[#FEF7E7]/85 mb-3 font-medium">
+            <Link to="/" className="hover:text-[#7E0F15] transition-colors">
               {isHindi ? "होम" : "Home"}
             </Link>
-            <span>/</span>
-            <Link to="/library" className="hover:text-[#FFD21F] transition-colors">
+            <span className="text-[#D9A441]">›</span>
+            <Link to="/library" className="hover:text-[#7E0F15] transition-colors">
               {isHindi ? "वैदिक ज्ञानकोष" : "Veda Library"}
             </Link>
-            <span>/</span>
-            <span className="text-white font-semibold">
+            <span className="text-[#D9A441]">›</span>
+            <span className="text-[#FFE9B0] font-bold">
               {isHindi ? "पुराण एवं इतिहास" : "Purana & Itihasa"}
             </span>
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center justify-between">
-            {/* Left 7 Cols: Title & Shloka Banner */}
-            <div className="lg:col-span-8 space-y-4">
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-[#FFD21F] text-[#111111] border border-[#FFD21F] shadow-xs">
-                <Sparkles className="w-3.5 h-3.5 text-[#D9A441]" />
+            {/* Left 8 Cols: Title & Shloka Banner */}
+            <div className="lg:col-span-8 space-y-3">
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[13px] font-bold uppercase tracking-wider bg-[#FFE9B0] text-[#7E0F15] border border-[#D9A441]">
+                <Sparkles className="w-3.5 h-3.5 text-[#7E0F15]" />
                 <span>{isHindi ? "पुराण एवं इतिहास सागर" : "Purana & Itihasa Archive"}</span>
               </span>
 
-              <h1 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white drop-shadow-md">
+              <h1 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-[#7E0F15]">
                 {isHindi ? "पुराण एवं इतिहास" : "Purana & Itihasa"}
-                <span className="block text-xl sm:text-2xl font-normal text-amber-200/95 mt-1 font-sans">
-                  The Sacred Chronologies, Epics & Cosmic Histories
+                <span className="block text-xl sm:text-2xl font-bold text-[#FFE9B0] mt-1 font-serif">
+                  {isHindi ? "The Sacred Chronologies, Epics & Cosmic Histories" : "पुराण, रामायण एवं महाभारत"}
                 </span>
               </h1>
 
-              <p className="text-amber-100/90 text-sm sm:text-base font-devanagari leading-relaxed max-w-3xl drop-shadow-xs">
+              <p className="text-[#FEF7E7]/95 text-[14px] sm:text-[15px] font-devanagari leading-relaxed max-w-3xl">
                 {isHindi
                   ? "१८ महापुराण, वाल्मीकि रामायण, महाभारत एवं श्रीमद्भगवद्गीता — वेदों के अमूर्त ज्ञान को प्रत्यक्ष जीवन, आख्यान, अवतार लीला और धर्म की कसौटी पर कसने वाली भारत की सनातन ज्ञान परंपरा।"
                   : "18 Mahapuranas, Valmiki Ramayana, Mahabharata & Bhagavad Gita — the eternal Sanatana traditions embodying Vedic wisdom into living narratives, divine epics, and righteousness."}
               </p>
 
               {/* Classical Sanskrit Aphorism Banner with Audio & Copy */}
-              <div className="mt-4 p-4 rounded-2xl bg-white border border-[#E5E5E5] border-t-2 border-t-[#D9A441] text-[#111111] text-xs sm:text-sm font-devanagari leading-relaxed shadow-lg">
-                <div className="flex items-center justify-between gap-3 pb-2 mb-2 border-b border-[#E5E5E5]">
-                  <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#111111]">
+              <div className="mt-4 p-4 rounded-2xl bg-[#FFF9EF] border border-[#E3D3B3] border-t-2 border-t-[#D9A441] text-[#2A1A12] text-xs sm:text-sm font-devanagari leading-relaxed shadow-lg">
+                <div className="flex items-center justify-between gap-3 pb-2 mb-2 border-b border-[#E3D3B3]">
+                  <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#2A1A12]">
                     <Sparkles className="w-3.5 h-3.5 text-[#D9A441]" />
                     {isHindi ? "पुराण-इतिहास प्रामाण्य श्लोक" : "Purana & Itihasa Epistemic Verse"}
                   </span>
@@ -246,8 +243,8 @@ export default function PuranaItihasaPage({ onOpenSearch }) {
                       title={isHindi ? "सस्वर पाठ" : "Recitation"}
                       className={`px-2.5 py-1 rounded-lg text-xs font-semibold flex items-center gap-1 transition-all cursor-pointer ${
                         playingId === "hero-itihasa-quote"
-                          ? "bg-[#FFD21F] text-[#111111] shadow-xs animate-pulse font-bold"
-                          : "bg-white hover:bg-stone-50 text-[#111111] border border-[#E5E5E5]"
+                          ? "bg-[#7E0F15] text-white shadow-xs animate-pulse font-bold"
+                          : "bg-[#FFF9EF] hover:bg-[#FFF6E0] text-[#2A1A12] border border-[#E3D3B3]"
                       }`}
                     >
                       {playingId === "hero-itihasa-quote" ? (
@@ -271,7 +268,7 @@ export default function PuranaItihasaPage({ onOpenSearch }) {
                         )
                       }
                       title={isHindi ? "श्लोक कॉपी करें" : "Copy Verse"}
-                      className="p-1.5 rounded-lg bg-white hover:bg-stone-50 text-[#111111] border border-[#E5E5E5] transition-colors cursor-pointer"
+                      className="p-1.5 rounded-lg bg-[#FFF9EF] hover:bg-[#FFF6E0] text-[#2A1A12] border border-[#E3D3B3] transition-colors cursor-pointer"
                     >
                       {copiedId === "hero-itihasa-quote" ? (
                         <Check className="w-3.5 h-3.5 text-emerald-600" />
@@ -282,10 +279,10 @@ export default function PuranaItihasaPage({ onOpenSearch }) {
                   </div>
                 </div>
 
-                <p className="font-serif font-bold text-base sm:text-lg text-[#111111] leading-snug">
+                <p className="font-serif font-bold text-base sm:text-lg text-[#2A1A12] leading-snug">
                   {ITIHASA_EPISTEMOLOGY.pramanaQuote}
                 </p>
-                <p className="text-[#555555] text-xs mt-1.5 font-sans">
+                <p className="text-[#6B5A4A] text-xs mt-1.5 font-sans">
                   — {ITIHASA_EPISTEMOLOGY.pramanaSource}: {ITIHASA_EPISTEMOLOGY.pramanaMeaning}
                 </p>
               </div>
@@ -303,7 +300,7 @@ export default function PuranaItihasaPage({ onOpenSearch }) {
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
                   <div className="absolute bottom-2.5 left-3 right-3 text-white">
-                    <span className="text-[10px] font-bold uppercase tracking-wider text-amber-300 bg-amber-950/70 px-2 py-0.5 rounded backdrop-blur-xs">
+                    <span className="text-[13px] font-bold uppercase tracking-wider text-amber-300 bg-amber-950/70 px-2 py-0.5 rounded backdrop-blur-xs">
                       {isHindi ? "सनातन ज्ञान-विरासत" : "Sanatana Heritage"}
                     </span>
                     <p className="font-serif text-xs font-semibold text-amber-100 mt-1 line-clamp-1">
@@ -319,10 +316,10 @@ export default function PuranaItihasaPage({ onOpenSearch }) {
                   <div className="font-serif text-2xl font-black text-[#78350F]">
                     १८
                   </div>
-                  <div className="text-[11px] text-[#1E293B] font-bold uppercase tracking-wider">
+                  <div className="text-[13px] text-[#1E293B] font-bold uppercase tracking-wider">
                     {isHindi ? "महापुराण" : "Mahapuranas"}
                   </div>
-                  <div className="text-[10px] text-stone-600 mt-0.5 font-medium">
+                  <div className="text-[13px] text-stone-600 mt-0.5 font-medium">
                     {isHindi ? "~४,००,००० श्लोक" : "~400,000 Verses"}
                   </div>
                 </div>
@@ -330,10 +327,10 @@ export default function PuranaItihasaPage({ onOpenSearch }) {
                   <div className="font-serif text-2xl font-black text-[#78350F]">
                     २४,०००
                   </div>
-                  <div className="text-[11px] text-[#1E293B] font-bold uppercase tracking-wider">
+                  <div className="text-[13px] text-[#1E293B] font-bold uppercase tracking-wider">
                     {isHindi ? "रामायण श्लोक" : "Ramayana Verses"}
                   </div>
-                  <div className="text-[10px] text-stone-600 mt-0.5 font-medium">
+                  <div className="text-[13px] text-stone-600 mt-0.5 font-medium">
                     {isHindi ? "७ काण्ड • ५०० सर्ग" : "7 Kandas • 500 Sargas"}
                   </div>
                 </div>
@@ -341,10 +338,10 @@ export default function PuranaItihasaPage({ onOpenSearch }) {
                   <div className="font-serif text-2xl font-black text-[#78350F]">
                     १,००,०००
                   </div>
-                  <div className="text-[11px] text-[#1E293B] font-bold uppercase tracking-wider">
+                  <div className="text-[13px] text-[#1E293B] font-bold uppercase tracking-wider">
                     {isHindi ? "महाभारत श्लोक" : "Mahabharata Verses"}
                   </div>
-                  <div className="text-[10px] text-stone-600 mt-0.5 font-medium">
+                  <div className="text-[13px] text-stone-600 mt-0.5 font-medium">
                     {isHindi ? "१८ पर्व + हरिवंश" : "18 Parvas + Harivamsa"}
                   </div>
                 </div>
@@ -352,10 +349,10 @@ export default function PuranaItihasaPage({ onOpenSearch }) {
                   <div className="font-serif text-2xl font-black text-[#78350F]">
                     ५
                   </div>
-                  <div className="text-[11px] text-[#1E293B] font-bold uppercase tracking-wider">
+                  <div className="text-[13px] text-[#1E293B] font-bold uppercase tracking-wider">
                     {isHindi ? "पंच लक्षण" : "Pancha Lakshana"}
                   </div>
-                  <div className="text-[10px] text-stone-600 mt-0.5 font-medium">
+                  <div className="text-[13px] text-stone-600 mt-0.5 font-medium">
                     {isHindi ? "सृष्टि व वंशावली" : "Cosmology & Dynasties"}
                   </div>
                 </div>
@@ -366,7 +363,7 @@ export default function PuranaItihasaPage({ onOpenSearch }) {
       </section>
 
       {/* 2. Interactive Navigation Tabs */}
-      <div className="sticky top-16 z-30 bg-white/95 backdrop-blur-md border-b border-[#E5E5E5] px-4 sm:px-6 lg:px-8 py-3 shadow-2xs">
+      <div className="sticky top-16 z-30 bg-white/95 backdrop-blur-md border-b border-[#E3D3B3] px-4 sm:px-6 lg:px-8 py-3 shadow-2xs">
         <div className="max-w-7xl mx-auto flex items-center justify-between gap-4 overflow-x-auto scrollbar-none">
           <div className="flex items-center gap-2">
             {[
@@ -415,12 +412,12 @@ export default function PuranaItihasaPage({ onOpenSearch }) {
                   onClick={() => handleTabChange(t.id)}
                   className={`px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold flex items-center gap-2 whitespace-nowrap transition-all duration-200 cursor-pointer border ${
                     isActive
-                      ? "bg-[#FFD21F] text-[#111111] border-[#FFD21F] shadow-xs font-bold scale-[1.02]"
-                      : "bg-white text-[#111111] hover:border-[#D9A441] border-[#E5E5E5] shadow-2xs"
+                      ? "bg-[#7E0F15] text-white border-[#D9A441] shadow-xs font-bold scale-[1.02]"
+                      : "bg-[#FFF9EF] text-[#2A1A12] hover:border-[#D9A441] border-[#E3D3B3] shadow-2xs"
                   }`}
                 >
                   <Icon
-                    className={`w-4 h-4 ${isActive ? "text-[#111111]" : "text-[#D9A441]"}`}
+                    className={`w-4 h-4 ${isActive ? "text-[#2A1A12]" : "text-[#D9A441]"}`}
                   />
                   <span>{isHindi ? t.label : t.en}</span>
                 </button>
@@ -430,7 +427,7 @@ export default function PuranaItihasaPage({ onOpenSearch }) {
 
           <button
             onClick={() => onOpenSearch && onOpenSearch("")}
-            className="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-xl border border-amber-200/80 text-stone-600 hover:text-[#1E293B] text-xs bg-white hover:bg-amber-50/60 transition-all cursor-pointer shadow-2xs"
+            className="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-xl border border-amber-200/80 text-stone-600 hover:text-[#1E293B] text-xs bg-[#FFF9EF] hover:bg-amber-50/60 transition-all cursor-pointer shadow-2xs"
           >
             <Search className="w-3.5 h-3.5 text-amber-700" />
             <span>{isHindi ? "त्वरित खोज (Ctrl+K)" : "Quick Search (Ctrl+K)"}</span>
@@ -446,7 +443,7 @@ export default function PuranaItihasaPage({ onOpenSearch }) {
         {activeTab === "reader" && (
           <div className="space-y-6 animate-fadeIn">
             {/* Header / Selector Controls */}
-            <div className="bg-white rounded-xl sm:rounded-3xl border border-amber-200/70 px-3.5 sm:px-6 py-5 sm:py-6 shadow-xs">
+            <div className="bg-[#FFF9EF] rounded-xl sm:rounded-3xl border border-amber-200/70 px-3.5 sm:px-6 py-5 sm:py-6 shadow-xs">
               <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-5 border-b border-amber-200/70">
                 <div>
                   <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-amber-50 text-[#78350F] border border-amber-200/80 mb-2 shadow-2xs">
@@ -473,7 +470,7 @@ export default function PuranaItihasaPage({ onOpenSearch }) {
                     className={`px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
                       readerCategory === "purana"
                         ? "bg-gradient-to-r from-amber-700 to-amber-800 text-white shadow-xs font-bold"
-                        : "text-stone-700 hover:text-[#78350F] hover:bg-white"
+                        : "text-stone-700 hover:text-[#78350F] hover:bg-[#FFF9EF]"
                     }`}
                   >
                     {isHindi ? `१८ महापुराण (${READER_PURANAS_LIST.length})` : `18 Mahapuranas (${READER_PURANAS_LIST.length})`}
@@ -488,7 +485,7 @@ export default function PuranaItihasaPage({ onOpenSearch }) {
                     className={`px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
                       readerCategory === "itihasa"
                         ? "bg-gradient-to-r from-amber-700 to-amber-800 text-white shadow-xs font-bold"
-                        : "text-stone-700 hover:text-[#78350F] hover:bg-white"
+                        : "text-stone-700 hover:text-[#78350F] hover:bg-[#FFF9EF]"
                     }`}
                   >
                     {isHindi ? `इतिहास एवं महाकाव्य (${READER_ITIHASAS_LIST.length})` : `Epics & Itihasas (${READER_ITIHASAS_LIST.length})`}
@@ -498,7 +495,7 @@ export default function PuranaItihasaPage({ onOpenSearch }) {
 
               {/* Quick Pills Selector */}
               <div className="pt-4">
-                <span className="text-[11px] font-bold text-stone-500 uppercase tracking-wider block mb-2 font-devanagari">
+                <span className="text-[13px] font-bold text-stone-500 uppercase tracking-wider block mb-2 font-devanagari">
                   {readerCategory === "purana" ? (isHindi ? "महापुराण चुनें (Click to Read):" : "Select Mahapurana (Click to Read):") : (isHindi ? "इतिहास व आख्यान चुनें (Click to Read):" : "Select Epic & Narrative (Click to Read):")}
                 </span>
                 <div className="flex items-center gap-2 overflow-x-auto pb-2 scrollbar-none">
@@ -515,11 +512,11 @@ export default function PuranaItihasaPage({ onOpenSearch }) {
                         className={`px-3.5 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition-all cursor-pointer border ${
                           isSelected
                             ? "bg-gradient-to-r from-amber-700 to-amber-800 text-white border-amber-800 shadow-xs font-bold"
-                            : "bg-[#FBF9F5] text-[#1E293B] border-amber-200/70 hover:bg-white hover:text-[#78350F] hover:-translate-y-0.5"
+                            : "bg-[#FBF9F5] text-[#1E293B] border-amber-200/70 hover:bg-[#FFF9EF] hover:text-[#78350F] hover:-translate-y-0.5"
                         }`}
                       >
                         <span>{item.name}</span>
-                        <span className="text-[10px] opacity-80 ml-1.5 font-normal">
+                        <span className="text-[13px] opacity-80 ml-1.5 font-normal">
                           ({item.shlokas})
                         </span>
                       </button>
@@ -536,7 +533,7 @@ export default function PuranaItihasaPage({ onOpenSearch }) {
                 initialChapterId={readerInitialChapterId}
               />
             ) : (
-              <div className="bg-white rounded-3xl border border-amber-200/70 p-8 text-center shadow-xs">
+              <div className="bg-[#FFF9EF] rounded-3xl border border-amber-200/70 p-8 text-center shadow-xs">
                 <p className="text-stone-600 font-devanagari">{isHindi ? "चयनित ग्रंथ का विवरण उपलब्ध नहीं है।" : "Details not available for the selected scripture."}</p>
               </div>
             )}
@@ -558,18 +555,18 @@ export default function PuranaItihasaPage({ onOpenSearch }) {
         {activeTab === "purana" && (
           <div className="space-y-8 animate-fadeIn">
             {/* Header & Canonical Filter Controls */}
-            <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4 bg-white p-5 sm:p-6 rounded-2xl border border-[#E5E5E5] shadow-xs">
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4 bg-[#FFF9EF] p-5 sm:p-6 rounded-2xl border border-[#E3D3B3] shadow-xs">
               <div>
                 <div className="flex items-center gap-2 mb-1">
                   <span className="w-2 h-2 rounded-full bg-[#D9A441]" />
-                  <span className="text-[11px] font-bold uppercase tracking-wider text-[#D9A441] font-devanagari">
+                  <span className="text-[13px] font-bold uppercase tracking-wider text-[#D9A441] font-devanagari">
                     {isHindi ? "पद्म पुराण • उत्तरखण्ड वर्गीकरण" : "Padma Purana • Uttara Khanda Classification"}
                   </span>
                 </div>
-                <h2 className="font-serif text-2xl sm:text-3xl font-bold text-[#111111]">
+                <h2 className="font-serif text-2xl sm:text-3xl font-bold text-[#2A1A12]">
                   {isHindi ? "अष्टादश महापुराण" : "The 18 Mahapuranas"}
                 </h2>
-                <p className="text-xs text-[#555555] font-devanagari mt-1">
+                <p className="text-xs text-[#6B5A4A] font-devanagari mt-1">
                   {isHindi ? "सात्त्विक, राजस एवं तामस त्रिगुणानुसार १८ महापुराणों का सुव्यवस्थित बेन्टो ग्रिड संग्रह" : "Systematic Bento grid collection of the 18 Mahapuranas according to Sattvika, Rajasa, and Tamasa gunas"}
                 </p>
               </div>
@@ -577,7 +574,7 @@ export default function PuranaItihasaPage({ onOpenSearch }) {
               {/* Filters */}
               <div className="flex flex-wrap items-center gap-2.5">
                 {/* Canonical Guna Filter Chips */}
-                <div className="flex items-center gap-1 bg-stone-50 p-1 rounded-xl border border-[#E5E5E5] text-xs">
+                <div className="flex items-center gap-1 bg-[#FFF6E0] p-1 rounded-xl border border-[#E3D3B3] text-xs">
                   {[
                     { id: "all", label: isHindi ? "सभी महापुराण (१८)" : "All Mahapuranas (18)" },
                     { id: "sattvika", label: isHindi ? "सात्त्विक (६)" : "Sattvika (6)" },
@@ -589,8 +586,8 @@ export default function PuranaItihasaPage({ onOpenSearch }) {
                       onClick={() => setGunaFilter(gf.id)}
                       className={`px-3 py-1 rounded-lg font-semibold transition-all cursor-pointer ${
                         gunaFilter === gf.id
-                          ? "bg-[#FFD21F] text-[#111111] font-bold shadow-2xs"
-                          : "text-[#555555] hover:text-[#111111] hover:bg-white"
+                          ? "bg-[#7E0F15] text-white font-bold shadow-2xs"
+                          : "text-[#6B5A4A] hover:text-[#2A1A12] hover:bg-[#FFF9EF]"
                       }`}
                     >
                       {gf.label}
@@ -600,18 +597,18 @@ export default function PuranaItihasaPage({ onOpenSearch }) {
 
                 {/* Text Search in Puranas */}
                 <div className="relative min-w-[220px]">
-                  <Search className="w-3.5 h-3.5 text-[#555555] absolute left-3 top-1/2 -translate-y-1/2" />
+                  <Search className="w-3.5 h-3.5 text-[#6B5A4A] absolute left-3 top-1/2 -translate-y-1/2" />
                   <input
                     type="text"
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
                     placeholder={isHindi ? "पुराण, देवता या कथा खोजें..." : "Search Purana, deity or narrative..."}
-                    className="w-full pl-8 pr-7 py-2 rounded-xl text-xs bg-white border border-[#E5E5E5] focus:border-[#D9A441] focus:ring-1 focus:ring-[#FFD21F] focus:outline-none placeholder:text-[#555555] font-devanagari text-[#111111]"
+                    className="w-full pl-8 pr-7 py-2 rounded-xl text-xs bg-[#FFF9EF] border border-[#E3D3B3] focus:border-[#D9A441] focus:ring-1 focus:ring-[#D9A441] focus:outline-none placeholder:text-[#6B5A4A] font-devanagari text-[#2A1A12]"
                   />
                   {searchQuery && (
                     <button
                       onClick={() => setSearchQuery("")}
-                      className="p-1 text-[#555555] hover:text-[#111111] absolute right-2 top-1/2 -translate-y-1/2 cursor-pointer"
+                      className="p-1 text-[#6B5A4A] hover:text-[#2A1A12] absolute right-2 top-1/2 -translate-y-1/2 cursor-pointer"
                     >
                       <X className="w-3.5 h-3.5" />
                     </button>
@@ -622,34 +619,34 @@ export default function PuranaItihasaPage({ onOpenSearch }) {
 
             {/* Bento Epistemology Highlights */}
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-              <div className="bg-white border border-[#E5E5E5] hover:border-[#D9A441] rounded-2xl p-5 shadow-xs hover:shadow-md transition-all">
-                <div className="flex items-center gap-2 text-[#111111] font-bold text-sm mb-2">
+              <div className="bg-[#FFF9EF] border border-[#E3D3B3] hover:border-[#D9A441] rounded-2xl p-5 shadow-xs hover:shadow-md transition-all">
+                <div className="flex items-center gap-2 text-[#2A1A12] font-bold text-sm mb-2">
                   <Crown className="w-4 h-4 text-[#D9A441]" />
                   <span>{isHindi ? "वैष्णव / सात्त्विक पुराण (विष्णु महिमा)" : "Vaishnava / Sattvika Puranas (Vishnu Glory)"}</span>
                 </div>
-                <p className="text-xs text-[#555555] leading-relaxed font-devanagari">
+                <p className="text-xs text-[#6B5A4A] leading-relaxed font-devanagari">
                   {isHindi
                     ? "भागवत, विष्णु, पद्म, वराह, गरुड़ एवं नारद पुराण — भक्ति, अवतार-चरित्र, मोक्ष-मार्ग और चित्त-शुद्धि के सात्त्विक आयाम।"
                     : "Bhagavata, Vishnu, Padma, Varaha, Garuda & Narada Puranas — Sattvic paths of devotion, incarnations, and spiritual liberation."}
                 </p>
               </div>
-              <div className="bg-white border border-[#E5E5E5] hover:border-[#D9A441] rounded-2xl p-5 shadow-xs hover:shadow-md transition-all">
-                <div className="flex items-center gap-2 text-[#111111] font-bold text-sm mb-2">
+              <div className="bg-[#FFF9EF] border border-[#E3D3B3] hover:border-[#D9A441] rounded-2xl p-5 shadow-xs hover:shadow-md transition-all">
+                <div className="flex items-center gap-2 text-[#2A1A12] font-bold text-sm mb-2">
                   <Sparkles className="w-4 h-4 text-[#D9A441]" />
                   <span>{isHindi ? "ब्राह्म / राजस पुराण (सृष्टि व तीर्थ)" : "Brahma / Rajasa Puranas (Creation & Tirthas)"}</span>
                 </div>
-                <p className="text-xs text-[#555555] leading-relaxed font-devanagari">
+                <p className="text-xs text-[#6B5A4A] leading-relaxed font-devanagari">
                   {isHindi
                     ? "ब्रह्म, ब्रह्माण्ड, ब्रह्मवैवर्त, मार्कण्डेय, भविष्य एवं वामन — सृष्टि-क्रम, मन्वन्तर, सूर्य व राजवंश तथा शक्ति महात्म्य।"
                     : "Brahma, Brahmanda, Brahmavaivarta, Markandeya, Bhavishya & Vamana — creation cycles, manvantaras, solar dynasties & Shakti wisdom."}
                 </p>
               </div>
-              <div className="bg-white border border-[#E5E5E5] hover:border-[#D9A441] rounded-2xl p-5 shadow-xs hover:shadow-md transition-all">
-                <div className="flex items-center gap-2 text-[#111111] font-bold text-sm mb-2">
-                  <Flame className="w-4 h-4 text-[#C62828]" />
+              <div className="bg-[#FFF9EF] border border-[#E3D3B3] hover:border-[#D9A441] rounded-2xl p-5 shadow-xs hover:shadow-md transition-all">
+                <div className="flex items-center gap-2 text-[#2A1A12] font-bold text-sm mb-2">
+                  <Flame className="w-4 h-4 text-[#7E0F15]" />
                   <span>{isHindi ? "शैव / तामस पुराण (लय व तपश्चर्या)" : "Shaiva / Tamasa Puranas (Dissolution & Austerities)"}</span>
                 </div>
-                <p className="text-xs text-[#555555] leading-relaxed font-devanagari">
+                <p className="text-xs text-[#6B5A4A] leading-relaxed font-devanagari">
                   {isHindi
                     ? "शिव, लिंग, स्कन्द, अग्नि, मत्स्य एवं कूर्म — संहार, ज्योतिर्लिंग, योग-साधना, ज्ञान-तप एवं शिव-शक्ति का तात्विक रहस्य।"
                     : "Shiva, Linga, Skanda, Agni, Matsya & Kurma — dissolution, Jyotirlingas, yoga sadhana, esoteric wisdom of Shiva-Shakti."}
@@ -665,21 +662,21 @@ export default function PuranaItihasaPage({ onOpenSearch }) {
                 const isFeaturedBhagavata = p.slug === "shrimad-bhagavata" && gunaFilter === "all" && !searchQuery;
 
                 const canonicalBadge = isSattvika
-                  ? "bg-[#D9A441]/10 text-[#111111] border-[#D9A441]/40"
+                  ? "bg-[#D9A441]/10 text-[#2A1A12] border-[#D9A441]/40"
                   : isRajasa
-                  ? "bg-[#FFD21F]/20 text-[#111111] border-[#FFD21F]"
-                  : "bg-[#C62828]/10 text-[#C62828] border-[#C62828]/30";
+                  ? "bg-[#FFF6E0] text-[#2A1A12] border-[#D9A441]"
+                  : "bg-[#7E0F15]/10 text-[#7E0F15] border-[#7E0F15]/30";
 
                 return (
                   <div
                     key={p.id}
                     onClick={() => navigate(`/library/purana/${p.slug}`)}
-                    className={`bg-white rounded-2xl border border-[#E5E5E5] hover:border-[#D9A441] shadow-2xs hover:shadow-lg hover:-translate-y-1 transition-all duration-300 p-5 sm:p-6 flex flex-col justify-between group relative overflow-hidden cursor-pointer ${
+                    className={`bg-[#FFF9EF] rounded-2xl border border-[#E3D3B3] hover:border-[#D9A441] shadow-2xs hover:shadow-lg hover:-translate-y-1 transition-all duration-300 p-5 sm:p-6 flex flex-col justify-between group relative overflow-hidden cursor-pointer ${
                       isFeaturedBhagavata ? "md:col-span-2 lg:col-span-2 border-[#D9A441] ring-1 ring-[#D9A441]/30" : ""
                     }`}
                   >
                     {isFeaturedBhagavata && (
-                      <div className="absolute top-0 right-0 bg-[#FFD21F] text-[#111111] text-[10px] font-bold px-3 py-1 rounded-bl-xl shadow-2xs">
+                      <div className="absolute top-0 right-0 bg-[#7E0F15] text-white text-[13px] font-bold px-3 py-1 rounded-bl-xl shadow-2xs">
                         {isHindi ? "मुकुटमणि महापुराण • विशेष" : "Crown Jewel Mahapurana • Featured"}
                       </div>
                     )}
@@ -687,21 +684,21 @@ export default function PuranaItihasaPage({ onOpenSearch }) {
                     <div>
                       {/* Top Badges */}
                       <div className="flex items-center justify-between gap-2 mb-3">
-                        <span className="text-[11px] font-mono font-bold px-2 py-0.5 rounded-md bg-stone-50 text-[#111111] border border-[#E5E5E5]">
+                        <span className="text-[13px] font-mono font-bold px-2 py-0.5 rounded-md bg-[#FFF6E0] text-[#2A1A12] border border-[#E3D3B3]">
                           #{p.order}
                         </span>
                         <div className="flex items-center gap-1.5">
-                          <span className={`text-[10px] font-bold px-2.5 py-0.5 rounded-full border ${canonicalBadge}`}>
+                          <span className={`text-[13px] font-bold px-2.5 py-0.5 rounded-full border ${canonicalBadge}`}>
                             {p.guna}
                           </span>
-                          <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-stone-50 text-[#111111] border border-[#E5E5E5]">
+                          <span className="text-[13px] font-bold px-2 py-0.5 rounded-full bg-[#FFF6E0] text-[#2A1A12] border border-[#E3D3B3]">
                             {p.shlokas}
                           </span>
                         </div>
                       </div>
 
                       {/* Title */}
-                      <h3 className="font-serif text-xl sm:text-2xl font-bold text-[#111111] group-hover:text-[#D9A441] transition-colors">
+                      <h3 className="font-serif text-xl sm:text-2xl font-bold text-[#2A1A12] group-hover:text-[#D9A441] transition-colors">
                         {p.name}
                       </h3>
                       <div className="text-xs text-[#D9A441] font-semibold mt-0.5 font-sans">
@@ -709,35 +706,35 @@ export default function PuranaItihasaPage({ onOpenSearch }) {
                       </div>
 
                       {/* Presiding Deity */}
-                      <div className="mt-2.5 flex items-center gap-1.5 text-xs text-[#555555] font-devanagari">
+                      <div className="mt-2.5 flex items-center gap-1.5 text-xs text-[#6B5A4A] font-devanagari">
                         <Crown className="w-3.5 h-3.5 text-[#D9A441] flex-shrink-0" />
                         <span>
-                          {isHindi ? "उपास्य देव:" : "Presiding Deity:"} <strong className="text-[#111111]">{p.presidingDeity}</strong>
+                          {isHindi ? "उपास्य देव:" : "Presiding Deity:"} <strong className="text-[#2A1A12]">{p.presidingDeity}</strong>
                         </span>
                       </div>
 
                       {/* Description */}
-                      <p className="text-xs text-[#555555] font-devanagari mt-2.5 leading-relaxed line-clamp-3">
+                      <p className="text-xs text-[#6B5A4A] font-devanagari mt-2.5 leading-relaxed line-clamp-3">
                         {p.desc}
                       </p>
 
                       {/* Major Sections & Key Narratives */}
-                      <div className="mt-4 pt-3 border-t border-[#E5E5E5] space-y-2">
+                      <div className="mt-4 pt-3 border-t border-[#E3D3B3] space-y-2">
                         <div>
-                          <span className="text-[10px] font-bold uppercase tracking-wider text-[#555555] block mb-1">
+                          <span className="text-[13px] font-bold uppercase tracking-wider text-[#6B5A4A] block mb-1">
                             {isHindi ? "प्रमुख खण्ड / संहिता:" : "Major Khandas / Samhitas:"}
                           </span>
                           <div className="flex flex-wrap gap-1">
                             {p.majorKhandas.slice(0, isFeaturedBhagavata ? 5 : 3).map((kh, kidx) => (
                               <span
                                 key={kidx}
-                                className="text-[10px] px-2 py-0.5 rounded-md bg-stone-50 border border-[#E5E5E5] text-[#111111] font-devanagari font-medium"
+                                className="text-[13px] px-2 py-0.5 rounded-md bg-[#FFF6E0] border border-[#E3D3B3] text-[#2A1A12] font-devanagari font-medium"
                               >
                                 {kh}
                               </span>
                             ))}
                             {p.majorKhandas.length > (isFeaturedBhagavata ? 5 : 3) && (
-                              <span className="text-[10px] px-1.5 py-0.5 text-[#555555] font-semibold">
+                              <span className="text-[13px] px-1.5 py-0.5 text-[#6B5A4A] font-semibold">
                                 +{p.majorKhandas.length - (isFeaturedBhagavata ? 5 : 3)}
                               </span>
                             )}
@@ -746,14 +743,14 @@ export default function PuranaItihasaPage({ onOpenSearch }) {
 
                         {p.keyNarratives && p.keyNarratives.length > 0 && (
                           <div>
-                            <span className="text-[10px] font-bold uppercase tracking-wider text-[#555555] block mb-1">
+                            <span className="text-[13px] font-bold uppercase tracking-wider text-[#6B5A4A] block mb-1">
                               {isHindi ? "मुख्य आख्यान:" : "Key Narratives:"}
                             </span>
                             <div className="flex flex-wrap gap-1">
                               {p.keyNarratives.slice(0, 3).map((kn, knidx) => (
                                 <span
                                   key={knidx}
-                                  className="text-[10px] px-2 py-0.5 rounded-md bg-white border border-[#E5E5E5] text-[#555555] font-devanagari"
+                                  className="text-[13px] px-2 py-0.5 rounded-md bg-[#FFF9EF] border border-[#E3D3B3] text-[#6B5A4A] font-devanagari"
                                 >
                                   {kn}
                                 </span>
@@ -765,14 +762,14 @@ export default function PuranaItihasaPage({ onOpenSearch }) {
                     </div>
 
                     {/* Action Footer */}
-                    <div className="mt-5 pt-3.5 border-t border-[#E5E5E5] flex items-center justify-between gap-2 flex-wrap">
+                    <div className="mt-5 pt-3.5 border-t border-[#E3D3B3] flex items-center justify-between gap-2 flex-wrap">
                       <button
                         type="button"
                         onClick={(e) => {
                           e.stopPropagation();
                           navigate(`/library/purana/${p.slug}`);
                         }}
-                        className="text-xs font-bold text-[#555555] hover:text-[#111111] flex items-center gap-1 cursor-pointer transition-colors"
+                        className="text-xs font-bold text-[#6B5A4A] hover:text-[#2A1A12] flex items-center gap-1 cursor-pointer transition-colors"
                       >
                         <Info className="w-3.5 h-3.5 text-[#D9A441]" />
                         <span>{isHindi ? "शास्त्रीय विवरण" : "Scholarly Details"}</span>
@@ -785,17 +782,17 @@ export default function PuranaItihasaPage({ onOpenSearch }) {
                             e.stopPropagation();
                             handleSelectReaderText(p.slug);
                           }}
-                          className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-[#FFD21F] hover:bg-[#FFD21F]/90 text-[#111111] font-bold text-xs transition-colors cursor-pointer shadow-2xs border border-[#FFD21F] hover:border-[#D9A441]"
+                          className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-[#7E0F15] text-white hover:bg-[#7E0F15] text-white/90 text-[#2A1A12] font-bold text-xs transition-colors cursor-pointer shadow-2xs border border-[#D9A441] hover:border-[#D9A441]"
                           title={isHindi ? "मूल श्लोक एवं पाठ पढ़ें" : "Read Verses & Text"}
                         >
-                          <BookOpen className="w-3 h-3 text-[#111111]" />
+                          <BookOpen className="w-3 h-3 text-[#2A1A12]" />
                           <span>{isHindi ? "श्लोक वाचन" : "Read Verses"}</span>
                         </button>
 
                         <Link
                           to={`/library/purana/${p.slug}`}
                           onClick={(e) => e.stopPropagation()}
-                          className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-white text-[#111111] hover:border-[#D9A441] border border-[#E5E5E5] font-bold text-xs transition-colors"
+                          className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-[#FFF9EF] text-[#2A1A12] hover:border-[#D9A441] border border-[#E3D3B3] font-bold text-xs transition-colors"
                           title={isHindi ? "विस्तृत अध्ययन करें" : "Explore Structure"}
                         >
                           <span>{isHindi ? "संरचना" : "Structure"}</span>
@@ -816,7 +813,7 @@ export default function PuranaItihasaPage({ onOpenSearch }) {
         {activeTab === "ramayana" && (
           <div className="space-y-8 animate-fadeIn">
             {/* Ramayana Overview Banner */}
-            <div className="bg-white rounded-3xl border border-amber-200/70 shadow-xs p-6 sm:p-8 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
+            <div className="bg-[#FFF9EF] rounded-3xl border border-amber-200/70 shadow-xs p-6 sm:p-8 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
               <div className="space-y-3 max-w-3xl">
                 <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-amber-50 text-[#78350F] border border-amber-200/70">
                   <Heart className="w-3.5 h-3.5 text-amber-700" />
@@ -846,7 +843,7 @@ export default function PuranaItihasaPage({ onOpenSearch }) {
                         )
                       }
                       title={isHindi ? "कॉपी करें" : "Copy"}
-                      className="p-1 rounded bg-white hover:bg-amber-100 text-stone-600 border border-amber-200/60 transition-colors cursor-pointer"
+                      className="p-1 rounded bg-[#FFF9EF] hover:bg-amber-100 text-stone-600 border border-amber-200/60 transition-colors cursor-pointer"
                     >
                       {copiedId === "gayatri-ramayana" ? (
                         <Check className="w-3 h-3 text-emerald-600" />
@@ -898,7 +895,7 @@ export default function PuranaItihasaPage({ onOpenSearch }) {
                 {RAMAYANA_DATA.kandas.map((kd) => (
                   <div
                     key={kd.id}
-                    className="bg-white rounded-2xl border border-amber-200/70 hover:border-amber-400 p-5 sm:p-6 shadow-xs hover:shadow-lg hover:-translate-y-0.5 transition-all duration-300"
+                    className="bg-[#FFF9EF] rounded-2xl border border-amber-200/70 hover:border-amber-400 p-5 sm:p-6 shadow-xs hover:shadow-lg hover:-translate-y-0.5 transition-all duration-300"
                   >
                     <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4">
                       <div>
@@ -928,7 +925,7 @@ export default function PuranaItihasaPage({ onOpenSearch }) {
 
                     {/* Key Episodes List */}
                     <div className="mt-4 pt-3.5 border-t border-amber-100">
-                      <span className="text-[11px] font-bold uppercase tracking-wider text-stone-400 block mb-2">
+                      <span className="text-[13px] font-bold uppercase tracking-wider text-stone-400 block mb-2">
                         {isHindi ? "प्रमुख ऐतिहासिक घटनाक्रम एवं आख्यान:" : "Key Historical Episodes & Narratives:"}
                       </span>
                       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
@@ -975,7 +972,7 @@ export default function PuranaItihasaPage({ onOpenSearch }) {
         {activeTab === "mahabharata" && (
           <div className="space-y-8 animate-fadeIn">
             {/* Mahabharata Overview Card */}
-            <div className="bg-white rounded-3xl border border-amber-200/70 shadow-xs p-6 sm:p-8 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
+            <div className="bg-[#FFF9EF] rounded-3xl border border-amber-200/70 shadow-xs p-6 sm:p-8 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
               <div className="space-y-3 max-w-3xl">
                 <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-amber-50 text-[#78350F] border border-amber-200/70">
                   <Shield className="w-3.5 h-3.5 text-amber-700" />
@@ -1024,7 +1021,7 @@ export default function PuranaItihasaPage({ onOpenSearch }) {
                   <button
                     type="button"
                     onClick={() => handleSelectReaderText("mahabharata")}
-                    className="flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl bg-white border border-amber-200/80 text-[#78350F] hover:bg-amber-50 text-xs font-bold transition-colors shadow-2xs cursor-pointer"
+                    className="flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl bg-[#FFF9EF] border border-amber-200/80 text-[#78350F] hover:bg-amber-50 text-xs font-bold transition-colors shadow-2xs cursor-pointer"
                   >
                     <BookOpen className="w-3.5 h-3.5 text-amber-700" />
                     <span>{isHindi ? "महाभारत मूल श्लोक वाचन" : "Mahabharata Root Verses Reader"}</span>
@@ -1058,14 +1055,14 @@ export default function PuranaItihasaPage({ onOpenSearch }) {
                   <div
                     key={j.id}
                     onClick={() => navigate(`/texts/${j.slug || j.id}`)}
-                    className="bg-white rounded-2xl border border-amber-200/70 hover:border-amber-400 p-5 shadow-xs hover:shadow-lg hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between cursor-pointer group"
+                    className="bg-[#FFF9EF] rounded-2xl border border-amber-200/70 hover:border-amber-400 p-5 shadow-xs hover:shadow-lg hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between cursor-pointer group"
                   >
                     <div>
                       <div className="flex items-center justify-between gap-2 mb-2">
-                        <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-50 text-[#78350F] border border-amber-200/60">
+                        <span className="text-[13px] font-bold px-2 py-0.5 rounded-full bg-amber-50 text-[#78350F] border border-amber-200/60">
                           {j.location}
                         </span>
-                        <span className="text-[10px] text-stone-500 font-bold">
+                        <span className="text-[13px] text-stone-500 font-bold">
                           {j.size}
                         </span>
                       </div>
@@ -1133,13 +1130,13 @@ export default function PuranaItihasaPage({ onOpenSearch }) {
                 {MAHABHARATA_DATA.parvas.map((pv) => (
                   <div
                     key={pv.id}
-                    className="p-4 rounded-xl bg-white border border-amber-200/70 hover:border-amber-400 shadow-xs hover:shadow-md hover:-translate-y-0.5 transition-all duration-300"
+                    className="p-4 rounded-xl bg-[#FFF9EF] border border-amber-200/70 hover:border-amber-400 shadow-xs hover:shadow-md hover:-translate-y-0.5 transition-all duration-300"
                   >
                     <div className="flex items-center justify-between gap-2 mb-1.5">
                       <span className="text-xs font-bold text-[#78350F] bg-amber-50 px-2 py-0.5 rounded-md border border-amber-200/60">
                         {isHindi ? `पर्व #${pv.order}` : `Parva #${pv.order}`}
                       </span>
-                      <span className="text-[11px] text-stone-500 font-semibold font-devanagari">
+                      <span className="text-[13px] text-stone-500 font-semibold font-devanagari">
                         {pv.adhyayas} {isHindi ? "अध्याय" : "Chapters"} • {pv.shlokas.toLocaleString()} {isHindi ? "श्लोक" : "Verses"}
                       </span>
                     </div>
@@ -1183,7 +1180,7 @@ export default function PuranaItihasaPage({ onOpenSearch }) {
         {activeTab === "panchalakshana" && (
           <div className="space-y-8 animate-fadeIn">
             {/* Pancha Lakshana Definition Hero */}
-            <div className="bg-white rounded-3xl border border-amber-200/70 shadow-xs p-6 sm:p-8">
+            <div className="bg-[#FFF9EF] rounded-3xl border border-amber-200/70 shadow-xs p-6 sm:p-8">
               <span className="text-xs font-bold uppercase tracking-wider text-[#78350F] bg-amber-50 px-3 py-1 rounded-full border border-amber-200/70">
                 CLASSICAL DEFINITION • पुराण पंचलक्षणम्
               </span>
@@ -1201,7 +1198,7 @@ export default function PuranaItihasaPage({ onOpenSearch }) {
                     handleCopyVerse("pancha-lakshana-verse", PANCHA_LAKSHANA.sanskritVerse, e)
                   }
                   title={isHindi ? "श्लोक कॉपी करें" : "Copy Verse"}
-                  className="p-1.5 rounded-lg bg-white hover:bg-amber-100 text-[#78350F] border border-amber-200/80 transition-colors cursor-pointer"
+                  className="p-1.5 rounded-lg bg-[#FFF9EF] hover:bg-amber-100 text-[#78350F] border border-amber-200/80 transition-colors cursor-pointer"
                 >
                   {copiedId === "pancha-lakshana-verse" ? (
                     <Check className="w-3.5 h-3.5 text-emerald-600" />
@@ -1239,7 +1236,7 @@ export default function PuranaItihasaPage({ onOpenSearch }) {
                     <h3 className="font-serif text-base font-bold text-[#1E293B]">
                       {c.name}
                     </h3>
-                    <p className="text-[11px] text-[#78350F] font-semibold mb-2">
+                    <p className="text-[13px] text-[#78350F] font-semibold mb-2">
                       {c.subtitle}
                     </p>
                     <p className="text-xs text-stone-600 font-devanagari leading-relaxed">
@@ -1251,7 +1248,7 @@ export default function PuranaItihasaPage({ onOpenSearch }) {
             </div>
 
             {/* 18 Upapuranas Section */}
-            <div className="bg-white rounded-3xl border border-amber-200/70 shadow-xs p-6 sm:p-8">
+            <div className="bg-[#FFF9EF] rounded-3xl border border-amber-200/70 shadow-xs p-6 sm:p-8">
               <div className="flex items-center justify-between mb-4">
                 <div>
                   <h3 className="font-serif text-2xl font-bold text-[#1E293B]">
@@ -1276,7 +1273,7 @@ export default function PuranaItihasaPage({ onOpenSearch }) {
                       <h4 className="font-serif text-sm font-bold text-[#1E293B]">
                         {up.name}
                       </h4>
-                      <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-amber-100/70 text-[#78350F] border border-amber-200/60">
+                      <span className="text-[13px] font-bold px-2 py-0.5 rounded bg-amber-100/70 text-[#78350F] border border-amber-200/60">
                         {up.deity}
                       </span>
                     </div>

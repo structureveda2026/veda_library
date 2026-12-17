@@ -95,22 +95,22 @@ export default function FeaturedBlogCard({ blog }) {
     : (blog.author || "Veda Structure Team");
 
   return (
-    <div className="group bg-white rounded-2xl border border-[#E5E5E5] hover:border-[#D9A441] shadow-xs hover:shadow-md transition-all duration-300 overflow-hidden">
+    <div className="group bg-[#FFF9EF] rounded-2xl border border-[#E3D3B3] hover:border-[#D9A441] shadow-xs hover:shadow-md transition-all duration-300 overflow-hidden">
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-6 items-center">
         {/* Left: Content Information (7 cols) - Compact & Balanced */}
-        <div className="p-4 sm:p-5 lg:p-6 lg:col-span-7 flex flex-col justify-between space-y-3 bg-white">
+        <div className="p-4 sm:p-5 lg:p-6 lg:col-span-7 flex flex-col justify-between space-y-3 bg-[#FFF9EF]">
           <div className="space-y-2">
             {/* Top Pill / Badge */}
             <div className="flex flex-wrap items-center gap-2">
-              <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#FFD21F] text-[#111111] text-[11px] font-bold shadow-xs">
+              <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#7E0F15] text-white text-[13px] font-bold shadow-xs">
                 <Sparkles className="w-3 h-3" />
                 <span>{isHindi ? "विशेष संपादकीय लेख" : "Featured Insight"}</span>
               </span>
               <span
-                className={`px-2.5 py-0.5 rounded-full text-[11px] font-bold shadow-xs ${
+                className={`px-2.5 py-0.5 rounded-full text-[13px] font-bold shadow-xs ${
                   spiritual
-                    ? "bg-[#C62828] text-white"
-                    : "bg-stone-100 text-[#111111] border border-[#E5E5E5]"
+                    ? "bg-[#7E0F15] text-white"
+                    : "bg-stone-100 text-[#2A1A12] border border-[#E3D3B3]"
                 }`}
               >
                 {categoryLabel}
@@ -123,14 +123,14 @@ export default function FeaturedBlogCard({ blog }) {
                 to={`/library/articles/${blog.slug}`}
                 className="group-hover:text-[#D9A441] transition-colors"
               >
-                <h2 className="font-serif text-lg sm:text-xl lg:text-2xl font-bold text-[#111111] leading-snug">
+                <h2 className="font-serif text-lg sm:text-xl lg:text-2xl font-bold text-[#2A1A12] leading-snug">
                   {displayTitle}
                 </h2>
               </Link>
             </div>
 
             {/* Subtitle / Excerpt with clean compact line height */}
-            <p className="text-[#555555] text-xs sm:text-sm leading-relaxed line-clamp-2 font-devanagari">
+            <p className="text-[#5A4634] text-xs sm:text-sm leading-relaxed line-clamp-2 font-devanagari">
               {displayExcerpt}
             </p>
 
@@ -143,7 +143,7 @@ export default function FeaturedBlogCard({ blog }) {
                   return (
                     <span
                       key={idx}
-                      className="text-[10px] font-semibold px-2 py-0.5 rounded-md bg-stone-50 text-[#555555] border border-[#E5E5E5]"
+                      className="text-[13px] font-semibold px-2 py-0.5 rounded-md bg-[#FFF6E0] text-[#5A4634] border border-[#E3D3B3]"
                     >
                       #{tagDisplay}
                     </span>
@@ -154,7 +154,7 @@ export default function FeaturedBlogCard({ blog }) {
           </div>
 
           {/* Bottom Row: Author + Read Button */}
-          <div className="pt-2.5 border-t border-[#E5E5E5] flex flex-wrap items-center justify-between gap-3">
+          <div className="pt-2.5 border-t border-[#E3D3B3] flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-2.5">
               {blog.authorAvatar ? (
                 <img
@@ -163,18 +163,18 @@ export default function FeaturedBlogCard({ blog }) {
                   className="w-8 h-8 rounded-full object-cover ring-1 ring-[#D9A441]"
                 />
               ) : (
-                <div className="w-8 h-8 rounded-full bg-stone-100 border border-[#E5E5E5] flex items-center justify-center text-[#111111]">
+                <div className="w-8 h-8 rounded-full bg-stone-100 border border-[#E3D3B3] flex items-center justify-center text-[#2A1A12]">
                   <User className="w-4 h-4" />
                 </div>
               )}
               <div className="text-xs">
-                <span className="font-bold text-[#111111] block">
+                <span className="font-bold text-[#2A1A12] block">
                   {displayAuthor}
                 </span>
-                <div className="flex items-center gap-1.5 text-[#555555] text-[11px] mt-0.5">
+                <div className="flex items-center gap-1.5 text-[#5A4634] text-[13px] mt-0.5">
                   <span>{formatDate(blog.publishedAt || blog.createdAt)}</span>
                   <span>•</span>
-                  <span className="flex items-center gap-1 text-[#111111] font-semibold">
+                  <span className="flex items-center gap-1 text-[#2A1A12] font-semibold">
                     <Clock className="w-3 h-3 text-[#D9A441]" />
                     {blog.readTime || (isHindi ? "७ मिनट पठन" : "7 min read")}
                   </span>
@@ -193,7 +193,7 @@ export default function FeaturedBlogCard({ blog }) {
 
             <Link
               to={`/library/articles/${blog.slug}`}
-              className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-[#FFD21F] hover:bg-[#ffe052] text-[#111111] font-bold text-xs shadow-xs transition-all cursor-pointer border border-[#FFD21F]"
+              className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-[#7E0F15] hover:bg-[#5A0A0F] text-white font-bold text-xs shadow-xs transition-all cursor-pointer border border-[#D9A441]"
             >
               <span>{isHindi ? "संपूर्ण लेख पढ़ें" : "Read Full Article"}</span>
               <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
@@ -205,7 +205,7 @@ export default function FeaturedBlogCard({ blog }) {
         <div className="p-3 sm:p-4 lg:col-span-5 relative h-full flex items-center">
           <Link
             to={`/library/articles/${blog.slug}`}
-            className="block w-full relative rounded-xl overflow-hidden aspect-[16/10] border border-[#E5E5E5] group-hover:border-[#D9A441] transition-colors shadow-2xs bg-stone-100"
+            className="block w-full relative rounded-xl overflow-hidden aspect-[16/10] border border-[#E3D3B3] group-hover:border-[#D9A441] transition-colors shadow-2xs bg-stone-100"
           >
             <img
               src={imageSrc}
@@ -216,9 +216,9 @@ export default function FeaturedBlogCard({ blog }) {
               }}
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent opacity-70" />
-            <div className="absolute bottom-2 left-2 right-2 flex items-center justify-between text-[10px] text-white font-devanagari font-semibold bg-black/65 backdrop-blur-xs px-2.5 py-1 rounded-lg border border-white/20">
+            <div className="absolute bottom-2 left-2 right-2 flex items-center justify-between text-[13px] text-white font-devanagari font-semibold bg-black/65 backdrop-blur-xs px-2.5 py-1 rounded-lg border border-white/20">
               <span>{isHindi ? "प्रामाणिक वैदिक शोध संग्रह" : "Authentic Vedic Research Archive"}</span>
-              <span className="text-[#FFD21F] font-bold">✦</span>
+              <span className="text-[#D9A441] font-bold">✦</span>
             </div>
           </Link>
         </div>

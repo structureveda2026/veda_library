@@ -55,7 +55,7 @@ export default function PrivacyPolicyPage() {
   ];
 
   return (
-    <div className="min-h-screen bg-[#FFFFFF] text-[#111111]">
+    <div className="min-h-screen bg-[#FEF7E7] text-[#2A1A12]">
       <SEO
         title={
           isHindi
@@ -72,20 +72,20 @@ export default function PrivacyPolicyPage() {
       />
 
       {/* Top Breadcrumb Navigation */}
-      <div className="bg-[#FFFFFF] border-b border-[#E5E5E5] py-3 px-4 sm:px-6 lg:px-8">
+      <div className="bg-[#FEF7E7] border-b border-[#E3D3B3] py-3 px-4 sm:px-6 lg:px-8">
         <div className="max-w-5xl mx-auto flex items-center gap-2 text-xs text-[#666666]">
           <Link to="/" className="hover:text-[#991B1B] transition-colors">
             {isHindi ? "होम" : "Home"}
           </Link>
           <ChevronRight className="w-3.5 h-3.5 text-[#999999]" />
-          <span className="text-[#111111] font-semibold">
+          <span className="text-[#2A1A12] font-semibold">
             {isHindi ? "गोपनीयता नीति" : "Privacy Policy"}
           </span>
         </div>
       </div>
 
       {/* Hero Section */}
-      <section className="relative overflow-hidden bg-[#111111] text-[#FFFFFF] py-5 sm:py-8 border-b-4 border-[#D9A441]">
+      <section className="relative overflow-hidden bg-[#7E0F15] text-[#FEF7E7] py-5 sm:py-8 border-b-4 border-[#D9A441]">
         <div className="absolute inset-0 z-0 pointer-events-none">
           <img
             src={bannerSanctum}
@@ -97,12 +97,12 @@ export default function PrivacyPolicyPage() {
         </div>
 
         <div className="relative z-10 max-w-5xl mx-auto px-3.5 sm:px-6 lg:px-8 text-center sm:text-left">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#1F1F1F] border border-[#D9A441]/40 text-[#FFD21F] text-xs font-semibold uppercase tracking-wider mb-4">
-            <ShieldCheck className="w-4 h-4 text-[#FFD21F]" />
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#1F1F1F] border border-[#D9A441]/40 text-[#D9A441] text-xs font-semibold uppercase tracking-wider mb-4">
+            <ShieldCheck className="w-4 h-4 text-[#D9A441]" />
             <span>{isHindi ? "डेटा सुरक्षा एवं गोपनीयता" : "Privacy & Data Protection"}</span>
           </div>
 
-          <h1 className="text-3xl sm:text-4xl md:text-5xl font-serif font-bold text-[#FFFFFF] tracking-tight leading-tight">
+          <h1 className="text-3xl sm:text-4xl md:text-5xl font-serif font-bold text-[#FEF7E7] tracking-tight leading-tight">
             {isHindi ? "गोपनीयता नीति" : "Privacy Policy"}
           </h1>
 
@@ -114,7 +114,7 @@ export default function PrivacyPolicyPage() {
 
           <div className="mt-6 flex flex-wrap items-center gap-4 text-xs text-[#999999]">
             <span className="flex items-center gap-1.5">
-              <Sparkles className="w-3.5 h-3.5 text-[#FFD21F]" />
+              <Sparkles className="w-3.5 h-3.5 text-[#D9A441]" />
               {isHindi ? "अंतिम अद्यतन: अक्टूबर २०२६" : "Last Updated: October 2026"}
             </span>
             <span className="hidden sm:inline">•</span>
@@ -130,13 +130,13 @@ export default function PrivacyPolicyPage() {
         <div className="space-y-6 sm:space-y-10">
 
           {/* Core Principle Callout */}
-          <div className="bg-[#FFFFFF] border-2 border-[#D9A441]/40 rounded-xl sm:rounded-2xl px-3.5 sm:px-8 py-5 sm:py-8 shadow-xs">
+          <div className="bg-[#FEF7E7] border-2 border-[#D9A441]/40 rounded-xl sm:rounded-2xl px-3.5 sm:px-8 py-5 sm:py-8 shadow-xs">
             <div className="flex flex-col sm:flex-row items-start gap-4">
               <div className="w-12 h-12 rounded-xl bg-[#991B1B]/10 border border-[#991B1B]/20 flex items-center justify-center text-[#991B1B] flex-shrink-0">
                 <Lock className="w-6 h-6" />
               </div>
               <div className="space-y-2">
-                <h2 className="text-lg sm:text-xl font-serif font-bold text-[#111111]">
+                <h2 className="text-lg sm:text-xl font-serif font-bold text-[#2A1A12]">
                   {isHindi ? "हमारा मूल सिद्धांत: शून्य व्यावसायिक डेटा विक्रय" : "Our Core Pledge: Zero Commercial Data Monetization"}
                 </h2>
                 <p className="text-sm text-[#444444] leading-relaxed">
@@ -149,10 +149,10 @@ export default function PrivacyPolicyPage() {
           </div>
 
           {/* Section 1: Information Collected */}
-          <section className="bg-[#FFFFFF] border border-[#E5E5E5] rounded-2xl px-3.5 sm:px-8 py-5 sm:py-8 shadow-xs space-y-4">
+          <section className="bg-[#FEF7E7] border border-[#E3D3B3] rounded-2xl px-3.5 sm:px-8 py-5 sm:py-8 shadow-xs space-y-4">
             <div className="flex items-center gap-3 border-b border-[#F0EBE1] pb-4">
               <Database className="w-5 h-5 text-[#991B1B]" />
-              <h3 className="text-lg sm:text-xl font-serif font-bold text-[#111111]">
+              <h3 className="text-lg sm:text-xl font-serif font-bold text-[#2A1A12]">
                 {isHindi ? "१. हम कौन सी जानकारी एकत्र करते हैं" : "1. Information We Collect"}
               </h3>
             </div>
@@ -186,10 +186,10 @@ export default function PrivacyPolicyPage() {
           </section>
 
           {/* Section 2: Cookies & Local Storage */}
-          <section className="bg-[#FFFFFF] border border-[#E5E5E5] rounded-2xl px-3.5 sm:px-8 py-5 sm:py-8 shadow-xs space-y-4">
+          <section className="bg-[#FEF7E7] border border-[#E3D3B3] rounded-2xl px-3.5 sm:px-8 py-5 sm:py-8 shadow-xs space-y-4">
             <div className="flex items-center gap-3 border-b border-[#F0EBE1] pb-4">
               <HardDrive className="w-5 h-5 text-[#B45309]" />
-              <h3 className="text-lg sm:text-xl font-serif font-bold text-[#111111]">
+              <h3 className="text-lg sm:text-xl font-serif font-bold text-[#2A1A12]">
                 {isHindi ? "२. कुकीज़ एवं लोकल स्टोरेज नीति" : "2. Cookies & Local Storage Policy"}
               </h3>
             </div>
@@ -200,7 +200,7 @@ export default function PrivacyPolicyPage() {
                   : "Veda Library employs no cross-site tracking cookies, behavioral ad pixels, or third-party marketing tags. We utilize only essential functional local storage for:"}
               </p>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
-                <div className="p-4 rounded-xl bg-[#FAF7F2] border border-[#E5E5E5]">
+                <div className="p-4 rounded-xl bg-[#FAF7F2] border border-[#E3D3B3]">
                   <span className="block font-semibold text-xs text-[#991B1B] uppercase tracking-wider mb-1">
                     {isHindi ? "भाषा चयन" : "Language Choice"}
                   </span>
@@ -208,7 +208,7 @@ export default function PrivacyPolicyPage() {
                     {isHindi ? "हिंदी अथवा अंग्रेज़ी भाषा का स्मरण।" : "Remembering your preferred reading tongue."}
                   </p>
                 </div>
-                <div className="p-4 rounded-xl bg-[#FAF7F2] border border-[#E5E5E5]">
+                <div className="p-4 rounded-xl bg-[#FAF7F2] border border-[#E3D3B3]">
                   <span className="block font-semibold text-xs text-[#B45309] uppercase tracking-wider mb-1">
                     {isHindi ? "रीडर सेटिंग्स" : "Reader Layout"}
                   </span>
@@ -216,7 +216,7 @@ export default function PrivacyPolicyPage() {
                     {isHindi ? "देवनागरी टाइपोग्राफी व स्वर-चिह्न दृश्यता।" : "Preserving font scaling & accents."}
                   </p>
                 </div>
-                <div className="p-4 rounded-xl bg-[#FAF7F2] border border-[#E5E5E5]">
+                <div className="p-4 rounded-xl bg-[#FAF7F2] border border-[#E3D3B3]">
                   <span className="block font-semibold text-xs text-[#10B981] uppercase tracking-wider mb-1">
                     {isHindi ? "अध्याय बुकमार्क" : "Active Chapter"}
                   </span>
@@ -229,10 +229,10 @@ export default function PrivacyPolicyPage() {
           </section>
 
           {/* Section 3: Data Security */}
-          <section className="bg-[#FFFFFF] border border-[#E5E5E5] rounded-2xl px-3.5 sm:px-8 py-5 sm:py-8 shadow-xs space-y-4">
+          <section className="bg-[#FEF7E7] border border-[#E3D3B3] rounded-2xl px-3.5 sm:px-8 py-5 sm:py-8 shadow-xs space-y-4">
             <div className="flex items-center gap-3 border-b border-[#F0EBE1] pb-4">
               <EyeOff className="w-5 h-5 text-[#10B981]" />
-              <h3 className="text-lg sm:text-xl font-serif font-bold text-[#111111]">
+              <h3 className="text-lg sm:text-xl font-serif font-bold text-[#2A1A12]">
                 {isHindi ? "३. डेटा सुरक्षा एवं एन्क्रिप्शन" : "3. Technical Security & Encryption"}
               </h3>
             </div>
@@ -246,10 +246,10 @@ export default function PrivacyPolicyPage() {
           </section>
 
           {/* Section 4: User Rights and Grievance */}
-          <section className="bg-[#FFFFFF] border border-[#E5E5E5] rounded-2xl px-3.5 sm:px-8 py-5 sm:py-8 shadow-xs space-y-4">
+          <section className="bg-[#FEF7E7] border border-[#E3D3B3] rounded-2xl px-3.5 sm:px-8 py-5 sm:py-8 shadow-xs space-y-4">
             <div className="flex items-center gap-3 border-b border-[#F0EBE1] pb-4">
               <Scale className="w-5 h-5 text-[#991B1B]" />
-              <h3 className="text-lg sm:text-xl font-serif font-bold text-[#111111]">
+              <h3 className="text-lg sm:text-xl font-serif font-bold text-[#2A1A12]">
                 {isHindi ? "४. उपयोगकर्ता अधिकार एवं शिकायत निवारण" : "4. Your Rights & Grievance Redressal"}
               </h3>
             </div>
@@ -259,23 +259,23 @@ export default function PrivacyPolicyPage() {
                   ? "डिजिटल व्यक्तिगत डेटा संरक्षण अधिनियम (DPDP) और वैश्विक मानकों के अनुसार, आपको अपनी किसी भी सबमिट की गई जानकारी की समीक्षा करने, संशोधित करने अथवा पूर्णतः हटाने का अधिकार है।"
                   : "Under digital data protection frameworks, you maintain the right to inspect, correct, or request deletion of any contact or contribution data submitted to Veda Library."}
               </p>
-              <div className="mt-4 p-4 rounded-xl bg-[#FAF7F2] border border-[#E5E5E5] flex items-center justify-between flex-wrap gap-4">
+              <div className="mt-4 p-4 rounded-xl bg-[#FAF7F2] border border-[#E3D3B3] flex items-center justify-between flex-wrap gap-4">
                 <div>
                   <span className="block text-xs font-semibold uppercase tracking-wider text-[#991B1B]">
                     {isHindi ? "गोपनीयता अधिकारी संपर्क" : "Data Protection Officer Contact"}
                   </span>
                   <a
                     href="mailto:privacy@vedastructure.com"
-                    className="text-sm font-mono font-medium text-[#111111] hover:text-[#991B1B] transition-colors"
+                    className="text-sm font-mono font-medium text-[#2A1A12] hover:text-[#991B1B] transition-colors"
                   >
                     privacy@vedastructure.com
                   </a>
                 </div>
                 <Link
                   to="/contact"
-                  className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#111111] text-[#FFFFFF] hover:bg-[#991B1B] transition-all text-xs font-semibold"
+                  className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#7E0F15] text-[#FEF7E7] hover:bg-[#991B1B] transition-all text-xs font-semibold"
                 >
-                  <Mail className="w-3.5 h-3.5 text-[#FFD21F]" />
+                  <Mail className="w-3.5 h-3.5 text-[#D9A441]" />
                   <span>{isHindi ? "संपर्क प्रपत्र खोलें" : "Open Contact Form"}</span>
                 </Link>
               </div>

@@ -14,7 +14,7 @@ export default function GlobalLoading({ label = "Loading Veda library…", fullS
           <span className="absolute inset-0 rounded-full border border-amber-200 animate-ping opacity-50" />
           <span className="absolute inset-1 rounded-full border-2 border-amber-100" />
           <span className="absolute inset-1 rounded-full border-2 border-transparent border-t-[#d99a25] animate-spin" />
-          <span className="grid h-12 w-12 place-items-center rounded-full bg-white text-[#a85e13] shadow-[0_4px_18px_rgba(160,103,16,0.14)]">
+          <span className="grid h-12 w-12 place-items-center rounded-full bg-[#FFF9EF] text-[#a85e13] shadow-[0_4px_18px_rgba(160,103,16,0.14)]">
             <BookOpen className="h-6 w-6" strokeWidth={1.7} />
           </span>
         </div>

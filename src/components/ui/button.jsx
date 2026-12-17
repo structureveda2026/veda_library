@@ -3,18 +3,18 @@ import { cva } from "class-variance-authority";
 import { cn } from "../../lib/utils.js";
 
 const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-xl text-sm font-medium transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFD21F] disabled:pointer-events-none disabled:opacity-50 cursor-pointer select-none",
+  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-xl text-sm font-medium transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D9A441] disabled:pointer-events-none disabled:opacity-50 cursor-pointer select-none",
   {
     variants: {
       variant: {
         // Master Brand Identity Primary CTA
         default:
-          "bg-[#FFD21F] text-[#111111] font-semibold shadow-2xs hover:bg-[#D9A441] active:scale-[0.98]",
+          "bg-[#7E0F15] text-white text-[#111111] font-semibold shadow-2xs hover:bg-[#D9A441] active:scale-[0.98]",
         primary:
-          "bg-[#FFD21F] text-[#111111] font-semibold shadow-2xs hover:bg-[#D9A441] active:scale-[0.98]",
+          "bg-[#7E0F15] text-white text-[#111111] font-semibold shadow-2xs hover:bg-[#D9A441] active:scale-[0.98]",
         // Secondary contrast button
         secondary:
-          "bg-[#111111] text-[#FFD21F] font-medium shadow-2xs hover:bg-black hover:text-[#D9A441] active:scale-[0.98]",
+          "bg-[#7E0F15] text-[#D9A441] font-medium shadow-2xs hover:bg-black hover:text-[#D9A441] active:scale-[0.98]",
         // Spiritual sacred actions
         spiritual:
           "bg-[#C62828] text-[#FFFFFF] font-medium shadow-2xs hover:bg-[#A71D1D] active:scale-[0.98]",
@@ -26,7 +26,7 @@ const buttonVariants = cva(
         outline:
           "border border-[#E5E5E5] bg-[#FFFFFF] text-[#111111] hover:border-[#D9A441] hover:bg-[#FFFDF5] shadow-2xs active:scale-[0.98]",
         ghost:
-          "text-[#111111] hover:bg-[#FFD21F]/15 hover:text-[#111111] active:scale-[0.98]",
+          "text-[#111111] hover:bg-[#FFF6E0] hover:text-[#111111] active:scale-[0.98]",
         destructive:
           "bg-[#C62828] text-white shadow-2xs hover:bg-[#A71D1D] active:scale-[0.98]",
         link:

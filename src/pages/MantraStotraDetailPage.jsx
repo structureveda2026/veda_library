@@ -319,10 +319,10 @@ export default function MantraStotraDetailPage() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-[#FFFFFF] flex items-center justify-center p-8">
+      <div className="min-h-screen bg-[#FEF7E7] flex items-center justify-center p-8">
         <div className="text-center space-y-3">
-          <div className="w-12 h-12 border-3 border-[#FFD21F] border-t-transparent rounded-full animate-spin mx-auto" />
-          <p className="font-serif text-sm font-bold text-[#111111]">
+          <div className="w-12 h-12 border-3 border-[#D9A441] border-t-transparent rounded-full animate-spin mx-auto" />
+          <p className="font-serif text-sm font-bold text-[#2A1A12]">
             {isHindi ? "पावन मंत्र एवं स्तोत्र लोड हो रहा है..." : "Loading Sacred Mantra & Stotra..."}
           </p>
         </div>
@@ -332,20 +332,20 @@ export default function MantraStotraDetailPage() {
 
   if (!mantra) {
     return (
-      <div className="min-h-screen bg-[#FFFFFF] flex items-center justify-center p-8">
-        <div className="bg-white rounded-2xl border border-[#E5E5E5] p-8 text-center max-w-md space-y-4 shadow-sm">
+      <div className="min-h-screen bg-[#FEF7E7] flex items-center justify-center p-8">
+        <div className="bg-[#FFF9EF] rounded-2xl border border-[#E3D3B3] p-8 text-center max-w-md space-y-4 shadow-sm">
           <BookOpen className="w-12 h-12 text-[#D9A441] mx-auto opacity-60" />
-          <h2 className="font-serif text-xl font-bold text-[#111111]">
+          <h2 className="font-serif text-xl font-bold text-[#2A1A12]">
             {isHindi ? "मंत्र या स्तोत्र नहीं मिला" : "Mantra Not Found"}
           </h2>
-          <p className="text-xs text-[#555555]">
+          <p className="text-xs text-[#6B5A4A]">
             {isHindi
               ? "संभवतः यह लिंक अमान्य है अथवा इसे किसी अन्य स्थान पर स्थानांतरित किया गया है।"
               : "This link may be invalid or the mantra may have been moved."}
           </p>
           <Link
             to="/library/mantra-stotra"
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#FFD21F] hover:bg-[#D9A441] text-[#111111] font-bold text-xs shadow-xs cursor-pointer transition-colors"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#7E0F15] text-white hover:bg-[#D9A441] text-[#2A1A12] font-bold text-xs shadow-xs cursor-pointer transition-colors"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
             <span>{isHindi ? "समस्त मंत्र व स्तोत्र संग्रह देखें" : "View All Mantras & Stotras"}</span>
@@ -412,8 +412,8 @@ export default function MantraStotraDetailPage() {
     {
       key: "chhandas",
       label: isHindi ? "२. छन्द (Metre / Rhythm)" : "2. Metre (Chhandas)",
-      accent: "border-t-[#FFD21F]",
-      labelColor: "text-[#555555]",
+      accent: "border-t-[#D9A441]",
+      labelColor: "text-[#6B5A4A]",
       data: mantra.canonAnga?.chhandas,
     },
     {
@@ -426,8 +426,8 @@ export default function MantraStotraDetailPage() {
     {
       key: "beejam",
       label: isHindi ? "४. बीजम् (Sonic Seed)" : "4. Sonic Seed (Beejam)",
-      accent: "border-t-[#FFD21F]",
-      labelColor: "text-[#555555]",
+      accent: "border-t-[#D9A441]",
+      labelColor: "text-[#6B5A4A]",
       data: mantra.canonAnga?.beejam,
     },
     {
@@ -440,8 +440,8 @@ export default function MantraStotraDetailPage() {
     {
       key: "keelakam",
       label: isHindi ? "६. कीलकम् (Auspicious Pin)" : "6. Auspicious Pin (Keelakam)",
-      accent: "border-t-[#FFD21F]",
-      labelColor: "text-[#555555]",
+      accent: "border-t-[#D9A441]",
+      labelColor: "text-[#6B5A4A]",
       data: mantra.canonAnga?.keelakam,
     },
   ].filter(
@@ -460,7 +460,7 @@ export default function MantraStotraDetailPage() {
     {
       key: "muhurat",
       label: isHindi ? "शुभ मुहूर्त (Auspicious Timing):" : "Auspicious Timing (Muhurat):",
-      accent: "border-t-[#FFD21F]",
+      accent: "border-t-[#D9A441]",
       data: mantra.vidhi?.muhurat,
     },
     {
@@ -472,7 +472,7 @@ export default function MantraStotraDetailPage() {
     {
       key: "asana",
       label: isHindi ? "पवित्र आसन (Sacred Asana):" : "Sacred Asana (Seat):",
-      accent: "border-t-[#FFD21F]",
+      accent: "border-t-[#D9A441]",
       data: mantra.vidhi?.asana,
     },
     {
@@ -484,7 +484,7 @@ export default function MantraStotraDetailPage() {
     {
       key: "sankhya",
       label: isHindi ? "अनुष्ठान जप संख्या (Prescribed Count):" : "Prescribed Count (Japa Sankhya):",
-      accent: "border-t-[#FFD21F]",
+      accent: "border-t-[#D9A441]",
       data: mantra.vidhi?.sankhya,
     },
     {
@@ -562,7 +562,7 @@ export default function MantraStotraDetailPage() {
   ];
 
   return (
-    <div className="bg-white min-h-screen pb-20">
+    <div className="bg-[#FEF7E7] min-h-screen pb-20">
       <SEO
         title={seoTitle}
         description={seoDescription}
@@ -570,9 +570,9 @@ export default function MantraStotraDetailPage() {
         schema={jsonLdSchema}
       />
       {/* 1. Sacred Breadcrumb Navigation */}
-      <div className="bg-white border-b border-[#E5E5E5] py-4 px-4 sm:px-6 lg:px-8">
+      <div className="bg-[#FFF9EF] border-b border-[#E3D3B3] py-4 px-4 sm:px-6 lg:px-8">
         <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3 text-xs">
-          <nav className="flex items-center gap-2 text-[#555555] font-medium truncate">
+          <nav className="flex items-center gap-2 text-[#6B5A4A] font-medium truncate">
             <Link
               to="/library"
               className="hover:text-[#D9A441] transition-colors flex items-center gap-1 cursor-pointer flex-shrink-0"
@@ -603,7 +603,7 @@ export default function MantraStotraDetailPage() {
               </>
             )}
             <span>›</span>
-            <span className="text-[#111111] font-bold truncate">
+            <span className="text-[#2A1A12] font-bold truncate">
               {primaryTitle}
             </span>
           </nav>
@@ -612,14 +612,14 @@ export default function MantraStotraDetailPage() {
             {branchNavPath && (
               <Link
                 to={branchNavPath}
-                className="inline-flex items-center gap-1 text-xs font-semibold text-[#555555] hover:text-[#D9A441] transition-colors"
+                className="inline-flex items-center gap-1 text-xs font-semibold text-[#6B5A4A] hover:text-[#D9A441] transition-colors"
               >
                 <span>{branchNavLabel}</span>
               </Link>
             )}
             <Link
               to="/library/mantra-stotra"
-              className="inline-flex items-center gap-1.5 text-xs font-bold text-[#111111] hover:text-[#D9A441] transition-colors"
+              className="inline-flex items-center gap-1.5 text-xs font-bold text-[#2A1A12] hover:text-[#D9A441] transition-colors"
             >
               <ArrowLeft className="w-3.5 h-3.5" />
               <span>{isHindi ? "संग्रह सूची" : "Back to Hub"}</span>
@@ -645,25 +645,25 @@ export default function MantraStotraDetailPage() {
         <div className="relative z-10 max-w-7xl mx-auto space-y-4">
           {/* Metadata Badges */}
           <div className="flex flex-wrap items-center gap-2 text-xs">
-            <span className="px-3 py-1 rounded-full bg-[#FFD21F] text-[#111111] font-bold text-[11px] uppercase tracking-wider shadow-xs">
+            <span className="px-3 py-1 rounded-full bg-[#7E0F15] text-white font-bold text-[13px] uppercase tracking-wider shadow-xs">
               {isHindi ? (mantra.categoryLabel?.hi || mantra.category) : (mantra.categoryLabel?.en || mantra.categoryLabel?.hi || mantra.category)}
             </span>
-            <span className="px-3 py-1 rounded-full bg-[#C62828] text-white font-bold text-[11px] flex items-center gap-1 shadow-xs">
+            <span className="px-3 py-1 rounded-full bg-[#7E0F15] text-white font-bold text-[13px] flex items-center gap-1 shadow-xs">
               <Flame className="w-3.5 h-3.5 text-white" />
               {isHindi ? (mantra.deity?.hi || mantra.deity?.en) : (mantra.deity?.en || mantra.deity?.hi)}
             </span>
             {verseList.length > 1 && (
-              <span className="px-3 py-1 rounded-full bg-white/15 border border-white/25 text-white font-bold text-[11px] backdrop-blur-xs">
+              <span className="px-3 py-1 rounded-full bg-white/15 border border-white/25 text-white font-bold text-[13px] backdrop-blur-xs">
                 {verseList.length} {isHindi ? "श्लोक" : "Verses"}
               </span>
             )}
             <span className="text-white/40">•</span>
             <span className="text-amber-200/90 text-xs flex items-center gap-1">
-              <Clock className="w-3 h-3 text-[#FFD21F]" />
+              <Clock className="w-3 h-3 text-[#D9A441]" />
               {mantra.readTime}
             </span>
             <span className="text-amber-200/90 text-xs flex items-center gap-1">
-              <Eye className="w-3 h-3 text-[#FFD21F]" />
+              <Eye className="w-3 h-3 text-[#D9A441]" />
               {mantra.viewsCount?.toLocaleString()} {isHindi ? "साधक" : "practitioners"}
             </span>
           </div>
@@ -683,7 +683,7 @@ export default function MantraStotraDetailPage() {
           {/* Reading & Control Toolbar */}
           <div className="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-white/20">
             {/* Language Mode Toggle: 3 Mandatory Languages */}
-            <div className="flex items-center gap-1.5 bg-white border border-[#E5E5E5] rounded-xl p-0.5 text-xs shadow-2xs">
+            <div className="flex items-center gap-1.5 bg-[#FFF9EF] border border-[#E3D3B3] rounded-xl p-0.5 text-xs shadow-2xs">
               {[
                 { id: "both", label: isHindi ? "त्रिविध (All)" : "All Views" },
                 { id: "hi", label: isHindi ? "हिन्दी" : "Hindi" },
@@ -701,7 +701,7 @@ export default function MantraStotraDetailPage() {
                     }
                   }}
                   className={`px-3 py-1 rounded-lg font-bold transition-colors cursor-pointer ${
-                    langMode === opt.id ? "bg-[#FFD21F] text-[#111111]" : "text-[#555555] hover:bg-stone-50"
+                    langMode === opt.id ? "bg-[#7E0F15] text-white" : "text-[#6B5A4A] hover:bg-[#FFF6E0]"
                   }`}
                 >
                   {opt.label}
@@ -715,8 +715,8 @@ export default function MantraStotraDetailPage() {
                 onClick={handleToggleAudio}
                 className={`px-3 py-1.5 rounded-xl text-xs font-bold flex items-center gap-1.5 transition-all cursor-pointer ${
                   isPlayingAudio
-                    ? "bg-[#FFD21F] text-[#111111] shadow-xs animate-pulse"
-                    : "bg-white border border-[#E5E5E5] text-[#111111] hover:bg-stone-50"
+                    ? "bg-[#7E0F15] text-white shadow-xs animate-pulse"
+                    : "bg-[#FFF9EF] border border-[#E3D3B3] text-[#2A1A12] hover:bg-[#FFF6E0]"
                 }`}
               >
                 {isPlayingAudio ? (
@@ -734,7 +734,7 @@ export default function MantraStotraDetailPage() {
 
               <button
                 onClick={handleCopyAll}
-                className="px-3 py-1.5 rounded-xl bg-white border border-[#E5E5E5] text-xs font-bold text-[#111111] hover:bg-stone-50 transition-colors flex items-center gap-1 cursor-pointer"
+                className="px-3 py-1.5 rounded-xl bg-[#FFF9EF] border border-[#E3D3B3] text-xs font-bold text-[#2A1A12] hover:bg-[#FFF6E0] transition-colors flex items-center gap-1 cursor-pointer"
               >
                 {copied ? (
                   <>
@@ -751,7 +751,7 @@ export default function MantraStotraDetailPage() {
 
               <button
                 onClick={handleShare}
-                className="p-2 rounded-xl bg-white border border-[#E5E5E5] text-[#111111] hover:bg-stone-50 transition-colors cursor-pointer"
+                className="p-2 rounded-xl bg-[#FFF9EF] border border-[#E3D3B3] text-[#2A1A12] hover:bg-[#FFF6E0] transition-colors cursor-pointer"
                 title={isHindi ? "मंत्र साझा करें" : "Share Mantra"}
               >
                 <Share2 className="w-4 h-4 text-[#D9A441]" />
@@ -768,24 +768,24 @@ export default function MantraStotraDetailPage() {
           <main className="lg:col-span-8 space-y-8">
             {/* 3.1: 6-Fold Vedic Canon (मन्त्र षडङ्ग विधान) Visual Table */}
             {canonFields.length > 0 && (
-              <section className="bg-white rounded-xl sm:rounded-2xl border border-[#E5E5E5] px-3 sm:px-6 py-4 sm:p-6 shadow-xs space-y-4">
-                <div className="flex items-center justify-between pb-3 border-b border-[#E5E5E5]">
+              <section className="bg-[#FFF9EF] rounded-xl sm:rounded-2xl border border-[#E3D3B3] px-3 sm:px-6 py-4 sm:p-6 shadow-xs space-y-4">
+                <div className="flex items-center justify-between pb-3 border-b border-[#E3D3B3]">
                   <div className="flex items-center gap-2">
-                    <span className="w-6 h-6 rounded-full bg-[#FFD21F] text-[#111111] flex items-center justify-center font-bold text-xs">
+                    <span className="w-6 h-6 rounded-full bg-[#7E0F15] text-white flex items-center justify-center font-bold text-xs">
                       ॐ
                     </span>
                     <div>
-                      <h2 className="font-serif font-bold text-[#111111] text-base">
+                      <h2 className="font-serif font-bold text-[#2A1A12] text-base">
                         {isHindi ? "मंत्र षडङ्ग विधान" : "6-Fold Vedic Canon (Shadanga Vidhana)"}
                       </h2>
-                      <p className="text-[11px] text-[#555555] font-sans">
+                      <p className="text-[13px] text-[#6B5A4A] font-sans">
                         {isHindi
                           ? "किसी भी वैदिक मंत्र की साधना से पूर्व षडंग विनियोग का स्मरण अनिवार्य है"
                           : "Remembering the 6-Fold Vedic Canon is essential prior to mantra practice"}
                       </p>
                     </div>
                   </div>
-                  <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#FFD21F] text-[#111111]">
+                  <span className="text-[13px] font-bold px-2 py-0.5 rounded-full bg-[#7E0F15] text-white">
                     {isHindi ? "षडङ्ग न्यास" : "Shadanga Nyasa"}
                   </span>
                 </div>
@@ -804,18 +804,18 @@ export default function MantraStotraDetailPage() {
                     return (
                       <div
                         key={field.key}
-                        className={`bg-white p-3.5 rounded-xl border border-[#E5E5E5] border-t-2 ${field.accent} shadow-2xs`}
+                        className={`bg-[#FFF9EF] p-3.5 rounded-xl border border-[#E3D3B3] border-t-2 ${field.accent} shadow-2xs`}
                       >
                         <span
-                          className={`text-[10px] uppercase font-bold tracking-wider ${field.labelColor} block`}
+                          className={`text-[13px] uppercase font-bold tracking-wider ${field.labelColor} block`}
                         >
                           {field.label}
                         </span>
-                        <strong className="font-devanagari text-sm font-bold text-[#111111] block mt-1">
+                        <strong className="font-devanagari text-sm font-bold text-[#2A1A12] block mt-1">
                           {primaryVal}
                         </strong>
                         {showSecondary && (
-                          <span className="text-[10px] text-[#555555] font-sans">
+                          <span className="text-[13px] text-[#6B5A4A] font-sans">
                             {secondaryVal}
                           </span>
                         )}
@@ -827,14 +827,14 @@ export default function MantraStotraDetailPage() {
             )}
 
             {/* 3.2: Resonant Devanagari Altar Box (मूल श्लोक एवं पाठ) */}
-            <section className="bg-white rounded-2xl border border-[#E5E5E5] border-t-4 border-t-[#D9A441] border-l-4 border-l-[#D9A441] px-3.5 sm:px-8 py-5 sm:py-8 shadow-xs relative overflow-hidden">
+            <section className="bg-[#FFF9EF] rounded-2xl border border-[#E3D3B3] border-t-4 border-t-[#D9A441] border-l-4 border-l-[#D9A441] px-3.5 sm:px-8 py-5 sm:py-8 shadow-xs relative overflow-hidden">
               <div className="absolute top-2 right-3 text-7xl font-devanagari text-black/5 select-none pointer-events-none">
                 ॐ
               </div>
 
               {/* Altar Header */}
-              <div className="flex items-center justify-between pb-4 border-b border-[#E5E5E5]">
-                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FFD21F] text-[#111111] text-[11px] font-bold shadow-2xs">
+              <div className="flex items-center justify-between pb-4 border-b border-[#E3D3B3]">
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#7E0F15] text-white text-[13px] font-bold shadow-2xs">
                   <Sparkles className="w-3.5 h-3.5 text-[#D9A441]" />
                   <span>॥ ॐ श्री परमात्मने नमः ॥</span>
                 </span>
@@ -845,8 +845,8 @@ export default function MantraStotraDetailPage() {
 
               {/* Native Audio Player when audioUrl is available */}
               {mantra.audioUrl && (
-                <div className="mt-4 p-3 rounded-xl bg-stone-50 border border-[#E5E5E5] space-y-1.5">
-                  <div className="flex items-center justify-between text-xs font-bold text-[#111111]">
+                <div className="mt-4 p-3 rounded-xl bg-[#FFF6E0] border border-[#E3D3B3] space-y-1.5">
+                  <div className="flex items-center justify-between text-xs font-bold text-[#2A1A12]">
                     <span className="flex items-center gap-1.5">
                       <Volume2 className="w-3.5 h-3.5 text-[#D9A441]" />
                       <span>{isHindi ? "सस्वर ऑडियो पाठ" : "Sacred Audio Recitation"}</span>
@@ -866,15 +866,15 @@ export default function MantraStotraDetailPage() {
                   {verseList.map((v, vIdx) => (
                     <div
                       key={v.verseNo ?? vIdx}
-                      className="rounded-2xl border border-[#E5E5E5] bg-stone-50/40 p-4 sm:p-6 space-y-4"
+                      className="rounded-2xl border border-[#E3D3B3] bg-[#FFF6E0]/40 p-4 sm:p-6 space-y-4"
                     >
-                      <div className="flex items-center justify-between border-b border-[#E5E5E5] pb-2">
+                      <div className="flex items-center justify-between border-b border-[#E3D3B3] pb-2">
                         <span className="text-xs font-serif font-bold text-[#D9A441]">
                           {isHindi ? `॥ श्लोक ${v.verseNo ?? vIdx + 1} ॥` : `Verse ${v.verseNo ?? vIdx + 1}`}
                         </span>
                       </div>
 
-                      <div className="text-center font-devanagari font-bold text-[#111111] tracking-wide select-text leading-[1.8] font-serif">
+                      <div className="text-center font-devanagari font-bold text-[#2A1A12] tracking-wide select-text leading-[1.8] font-serif">
                         {(v.sanskrit || "").split("\n").map((line, lIdx) => (
                           <div
                             key={lIdx}
@@ -884,38 +884,38 @@ export default function MantraStotraDetailPage() {
                         ))}
                       </div>
 
-                      <div className="pt-3 border-t border-[#E5E5E5] space-y-3">
+                      <div className="pt-3 border-t border-[#E3D3B3] space-y-3">
                         {(langMode === "both" || langMode === "hi") && v.meaningHi && (
-                          <div className="space-y-1 bg-white rounded-xl p-3.5 border border-[#E5E5E5]">
-                            <h4 className="font-devanagari font-bold text-[#111111] text-xs flex items-center gap-1.5">
-                              <span className="w-2 h-2 rounded-full bg-[#FFD21F]" />
+                          <div className="space-y-1 bg-[#FFF9EF] rounded-xl p-3.5 border border-[#E3D3B3]">
+                            <h4 className="font-devanagari font-bold text-[#2A1A12] text-xs flex items-center gap-1.5">
+                              <span className="w-2 h-2 rounded-full bg-[#7E0F15] text-white" />
                               <span>{isHindi ? "हिन्दी भावार्थ:" : "Hindi Purport:"}</span>
                             </h4>
-                            <p className="font-devanagari text-xs sm:text-sm text-[#111111] leading-relaxed">
+                            <p className="font-devanagari text-xs sm:text-sm text-[#2A1A12] leading-relaxed">
                               {v.meaningHi}
                             </p>
                           </div>
                         )}
 
                         {(langMode === "both" || langMode === "en") && v.meaningEn && (
-                          <div className="space-y-1 bg-white rounded-xl p-3.5 border border-[#E5E5E5]">
-                            <h4 className="font-sans font-bold text-[#111111] text-xs flex items-center gap-1.5">
+                          <div className="space-y-1 bg-[#FFF9EF] rounded-xl p-3.5 border border-[#E3D3B3]">
+                            <h4 className="font-sans font-bold text-[#2A1A12] text-xs flex items-center gap-1.5">
                               <span className="w-2 h-2 rounded-full bg-[#D9A441]" />
                               <span>{isHindi ? "अंग्रेजी अनुवाद:" : "English Translation:"}</span>
                             </h4>
-                            <p className="font-sans text-xs sm:text-sm text-[#555555] leading-relaxed">
+                            <p className="font-sans text-xs sm:text-sm text-[#6B5A4A] leading-relaxed">
                               {v.meaningEn}
                             </p>
                           </div>
                         )}
 
                         {(langMode === "both" || langMode === "hinglish") && v.meaningHinglish && (
-                          <div className="space-y-1 bg-white rounded-xl p-3.5 border border-[#E5E5E5]">
-                            <h4 className="font-sans font-bold text-[#111111] text-xs flex items-center gap-1.5">
-                              <span className="w-2 h-2 rounded-full bg-[#C62828]" />
+                          <div className="space-y-1 bg-[#FFF9EF] rounded-xl p-3.5 border border-[#E3D3B3]">
+                            <h4 className="font-sans font-bold text-[#2A1A12] text-xs flex items-center gap-1.5">
+                              <span className="w-2 h-2 rounded-full bg-[#7E0F15]" />
                               <span>{isHindi ? "सरल हिंग्लिश व्याख्या:" : "Hinglish Guide:"}</span>
                             </h4>
-                            <p className="font-sans text-xs sm:text-sm text-[#111111] leading-relaxed font-medium">
+                            <p className="font-sans text-xs sm:text-sm text-[#2A1A12] leading-relaxed font-medium">
                               {v.meaningHinglish}
                             </p>
                           </div>
@@ -929,12 +929,12 @@ export default function MantraStotraDetailPage() {
                   </div>
 
                   {(langMode === "both" || langMode === "hinglish") && hinglishSummary && !hasPerVerseHinglish && (
-                    <div className="space-y-1.5 bg-stone-50 rounded-xl p-4 border border-[#E5E5E5]">
-                      <h4 className="font-sans font-bold text-[#111111] text-xs sm:text-sm flex items-center gap-1.5">
-                        <span className="w-2 h-2 rounded-full bg-[#C62828]" />
+                    <div className="space-y-1.5 bg-[#FFF6E0] rounded-xl p-4 border border-[#E3D3B3]">
+                      <h4 className="font-sans font-bold text-[#2A1A12] text-xs sm:text-sm flex items-center gap-1.5">
+                        <span className="w-2 h-2 rounded-full bg-[#7E0F15]" />
                         <span>{isHindi ? "सरल हिंग्लिश व्याख्या (Youth & Global Learner Guide):" : "Hinglish Guide (Youth & Global Learners):"}</span>
                       </h4>
-                      <p className="font-sans text-xs sm:text-sm text-[#111111] leading-relaxed pt-1 font-medium">
+                      <p className="font-sans text-xs sm:text-sm text-[#2A1A12] leading-relaxed pt-1 font-medium">
                         {hinglishSummary}
                       </p>
                     </div>
@@ -944,7 +944,7 @@ export default function MantraStotraDetailPage() {
                 <>
                   {/* Central Sanskrit Verse (Pure Authentic Devanagari) */}
                   <div className="py-8 text-center space-y-3">
-                    <div className="font-devanagari font-bold text-[#111111] tracking-wide select-text leading-[1.8] font-serif">
+                    <div className="font-devanagari font-bold text-[#2A1A12] tracking-wide select-text leading-[1.8] font-serif">
                       {(mantra.keyVerse?.sanskrit || verseList[0]?.sanskrit || "").split("\n").map((line, lIdx) => (
                         <div
                           key={lIdx}
@@ -966,38 +966,38 @@ export default function MantraStotraDetailPage() {
                     const resolvedHinglish = hinglishSummary || mantra.hinglishTranslation || verseList[0]?.meaningHinglish || "";
 
                     return (
-                      <div className="pt-6 border-t border-[#E5E5E5] space-y-4">
+                      <div className="pt-6 border-t border-[#E3D3B3] space-y-4">
                         {(langMode === "both" || langMode === "hi") && resolvedHi && (
-                          <div className="space-y-1.5 bg-stone-50 rounded-xl p-4 border border-[#E5E5E5]">
-                            <h4 className="font-devanagari font-bold text-[#111111] text-xs sm:text-sm flex items-center gap-1.5">
-                              <span className="w-2 h-2 rounded-full bg-[#FFD21F]" />
+                          <div className="space-y-1.5 bg-[#FFF6E0] rounded-xl p-4 border border-[#E3D3B3]">
+                            <h4 className="font-devanagari font-bold text-[#2A1A12] text-xs sm:text-sm flex items-center gap-1.5">
+                              <span className="w-2 h-2 rounded-full bg-[#7E0F15] text-white" />
                               <span>{isHindi ? "विस्तृत हिन्दी भावार्थ (Hindi Purport):" : "Hindi Purport:"}</span>
                             </h4>
-                            <p className="font-devanagari text-xs sm:text-sm text-[#111111] leading-relaxed pt-1">
+                            <p className="font-devanagari text-xs sm:text-sm text-[#2A1A12] leading-relaxed pt-1">
                               {resolvedHi}
                             </p>
                           </div>
                         )}
 
                         {(langMode === "both" || langMode === "en") && resolvedEn && (
-                          <div className="space-y-1.5 bg-stone-50 rounded-xl p-4 border border-[#E5E5E5]">
-                            <h4 className="font-sans font-bold text-[#111111] text-xs sm:text-sm flex items-center gap-1.5">
+                          <div className="space-y-1.5 bg-[#FFF6E0] rounded-xl p-4 border border-[#E3D3B3]">
+                            <h4 className="font-sans font-bold text-[#2A1A12] text-xs sm:text-sm flex items-center gap-1.5">
                               <span className="w-2 h-2 rounded-full bg-[#D9A441]" />
                               <span>{isHindi ? "अंग्रेजी अनुवाद (English Philosophical Translation):" : "English Philosophical Translation:"}</span>
                             </h4>
-                            <p className="font-sans text-xs sm:text-sm text-[#555555] leading-relaxed pt-1">
+                            <p className="font-sans text-xs sm:text-sm text-[#6B5A4A] leading-relaxed pt-1">
                               {resolvedEn}
                             </p>
                           </div>
                         )}
 
                         {(langMode === "both" || langMode === "hinglish") && resolvedHinglish && (
-                          <div className="space-y-1.5 bg-stone-50 rounded-xl p-4 border border-[#E5E5E5]">
-                            <h4 className="font-sans font-bold text-[#111111] text-xs sm:text-sm flex items-center gap-1.5">
-                              <span className="w-2 h-2 rounded-full bg-[#C62828]" />
+                          <div className="space-y-1.5 bg-[#FFF6E0] rounded-xl p-4 border border-[#E3D3B3]">
+                            <h4 className="font-sans font-bold text-[#2A1A12] text-xs sm:text-sm flex items-center gap-1.5">
+                              <span className="w-2 h-2 rounded-full bg-[#7E0F15]" />
                               <span>{isHindi ? "सरल हिंग्लिश व्याख्या (Youth & Global Learner Guide):" : "Hinglish Guide (Youth & Global Learners):"}</span>
                             </h4>
-                            <p className="font-sans text-xs sm:text-sm text-[#111111] leading-relaxed pt-1 font-medium">
+                            <p className="font-sans text-xs sm:text-sm text-[#2A1A12] leading-relaxed pt-1 font-medium">
                               {resolvedHinglish}
                             </p>
                           </div>
@@ -1010,66 +1010,66 @@ export default function MantraStotraDetailPage() {
             </section>
 
             {/* 3.25: Comprehensive Source & Bibliographic Reference Card */}
-            <section className="bg-white rounded-2xl border border-[#E5E5E5] px-3 sm:px-6 py-4 sm:py-6 shadow-xs space-y-4">
-              <div className="flex items-center justify-between pb-3 border-b border-[#E5E5E5]">
+            <section className="bg-[#FFF9EF] rounded-2xl border border-[#E3D3B3] px-3 sm:px-6 py-4 sm:py-6 shadow-xs space-y-4">
+              <div className="flex items-center justify-between pb-3 border-b border-[#E3D3B3]">
                 <div className="flex items-center gap-2">
                   <BookOpen className="w-4 h-4 text-[#D9A441]" />
-                  <h3 className="font-serif font-bold text-[#111111] text-base">
+                  <h3 className="font-serif font-bold text-[#2A1A12] text-base">
                     {isHindi ? "स्रोत, संस्करण एवं संदर्भ विवरण" : "Source & Bibliographic Reference"}
                   </h3>
                 </div>
-                <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-[#FFD21F] text-[#111111] border border-[#FFD21F]">
+                <span className="text-[13px] font-bold px-2.5 py-0.5 rounded-full bg-[#7E0F15] text-white border border-[#D9A441]">
                   {isHindi ? "प्रामाणिक श्रुति / स्मृति" : "Authentic Shruti / Smriti"}
                 </span>
               </div>
 
-              <div className="border border-[#E5E5E5] rounded-xl overflow-hidden shadow-2xs bg-white">
-                <table className="w-full text-xs font-devanagari divide-y divide-[#E5E5E5]">
-                  <tbody className="divide-y divide-[#E5E5E5]">
+              <div className="border border-[#E3D3B3] rounded-xl overflow-hidden shadow-2xs bg-[#FFF9EF]">
+                <table className="w-full text-xs font-devanagari divide-y divide-[#E3D3B3]">
+                  <tbody className="divide-y divide-[#E3D3B3]">
                     <tr className="bg-[#F9F9F9]">
-                      <td className="px-3.5 py-2.5 font-bold text-[#555555] w-1/3 shrink-0">{isHindi ? "मूल ग्रंथ / संहिता" : "Scriptural Source"}</td>
-                      <td className="px-3.5 py-2.5 text-[#111111] font-bold">{primaryTitle}</td>
+                      <td className="px-3.5 py-2.5 font-bold text-[#6B5A4A] w-1/3 shrink-0">{isHindi ? "मूल ग्रंथ / संहिता" : "Scriptural Source"}</td>
+                      <td className="px-3.5 py-2.5 text-[#2A1A12] font-bold">{primaryTitle}</td>
                     </tr>
                     {mantra.sourceRef && (
                       <tr>
-                        <td className="px-3.5 py-2.5 font-bold text-[#555555]">{isHindi ? "शास्त्र संदर्भ" : "Canonical Citation"}</td>
-                        <td className="px-3.5 py-2.5 text-[#111111] font-semibold">{mantra.sourceRef}</td>
+                        <td className="px-3.5 py-2.5 font-bold text-[#6B5A4A]">{isHindi ? "शास्त्र संदर्भ" : "Canonical Citation"}</td>
+                        <td className="px-3.5 py-2.5 text-[#2A1A12] font-semibold">{mantra.sourceRef}</td>
                       </tr>
                     )}
                     <tr>
-                      <td className="px-3.5 py-2.5 font-bold text-[#555555]">{isHindi ? "शाखा / परंपरा" : "Tradition / Shakha"}</td>
-                      <td className="px-3.5 py-2.5 text-[#111111]">
+                      <td className="px-3.5 py-2.5 font-bold text-[#6B5A4A]">{isHindi ? "शाखा / परंपरा" : "Tradition / Shakha"}</td>
+                      <td className="px-3.5 py-2.5 text-[#2A1A12]">
                         {isHindi
                           ? (mantra.categoryLabel?.hi || mantra.categoryLabel?.en || "सनातन वैदिक परंपरा")
                           : (mantra.categoryLabel?.en || mantra.categoryLabel?.hi || "Sanatana Vedic Tradition")}
                       </td>
                     </tr>
                     <tr className="bg-[#F9F9F9]">
-                      <td className="px-3.5 py-2.5 font-bold text-[#555555]">{isHindi ? "सूक्त / श्लोक संदर्भ" : "Verse Reference"}</td>
-                      <td className="px-3.5 py-2.5 text-[#111111] font-semibold">
+                      <td className="px-3.5 py-2.5 font-bold text-[#6B5A4A]">{isHindi ? "सूक्त / श्लोक संदर्भ" : "Verse Reference"}</td>
+                      <td className="px-3.5 py-2.5 text-[#2A1A12] font-semibold">
                         {isHindi
                           ? (mantra.subtitle?.hi || mantra.subtitle?.en || "—")
                           : (mantra.subtitle?.en || mantra.subtitle?.hi || "—")}
                       </td>
                     </tr>
                     <tr>
-                      <td className="px-3.5 py-2.5 font-bold text-[#555555]">{isHindi ? "ऋषि (Seer)" : "Seer (Rishi)"}</td>
-                      <td className="px-3.5 py-2.5 text-[#111111]">
+                      <td className="px-3.5 py-2.5 font-bold text-[#6B5A4A]">{isHindi ? "ऋषि (Seer)" : "Seer (Rishi)"}</td>
+                      <td className="px-3.5 py-2.5 text-[#2A1A12]">
                         {isHindi
                           ? (mantra.canonAnga?.rishi?.hi || mantra.canonAnga?.rishi?.en || "वैदिक ऋषि")
                           : (mantra.canonAnga?.rishi?.en || mantra.canonAnga?.rishi?.hi || "Vedic Seer")}
                       </td>
                     </tr>
                     <tr className="bg-[#F9F9F9]">
-                      <td className="px-3.5 py-2.5 font-bold text-[#555555]">{isHindi ? "देवता (Presiding Deity)" : "Presiding Deity"}</td>
-                      <td className="px-3.5 py-2.5 text-[#C62828] font-bold">
+                      <td className="px-3.5 py-2.5 font-bold text-[#6B5A4A]">{isHindi ? "देवता (Presiding Deity)" : "Presiding Deity"}</td>
+                      <td className="px-3.5 py-2.5 text-[#7E0F15] font-bold">
                         {isHindi
                           ? (mantra.canonAnga?.devata?.hi || mantra.deity?.hi || mantra.deity?.en)
                           : (mantra.canonAnga?.devata?.en || mantra.deity?.en || mantra.deity?.hi)}
                       </td>
                     </tr>
                     <tr>
-                      <td className="px-3.5 py-2.5 font-bold text-[#555555]">{isHindi ? "छन्द (Vedic Metre)" : "Vedic Metre"}</td>
+                      <td className="px-3.5 py-2.5 font-bold text-[#6B5A4A]">{isHindi ? "छन्द (Vedic Metre)" : "Vedic Metre"}</td>
                       <td className="px-3.5 py-2.5 text-[#D9A441] font-bold">
                         {isHindi
                           ? (mantra.canonAnga?.chhandas?.hi || mantra.canonAnga?.chhandas?.en || "अनुष्टुप् / त्रिष्टुप्")
@@ -1077,8 +1077,8 @@ export default function MantraStotraDetailPage() {
                       </td>
                     </tr>
                     <tr className="bg-[#F9F9F9]">
-                      <td className="px-3.5 py-2.5 font-bold text-[#555555]">{isHindi ? "समीक्षक एवं संपादन" : "Editorial Review"}</td>
-                      <td className="px-3.5 py-2.5 text-[#111111] font-semibold flex items-center gap-1.5">
+                      <td className="px-3.5 py-2.5 font-bold text-[#6B5A4A]">{isHindi ? "समीक्षक एवं संपादन" : "Editorial Review"}</td>
+                      <td className="px-3.5 py-2.5 text-[#2A1A12] font-semibold flex items-center gap-1.5">
                         <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
                         <span>{isHindi ? "Veda Library Editorial Board (विद्वत परिषद द्वारा सत्यापित)" : "Veda Library Editorial Board (Scholarly Verified)"}</span>
                       </td>
@@ -1090,13 +1090,13 @@ export default function MantraStotraDetailPage() {
 
             {/* 3.4: Sadhana Vidhi & Rules (साधना एवं जप विधान) */}
             {vidhiFields.length > 0 && (
-              <section className="bg-white rounded-2xl border border-[#E5E5E5] p-5 sm:p-6 shadow-xs space-y-4">
-                <div className="flex items-center justify-between pb-3 border-b border-[#E5E5E5]">
-                  <h3 className="font-serif font-bold text-[#111111] text-base flex items-center gap-2">
+              <section className="bg-[#FFF9EF] rounded-2xl border border-[#E3D3B3] p-5 sm:p-6 shadow-xs space-y-4">
+                <div className="flex items-center justify-between pb-3 border-b border-[#E3D3B3]">
+                  <h3 className="font-serif font-bold text-[#2A1A12] text-base flex items-center gap-2">
                     <Flame className="w-4 h-4 text-[#D9A441]" />
                     <span>{isHindi ? "शास्त्रीय साधना विधान" : "Prescribed Sadhana Vidhi & Rules"}</span>
                   </h3>
-                  <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#FFD21F] text-[#111111]">
+                  <span className="text-[13px] font-bold px-2 py-0.5 rounded-full bg-[#7E0F15] text-white">
                     {isHindi ? "शास्त्र सम्मत" : "Scripturally Prescribed"}
                   </span>
                 </div>
@@ -1115,16 +1115,16 @@ export default function MantraStotraDetailPage() {
                     return (
                       <div
                         key={vf.key}
-                        className={`p-3 rounded-xl bg-white border border-[#E5E5E5] border-t-2 ${vf.accent} ${vf.wide ? "sm:col-span-2" : ""}`}
+                        className={`p-3 rounded-xl bg-[#FFF9EF] border border-[#E3D3B3] border-t-2 ${vf.accent} ${vf.wide ? "sm:col-span-2" : ""}`}
                       >
-                        <strong className="text-[#111111] font-bold block">
+                        <strong className="text-[#2A1A12] font-bold block">
                           {vIdx + 1}. {vf.label}
                         </strong>
-                        <p className="text-[#111111] font-devanagari mt-0.5">
+                        <p className="text-[#2A1A12] font-devanagari mt-0.5">
                           {primaryVal}
                         </p>
                         {showSecondary && (
-                          <p className="text-[#555555] font-sans text-[11px]">
+                          <p className="text-[#6B5A4A] font-sans text-[13px]">
                             {secondaryVal}
                           </p>
                         )}
@@ -1137,13 +1137,13 @@ export default function MantraStotraDetailPage() {
 
             {/* 3.5: 4-Dimensional Falashruti (फलश्रुति एवं कल्याणकारी लाभ) */}
             {mantra.benefits && mantra.benefits.length > 0 && (
-              <section className="bg-white rounded-2xl border border-[#E5E5E5] p-5 sm:p-6 shadow-xs space-y-4">
-                <div className="flex items-center justify-between pb-3 border-b border-[#E5E5E5]">
-                  <h3 className="font-serif font-bold text-[#111111] text-base flex items-center gap-2">
+              <section className="bg-[#FFF9EF] rounded-2xl border border-[#E3D3B3] p-5 sm:p-6 shadow-xs space-y-4">
+                <div className="flex items-center justify-between pb-3 border-b border-[#E3D3B3]">
+                  <h3 className="font-serif font-bold text-[#2A1A12] text-base flex items-center gap-2">
                     <Award className="w-4 h-4 text-[#D9A441]" />
                     <span>{isHindi ? "फलश्रुति एवं आध्यात्मिक लाभ" : "Spiritual & Karmic Benefits (Falashruti)"}</span>
                   </h3>
-                  <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#FFD21F] text-[#111111]">
+                  <span className="text-[13px] font-bold px-2 py-0.5 rounded-full bg-[#7E0F15] text-white">
                     {isHindi ? "फलश्रुति" : "Benefits"}
                   </span>
                 </div>
@@ -1162,16 +1162,16 @@ export default function MantraStotraDetailPage() {
                     return (
                       <div
                         key={idx}
-                        className="p-3.5 rounded-xl bg-stone-50 border border-[#E5E5E5] space-y-1"
+                        className="p-3.5 rounded-xl bg-[#FFF6E0] border border-[#E3D3B3] space-y-1"
                       >
-                        <span className="inline-block text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded-md bg-[#FFD21F] text-[#111111]">
+                        <span className="inline-block text-[13px] uppercase font-bold tracking-wider px-2 py-0.5 rounded-md bg-[#7E0F15] text-white">
                           {isHindi ? (b.category?.hi || b.category?.en) : (b.category?.en || b.category?.hi)}
                         </span>
-                        <p className="font-devanagari text-xs sm:text-sm text-[#111111] leading-relaxed font-semibold">
+                        <p className="font-devanagari text-xs sm:text-sm text-[#2A1A12] leading-relaxed font-semibold">
                           {primaryBenefit}
                         </p>
                         {showSecondary && (
-                          <p className="font-sans text-xs text-[#555555] leading-relaxed">
+                          <p className="font-sans text-xs text-[#6B5A4A] leading-relaxed">
                             {secondaryBenefit}
                           </p>
                         )}
@@ -1184,17 +1184,17 @@ export default function MantraStotraDetailPage() {
 
             {/* 3.55: Astrological Remedy & Planetary Guidance */}
             {mantra.astrologicalRemedy && String(mantra.astrologicalRemedy).trim() !== "" && (
-              <section className="bg-white rounded-2xl border border-[#E5E5E5] border-t-4 border-t-[#D9A441] p-5 sm:p-6 shadow-xs space-y-3">
-                <div className="flex items-center justify-between pb-3 border-b border-[#E5E5E5]">
-                  <h3 className="font-serif font-bold text-[#111111] text-base flex items-center gap-2">
+              <section className="bg-[#FFF9EF] rounded-2xl border border-[#E3D3B3] border-t-4 border-t-[#D9A441] p-5 sm:p-6 shadow-xs space-y-3">
+                <div className="flex items-center justify-between pb-3 border-b border-[#E3D3B3]">
+                  <h3 className="font-serif font-bold text-[#2A1A12] text-base flex items-center gap-2">
                     <Compass className="w-4 h-4 text-[#D9A441]" />
                     <span>{isHindi ? "ज्योतिषीय उपाय एवं ग्रह शांति" : "Astrological Remedy & Planetary Guidance"}</span>
                   </h3>
-                  <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#FFD21F] text-[#111111]">
+                  <span className="text-[13px] font-bold px-2 py-0.5 rounded-full bg-[#7E0F15] text-white">
                     {isHindi ? "ज्योतिष फल" : "Jyotish Upaya"}
                   </span>
                 </div>
-                <p className="text-xs sm:text-sm text-[#111111] font-devanagari leading-relaxed">
+                <p className="text-xs sm:text-sm text-[#2A1A12] font-devanagari leading-relaxed">
                   {mantra.astrologicalRemedy}
                 </p>
               </section>
@@ -1202,15 +1202,15 @@ export default function MantraStotraDetailPage() {
 
             {/* 3.6: Related Sacred Mantras & Stotras */}
             {relatedMantras.length > 0 && (
-              <section className="space-y-4 pt-4 border-t border-[#E5E5E5]">
+              <section className="space-y-4 pt-4 border-t border-[#E3D3B3]">
                 <div className="flex items-center justify-between">
-                  <h3 className="font-serif font-bold text-[#111111] text-base flex items-center gap-1.5">
+                  <h3 className="font-serif font-bold text-[#2A1A12] text-base flex items-center gap-1.5">
                     <BookOpen className="w-4 h-4 text-[#D9A441]" />
                     <span>{isHindi ? "संबंधित मंत्र एवं स्तोत्र" : "Related Mantras & Stotras"}</span>
                   </h3>
                   <Link
                     to="/library/mantra-stotra"
-                    className="text-xs font-bold text-[#111111] hover:text-[#D9A441] flex items-center gap-1 transition-colors"
+                    className="text-xs font-bold text-[#2A1A12] hover:text-[#D9A441] flex items-center gap-1 transition-colors"
                   >
                     <span>{isHindi ? "सम्पूर्ण संग्रह" : "View All"}</span>
                     <ArrowRight className="w-3.5 h-3.5" />
@@ -1234,7 +1234,7 @@ export default function MantraStotraDetailPage() {
                       <Link
                         key={rel.id}
                         to={`/library/mantra-stotra/${rel.slug}`}
-                        className="group bg-white rounded-2xl border border-[#E5E5E5] overflow-hidden hover:border-[#D9A441] hover:shadow-md transition-all flex flex-col justify-between"
+                        className="group bg-[#FFF9EF] rounded-2xl border border-[#E3D3B3] overflow-hidden hover:border-[#D9A441] hover:shadow-md transition-all flex flex-col justify-between"
                       >
                         <div className="h-28 w-full overflow-hidden bg-stone-100 relative">
                           <img
@@ -1243,21 +1243,21 @@ export default function MantraStotraDetailPage() {
                             className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                             loading="lazy"
                           />
-                          <span className="absolute bottom-2 left-2 text-[10px] font-bold px-2 py-0.5 rounded-full bg-black/70 backdrop-blur-xs text-[#FFD21F] border border-[#FFD21F]/30">
+                          <span className="absolute bottom-2 left-2 text-[13px] font-bold px-2 py-0.5 rounded-full bg-black/70 backdrop-blur-xs text-[#D9A441] border border-[#D9A441]/30">
                             {isHindi ? (rel.deity?.hi || rel.deity?.en) : (rel.deity?.en || rel.deity?.hi)}
                           </span>
                         </div>
 
                         <div className="p-3.5 space-y-1.5 flex-1">
-                          <h4 className="font-serif text-sm font-bold text-[#111111] group-hover:text-[#D9A441] line-clamp-2 leading-snug transition-colors">
+                          <h4 className="font-serif text-sm font-bold text-[#2A1A12] group-hover:text-[#D9A441] line-clamp-2 leading-snug transition-colors">
                             {isHindi ? rel.title.hi : (rel.title.en || rel.title.hi)}
                           </h4>
-                          <p className="text-[11px] text-[#555555] line-clamp-2 leading-relaxed">
+                          <p className="text-[13px] text-[#6B5A4A] line-clamp-2 leading-relaxed">
                             {isHindi ? rel.subtitle.hi : (rel.subtitle.en || rel.subtitle.hi)}
                           </p>
                         </div>
 
-                        <div className="px-3.5 py-2.5 border-t border-[#E5E5E5] bg-stone-50/50 flex items-center justify-between text-[11px] text-[#111111] group-hover:text-[#D9A441] font-bold transition-colors">
+                        <div className="px-3.5 py-2.5 border-t border-[#E3D3B3] bg-[#FFF6E0]/50 flex items-center justify-between text-[13px] text-[#2A1A12] group-hover:text-[#D9A441] font-bold transition-colors">
                           <span>{isHindi ? "पाठ करें" : "Read Chant"}</span>
                           <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
                         </div>

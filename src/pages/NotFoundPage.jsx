@@ -16,7 +16,7 @@ export default function NotFoundPage({ onOpenSearch }) {
   ];
 
   return (
-    <div className="min-h-[80vh] bg-[#FFFFFF] flex flex-col justify-center py-16 px-4 sm:px-6 lg:px-8">
+    <div className="min-h-[80vh] bg-[#FEF7E7] flex flex-col justify-center py-16 px-4 sm:px-6 lg:px-8">
       <SEO
         title={isHindi ? "404 पृष्ठ अप्राप्य — Veda Library" : "404 Page Not Found — Veda Library"}
         description={isHindi ? "यह पृष्ठ वर्तमान में उपलब्ध नहीं है। Veda Library में अन्य प्रामाणिक शास्त्रों एवं संदर्भों को खोजें।" : "The requested page was not found in Veda Library. Explore our authentic sacred scriptures."}
@@ -34,7 +34,7 @@ export default function NotFoundPage({ onOpenSearch }) {
           त्रुटि ४०४ • मार्गभ्रंशः
         </p>
 
-        <h1 className="font-serif text-3xl sm:text-5xl font-bold text-[#111111] tracking-tight">
+        <h1 className="font-serif text-3xl sm:text-5xl font-bold text-[#2A1A12] tracking-tight">
           {isHindi ? "यह पृष्ठ अप्राप्य है" : "Page Not Found"}
         </h1>
 
@@ -42,7 +42,7 @@ export default function NotFoundPage({ onOpenSearch }) {
           "अन्वेषणे मार्गभ्रंशः — ज्ञानमार्गः सर्वदा उद्घाटितः"
         </p>
 
-        <p className="text-sm sm:text-base text-[#555555] mt-2 max-w-lg mx-auto leading-relaxed">
+        <p className="text-sm sm:text-base text-[#6B5A4A] mt-2 max-w-lg mx-auto leading-relaxed">
           {isHindi
             ? "जिस पृष्ठ या ग्रंथ को आप खोज रहे हैं, वह स्थानांतरित कर दिया गया है अथवा उसका पता बदल गया है।"
             : "The page or scripture you are looking for has been moved or does not exist. Use the links below to continue your journey."}
@@ -52,7 +52,7 @@ export default function NotFoundPage({ onOpenSearch }) {
         <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
           <Link
             to="/"
-            className="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-[#FFD21F] text-[#111111] font-semibold text-sm hover:bg-[#D9A441] transition-all shadow-xs"
+            className="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-[#7E0F15] text-white font-semibold text-sm hover:bg-[#D9A441] transition-all shadow-xs"
           >
             <Home className="w-4 h-4" />
             {isHindi ? "मुख्य पृष्ठ पर लौटें" : "Return to Library Home"}
@@ -61,17 +61,17 @@ export default function NotFoundPage({ onOpenSearch }) {
           {onOpenSearch && (
             <button
               onClick={() => onOpenSearch("")}
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-white border border-[#E5E5E5] text-[#111111] font-medium text-sm hover:border-[#111111] transition-all shadow-xs"
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-[#FFF9EF] border border-[#E3D3B3] text-[#2A1A12] font-medium text-sm hover:border-[#7E0F15] transition-all shadow-xs"
             >
-              <Search className="w-4 h-4 text-[#555555]" />
+              <Search className="w-4 h-4 text-[#6B5A4A]" />
               {isHindi ? "संपूर्ण पुस्तकालय में खोजें (⌘K)" : "Search Entire Library (⌘K)"}
             </button>
           )}
         </div>
 
         {/* Canonical Jump Links */}
-        <div className="mt-12 pt-8 border-t border-[#E5E5E5] text-left">
-          <h2 className="text-xs font-bold uppercase tracking-widest text-[#555555] mb-4 text-center">
+        <div className="mt-12 pt-8 border-t border-[#E3D3B3] text-left">
+          <h2 className="text-xs font-bold uppercase tracking-widest text-[#6B5A4A] mb-4 text-center">
             {isHindi ? "प्रमुख ज्ञान अनुभाग" : "Canonical Knowledge Sections"}
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -79,15 +79,15 @@ export default function NotFoundPage({ onOpenSearch }) {
               <Link
                 key={item.path}
                 to={item.path}
-                className="group p-3.5 rounded-lg border border-[#E5E5E5] hover:border-[#FFD21F] bg-[#FFFFFF] hover:bg-[#FFFDF0] transition-all flex items-center justify-between"
+                className="group p-3.5 rounded-lg border border-[#E3D3B3] hover:border-[#D9A441] bg-[#FEF7E7] hover:bg-[#FFFDF0] transition-all flex items-center justify-between"
               >
                 <div>
-                  <h3 className="font-serif font-bold text-sm text-[#111111] group-hover:text-[#111111]">
+                  <h3 className="font-serif font-bold text-sm text-[#2A1A12] group-hover:text-[#2A1A12]">
                     {item.title}
                   </h3>
-                  <p className="text-xs text-[#555555] mt-0.5">{item.desc}</p>
+                  <p className="text-xs text-[#6B5A4A] mt-0.5">{item.desc}</p>
                 </div>
-                <ArrowRight className="w-4 h-4 text-[#888888] group-hover:text-[#111111] group-hover:translate-x-0.5 transition-transform shrink-0 ml-2" />
+                <ArrowRight className="w-4 h-4 text-[#888888] group-hover:text-[#2A1A12] group-hover:translate-x-0.5 transition-transform shrink-0 ml-2" />
               </Link>
             ))}
           </div>

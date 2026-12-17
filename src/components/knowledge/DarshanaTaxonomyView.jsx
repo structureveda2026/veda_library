@@ -133,12 +133,12 @@ export default function DarshanaTaxonomyView({ onSelectReaderText }) {
           {pairs.map((pair) => (
             <div
               key={pair.id}
-              className="rounded-3xl border border-stone-200 bg-white p-6 md:p-8 shadow-xs space-y-6"
+              className="rounded-3xl border border-stone-200 bg-[#FFF9EF] p-6 md:p-8 shadow-xs space-y-6"
             >
               {/* Pair Title Header */}
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-stone-100 pb-4">
                 <div>
-                  <span className="text-[11px] font-bold uppercase tracking-wider text-amber-800 bg-amber-100/80 px-2.5 py-0.5 rounded-full border border-amber-300">
+                  <span className="text-[13px] font-bold uppercase tracking-wider text-amber-800 bg-amber-100/80 px-2.5 py-0.5 rounded-full border border-amber-300">
                     {pair.badge}
                   </span>
                   <h3 className="font-serif text-xl sm:text-2xl font-bold text-stone-900 mt-1">
@@ -191,7 +191,7 @@ export default function DarshanaTaxonomyView({ onSelectReaderText }) {
                       </div>
 
                       {/* Epistemology / Pramanas */}
-                      <div className="p-3 rounded-xl bg-stone-50 border border-stone-200/80 text-xs text-stone-800 space-y-1">
+                      <div className="p-3 rounded-xl bg-[#FFF6E0] border border-stone-200/80 text-xs text-stone-800 space-y-1">
                         <div>
                           <strong>स्वीकृत प्रमाण ({school.pramanas.length}):</strong>{" "}
                           <span className="text-amber-900 font-semibold">
@@ -253,7 +253,7 @@ export default function DarshanaTaxonomyView({ onSelectReaderText }) {
                                     {school.padarthasDetail.map((p, idx) => (
                                       <div
                                         key={idx}
-                                        className="p-2.5 rounded-lg bg-white border border-stone-200 text-[11px]"
+                                        className="p-2.5 rounded-lg bg-[#FFF9EF] border border-stone-200 text-[13px]"
                                       >
                                         <div className="font-bold text-amber-900">
                                           {idx + 1}. {p.name} ({p.enName})
@@ -299,7 +299,7 @@ export default function DarshanaTaxonomyView({ onSelectReaderText }) {
                                     {school.dravyasDetail.map((d, idx) => (
                                       <div
                                         key={idx}
-                                        className="p-2.5 rounded-lg bg-white border border-stone-200 text-[11px]"
+                                        className="p-2.5 rounded-lg bg-[#FFF9EF] border border-stone-200 text-[13px]"
                                       >
                                         <div className="font-bold text-amber-900">
                                           {idx + 1}. {d.name} ({d.enName})
@@ -338,7 +338,7 @@ export default function DarshanaTaxonomyView({ onSelectReaderText }) {
                                     {school.tattvasHierarchy.map((t, idx) => (
                                       <div
                                         key={idx}
-                                        className="p-2.5 rounded-lg bg-white border border-stone-200 text-[11px]"
+                                        className="p-2.5 rounded-lg bg-[#FFF9EF] border border-stone-200 text-[13px]"
                                       >
                                         <div className="font-bold text-amber-900">
                                           {t.level}: {t.name}
@@ -384,7 +384,7 @@ export default function DarshanaTaxonomyView({ onSelectReaderText }) {
                                     {school.ashtangaLimbsDetail.map((limb, idx) => (
                                       <div
                                         key={idx}
-                                        className="p-2.5 rounded-lg bg-white border border-stone-200 text-[11px]"
+                                        className="p-2.5 rounded-lg bg-[#FFF9EF] border border-stone-200 text-[13px]"
                                       >
                                         <div className="font-bold text-amber-900">
                                           अंग {idx + 1}: {limb.name} ({limb.enName})
@@ -407,7 +407,7 @@ export default function DarshanaTaxonomyView({ onSelectReaderText }) {
                                     {school.padasDetail.map((p, idx) => (
                                       <div key={idx} className="p-2 rounded bg-white/80 border border-amber-100">
                                         <span className="font-bold text-amber-900 block">{p.name}</span>
-                                        <span className="text-[10px] text-stone-500">{p.sutrasCount} सूत्र</span>
+                                        <span className="text-[13px] text-stone-500">{p.sutrasCount} सूत्र</span>
                                       </div>
                                     ))}
                                   </div>
@@ -428,12 +428,12 @@ export default function DarshanaTaxonomyView({ onSelectReaderText }) {
                                     {school.mimamsaSchools.map((ms, idx) => (
                                       <div
                                         key={idx}
-                                        className="p-2.5 rounded-lg bg-white border border-stone-200 text-xs"
+                                        className="p-2.5 rounded-lg bg-[#FFF9EF] border border-stone-200 text-xs"
                                       >
                                         <div className="font-bold text-amber-900">
                                           {ms.name} (आचार्य: {ms.acharya}) — {ms.pramanasCount} प्रमाण
                                         </div>
-                                        <div className="text-stone-600 mt-0.5 font-devanagari text-[11px]">
+                                        <div className="text-stone-600 mt-0.5 font-devanagari text-[13px]">
                                           {ms.specialTenet}
                                         </div>
                                       </div>
@@ -467,12 +467,12 @@ export default function DarshanaTaxonomyView({ onSelectReaderText }) {
                                     {school.adhyayasDetail.map((a, idx) => (
                                       <div
                                         key={idx}
-                                        className="p-2.5 rounded-lg bg-white border border-stone-200 text-xs"
+                                        className="p-2.5 rounded-lg bg-[#FFF9EF] border border-stone-200 text-xs"
                                       >
                                         <div className="font-bold text-amber-900">
                                           अध्याय {idx + 1}: {a.name} ({a.sutrasCount} सूत्र)
                                         </div>
-                                        <div className="text-stone-600 mt-0.5 font-devanagari text-[11px]">
+                                        <div className="text-stone-600 mt-0.5 font-devanagari text-[13px]">
                                           {a.theme}
                                         </div>
                                       </div>
@@ -511,9 +511,9 @@ export default function DarshanaTaxonomyView({ onSelectReaderText }) {
       {/* ========================================================================= */}
       {activeSubTab === "vedanta_subschools" && (
         <div className="space-y-8 animate-fadeIn">
-          <div className="bg-white p-6 md:p-8 rounded-3xl border border-stone-200 shadow-xs space-y-6">
+          <div className="bg-[#FFF9EF] p-6 md:p-8 rounded-3xl border border-stone-200 shadow-xs space-y-6">
             <div>
-              <span className="text-[11px] font-bold uppercase tracking-wider text-amber-800 bg-amber-100/80 px-2.5 py-0.5 rounded-full border border-amber-300">
+              <span className="text-[13px] font-bold uppercase tracking-wider text-amber-800 bg-amber-100/80 px-2.5 py-0.5 rounded-full border border-amber-300">
                 वेदान्त प्रस्थानत्रयी परंपरा
               </span>
               <h3 className="font-serif text-2xl font-bold text-stone-900 mt-1">
@@ -575,7 +575,7 @@ export default function DarshanaTaxonomyView({ onSelectReaderText }) {
 
                   {/* Triad Views: Jiva, Brahma, Jagat */}
                   <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                    <div className="p-4 rounded-xl bg-white border border-stone-200 shadow-2xs">
+                    <div className="p-4 rounded-xl bg-[#FFF9EF] border border-stone-200 shadow-2xs">
                       <div className="flex items-center gap-2 font-bold text-amber-900 text-xs mb-1">
                         <Sparkles className="w-3.5 h-3.5 text-amber-600" />
                         <span>ब्रह्म का स्वरूप (Brahman)</span>
@@ -585,7 +585,7 @@ export default function DarshanaTaxonomyView({ onSelectReaderText }) {
                       </p>
                     </div>
 
-                    <div className="p-4 rounded-xl bg-white border border-stone-200 shadow-2xs">
+                    <div className="p-4 rounded-xl bg-[#FFF9EF] border border-stone-200 shadow-2xs">
                       <div className="flex items-center gap-2 font-bold text-indigo-900 text-xs mb-1">
                         <Brain className="w-3.5 h-3.5 text-indigo-600" />
                         <span>जीव का स्वरूप (Jiva / Self)</span>
@@ -595,7 +595,7 @@ export default function DarshanaTaxonomyView({ onSelectReaderText }) {
                       </p>
                     </div>
 
-                    <div className="p-4 rounded-xl bg-white border border-stone-200 shadow-2xs">
+                    <div className="p-4 rounded-xl bg-[#FFF9EF] border border-stone-200 shadow-2xs">
                       <div className="flex items-center gap-2 font-bold text-emerald-900 text-xs mb-1">
                         <Compass className="w-3.5 h-3.5 text-emerald-600" />
                         <span>जगत का स्वरूप (Jagat / World)</span>
@@ -619,7 +619,7 @@ export default function DarshanaTaxonomyView({ onSelectReaderText }) {
                       </ul>
                     </div>
 
-                    <div className="p-4 rounded-xl bg-stone-50 border border-stone-200 text-xs font-devanagari space-y-3">
+                    <div className="p-4 rounded-xl bg-[#FFF6E0] border border-stone-200 text-xs font-devanagari space-y-3">
                       <div>
                         <strong className="text-stone-900 block text-xs">
                           साधना एवं मोक्ष मार्ग (Path of Liberation):
@@ -656,16 +656,16 @@ export default function DarshanaTaxonomyView({ onSelectReaderText }) {
                     className={`p-3.5 rounded-xl border transition-all cursor-pointer ${
                       selectedVedantaSchool === vs.id
                         ? "bg-amber-50/90 border-amber-400 shadow-2xs"
-                        : "bg-white border-stone-200 hover:border-amber-200 hover:bg-stone-50"
+                        : "bg-[#FFF9EF] border-stone-200 hover:border-amber-200 hover:bg-[#FFF6E0]"
                     }`}
                   >
                     <div className="font-bold text-xs text-stone-900">
                       {vs.name}
                     </div>
-                    <div className="text-[11px] text-amber-900 font-semibold mt-0.5">
+                    <div className="text-[13px] text-amber-900 font-semibold mt-0.5">
                       आचार्य: {vs.founder}
                     </div>
-                    <p className="text-[10px] text-stone-600 mt-1 font-devanagari line-clamp-2">
+                    <p className="text-[13px] text-stone-600 mt-1 font-devanagari line-clamp-2">
                       {vs.coreTenetSummary}
                     </p>
                   </div>
@@ -681,9 +681,9 @@ export default function DarshanaTaxonomyView({ onSelectReaderText }) {
       {/* ========================================================================= */}
       {activeSubTab === "nastika_systems" && (
         <div className="space-y-8 animate-fadeIn">
-          <div className="bg-white p-6 md:p-8 rounded-3xl border border-stone-200 shadow-xs space-y-6">
+          <div className="bg-[#FFF9EF] p-6 md:p-8 rounded-3xl border border-stone-200 shadow-xs space-y-6">
             <div>
-              <span className="text-[11px] font-bold uppercase tracking-wider text-rose-800 bg-rose-100 px-2.5 py-0.5 rounded-full border border-rose-200">
+              <span className="text-[13px] font-bold uppercase tracking-wider text-rose-800 bg-rose-100 px-2.5 py-0.5 rounded-full border border-rose-200">
                 अवैदिक / श्रमण दार्शनिक परंपरा
               </span>
               <h3 className="font-serif text-2xl font-bold text-stone-900 mt-1">
@@ -714,7 +714,7 @@ export default function DarshanaTaxonomyView({ onSelectReaderText }) {
                     </div>
                   </div>
 
-                  <div className="p-3 rounded-xl bg-stone-50 border border-stone-200 text-xs text-stone-800 space-y-1">
+                  <div className="p-3 rounded-xl bg-[#FFF6E0] border border-stone-200 text-xs text-stone-800 space-y-1">
                     <div>
                       <strong>स्वीकृत प्रमाण:</strong>{" "}
                       <span className="text-rose-900 font-semibold">
@@ -747,7 +747,7 @@ export default function DarshanaTaxonomyView({ onSelectReaderText }) {
                       </strong>
                       <div className="space-y-1 text-xs text-stone-700 font-devanagari">
                         {nas.subSchools.map((sub, idx) => (
-                          <div key={idx} className="p-1.5 rounded bg-white border border-stone-200 text-[11px]">
+                          <div key={idx} className="p-1.5 rounded bg-[#FFF9EF] border border-stone-200 text-[13px]">
                             <span className="font-bold text-rose-950">{sub.name}:</span>{" "}
                             <span>{sub.tenet}</span>
                           </div>
@@ -771,9 +771,9 @@ export default function DarshanaTaxonomyView({ onSelectReaderText }) {
       {/* ========================================================================= */}
       {activeSubTab === "muktika_tree" && (
         <div className="space-y-8 animate-fadeIn">
-          <div className="bg-white p-6 md:p-8 rounded-3xl border border-stone-200 shadow-xs space-y-6">
+          <div className="bg-[#FFF9EF] p-6 md:p-8 rounded-3xl border border-stone-200 shadow-xs space-y-6">
             <div>
-              <span className="text-[11px] font-bold uppercase tracking-wider text-amber-800 bg-amber-100/80 px-2.5 py-0.5 rounded-full border border-amber-300">
+              <span className="text-[13px] font-bold uppercase tracking-wider text-amber-800 bg-amber-100/80 px-2.5 py-0.5 rounded-full border border-amber-300">
                 १०८ उपनिषद् ज्ञान-कोष
               </span>
               <h3 className="font-serif text-2xl font-bold text-stone-900 mt-1">
@@ -801,10 +801,10 @@ export default function DarshanaTaxonomyView({ onSelectReaderText }) {
                         {v.count}
                       </span>
                     </div>
-                    <div className="text-[11px] text-stone-600 font-serif mt-1">
+                    <div className="text-[13px] text-stone-600 font-serif mt-1">
                       शांति पाठ: <span className="font-bold text-stone-800">{v.shantiMantra}</span>
                     </div>
-                    <div className="mt-2 text-[10px] text-stone-500 font-devanagari">
+                    <div className="mt-2 text-[13px] text-stone-500 font-devanagari">
                       प्रमुख: {v.prominent.join(", ")}
                     </div>
                   </div>
@@ -821,7 +821,7 @@ export default function DarshanaTaxonomyView({ onSelectReaderText }) {
                 {MUKTIKA_CANON_SUMMARY.byTheme.map((th, idx) => (
                   <div
                     key={idx}
-                    className="p-3 rounded-xl border border-stone-200 bg-stone-50 text-center"
+                    className="p-3 rounded-xl border border-stone-200 bg-[#FFF6E0] text-center"
                   >
                     <div className="text-xl font-serif font-bold text-amber-800">
                       {th.count}
@@ -829,7 +829,7 @@ export default function DarshanaTaxonomyView({ onSelectReaderText }) {
                     <div className="text-xs font-bold text-stone-900 mt-0.5">
                       {th.theme}
                     </div>
-                    <div className="text-[10px] text-stone-500 mt-1">
+                    <div className="text-[13px] text-stone-500 mt-1">
                       {th.desc}
                     </div>
                   </div>

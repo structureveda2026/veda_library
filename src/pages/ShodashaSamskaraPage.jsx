@@ -1,4 +1,4 @@
-import React, { useState, useMemo, useEffect } from "react";
+﻿import React, { useState, useMemo, useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
 import {
   Sparkles,
@@ -140,7 +140,7 @@ export default function ShodashaSamskaraPage() {
   ];
 
   return (
-    <div className="bg-[#FFFFFF] min-h-screen text-[#111111]">
+    <div className="bg-[#FEF7E7] min-h-screen text-[#2A1A12]">
       <SEO
         title={
           isHindi
@@ -152,39 +152,36 @@ export default function ShodashaSamskaraPage() {
         schema={pageSchema}
       />
 
-      {/* Hero Banner */}
-      <div className="relative bg-[#111111] text-white py-10 sm:py-14 px-4 sm:px-6 lg:px-8 border-b border-[#E5E5E5] overflow-hidden">
-        {/* Background Image with warm spiritual overlay */}
-        <div className="absolute inset-0 z-0">
+      {/* Warm Editorial Parchment Hero Banner */}
+      <div className="relative bg-[#FEF7E7] text-[#2A1A12] py-8 sm:py-12 px-4 sm:px-6 lg:px-8 border-b border-[#E3D3B3] overflow-hidden">
+        <div className="absolute inset-0 z-0 pointer-events-none">
           <img
             src={bannerAltar}
             alt="Sacred Vedic Samskaras Altar"
-            className="w-full h-full object-cover object-center opacity-40 scale-102"
+            className="w-full h-full object-cover object-right brightness-105 contrast-105"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#111111] via-[#111111]/70 to-[#111111]/85" />
-          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-amber-500/20 via-transparent to-[#111111]" />
         </div>
 
         <div className="relative z-10 max-w-7xl mx-auto">
           {/* Breadcrumb */}
-          <div className="flex items-center gap-2 text-xs font-medium text-white/80 mb-3">
-            <Link to="/" className="hover:text-white transition-colors flex items-center gap-1">
-              <Home className="w-3.5 h-3.5 text-[#FFD21F]" />
+          <div className="flex items-center gap-2 text-[13px] font-medium text-[#FEF7E7]/85 mb-3">
+            <Link to="/" className="hover:text-[#7E0F15] transition-colors flex items-center gap-1">
+              <Home className="w-3.5 h-3.5 text-[#D9A441]" />
               <span>{isHindi ? "होम" : "Home"}</span>
             </Link>
             <span className="text-[#D9A441]">›</span>
-            <Link to="/library" className="hover:text-white transition-colors">
+            <Link to="/library" className="hover:text-[#7E0F15] transition-colors">
               {isHindi ? "वेद पुस्तकालय" : "Veda Library"}
             </Link>
             <span className="text-[#D9A441]">›</span>
-            <span className="text-[#FFD21F] font-semibold">
+            <span className="text-[#FFE9B0] font-bold">
               {isHindi ? "षोडश संस्कार" : "16 Samskaras"}
             </span>
           </div>
 
           {/* Badge */}
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FFD21F] text-[#111111] text-[11px] font-bold tracking-widest uppercase mb-3 shadow-sm">
-            <Sparkles className="w-3.5 h-3.5 text-[#111111]" />
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FFE9B0] border border-[#D9A441] text-[#7E0F15] text-[13px] font-bold tracking-wider uppercase mb-3">
+            <Sparkles className="w-3.5 h-3.5 text-[#7E0F15]" />
             <span>
               {isHindi
                 ? "षोडश (१६) वैदिक संस्कार • गृह्यसूत्र परम्परा"
@@ -192,11 +189,11 @@ export default function ShodashaSamskaraPage() {
             </span>
           </div>
 
-          <h1 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-white mb-3 leading-tight">
+          <h1 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-white mb-3 leading-tight drop-shadow-md">
             {isHindi ? "षोडश (१६) संस्कार" : "The 16 Sacred Samskaras"}
           </h1>
 
-          <p className="text-sm sm:text-base text-stone-200 max-w-3xl leading-relaxed mb-6 font-devanagari">
+          <p className="text-[14px] sm:text-base text-[#FEF7E7]/95 max-w-3xl leading-relaxed mb-6 font-devanagari">
             {isHindi
               ? "जन्म से पूर्व गर्भाधान से लेकर जीवन के अंतिम पड़ाव अन्त्येष्टि तक — मानव देह, मन और आत्मा को परिष्कृत कर देवत्व की ओर अग्रसर करने वाली १६ पावन वैदिक विधियाँ, सस्वर मन्त्र (उदात्त, अनुदात्त, स्वरित) एवं उनका आयुर्वेद सम्मत वैज्ञानिक आधार।"
               : "From sacred conception to final offering in Agni — the 16 Vedic sacraments designed to refine consciousness, build neurological vitality, and harmonize cosmic law with accented mantras and Ayurvedic science."}
@@ -204,27 +201,27 @@ export default function ShodashaSamskaraPage() {
 
           {/* Ribbon Stats */}
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3 max-w-3xl pt-2">
-            <div className="p-3 rounded-xl bg-white/5 border border-white/10 backdrop-blur-xs">
-              <div className="text-[#FFD21F] font-bold text-lg sm:text-xl font-serif">१६</div>
-              <div className="text-[11px] text-stone-300 font-medium">
+            <div className="p-3 rounded-xl bg-[#FFF9EF] border border-[#E3D3B3]">
+              <div className="text-[#7E0F15] font-bold text-lg sm:text-xl font-serif">१६</div>
+              <div className="text-[13px] text-[#5A4634] font-medium">
                 {isHindi ? "पावन संस्कार" : "Sacred Sacraments"}
               </div>
             </div>
             <div className="p-3 rounded-xl bg-white/5 border border-white/10 backdrop-blur-xs">
-              <div className="text-[#FFD21F] font-bold text-lg sm:text-xl font-serif">४</div>
-              <div className="text-[11px] text-stone-300 font-medium">
+              <div className="text-[#D9A441] font-bold text-lg sm:text-xl font-serif">४</div>
+              <div className="text-[13px] text-stone-300 font-medium">
                 {isHindi ? "जीवन अवस्थाएँ" : "Life Epochs"}
               </div>
             </div>
             <div className="p-3 rounded-xl bg-white/5 border border-white/10 backdrop-blur-xs">
-              <div className="text-[#FFD21F] font-bold text-lg sm:text-xl font-serif">८+</div>
-              <div className="text-[11px] text-stone-300 font-medium">
+              <div className="text-[#D9A441] font-bold text-lg sm:text-xl font-serif">८+</div>
+              <div className="text-[13px] text-stone-300 font-medium">
                 {isHindi ? "शास्त्रीय ग्रन्थ व स्रोत" : "Canonical Treatises"}
               </div>
             </div>
             <div className="p-3 rounded-xl bg-white/5 border border-white/10 backdrop-blur-xs">
-              <div className="text-[#FFD21F] font-bold text-lg sm:text-xl font-serif">१००%</div>
-              <div className="text-[11px] text-stone-300 font-medium">
+              <div className="text-[#D9A441] font-bold text-lg sm:text-xl font-serif">१००%</div>
+              <div className="text-[13px] text-stone-300 font-medium">
                 {isHindi ? "सस्वर मन्त्र व विधि" : "Accented Mantras"}
               </div>
             </div>
@@ -246,8 +243,8 @@ export default function ShodashaSamskaraPage() {
               onClick={() => handleQuickJump(item)}
               className={`px-2.5 py-1 rounded-lg shrink-0 transition-all font-medium whitespace-nowrap cursor-pointer ${
                 expandedId === item.id
-                  ? "bg-[#111111] text-[#FFD21F] font-bold shadow-xs"
-                  : "bg-white text-[#555555] hover:text-[#111111] hover:bg-[#F0EBE0] border border-[#E5E0D5]"
+                  ? "bg-[#7E0F15] text-[#D9A441] font-bold shadow-xs"
+                  : "bg-[#FFF9EF] text-[#6B5A4A] hover:text-[#2A1A12] hover:bg-[#F0EBE0] border border-[#E5E0D5]"
               }`}
             >
               {item.id}. {isHindi ? item.nameHi.replace(" संस्कार", "") : item.slug}
@@ -259,7 +256,7 @@ export default function ShodashaSamskaraPage() {
       {/* Main Content Area */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
         {/* Stage Filter Buttons & Search Bar */}
-        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-8 pb-4 border-b border-[#E5E5E5]">
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-8 pb-4 border-b border-[#E3D3B3]">
           {/* Stage Tabs */}
           <div className="flex items-center gap-1.5 overflow-x-auto pb-1 scrollbar-none">
             {SAMSKARA_STAGES.map((stg) => (
@@ -269,8 +266,8 @@ export default function ShodashaSamskaraPage() {
                 onClick={() => setSelectedStage(stg.id)}
                 className={`px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition-all cursor-pointer ${
                   selectedStage === stg.id
-                    ? "bg-[#111111] text-[#FFD21F] shadow-sm"
-                    : "bg-[#F5F5F5] text-[#555555] hover:bg-[#EAEAEA] hover:text-[#111111]"
+                    ? "bg-[#7E0F15] text-[#D9A441] shadow-sm"
+                    : "bg-[#F5F5F5] text-[#6B5A4A] hover:bg-[#EAEAEA] hover:text-[#2A1A12]"
                 }`}
               >
                 {isHindi ? stg.labelHi : stg.labelEn}
@@ -290,7 +287,7 @@ export default function ShodashaSamskaraPage() {
                   ? "संस्कार खोजें (जैसे विवाह, उपनयन, मन्त्र, एपिजेनेटिक्स)..."
                   : "Search Samskara, mantra, science..."
               }
-              className="w-full pl-9 pr-3 py-2 rounded-xl bg-[#F9F9F9] border border-[#E5E5E5] text-xs sm:text-sm text-[#111111] placeholder:text-[#888888] focus:outline-none focus:border-[#D9A441]"
+              className="w-full pl-9 pr-3 py-2 rounded-xl bg-[#F9F9F9] border border-[#E3D3B3] text-xs sm:text-sm text-[#2A1A12] placeholder:text-[#888888] focus:outline-none focus:border-[#D9A441]"
             />
           </div>
         </div>
@@ -310,7 +307,7 @@ export default function ShodashaSamskaraPage() {
                   setSelectedStage("all");
                   setSearchQuery("");
                 }}
-                className="mt-3 px-4 py-1.5 bg-[#111111] text-[#FFD21F] text-xs font-bold rounded-lg"
+                className="mt-3 px-4 py-1.5 bg-[#7E0F15] text-[#D9A441] text-xs font-bold rounded-lg"
               >
                 {isHindi ? "सभी संस्कार देखें" : "View All Samskaras"}
               </button>
@@ -327,8 +324,8 @@ export default function ShodashaSamskaraPage() {
                 id={samskara.slug}
                 className={`rounded-2xl border transition-all duration-300 overflow-hidden ${
                   isExpanded
-                    ? "border-[#D9A441] shadow-md bg-white ring-1 ring-[#D9A441]/40"
-                    : "border-[#E5E5E5] bg-white hover:border-[#D9A441]/60 shadow-xs"
+                    ? "border-[#D9A441] shadow-md bg-[#FFF9EF] ring-1 ring-[#D9A441]/40"
+                    : "border-[#E3D3B3] bg-[#FFF9EF] hover:border-[#D9A441]/60 shadow-xs"
                 }`}
               >
                 {/* Header Row (Always Visible) */}
@@ -338,24 +335,24 @@ export default function ShodashaSamskaraPage() {
                 >
                   <div className="flex items-start sm:items-center gap-3 sm:gap-4">
                     {/* Number Badge */}
-                    <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-2xl bg-[#FFF9E6] border border-[#FFD21F] flex items-center justify-center shrink-0 shadow-2xs">
-                      <span className="font-serif font-black text-base sm:text-lg text-[#111111]">
+                    <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-2xl bg-[#FFF9E6] border border-[#D9A441] flex items-center justify-center shrink-0 shadow-2xs">
+                      <span className="font-serif font-black text-base sm:text-lg text-[#2A1A12]">
                         {samskara.id < 10 ? `०${samskara.id}` : samskara.id}
                       </span>
                     </div>
 
                     <div>
                       <div className="flex flex-wrap items-center gap-2 mb-1">
-                        <span className="text-[10px] font-bold px-2 py-0.5 rounded-md bg-[#111111] text-[#FFD21F]">
+                        <span className="text-[13px] font-bold px-2 py-0.5 rounded-md bg-[#7E0F15] text-[#D9A441]">
                           {isHindi ? samskara.titleTagHi : samskara.titleTagEn}
                         </span>
-                        <span className="text-[11px] text-[#777777] flex items-center gap-1 font-mono">
+                        <span className="text-[13px] text-[#777777] flex items-center gap-1 font-mono">
                           <Clock className="w-3 h-3 text-[#D9A441]" />
                           <span>{isHindi ? samskara.timingHi : samskara.timingEn}</span>
                         </span>
                       </div>
 
-                      <h3 className="font-serif text-lg sm:text-xl font-bold text-[#111111]">
+                      <h3 className="font-serif text-lg sm:text-xl font-bold text-[#2A1A12]">
                         {isHindi ? samskara.nameHi : samskara.nameEn}
                         {!isHindi && (
                           <span className="text-sm font-normal text-[#666666] ml-2">
@@ -364,7 +361,7 @@ export default function ShodashaSamskaraPage() {
                         )}
                       </h3>
 
-                      <p className="text-xs sm:text-sm text-[#555555] line-clamp-1 mt-0.5 font-devanagari">
+                      <p className="text-xs sm:text-sm text-[#6B5A4A] line-clamp-1 mt-0.5 font-devanagari">
                         {isHindi ? samskara.shortDescHi : samskara.shortDescEn}
                       </p>
                     </div>
@@ -376,11 +373,11 @@ export default function ShodashaSamskaraPage() {
                       type="button"
                       onClick={(e) => handleShare(samskara.slug, e)}
                       title="Share / Copy Direct Link"
-                      className="w-8 h-8 rounded-lg bg-[#F5F5F5] hover:bg-[#FFD21F] hover:text-[#111111] text-[#777777] flex items-center justify-center transition-colors cursor-pointer"
+                      className="w-8 h-8 rounded-lg bg-[#F5F5F5] hover:bg-[#7E0F15] text-white hover:text-[#2A1A12] text-[#777777] flex items-center justify-center transition-colors cursor-pointer"
                     >
                       <Share2 className="w-3.5 h-3.5" />
                     </button>
-                    <div className="w-8 h-8 rounded-lg bg-[#F5F5F5] flex items-center justify-center text-[#111111]">
+                    <div className="w-8 h-8 rounded-lg bg-[#F5F5F5] flex items-center justify-center text-[#2A1A12]">
                       {isExpanded ? (
                         <ChevronUp className="w-4 h-4 text-[#D9A441]" />
                       ) : (
@@ -410,7 +407,7 @@ export default function ShodashaSamskaraPage() {
                       <div className="flex items-center gap-1.5 text-[#666666]">
                         <BookOpen className="w-3.5 h-3.5 text-[#D9A441] shrink-0" />
                         <div>
-                          <strong className="text-[#111111] block">
+                          <strong className="text-[#2A1A12] block">
                             {isHindi ? "शास्त्रीय प्रमाण:" : "Canonical Authority:"}
                           </strong>
                           <span>{samskara.grihyasutraRef}</span>
@@ -419,7 +416,7 @@ export default function ShodashaSamskaraPage() {
                       <div className="flex items-center gap-1.5 text-[#666666]">
                         <Sun className="w-3.5 h-3.5 text-[#D9A441] shrink-0" />
                         <div>
-                          <strong className="text-[#111111] block">
+                          <strong className="text-[#2A1A12] block">
                             {isHindi ? "प्रधान देवता:" : "Presiding Deity:"}
                           </strong>
                           <span>{samskara.devata}</span>
@@ -428,7 +425,7 @@ export default function ShodashaSamskaraPage() {
                       <div className="flex items-center gap-1.5 text-[#666666]">
                         <Calendar className="w-3.5 h-3.5 text-[#D9A441] shrink-0" />
                         <div>
-                          <strong className="text-[#111111] block">
+                          <strong className="text-[#2A1A12] block">
                             {isHindi ? "शुभ नक्षत्र व मुहूर्त:" : "Favorable Muhurta:"}
                           </strong>
                           <span className="line-clamp-1">{samskara.muhurta.nakshatrasHi}</span>
@@ -439,21 +436,21 @@ export default function ShodashaSamskaraPage() {
                     {/* Vedic Mantra Box (Accented, IAST, Padartha, Bhavartha) */}
                     <div className="p-4 sm:p-5 rounded-2xl bg-[#141414] text-white border border-[#D9A441]/40 shadow-inner">
                       <div className="flex flex-wrap items-center justify-between gap-2 mb-2 pb-2 border-b border-white/10">
-                        <div className="flex items-center gap-1.5 text-[#FFD21F] text-xs font-bold uppercase tracking-wider">
-                          <Flame className="w-3.5 h-3.5 text-[#FFD21F]" />
+                        <div className="flex items-center gap-1.5 text-[#D9A441] text-xs font-bold uppercase tracking-wider">
+                          <Flame className="w-3.5 h-3.5 text-[#D9A441]" />
                           <span>
                             {isHindi
                               ? "सस्वर वैदिक मन्त्र (उदात्त-अनुदात्त-स्वरित)"
                               : "Canonical Vedic Mantra (Accented)"}
                           </span>
                         </div>
-                        <span className="text-[11px] text-[#FFD21F] bg-white/10 px-2 py-0.5 rounded font-mono">
+                        <span className="text-[13px] text-[#D9A441] bg-white/10 px-2 py-0.5 rounded font-mono">
                           {samskara.mantra.source}
                         </span>
                       </div>
 
                       {/* Accented Devanagari */}
-                      <div className="font-devanagari text-base sm:text-lg font-bold text-[#FFD21F] leading-relaxed whitespace-pre-line py-1 tracking-wide">
+                      <div className="font-devanagari text-base sm:text-lg font-bold text-[#D9A441] leading-relaxed whitespace-pre-line py-1 tracking-wide">
                         {samskara.mantra.sanskrit}
                       </div>
 
@@ -465,7 +462,7 @@ export default function ShodashaSamskaraPage() {
                       {/* Word-by-Word Padartha Grid */}
                       {samskara.mantra.padarthaHi && (
                         <div className="mt-2 pt-2 border-t border-white/10">
-                          <div className="text-[11px] font-bold text-[#D9A441] uppercase tracking-wider mb-2 flex items-center gap-1">
+                          <div className="text-[13px] font-bold text-[#D9A441] uppercase tracking-wider mb-2 flex items-center gap-1">
                             <Feather className="w-3 h-3 text-[#D9A441]" />
                             <span>{isHindi ? "पदार्थ (पद-प्रति-पद अर्थ):" : "Word-by-Word Analysis:"}</span>
                           </div>
@@ -473,9 +470,9 @@ export default function ShodashaSamskaraPage() {
                             {samskara.mantra.padarthaHi.map((pd, pidx) => (
                               <div
                                 key={pidx}
-                                className="flex items-start gap-1.5 text-[11px] bg-white/5 px-2 py-1 rounded border border-white/5"
+                                className="flex items-start gap-1.5 text-[13px] bg-white/5 px-2 py-1 rounded border border-white/5"
                               >
-                                <span className="font-bold text-[#FFD21F] shrink-0">{pd.word}</span>
+                                <span className="font-bold text-[#D9A441] shrink-0">{pd.word}</span>
                                 <span className="text-[#888888]">=</span>
                                 <span className="text-stone-300">{pd.meaning}</span>
                               </div>
@@ -486,7 +483,7 @@ export default function ShodashaSamskaraPage() {
 
                       {/* Canonical Bhavartha */}
                       <div className="mt-3 pt-3 border-t border-white/10 text-xs sm:text-sm text-stone-200 leading-relaxed font-devanagari">
-                        <strong className="text-[#FFFFFF]">
+                        <strong className="text-[#FEF7E7]">
                           {isHindi ? "भावार्थ: " : "Canonical Meaning: "}
                         </strong>
                         {samskara.mantra.meaningHi}
@@ -501,7 +498,7 @@ export default function ShodashaSamskaraPage() {
                           onClick={() => setCardTab(samskara.id, "vidhi")}
                           className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5 whitespace-nowrap ${
                             currentTab === "vidhi"
-                              ? "bg-[#111111] text-[#FFD21F]"
+                              ? "bg-[#7E0F15] text-[#D9A441]"
                               : "bg-[#F5F5F5] text-[#666666] hover:bg-[#EAEAEA]"
                           }`}
                         >
@@ -514,7 +511,7 @@ export default function ShodashaSamskaraPage() {
                           onClick={() => setCardTab(samskara.id, "samagri")}
                           className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5 whitespace-nowrap ${
                             currentTab === "samagri"
-                              ? "bg-[#111111] text-[#FFD21F]"
+                              ? "bg-[#7E0F15] text-[#D9A441]"
                               : "bg-[#F5F5F5] text-[#666666] hover:bg-[#EAEAEA]"
                           }`}
                         >
@@ -527,7 +524,7 @@ export default function ShodashaSamskaraPage() {
                           onClick={() => setCardTab(samskara.id, "science")}
                           className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5 whitespace-nowrap ${
                             currentTab === "science"
-                              ? "bg-[#111111] text-[#FFD21F]"
+                              ? "bg-[#7E0F15] text-[#D9A441]"
                               : "bg-[#F5F5F5] text-[#666666] hover:bg-[#EAEAEA]"
                           }`}
                         >
@@ -540,7 +537,7 @@ export default function ShodashaSamskaraPage() {
                           onClick={() => setCardTab(samskara.id, "sources")}
                           className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5 whitespace-nowrap ${
                             currentTab === "sources"
-                              ? "bg-[#111111] text-[#FFD21F]"
+                              ? "bg-[#7E0F15] text-[#D9A441]"
                               : "bg-[#F5F5F5] text-[#666666] hover:bg-[#EAEAEA]"
                           }`}
                         >
@@ -552,15 +549,15 @@ export default function ShodashaSamskaraPage() {
                       {/* Tab 1: Vidhi & Ahutis */}
                       {currentTab === "vidhi" && (
                         <div className="space-y-4">
-                          <div className="p-4 rounded-xl bg-[#FBFBFB] border border-[#E5E5E5]">
-                            <h4 className="font-serif font-bold text-sm text-[#111111] mb-2.5 flex items-center gap-1.5">
+                          <div className="p-4 rounded-xl bg-[#FBFBFB] border border-[#E3D3B3]">
+                            <h4 className="font-serif font-bold text-sm text-[#2A1A12] mb-2.5 flex items-center gap-1.5">
                               <Layers className="w-4 h-4 text-[#D9A441]" />
                               <span>{isHindi ? "मुख्य वैदिक विधि-विधान (प्रक्रिया)" : "Sacred Procedure (Vidhi)"}</span>
                             </h4>
                             <ul className="space-y-2 text-xs sm:text-[13px] text-[#444444]">
                               {samskara.vidhiSteps.map((step, idx) => (
                                 <li key={idx} className="flex items-start gap-2">
-                                  <span className="w-4 h-4 rounded-full bg-[#FFD21F] text-[#111111] font-bold text-[10px] flex items-center justify-center shrink-0 mt-0.5">
+                                  <span className="w-4 h-4 rounded-full bg-[#7E0F15] text-white font-bold text-[13px] flex items-center justify-center shrink-0 mt-0.5">
                                     {idx + 1}
                                   </span>
                                   <span className="leading-snug">
@@ -594,8 +591,8 @@ export default function ShodashaSamskaraPage() {
                       {currentTab === "samagri" && (
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                           {/* Samagri */}
-                          <div className="p-4 rounded-xl bg-[#FBFBFB] border border-[#E5E5E5]">
-                            <h4 className="font-serif font-bold text-sm text-[#111111] mb-2.5 flex items-center gap-1.5">
+                          <div className="p-4 rounded-xl bg-[#FBFBFB] border border-[#E3D3B3]">
+                            <h4 className="font-serif font-bold text-sm text-[#2A1A12] mb-2.5 flex items-center gap-1.5">
                               <Leaf className="w-4 h-4 text-[#D9A441]" />
                               <span>{isHindi ? "आवश्यक पूजन सामग्री व द्रव्य" : "Essential Ritual Samagri"}</span>
                             </h4>
@@ -654,7 +651,7 @@ export default function ShodashaSamskaraPage() {
                               : samskara.scientificRelevance.en}
                           </p>
 
-                          <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-[#EAE3D2] text-[11px]">
+                          <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-[#EAE3D2] text-[13px]">
                             {samskara.scientificRelevance.ayurvedicSource && (
                               <span className="px-2.5 py-1 rounded-md bg-[#FAF8F5] border border-[#E5E0D5] text-[#8D6B14] font-medium">
                                 <strong>{isHindi ? "आयुर्वेद संदर्भ: " : "Ayurveda Ref: "}</strong>
@@ -662,7 +659,7 @@ export default function ShodashaSamskaraPage() {
                               </span>
                             )}
                             {samskara.scientificRelevance.modernCorrelation && (
-                              <span className="px-2.5 py-1 rounded-md bg-[#FAF8F5] border border-[#E5E0D5] text-[#555555]">
+                              <span className="px-2.5 py-1 rounded-md bg-[#FAF8F5] border border-[#E5E0D5] text-[#6B5A4A]">
                                 <strong>{isHindi ? "आधुनिक सह-सम्बन्ध: " : "Modern Correlation: "}</strong>
                                 {samskara.scientificRelevance.modernCorrelation}
                               </span>
@@ -673,8 +670,8 @@ export default function ShodashaSamskaraPage() {
 
                       {/* Tab 4: Authorities */}
                       {currentTab === "sources" && (
-                        <div className="p-4 rounded-xl bg-[#FBFBFB] border border-[#E5E5E5] space-y-2.5">
-                          <h4 className="font-serif font-bold text-sm text-[#111111] flex items-center gap-1.5">
+                        <div className="p-4 rounded-xl bg-[#FBFBFB] border border-[#E3D3B3] space-y-2.5">
+                          <h4 className="font-serif font-bold text-sm text-[#2A1A12] flex items-center gap-1.5">
                             <BookOpen className="w-4 h-4 text-[#D9A441]" />
                             <span>{isHindi ? "शास्त्रीय ग्रन्थ एवं प्रमाण" : "Textual Authorities & References"}</span>
                           </h4>
@@ -682,15 +679,15 @@ export default function ShodashaSamskaraPage() {
                             {samskara.authorities?.map((auth, aidx) => (
                               <div
                                 key={aidx}
-                                className="p-2.5 rounded-lg bg-white border border-[#EAEAEA] shadow-2xs"
+                                className="p-2.5 rounded-lg bg-[#FFF9EF] border border-[#EAEAEA] shadow-2xs"
                               >
-                                <span className="font-bold text-[#111111] block mb-0.5">
+                                <span className="font-bold text-[#2A1A12] block mb-0.5">
                                   {auth.sourceName}
                                 </span>
-                                <span className="text-[11px] text-[#D9A441] font-mono block">
+                                <span className="text-[13px] text-[#D9A441] font-mono block">
                                   {auth.treatise}
                                 </span>
-                                <span className="text-[11px] text-[#666666] mt-1 block">
+                                <span className="text-[13px] text-[#666666] mt-1 block">
                                   {auth.noteHi}
                                 </span>
                               </div>
@@ -707,10 +704,10 @@ export default function ShodashaSamskaraPage() {
         </div>
 
         {/* Educational Bottom Guide on Grihyasutras */}
-        <div className="mt-12 p-6 sm:p-8 rounded-2xl bg-[#111111] text-white border border-[#D9A441]/40 shadow-xl">
+        <div className="mt-12 p-6 sm:p-8 rounded-2xl bg-[#FEF7E7] text-[#2A1A12] border border-[#D9A441]/40 shadow-xl">
           <div className="max-w-4xl mx-auto text-center sm:text-left flex flex-col sm:flex-row items-center justify-between gap-6">
             <div>
-              <span className="text-[11px] font-bold text-[#FFD21F] uppercase tracking-widest block mb-1">
+              <span className="text-[13px] font-bold text-[#D9A441] uppercase tracking-widest block mb-1">
                 {isHindi ? "वैदिक गृह्यसूत्र व कल्प वेदाङ्ग परम्परा" : "Vedic Grihyasutra & Kalpa Vedanga Canon"}
               </span>
               <h3 className="font-serif text-xl sm:text-2xl font-bold text-white mb-2">
@@ -727,7 +724,7 @@ export default function ShodashaSamskaraPage() {
 
             <Link
               to="/library/collections/shodasha-samskara"
-              className="px-5 py-2.5 rounded-xl bg-[#FFD21F] hover:bg-[#ffe052] text-[#111111] font-bold text-xs sm:text-sm transition-all whitespace-nowrap shadow-sm shrink-0 flex items-center gap-1.5 cursor-pointer"
+              className="px-5 py-2.5 rounded-xl bg-[#7E0F15] hover:bg-[#5A0A0F] text-white font-bold text-xs sm:text-sm transition-all whitespace-nowrap shadow-sm shrink-0 flex items-center gap-1.5 cursor-pointer"
             >
               <span>{isHindi ? "संस्कार संग्रह देखें" : "View Collection"}</span>
               <ArrowRight className="w-4 h-4" />

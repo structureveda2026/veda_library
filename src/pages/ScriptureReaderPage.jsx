@@ -33,7 +33,7 @@ export default function ScriptureReaderPage({ onOpenSearch }) {
   if (!scriptureData) {
     return (
       <div className="min-h-[75vh] bg-[#FEF7E7] flex items-center justify-center p-6 text-center">
-        <div className="max-w-lg bg-white rounded-2xl border border-[#E3D3B3] p-8 shadow-xs space-y-4">
+        <div className="max-w-lg bg-[#FFF9EF] rounded-2xl border border-[#E3D3B3] p-8 shadow-xs space-y-4">
           <BookOpen className="w-12 h-12 text-[#D9A441] mx-auto opacity-70" />
           <h1 className="font-serif text-2xl font-bold text-[#2A1A12]">
             {isHindi ? "ग्रंथ पाठ उपलब्ध नहीं है" : "Scripture Reader Not Found"}
@@ -56,7 +56,7 @@ export default function ScriptureReaderPage({ onOpenSearch }) {
               <Link
                 key={item.id}
                 to={`/read/${item.id}`}
-                className="px-3 py-1.5 rounded-xl bg-white hover:bg-stone-50 border border-[#E3D3B3] hover:border-[#D9A441] text-xs font-bold text-[#2A1A12] transition-all shadow-2xs"
+                className="px-3 py-1.5 rounded-xl bg-[#FFF9EF] hover:bg-[#FFF6E0] border border-[#E3D3B3] hover:border-[#D9A441] text-xs font-bold text-[#2A1A12] transition-all shadow-2xs"
               >
                 {item.title}
               </Link>
@@ -90,7 +90,7 @@ export default function ScriptureReaderPage({ onOpenSearch }) {
       />
 
       {/* 1. Breadcrumbs Ribbon */}
-      <div className="bg-white border-b border-[#E3D3B3] py-3.5 px-4 sm:px-6 lg:px-8">
+      <div className="bg-[#FFF9EF] border-b border-[#E3D3B3] py-3.5 px-4 sm:px-6 lg:px-8">
         <div className="max-w-7xl mx-auto flex items-center gap-2 text-xs font-medium text-[#6B5A4A] flex-wrap">
           <Link
             to="/library"
@@ -111,19 +111,19 @@ export default function ScriptureReaderPage({ onOpenSearch }) {
       </div>
 
       {/* 2. Hero Section with banner-veda-hero-clean.jpg */}
-      <section className="relative overflow-hidden bg-[#FEF7E7] text-[#2A1A12] py-5 sm:py-8 px-3.5 sm:px-6 lg:px-8 border-b border-[#222222]">
+      <section className="relative overflow-hidden bg-[#FEF7E7] text-[#2A1A12] py-5 sm:py-8 px-3.5 sm:px-6 lg:px-8 border-b border-[#E3D3B3]">
         <div className="absolute inset-0 z-0">
           <img
             src={bannerVedaHero}
             alt={scriptureData.title}
-            className="w-full h-full object-cover object-center opacity-85 scale-102"
+            className="w-full h-full object-cover object-center opacity-90"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#2A1A12] via-[#2A1A12]/60 to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#5A0A0F]/85 via-[#2A1A12]/55 to-[#2A1A12]/20" />
         </div>
 
         <div className="relative z-10 max-w-5xl mx-auto text-center space-y-3">
-          <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-widest text-[#2A1A12] bg-[#7E0F15] text-white border border-[#D9A441] px-3.5 py-1 rounded-full shadow-xs">
-            <Sparkles className="w-3.5 h-3.5 text-[#2A1A12]" />
+          <span className="inline-flex items-center gap-1.5 text-[12px] font-bold uppercase tracking-widest bg-[#7E0F15] text-white border border-[#D9A441] px-3.5 py-1 rounded-full shadow-xs">
+            <Sparkles className="w-3.5 h-3.5 text-[#D9A441]" />
             <span>{scriptureData.category || "शास्त्रीय ग्रंथ वाचन"}</span>
           </span>
 
@@ -146,8 +146,8 @@ export default function ScriptureReaderPage({ onOpenSearch }) {
       {/* 3. 5-Pillar Canonical Metadata Strip */}
       <div className="bg-[#FEF7E7] border-b border-[#E3D3B3] py-3.5 px-3.5 sm:px-6 lg:px-8 shadow-xs">
         <div className="max-w-7xl mx-auto grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3.5 text-xs">
-          <div className="p-3 rounded-xl bg-stone-50 border border-[#E3D3B3] shadow-2xs">
-            <span className="block text-[10px] font-bold uppercase tracking-wider text-[#6B5A4A] mb-0.5">
+          <div className="p-3 rounded-xl bg-[#FFF9EF] border border-[#E3D3B3] shadow-2xs">
+            <span className="block text-[13px] font-bold uppercase tracking-wider text-[#6B5A4A] mb-0.5">
               ग्रंथ वर्ग • CANON
             </span>
             <span className="font-bold text-[#2A1A12] truncate block text-sm">
@@ -155,8 +155,8 @@ export default function ScriptureReaderPage({ onOpenSearch }) {
             </span>
           </div>
 
-          <div className="p-3 rounded-xl bg-stone-50 border border-[#E3D3B3] shadow-2xs">
-            <span className="block text-[10px] font-bold uppercase tracking-wider text-[#6B5A4A] mb-0.5">
+          <div className="p-3 rounded-xl bg-[#FFF9EF] border border-[#E3D3B3] shadow-2xs">
+            <span className="block text-[13px] font-bold uppercase tracking-wider text-[#6B5A4A] mb-0.5">
               भाषा एवं लिपि • SCRIPT
             </span>
             <span className="font-bold text-[#2A1A12] block text-sm">
@@ -164,8 +164,8 @@ export default function ScriptureReaderPage({ onOpenSearch }) {
             </span>
           </div>
 
-          <div className="p-3 rounded-xl bg-stone-50 border border-[#E3D3B3] shadow-2xs">
-            <span className="block text-[10px] font-bold uppercase tracking-wider text-[#6B5A4A] mb-0.5">
+          <div className="p-3 rounded-xl bg-[#FFF9EF] border border-[#E3D3B3] shadow-2xs">
+            <span className="block text-[13px] font-bold uppercase tracking-wider text-[#6B5A4A] mb-0.5">
               अध्याय संख्या • CHAPTERS
             </span>
             <span className="font-extrabold text-[#D9A441] block text-sm">
@@ -173,8 +173,8 @@ export default function ScriptureReaderPage({ onOpenSearch }) {
             </span>
           </div>
 
-          <div className="p-3 rounded-xl bg-stone-50 border border-[#E3D3B3] shadow-2xs">
-            <span className="block text-[10px] font-bold uppercase tracking-wider text-[#6B5A4A] mb-0.5">
+          <div className="p-3 rounded-xl bg-[#FFF9EF] border border-[#E3D3B3] shadow-2xs">
+            <span className="block text-[13px] font-bold uppercase tracking-wider text-[#6B5A4A] mb-0.5">
               ऋषि / दृष्टा • SAGE
             </span>
             <span className="font-bold text-[#2A1A12] truncate block text-sm">
@@ -182,8 +182,8 @@ export default function ScriptureReaderPage({ onOpenSearch }) {
             </span>
           </div>
 
-          <div className="p-3 rounded-xl bg-stone-50 border border-[#E3D3B3] shadow-2xs">
-            <span className="block text-[10px] font-bold uppercase tracking-wider text-[#6B5A4A] mb-0.5">
+          <div className="p-3 rounded-xl bg-[#FFF9EF] border border-[#E3D3B3] shadow-2xs">
+            <span className="block text-[13px] font-bold uppercase tracking-wider text-[#6B5A4A] mb-0.5">
               कुल परिमाण • VERSES
             </span>
             <span className="font-bold text-[#2A1A12] truncate block text-sm">

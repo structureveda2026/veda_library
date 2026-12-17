@@ -22,7 +22,7 @@ import {
 /**
  * Universal Scripture & Sutra Reader Component
  * Sourced from authentic shastras, strictly compliant with Client 5 Master Colors:
- * #FFFFFF (65% Canvas), #FFD21F (15% Brand/CTA), #111111 (12% Text), #D9A441 (5% Gold), #C62828 (3% Red)
+ * #FEF7E7 (65% Canvas), #D9A441 (15% Brand/CTA), #2A1A12 (12% Text), #D9A441 (5% Gold), #7E0F15 (3% Red)
  *
  * Craftsmanship Standards:
  * - Pure Devanagari Sanskrit verses in Noto Serif Devanagari (0% Roman/IAST transliteration)
@@ -38,9 +38,9 @@ export default function ScriptureReaderView({ scripture, initialChapterId = null
 
   if (!scripture || !scripture.chapters || scripture.chapters.length === 0) {
     return (
-      <div className="rounded-2xl border border-[#E5E5E5] bg-white p-8 text-center text-[#555555] font-devanagari">
+      <div className="rounded-2xl border border-[#E3D3B3] bg-[#FFF9EF] p-8 text-center text-[#5A4634] font-devanagari">
         <BookOpen className="w-8 h-8 text-[#D9A441] mx-auto mb-2" />
-        <p className="text-base font-bold text-[#111111]">
+        <p className="text-base font-bold text-[#2A1A12]">
           {isHindi ? "इस ग्रंथ का पाठ संकलन लोड हो रहा है..." : "Loading scripture text compilation..."}
         </p>
       </div>
@@ -264,23 +264,23 @@ export default function ScriptureReaderView({ scripture, initialChapterId = null
   };
 
   return (
-    <div className="rounded-2xl border border-[#E5E5E5] bg-white p-5 md:p-6 shadow-xs">
+    <div className="rounded-2xl border border-[#E3D3B3] bg-[#FFF9EF] p-5 md:p-6 shadow-xs">
       {/* 1. Header Controls: Chapter Selector & View Mode & Font Resizer */}
-      <div className="flex flex-col gap-4 xl:flex-row xl:items-center xl:justify-between pb-4 border-b border-[#E5E5E5]">
+      <div className="flex flex-col gap-4 xl:flex-row xl:items-center xl:justify-between pb-4 border-b border-[#E3D3B3]">
         {/* Left: Chapter Selector & View Mode Switcher */}
         <div className="flex flex-wrap items-center gap-2.5">
           {/* Segmented View Mode Switcher */}
-          <div className="inline-flex rounded-xl bg-stone-50 p-1 border border-[#E5E5E5] gap-1">
+          <div className="inline-flex rounded-xl bg-[#FFF6E0] p-1 border border-[#E3D3B3] gap-1">
             <button
               type="button"
               onClick={() => setViewMode("reader")}
               className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all duration-200 cursor-pointer flex items-center gap-1.5 ${
                 viewMode === "reader"
-                  ? "bg-[#7E0F15] text-white text-[#111111] font-bold shadow-2xs border border-[#D9A441]"
-                  : "text-[#555555] hover:text-[#111111] hover:bg-white"
+                  ? "bg-[#7E0F15] text-white font-bold shadow-2xs border border-[#D9A441]"
+                  : "text-[#5A4634] hover:text-[#2A1A12] hover:bg-[#FFF9EF]"
               }`}
             >
-              <BookOpen className="w-3.5 h-3.5 text-[#111111]" />
+              <BookOpen className="w-3.5 h-3.5 text-[#2A1A12]" />
               <span>{isHindi ? "पाठांश वाचन" : "Text Reader"}</span>
             </button>
             <button
@@ -288,8 +288,8 @@ export default function ScriptureReaderView({ scripture, initialChapterId = null
               onClick={() => setViewMode("chapters")}
               className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all duration-200 cursor-pointer flex items-center gap-1.5 ${
                 viewMode === "chapters"
-                  ? "bg-[#7E0F15] text-white text-[#111111] font-bold shadow-2xs border border-[#D9A441]"
-                  : "text-[#555555] hover:text-[#111111] hover:bg-white"
+                  ? "bg-[#7E0F15] text-white font-bold shadow-2xs border border-[#D9A441]"
+                  : "text-[#5A4634] hover:text-[#2A1A12] hover:bg-[#FFF9EF]"
               }`}
             >
               <List className="w-3.5 h-3.5 text-[#D9A441]" />
@@ -299,13 +299,13 @@ export default function ScriptureReaderView({ scripture, initialChapterId = null
 
           {viewMode === "reader" && (
             <div className="flex items-center gap-2 flex-wrap">
-              <label className="text-xs font-bold uppercase tracking-wider text-[#555555]">
+              <label className="text-xs font-bold uppercase tracking-wider text-[#5A4634]">
                 {isHindi ? "अध्याय:" : "Chapter:"}
               </label>
               <select
                 value={selectedChapterId}
                 onChange={(e) => setSelectedChapterId(e.target.value)}
-                className="rounded-xl border border-[#E5E5E5] bg-white px-3 py-2 text-xs font-semibold text-[#111111] focus:border-[#D9A441] outline-none max-w-full sm:max-w-md shadow-2xs"
+                className="rounded-xl border border-[#E3D3B3] bg-[#FFF9EF] px-3 py-2 text-xs font-semibold text-[#2A1A12] focus:border-[#D9A441] outline-none max-w-full sm:max-w-md shadow-2xs"
               >
                 {scripture.chapters.map((chapter) => (
                   <option key={chapter.id} value={chapter.id}>
@@ -322,8 +322,8 @@ export default function ScriptureReaderView({ scripture, initialChapterId = null
           {viewMode === "reader" && (
             <>
               {/* Font Resizer (A-, A, A+) */}
-              <div className="flex items-center gap-1 bg-stone-50 border border-[#E5E5E5] rounded-xl p-1 shadow-2xs">
-                <span className="text-[11px] font-bold text-[#555555] px-1.5 flex items-center gap-1">
+              <div className="flex items-center gap-1 bg-[#FFF6E0] border border-[#E3D3B3] rounded-xl p-1 shadow-2xs">
+                <span className="text-[11px] font-bold text-[#5A4634] px-1.5 flex items-center gap-1">
                   <Type className="w-3.5 h-3.5 text-[#D9A441]" />
                   <span>{isHindi ? "अक्षर:" : "Font:"}</span>
                 </span>
@@ -333,8 +333,8 @@ export default function ScriptureReaderView({ scripture, initialChapterId = null
                   title={isHindi ? "छोटा अक्षर" : "Small Font"}
                   className={`px-2.5 py-1 rounded-lg text-xs font-bold transition-all duration-200 cursor-pointer ${
                     fontSize === "small"
-                      ? "bg-[#7E0F15] text-white text-[#111111] shadow-2xs border border-[#D9A441]"
-                      : "text-[#555555] hover:text-[#111111] hover:bg-white"
+                      ? "bg-[#7E0F15] text-white shadow-2xs border border-[#D9A441]"
+                      : "text-[#5A4634] hover:text-[#2A1A12] hover:bg-[#FFF9EF]"
                   }`}
                 >
                   A-
@@ -345,8 +345,8 @@ export default function ScriptureReaderView({ scripture, initialChapterId = null
                   title={isHindi ? "सामान्य अक्षर" : "Default Font"}
                   className={`px-2.5 py-1 rounded-lg text-xs font-bold transition-all duration-200 cursor-pointer ${
                     fontSize === "default"
-                      ? "bg-[#7E0F15] text-white text-[#111111] shadow-2xs border border-[#D9A441]"
-                      : "text-[#555555] hover:text-[#111111] hover:bg-white"
+                      ? "bg-[#7E0F15] text-white shadow-2xs border border-[#D9A441]"
+                      : "text-[#5A4634] hover:text-[#2A1A12] hover:bg-[#FFF9EF]"
                   }`}
                 >
                   A
@@ -357,8 +357,8 @@ export default function ScriptureReaderView({ scripture, initialChapterId = null
                   title={isHindi ? "बड़ा अक्षर" : "Large Font"}
                   className={`px-2.5 py-1 rounded-lg text-xs font-bold transition-all duration-200 cursor-pointer ${
                     fontSize === "large"
-                      ? "bg-[#7E0F15] text-white text-[#111111] shadow-2xs border border-[#D9A441]"
-                      : "text-[#555555] hover:text-[#111111] hover:bg-white"
+                      ? "bg-[#7E0F15] text-white shadow-2xs border border-[#D9A441]"
+                      : "text-[#5A4634] hover:text-[#2A1A12] hover:bg-[#FFF9EF]"
                   }`}
                 >
                   A+
@@ -370,7 +370,7 @@ export default function ScriptureReaderView({ scripture, initialChapterId = null
                   <select
                     value={pageSize}
                     onChange={(e) => setPageSize(Number(e.target.value))}
-                    className="rounded-xl border border-[#E5E5E5] bg-white px-3 py-2 text-xs font-semibold text-[#111111] focus:border-[#D9A441] outline-none shadow-2xs"
+                    className="rounded-xl border border-[#E3D3B3] bg-[#FFF9EF] px-3 py-2 text-xs font-semibold text-[#2A1A12] focus:border-[#D9A441] outline-none shadow-2xs"
                   >
                     <option value={10}>{isHindi ? "10 प्रति पृष्ठ" : "10 per page"}</option>
                     <option value={20}>{isHindi ? "20 प्रति पृष्ठ" : "20 per page"}</option>
@@ -389,11 +389,11 @@ export default function ScriptureReaderView({ scripture, initialChapterId = null
         <div className="mt-5 space-y-4">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
-              <h3 className="font-serif text-lg font-bold text-[#111111] flex items-center gap-2">
+              <h3 className="font-serif text-lg font-bold text-[#2A1A12] flex items-center gap-2">
                 <List className="w-4 h-4 text-[#D9A441]" />
                 <span>{isHindi ? "समस्त अध्याय सारणी एवं त्वरित श्लोक चयन" : "Chapter Index & Direct Verse Selection"}</span>
               </h3>
-              <p className="text-xs text-[#555555] font-devanagari mt-0.5">
+              <p className="text-xs text-[#5A4634] font-devanagari mt-0.5">
                 {isHindi
                   ? "किसी भी अध्याय पर क्लिक करके तुरंत उसका पाठ आरंभ करें अथवा सीधे अभीष्ट श्लोक संख्या पर जाएँ।"
                   : "Click any chapter to begin reading or jump directly to desired verse number."}
@@ -407,13 +407,13 @@ export default function ScriptureReaderView({ scripture, initialChapterId = null
                 value={tableSearch}
                 onChange={(e) => setTableSearch(e.target.value)}
                 placeholder={isHindi ? "अध्याय खोजें..." : "Search chapter..."}
-                className="w-full pl-8 pr-7 py-2 rounded-xl border border-[#E5E5E5] bg-white text-xs focus:border-[#D9A441] outline-none text-[#111111] shadow-2xs"
+                className="w-full pl-8 pr-7 py-2 rounded-xl border border-[#E3D3B3] bg-[#FFF9EF] text-xs focus:border-[#D9A441] outline-none text-[#2A1A12] shadow-2xs"
               />
               {tableSearch && (
                 <button
                   type="button"
                   onClick={() => setTableSearch("")}
-                  className="p-1 text-[#555555] hover:text-[#111111] absolute right-2 top-1/2 -translate-y-1/2 cursor-pointer text-xs"
+                  className="p-1 text-[#5A4634] hover:text-[#2A1A12] absolute right-2 top-1/2 -translate-y-1/2 cursor-pointer text-xs"
                 >
                   ✕
                 </button>
@@ -422,11 +422,11 @@ export default function ScriptureReaderView({ scripture, initialChapterId = null
           </div>
 
           {/* Crisp 1px Border Table */}
-          <div className="rounded-2xl border border-[#E5E5E5] overflow-hidden bg-white shadow-xs">
+          <div className="rounded-2xl border border-[#E3D3B3] overflow-hidden bg-[#FFF9EF] shadow-xs">
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs border-collapse">
                 <thead>
-                  <tr className="bg-stone-50 border-b border-[#E5E5E5] text-[#555555] font-bold uppercase tracking-wider text-[11px]">
+                  <tr className="bg-[#FFF6E0] border-b border-[#E3D3B3] text-[#5A4634] font-bold uppercase tracking-wider text-[11px]">
                     <th className="py-3 px-4 w-14 text-center">#</th>
                     <th className="py-3 px-4">{isHindi ? "अध्याय शीर्षक / सूक्त" : "Chapter Title / Sukta"}</th>
                     <th className="py-3 px-4 w-32 text-center">{isHindi ? "श्लोक परिमाण" : "Verse Count"}</th>
@@ -434,7 +434,7 @@ export default function ScriptureReaderView({ scripture, initialChapterId = null
                     <th className="py-3 px-4 w-36 text-right">{isHindi ? "पठन क्रिया" : "Action"}</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#E5E5E5]">
+                <tbody className="divide-y divide-[#E3D3B3]">
                   {filteredChapters.map((chapter, index) => {
                     const isCurrent = chapter.id === selectedChapterId;
                     const verseInput = tableJumpVerse[chapter.id] || "";
@@ -445,17 +445,17 @@ export default function ScriptureReaderView({ scripture, initialChapterId = null
                         className={`transition-colors duration-150 cursor-pointer ${
                           isCurrent
                             ? "bg-[#FFF6E0]/70 font-medium"
-                            : "hover:bg-amber-500/5 bg-white"
+                            : "hover:bg-amber-500/5 bg-[#FFF9EF]"
                         }`}
                         onClick={() => handleChapterTableSelect(chapter.id)}
                       >
                         {/* Number */}
-                        <td className="py-3.5 px-4 text-center font-bold text-[#111111]">
+                        <td className="py-3.5 px-4 text-center font-bold text-[#2A1A12]">
                           <span
                             className={`w-6 h-6 rounded-full inline-flex items-center justify-center text-xs ${
                               isCurrent
-                                ? "bg-[#7E0F15] text-white text-[#111111] font-bold border border-[#D9A441]"
-                                : "bg-stone-100 text-[#555555]"
+                                ? "bg-[#7E0F15] text-white font-bold border border-[#D9A441]"
+                                : "bg-stone-100 text-[#5A4634]"
                             }`}
                           >
                             {index + 1}
@@ -463,11 +463,11 @@ export default function ScriptureReaderView({ scripture, initialChapterId = null
                         </td>
 
                         {/* Title */}
-                        <td className="py-3.5 px-4 font-serif text-sm font-bold text-[#111111]">
+                        <td className="py-3.5 px-4 font-serif text-sm font-bold text-[#2A1A12]">
                           <div className="flex items-center gap-2">
                             <span>{isHindi ? chapter.title : chapter.enTitle || chapter.title}</span>
                             {isCurrent && (
-                              <span className="px-2 py-0.5 rounded-full bg-[#7E0F15] text-white text-[#111111] text-[10px] font-bold border border-[#D9A441]">
+                              <span className="px-2 py-0.5 rounded-full bg-[#7E0F15] text-white text-[10px] font-bold border border-[#D9A441]">
                                 {isHindi ? "सक्रिय" : "Active"}
                               </span>
                             )}
@@ -475,8 +475,8 @@ export default function ScriptureReaderView({ scripture, initialChapterId = null
                         </td>
 
                         {/* Verse Count */}
-                        <td className="py-3.5 px-4 text-center text-[#555555] font-semibold">
-                          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-stone-50 border border-[#E5E5E5] text-[11px]">
+                        <td className="py-3.5 px-4 text-center text-[#5A4634] font-semibold">
+                          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#FFF6E0] border border-[#E3D3B3] text-[11px]">
                             <BookOpen className="w-3 h-3 text-[#D9A441]" />
                             <span>{chapter.items.length} {isHindi ? "श्लोक" : "verses"}</span>
                           </span>
@@ -505,7 +505,7 @@ export default function ScriptureReaderView({ scripture, initialChapterId = null
                                   handleChapterTableSelect(chapter.id, verseInput);
                                 }
                               }}
-                              className="w-16 px-2 py-1 text-xs rounded-lg border border-[#E5E5E5] bg-white text-[#111111] outline-none focus:border-[#D9A441] text-center"
+                              className="w-16 px-2 py-1 text-xs rounded-lg border border-[#E3D3B3] bg-[#FFF9EF] text-[#2A1A12] outline-none focus:border-[#D9A441] text-center"
                             />
                             <button
                               type="button"
@@ -526,7 +526,7 @@ export default function ScriptureReaderView({ scripture, initialChapterId = null
                           <button
                             type="button"
                             onClick={() => handleChapterTableSelect(chapter.id)}
-                            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white hover:bg-[#7E0F15] text-white text-[#111111] font-bold text-xs border border-[#E5E5E5] hover:border-[#D9A441] shadow-2xs transition-all cursor-pointer"
+                            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#FFF9EF] hover:bg-[#7E0F15] text-white font-bold text-xs border border-[#E3D3B3] hover:border-[#D9A441] shadow-2xs transition-all cursor-pointer"
                           >
                             <span>{isHindi ? "पाठ पढ़ें" : "Read"}</span>
                             <ArrowRight className="w-3.5 h-3.5 text-[#D9A441]" />
@@ -547,20 +547,20 @@ export default function ScriptureReaderView({ scripture, initialChapterId = null
         <>
           {/* 2. Middle Stats Bar & In-Chapter Search */}
           <div className="mt-4 flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
-            <div className="rounded-xl border border-[#E5E5E5] bg-stone-50/70 p-3.5 text-xs sm:text-sm text-[#111111] flex flex-col md:flex-row md:items-center justify-between gap-2.5 w-full shadow-2xs">
+            <div className="rounded-xl border border-[#E3D3B3] bg-[#FFF6E0]/70 p-3.5 text-xs sm:text-sm text-[#2A1A12] flex flex-col md:flex-row md:items-center justify-between gap-2.5 w-full shadow-2xs">
               <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
                 <div>
-                  <span className="font-bold text-[#111111]">{isHindi ? "पारंपरिक कुल परिमाण:" : "Traditional Total Corpus:"}</span>{" "}
-                  <span className="font-semibold text-[#555555]">{isHindi ? scripture.sourceTotal : scripture.enSourceTotal || scripture.sourceTotal}</span>
+                  <span className="font-bold text-[#2A1A12]">{isHindi ? "पारंपरिक कुल परिमाण:" : "Traditional Total Corpus:"}</span>{" "}
+                  <span className="font-semibold text-[#5A4634]">{isHindi ? scripture.sourceTotal : scripture.enSourceTotal || scripture.sourceTotal}</span>
                 </div>
                 <span className="hidden md:inline text-[#D9A441]">•</span>
                 <div>
-                  <span className="font-bold text-[#111111]">{isHindi ? "अध्याय में उपलब्ध:" : "Available in Chapter:"}</span>{" "}
+                  <span className="font-bold text-[#2A1A12]">{isHindi ? "अध्याय में उपलब्ध:" : "Available in Chapter:"}</span>{" "}
                   <span className="font-bold text-[#D9A441]">{availableCount} {isHindi ? "श्लोक/सूत्र" : "verses/sutras"}</span>
                 </div>
               </div>
               <div className="flex items-center gap-2">
-                <span className="text-[11px] font-bold text-[#111111] bg-[#7E0F15] text-white px-2.5 py-1 rounded-md border border-[#D9A441]">
+                <span className="text-[11px] font-bold text-[#2A1A12] bg-[#7E0F15] text-white px-2.5 py-1 rounded-md border border-[#D9A441]">
                   {isPaginated ? (isHindi ? "क्रमबद्ध पृष्ठीय वाचन" : "Paginated View") : (isHindi ? "सम्पूर्ण पाठांश दृश्य" : "Complete Chapter View")}
                 </span>
               </div>
@@ -574,14 +574,14 @@ export default function ScriptureReaderView({ scripture, initialChapterId = null
                   value={searchText}
                   onChange={(e) => setSearchText(e.target.value)}
                   placeholder={isHindi ? "श्लोक, अनुवाद या सूत्र खोजें..." : "Search verse, translation or sutra..."}
-                  className="w-full pl-8 pr-7 py-2 rounded-xl border border-[#E5E5E5] bg-white text-xs focus:border-[#D9A441] outline-none font-devanagari text-[#111111] shadow-2xs"
+                  className="w-full pl-8 pr-7 py-2 rounded-xl border border-[#E3D3B3] bg-[#FFF9EF] text-xs focus:border-[#D9A441] outline-none font-devanagari text-[#2A1A12] shadow-2xs"
                 />
               </div>
               {searchText && (
                 <button
                   type="button"
                   onClick={() => setSearchText("")}
-                  className="rounded-xl border border-[#E5E5E5] bg-white px-2.5 py-2 text-xs font-bold text-[#555555] hover:bg-stone-50 cursor-pointer shadow-2xs"
+                  className="rounded-xl border border-[#E3D3B3] bg-[#FFF9EF] px-2.5 py-2 text-xs font-bold text-[#5A4634] hover:bg-[#FFF6E0] cursor-pointer shadow-2xs"
                 >
                   {isHindi ? "हटाएँ" : "Clear"}
                 </button>
@@ -590,12 +590,12 @@ export default function ScriptureReaderView({ scripture, initialChapterId = null
           </div>
 
           {/* 3. Segmented Trilingual Tabs Bar (हिन्दी • English • हिंग्लिश • त्रिभाषी All 3) */}
-          <div className="mt-4 flex items-center justify-between flex-wrap gap-2.5 p-3 rounded-2xl bg-[#FFFFFF] border border-[#E5E5E5] shadow-xs">
-            <div className="flex items-center gap-1.5 text-xs font-bold text-[#111111]">
+          <div className="mt-4 flex items-center justify-between flex-wrap gap-2.5 p-3 rounded-2xl bg-[#FEF7E7] border border-[#E3D3B3] shadow-xs">
+            <div className="flex items-center gap-1.5 text-xs font-bold text-[#2A1A12]">
               <Sparkles className="w-4 h-4 text-[#D9A441]" />
               <span>{isHindi ? "व्याख्या एवं भावार्थ भाषा:" : "Translation & Meaning Mode:"}</span>
             </div>
-            <div className="flex items-center gap-1 overflow-x-auto text-xs font-bold p-1 rounded-xl bg-stone-50 border border-[#E5E5E5]">
+            <div className="flex items-center gap-1 overflow-x-auto text-xs font-bold p-1 rounded-xl bg-[#FFF6E0] border border-[#E3D3B3]">
               {[
                 { id: "all", label: isHindi ? "त्रिभाषी दृश्य" : "All 3 Languages" },
                 { id: "hindi", label: isHindi ? "हिन्दी भावार्थ" : "Hindi Meaning" },
@@ -608,8 +608,8 @@ export default function ScriptureReaderView({ scripture, initialChapterId = null
                   onClick={() => setReaderLanguage(lang.id)}
                   className={`px-3 py-1.5 rounded-lg transition-all duration-200 cursor-pointer whitespace-nowrap ${
                     readerLanguage === lang.id
-                      ? "bg-[#7E0F15] text-white text-[#111111] shadow-2xs font-bold border border-[#D9A441]"
-                      : "text-[#555555] hover:text-[#111111] hover:bg-white"
+                      ? "bg-[#7E0F15] text-white shadow-2xs font-bold border border-[#D9A441]"
+                      : "text-[#5A4634] hover:text-[#2A1A12] hover:bg-[#FFF9EF]"
                   }`}
                 >
                   {lang.label}
@@ -620,13 +620,13 @@ export default function ScriptureReaderView({ scripture, initialChapterId = null
 
           {/* 4. Top Pagination Controls (if paginated) */}
           {isPaginated && (
-            <div className="mt-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between border-b border-[#E5E5E5] pb-3">
+            <div className="mt-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between border-b border-[#E3D3B3] pb-3">
               <div className="flex items-center gap-2">
                 <button
                   type="button"
                   disabled={safePage <= 1}
                   onClick={() => navigatePage(-1)}
-                  className="inline-flex items-center gap-1 rounded-xl border border-[#E5E5E5] hover:border-[#D9A441] bg-white px-3 py-2 text-xs font-bold text-[#111111] disabled:opacity-40 hover:bg-stone-50 cursor-pointer disabled:cursor-not-allowed shadow-2xs transition-all"
+                  className="inline-flex items-center gap-1 rounded-xl border border-[#E3D3B3] hover:border-[#D9A441] bg-[#FFF9EF] px-3 py-2 text-xs font-bold text-[#2A1A12] disabled:opacity-40 hover:bg-[#FFF6E0] cursor-pointer disabled:cursor-not-allowed shadow-2xs transition-all"
                 >
                   <ChevronLeft className="w-3.5 h-3.5 text-[#D9A441]" />
                   <span>{isHindi ? "पिछला" : "Previous"}</span>
@@ -635,18 +635,18 @@ export default function ScriptureReaderView({ scripture, initialChapterId = null
                   type="button"
                   disabled={safePage >= totalPages}
                   onClick={() => navigatePage(1)}
-                  className="inline-flex items-center gap-1 rounded-xl border border-[#E5E5E5] hover:border-[#D9A441] bg-white px-3 py-2 text-xs font-bold text-[#111111] disabled:opacity-40 hover:bg-stone-50 cursor-pointer disabled:cursor-not-allowed shadow-2xs transition-all"
+                  className="inline-flex items-center gap-1 rounded-xl border border-[#E3D3B3] hover:border-[#D9A441] bg-[#FFF9EF] px-3 py-2 text-xs font-bold text-[#2A1A12] disabled:opacity-40 hover:bg-[#FFF6E0] cursor-pointer disabled:cursor-not-allowed shadow-2xs transition-all"
                 >
                   <span>{isHindi ? "अगला" : "Next"}</span>
                   <ChevronRight className="w-3.5 h-3.5 text-[#D9A441]" />
                 </button>
-                <span className="text-xs text-[#555555]">
+                <span className="text-xs text-[#5A4634]">
                   {isHindi ? `पृष्ठ ${safePage} / ${totalPages}` : `Page ${safePage} of ${totalPages}`}
                 </span>
               </div>
 
               <div className="flex items-center gap-2">
-                <span className="text-xs text-[#555555]">{isHindi ? "श्लोक संख्या:" : "Jump to verse:"}</span>
+                <span className="text-xs text-[#5A4634]">{isHindi ? "श्लोक संख्या:" : "Jump to verse:"}</span>
                 <input
                   type="number"
                   min="1"
@@ -654,12 +654,12 @@ export default function ScriptureReaderView({ scripture, initialChapterId = null
                   onChange={(e) => setJumpTo(e.target.value)}
                   onKeyDown={(e) => e.key === "Enter" && handleJump()}
                   placeholder={isHindi ? "संख्या..." : "Verse #..."}
-                  className="w-20 rounded-xl border border-[#E5E5E5] bg-white px-2.5 py-1.5 text-xs text-[#111111] outline-none focus:border-[#D9A441]"
+                  className="w-20 rounded-xl border border-[#E3D3B3] bg-[#FFF9EF] px-2.5 py-1.5 text-xs text-[#2A1A12] outline-none focus:border-[#D9A441]"
                 />
                 <button
                   type="button"
                   onClick={handleJump}
-                  className="rounded-xl bg-[#7E0F15] text-white hover:bg-[#ffe052] px-3 py-1.5 text-xs font-bold text-[#111111] cursor-pointer shadow-2xs border border-[#D9A441] transition-colors"
+                  className="rounded-xl bg-[#7E0F15] text-white hover:bg-[#ffe052] px-3 py-1.5 text-xs font-bold text-[#2A1A12] cursor-pointer shadow-2xs border border-[#D9A441] transition-colors"
                 >
                   {isHindi ? "जाएँ" : "Go"}
                 </button>
@@ -670,8 +670,8 @@ export default function ScriptureReaderView({ scripture, initialChapterId = null
           {/* 5. Verses Reading Cards */}
           <div className="mt-5 space-y-6">
             {visibleItems.length === 0 ? (
-              <div className="rounded-2xl border border-dashed border-[#E5E5E5] p-8 text-center text-[#555555]">
-                <p className="text-sm font-bold text-[#111111]">
+              <div className="rounded-2xl border border-dashed border-[#E3D3B3] p-8 text-center text-[#5A4634]">
+                <p className="text-sm font-bold text-[#2A1A12]">
                   {isHindi
                     ? "इस खोज अथवा अध्याय में कोई श्लोक/सूत्र उपलब्ध नहीं है।"
                     : "No verses or sutras available in this search/chapter."}
@@ -685,19 +685,19 @@ export default function ScriptureReaderView({ scripture, initialChapterId = null
                 return (
                   <article
                     key={item.number}
-                    className="group rounded-2xl border border-[#E5E5E5] hover:border-[#D9A441] bg-white p-5 sm:p-7 shadow-xs hover:shadow-md transition-all duration-300 relative overflow-hidden"
+                    className="group rounded-2xl border border-[#E3D3B3] hover:border-[#D9A441] bg-[#FFF9EF] p-5 sm:p-7 shadow-xs hover:shadow-md transition-all duration-300 relative overflow-hidden"
                   >
                     {/* Top Golden Accent Line */}
                     <div className="absolute top-0 left-0 right-0 h-1 bg-[#D9A441]" />
 
                     {/* Verse Header Row */}
-                    <div className="flex items-center justify-between pb-3.5 border-b border-[#E5E5E5] gap-2">
+                    <div className="flex items-center justify-between pb-3.5 border-b border-[#E3D3B3] gap-2">
                       <div className="flex items-center gap-2">
-                        <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-[#7E0F15] text-white text-[#111111] text-xs font-bold border border-[#D9A441] shadow-2xs">
-                          <Flame className="w-3 h-3 text-[#C62828]" />
+                        <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-[#7E0F15] text-white text-xs font-bold border border-[#D9A441] shadow-2xs">
+                          <Flame className="w-3 h-3 text-[#7E0F15]" />
                           <span>{isHindi ? `श्लोक / सूत्र ${item.number}` : `Verse / Sutra ${item.number}`}</span>
                         </span>
-                        <span className="text-xs text-[#555555] font-serif hidden sm:inline">
+                        <span className="text-xs text-[#5A4634] font-serif hidden sm:inline">
                           {selectedChapter.title.split("•")[0]?.trim()}
                         </span>
                       </div>
@@ -711,13 +711,13 @@ export default function ScriptureReaderView({ scripture, initialChapterId = null
                           title={isPlayingThis ? (isHindi ? "सस्वर उच्चारण रोकें" : "Stop chanting") : (isHindi ? "सस्वर वैदिक उच्चारण सुनें" : "Listen to Vedic recitation")}
                           className={`inline-flex items-center gap-1 px-3 py-1.5 rounded-xl text-xs font-bold transition-all duration-200 cursor-pointer shadow-2xs ${
                             isPlayingThis
-                              ? "bg-[#7E0F15] text-white text-[#111111] border border-[#D9A441] animate-pulse"
-                              : "bg-white hover:bg-stone-50 text-[#111111] border border-[#E5E5E5] hover:border-[#D9A441]"
+                              ? "bg-[#7E0F15] text-white border border-[#D9A441] animate-pulse"
+                              : "bg-[#FFF9EF] hover:bg-[#FFF6E0] text-[#2A1A12] border border-[#E3D3B3] hover:border-[#D9A441]"
                           }`}
                         >
                           {isPlayingThis ? (
                             <>
-                              <VolumeX className="w-3.5 h-3.5 text-[#C62828]" />
+                              <VolumeX className="w-3.5 h-3.5 text-[#7E0F15]" />
                               <span className="hidden sm:inline">{isHindi ? "रोकें" : "Stop"}</span>
                             </>
                           ) : (
@@ -733,7 +733,7 @@ export default function ScriptureReaderView({ scripture, initialChapterId = null
                           type="button"
                           onClick={() => handleCopyVerse(item)}
                           title={isHindi ? "श्लोक एवं अनुवाद कॉपी करें" : "Copy verse & translation"}
-                          className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl border border-[#E5E5E5] hover:border-[#D9A441] bg-white text-[#555555] hover:text-[#111111] transition-colors cursor-pointer shadow-2xs"
+                          className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl border border-[#E3D3B3] hover:border-[#D9A441] bg-[#FFF9EF] text-[#5A4634] hover:text-[#2A1A12] transition-colors cursor-pointer shadow-2xs"
                         >
                           {isCopiedThis ? (
                             <>
@@ -742,8 +742,8 @@ export default function ScriptureReaderView({ scripture, initialChapterId = null
                             </>
                           ) : (
                             <>
-                              <Copy className="w-3.5 h-3.5 text-[#555555]" />
-                              <span className="text-[11px] font-semibold text-[#555555] hidden sm:inline">{isHindi ? "कॉपी" : "Copy"}</span>
+                              <Copy className="w-3.5 h-3.5 text-[#5A4634]" />
+                              <span className="text-[11px] font-semibold text-[#5A4634] hidden sm:inline">{isHindi ? "कॉपी" : "Copy"}</span>
                             </>
                           )}
                         </button>
@@ -753,7 +753,7 @@ export default function ScriptureReaderView({ scripture, initialChapterId = null
                           type="button"
                           onClick={() => handleShareVerse(item)}
                           title={isHindi ? "श्लोक साझा करें" : "Share verse"}
-                          className="p-1.5 rounded-xl border border-[#E5E5E5] hover:border-[#D9A441] bg-white text-[#555555] hover:text-[#111111] transition-colors cursor-pointer shadow-2xs"
+                          className="p-1.5 rounded-xl border border-[#E3D3B3] hover:border-[#D9A441] bg-[#FFF9EF] text-[#5A4634] hover:text-[#2A1A12] transition-colors cursor-pointer shadow-2xs"
                         >
                           <Share2 className="w-3.5 h-3.5 text-[#D9A441]" />
                         </button>
@@ -761,7 +761,7 @@ export default function ScriptureReaderView({ scripture, initialChapterId = null
                     </div>
 
                     {/* Pure Devanagari Sanskrit Altar Box with Golden Quotation / Danda Ornaments */}
-                    <div className="my-5 rounded-2xl border border-[#E5E5E5] border-l-4 border-l-[#D9A441] bg-white p-5 sm:p-8 shadow-xs text-center relative overflow-hidden group/altar">
+                    <div className="my-5 rounded-2xl border border-[#E3D3B3] border-l-4 border-l-[#D9A441] bg-[#FFF9EF] p-5 sm:p-8 shadow-xs text-center relative overflow-hidden group/altar">
                       {/* Sacred Top Danda Emblem */}
                       <div className="flex items-center justify-center gap-2 mb-3 text-[#D9A441]">
                         <span className="h-[1px] w-8 sm:w-16 bg-[#D9A441]/40" />
@@ -771,7 +771,7 @@ export default function ScriptureReaderView({ scripture, initialChapterId = null
 
                       {/* Pure Sanskrit Verse (0% Roman Transliteration) in Noto Serif Devanagari */}
                       <p
-                        className={`font-serif font-bold text-[#111111] whitespace-pre-line select-text tracking-wide ${
+                        className={`font-serif font-bold text-[#2A1A12] whitespace-pre-line select-text tracking-wide ${
                           fontSizes[fontSize] || fontSizes.default
                         }`}
                       >
@@ -790,9 +790,9 @@ export default function ScriptureReaderView({ scripture, initialChapterId = null
                     <div className="space-y-3">
                       {/* 1. Hindi Translation */}
                       {item.hindi && (readerLanguage === "all" || readerLanguage === "hindi") && (
-                        <div className="p-4 rounded-xl bg-stone-50/70 border border-[#E5E5E5] text-xs sm:text-sm text-[#111111] font-devanagari leading-relaxed shadow-2xs">
+                        <div className="p-4 rounded-xl bg-[#FFF6E0]/70 border border-[#E3D3B3] text-xs sm:text-sm text-[#2A1A12] font-devanagari leading-relaxed shadow-2xs">
                           <div className="flex items-center gap-1.5 mb-1.5">
-                            <span className="px-2.5 py-0.5 rounded-full bg-[#7E0F15] text-white text-[#111111] font-bold text-[10px] border border-[#D9A441]">
+                            <span className="px-2.5 py-0.5 rounded-full bg-[#7E0F15] text-white font-bold text-[10px] border border-[#D9A441]">
                               {isHindi ? "हिन्दी भावार्थ" : "Hindi Meaning"}
                             </span>
                           </div>
@@ -802,32 +802,32 @@ export default function ScriptureReaderView({ scripture, initialChapterId = null
 
                       {/* 2. English Translation */}
                       {item.english && (readerLanguage === "all" || readerLanguage === "english") && (
-                        <div className="p-4 rounded-xl bg-stone-50/70 border border-[#E5E5E5] text-xs sm:text-sm text-[#111111] leading-relaxed shadow-2xs font-serif">
+                        <div className="p-4 rounded-xl bg-[#FFF6E0]/70 border border-[#E3D3B3] text-xs sm:text-sm text-[#2A1A12] leading-relaxed shadow-2xs font-serif">
                           <div className="flex items-center gap-1.5 mb-1.5">
-                            <span className="px-2.5 py-0.5 rounded-full bg-[#7E0F15] text-white text-[#111111] font-bold text-[10px] border border-[#D9A441] font-sans">
+                            <span className="px-2.5 py-0.5 rounded-full bg-[#7E0F15] text-white font-bold text-[10px] border border-[#D9A441] font-sans">
                               {isHindi ? "English अनुवाद" : "English Translation"}
                             </span>
                           </div>
-                          <p className="italic text-[#111111]">"{item.english}"</p>
+                          <p className="italic text-[#2A1A12]">"{item.english}"</p>
                         </div>
                       )}
 
                       {/* 3. Hinglish Explanation */}
                       {(item.hinglish || item.hindi) && (readerLanguage === "all" || readerLanguage === "hinglish") && (
-                        <div className="p-4 rounded-xl bg-stone-50/70 border border-[#E5E5E5] text-xs sm:text-sm text-[#111111] leading-relaxed font-sans shadow-2xs">
+                        <div className="p-4 rounded-xl bg-[#FFF6E0]/70 border border-[#E3D3B3] text-xs sm:text-sm text-[#2A1A12] leading-relaxed font-sans shadow-2xs">
                           <div className="flex items-center gap-1.5 mb-1.5">
-                            <span className="px-2.5 py-0.5 rounded-full bg-[#7E0F15] text-white text-[#111111] font-bold text-[10px] border border-[#D9A441]">
+                            <span className="px-2.5 py-0.5 rounded-full bg-[#7E0F15] text-white font-bold text-[10px] border border-[#D9A441]">
                               {isHindi ? "सरल हिंग्लिश व्याख्या" : "Hinglish Guide"}
                             </span>
                           </div>
-                          <p className="text-[#555555]">{item.hinglish || item.hindi}</p>
+                          <p className="text-[#5A4634]">{item.hinglish || item.hindi}</p>
                         </div>
                       )}
 
                       {/* Shastric Commentary if available */}
                       {item.commentary && (
-                        <div className="rounded-xl border border-[#E5E5E5] bg-stone-50 p-4 text-xs sm:text-sm leading-relaxed text-[#555555] font-devanagari">
-                          <div className="flex items-center gap-1.5 font-bold text-[#111111] mb-1">
+                        <div className="rounded-xl border border-[#E3D3B3] bg-[#FFF6E0] p-4 text-xs sm:text-sm leading-relaxed text-[#5A4634] font-devanagari">
+                          <div className="flex items-center gap-1.5 font-bold text-[#2A1A12] mb-1">
                             <Sparkles className="w-3.5 h-3.5 text-[#D9A441]" />
                             <span>{isHindi ? "शास्त्रीय भाष्य एवं दार्शनिक रहस्य:" : "Shastric Commentary & Philosophical Insight:"}</span>
                           </div>
@@ -843,7 +843,7 @@ export default function ScriptureReaderView({ scripture, initialChapterId = null
 
           {/* 6. Bottom Numbered Pagination */}
           {isPaginated && (
-            <div className="mt-6 pt-4 border-t border-[#E5E5E5] flex flex-col sm:flex-row items-center justify-between gap-3">
+            <div className="mt-6 pt-4 border-t border-[#E3D3B3] flex flex-col sm:flex-row items-center justify-between gap-3">
               <button
                 type="button"
                 disabled={safePage <= 1}
@@ -851,7 +851,7 @@ export default function ScriptureReaderView({ scripture, initialChapterId = null
                   navigatePage(-1);
                   window.scrollTo({ top: 300, behavior: "smooth" });
                 }}
-                className="inline-flex items-center gap-1 rounded-xl border border-[#E5E5E5] hover:border-[#D9A441] bg-white px-3 py-2 text-xs font-bold text-[#111111] disabled:opacity-40 hover:bg-stone-50 cursor-pointer disabled:cursor-not-allowed shadow-2xs transition-all"
+                className="inline-flex items-center gap-1 rounded-xl border border-[#E3D3B3] hover:border-[#D9A441] bg-[#FFF9EF] px-3 py-2 text-xs font-bold text-[#2A1A12] disabled:opacity-40 hover:bg-[#FFF6E0] cursor-pointer disabled:cursor-not-allowed shadow-2xs transition-all"
               >
                 <ChevronLeft className="w-3.5 h-3.5 text-[#D9A441]" />
                 <span>{isHindi ? "पिछला पृष्ठ" : "Previous Page"}</span>
@@ -861,7 +861,7 @@ export default function ScriptureReaderView({ scripture, initialChapterId = null
                 {getPaginationNumbers().map((item, idx) => {
                   if (item === "...") {
                     return (
-                      <span key={`dots-${idx}`} className="px-2 text-xs text-[#555555]">
+                      <span key={`dots-${idx}`} className="px-2 text-xs text-[#5A4634]">
                         ...
                       </span>
                     );
@@ -877,8 +877,8 @@ export default function ScriptureReaderView({ scripture, initialChapterId = null
                       }}
                       className={`min-w-[36px] min-h-[36px] rounded-xl text-xs font-bold cursor-pointer transition-all flex items-center justify-center ${
                         currentPage === pageNo
-                          ? "bg-[#7E0F15] text-white text-[#111111] shadow-2xs border border-[#D9A441] font-extrabold"
-                          : "bg-white text-[#555555] hover:bg-stone-50 hover:text-[#111111] hover:border-[#D9A441] border border-[#E5E5E5]"
+                          ? "bg-[#7E0F15] text-white shadow-2xs border border-[#D9A441] font-extrabold"
+                          : "bg-[#FFF9EF] text-[#5A4634] hover:bg-[#FFF6E0] hover:text-[#2A1A12] hover:border-[#D9A441] border border-[#E3D3B3]"
                       }`}
                     >
                       {pageNo}
@@ -894,7 +894,7 @@ export default function ScriptureReaderView({ scripture, initialChapterId = null
                   navigatePage(1);
                   window.scrollTo({ top: 300, behavior: "smooth" });
                 }}
-                className="inline-flex items-center gap-1 rounded-xl border border-[#E5E5E5] hover:border-[#D9A441] bg-white px-3 py-2 text-xs font-bold text-[#111111] disabled:opacity-40 hover:bg-stone-50 cursor-pointer disabled:cursor-not-allowed shadow-2xs transition-all"
+                className="inline-flex items-center gap-1 rounded-xl border border-[#E3D3B3] hover:border-[#D9A441] bg-[#FFF9EF] px-3 py-2 text-xs font-bold text-[#2A1A12] disabled:opacity-40 hover:bg-[#FFF6E0] cursor-pointer disabled:cursor-not-allowed shadow-2xs transition-all"
               >
                 <span>{isHindi ? "अगला पृष्ठ" : "Next Page"}</span>
                 <ChevronRight className="w-3.5 h-3.5 text-[#D9A441]" />
