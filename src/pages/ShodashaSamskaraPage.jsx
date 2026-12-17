@@ -30,7 +30,7 @@ import {
   SHODASHA_SAMSKARAS_LIST,
   SAMSKARA_STAGES
 } from "../data/samskarasData.js";
-import bannerAltar from "../assets/images/library/banners/banner-altar.png";
+import bannerAltar from "../assets/images/library/banners/banner-altar.jpg";
 
 export default function ShodashaSamskaraPage() {
   const { isHindi } = useLanguage();

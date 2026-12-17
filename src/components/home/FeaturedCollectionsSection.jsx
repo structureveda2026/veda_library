@@ -1,13 +1,13 @@
-import React from "react";
+﻿import React from "react";
 import { ArrowRight, Sparkles } from "lucide-react";
 import { FEATURED_COLLECTIONS } from "../../data/libraryHomeData.js";
 import { useLanguage } from "../../context/LanguageContext.jsx";
 
 // Import banner images for collections
-import sanctumImg from "../../assets/images/library/banners/banner-sanctum.png";
-import sacredDetailsImg from "../../assets/images/library/banners/banner-sacred-details.png";
-import fireRitualImg from "../../assets/images/library/banners/banner-fire-ritual.png";
-import kashiGhatImg from "../../assets/images/library/banners/banner-kashi-ghat.png";
+import sanctumImg from "../../assets/images/library/banners/banner-sanctum.jpg";
+import sacredDetailsImg from "../../assets/images/library/banners/banner-sacred-details.jpg";
+import fireRitualImg from "../../assets/images/library/banners/banner-fire-ritual.jpg";
+import kashiGhatImg from "../../assets/images/library/banners/banner-kashi-ghat.jpg";
 
 const COLLECTION_IMAGES = {
   "banner-sanctum.png": sanctumImg,

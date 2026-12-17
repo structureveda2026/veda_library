@@ -18,7 +18,7 @@ import {
   Check,
   Layers
 } from "lucide-react";
-import bannerSanctum from "../assets/images/library/banners/banner-sanctum.png";
+import bannerSanctum from "../assets/images/library/banners/banner-sanctum.jpg";
 
 const SCHOLARS_DIRECTORY = [
   {

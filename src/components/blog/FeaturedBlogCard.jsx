@@ -1,4 +1,4 @@
-import React from "react";
+﻿import React from "react";
 import { Link } from "react-router-dom";
 import {
   Sparkles,
@@ -9,7 +9,7 @@ import {
   User,
   BookOpen,
 } from "lucide-react";
-import bannerFireRitualImg from "../../assets/images/library/banners/banner-fire-ritual.png";
+import bannerFireRitualImg from "../../assets/images/library/banners/banner-fire-ritual.jpg";
 import { useLanguage } from "../../context/LanguageContext.jsx";
 
 const CATEGORY_MAP = {

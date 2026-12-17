@@ -1,4 +1,4 @@
-import React, { useState, useMemo, useEffect } from "react";
+﻿import React, { useState, useMemo, useEffect } from "react";
 import { useParams, useNavigate, Link } from "react-router-dom";
 import { useLanguage } from "../../context/LanguageContext.jsx";
 import SEO from "../common/SEO.jsx";
@@ -51,10 +51,10 @@ import bannerRigveda from "../../assets/images/library/banners/banner-rigveda.jp
 import bannerYajurveda from "../../assets/images/library/banners/banner-yajurveda.jpg";
 import bannerSamaveda from "../../assets/images/library/banners/banner-samaveda.jpg";
 import bannerAtharvaveda from "../../assets/images/library/banners/banner-atharvaveda.jpg";
-import bannerSanctum from "../../assets/images/library/banners/banner-sanctum.png";
-import bannerFireRitual from "../../assets/images/library/banners/banner-fire-ritual.png";
-import bannerKashiGhat from "../../assets/images/library/banners/banner-kashi-ghat.png";
-import bannerSacredDetails from "../../assets/images/library/banners/banner-sacred-details.png";
+import bannerSanctum from "../../assets/images/library/banners/banner-sanctum.jpg";
+import bannerFireRitual from "../../assets/images/library/banners/banner-fire-ritual.jpg";
+import bannerKashiGhat from "../../assets/images/library/banners/banner-kashi-ghat.jpg";
+import bannerSacredDetails from "../../assets/images/library/banners/banner-sacred-details.jpg";
 
 const CARD_IMAGES = {
   "card-rigveda.jpg": cardRigvedaImg,

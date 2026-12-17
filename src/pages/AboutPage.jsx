@@ -25,8 +25,8 @@ import {
   Globe2,
   Cpu
 } from "lucide-react";
-import bannerSanctum from "../assets/images/library/banners/banner-sanctum.png";
-import bannerKashiGhat from "../assets/images/library/banners/banner-kashi-ghat.png";
+import bannerSanctum from "../assets/images/library/banners/banner-sanctum.jpg";
+import bannerKashiGhat from "../assets/images/library/banners/banner-kashi-ghat.jpg";
 
 export default function AboutPage({ onOpenSearch }) {
   const navigate = useNavigate();

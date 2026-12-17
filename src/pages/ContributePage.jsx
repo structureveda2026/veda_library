@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+﻿import React, { useState } from "react";
 import { Link } from "react-router-dom";
 import SEO from "../components/common/SEO.jsx";
 import { useLanguage } from "../context/LanguageContext.jsx";
@@ -15,7 +15,7 @@ import {
   AlertCircle,
   Home
 } from "lucide-react";
-import bannerFireRitual from "../assets/images/library/banners/banner-fire-ritual.png";
+import bannerFireRitual from "../assets/images/library/banners/banner-fire-ritual.jpg";
 
 export default function ContributePage() {
   const { isHindi } = useLanguage();

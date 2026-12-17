@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+﻿import React, { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import {
   ArrowRight,
@@ -35,10 +35,10 @@ const MANTRA_EN = [
 
 const SECTION_SPACE = "mt-10 sm:mt-12 px-4 sm:px-6 max-w-[1200px] mx-auto";
 
-import bannerSanctum from "../../assets/images/library/banners/banner-sanctum.png";
-import bannerSacredDetails from "../../assets/images/library/banners/banner-sacred-details.png";
-import bannerFireRitual from "../../assets/images/library/banners/banner-fire-ritual.png";
-import bannerKashiGhat from "../../assets/images/library/banners/banner-kashi-ghat.png";
+import bannerSanctum from "../../assets/images/library/banners/banner-sanctum.jpg";
+import bannerSacredDetails from "../../assets/images/library/banners/banner-sacred-details.jpg";
+import bannerFireRitual from "../../assets/images/library/banners/banner-fire-ritual.jpg";
+import bannerKashiGhat from "../../assets/images/library/banners/banner-kashi-ghat.jpg";
 
 const COLLECTION_IMAGES = {
   "banner-sanctum.png": bannerSanctum,

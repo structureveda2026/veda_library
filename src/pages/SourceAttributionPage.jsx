@@ -1,4 +1,4 @@
-import React from "react";
+﻿import React from "react";
 import { Link } from "react-router-dom";
 import SEO from "../components/common/SEO.jsx";
 import { useLanguage } from "../context/LanguageContext.jsx";
@@ -17,7 +17,7 @@ import {
   Scroll,
   Home
 } from "lucide-react";
-import bannerSanctum from "../assets/images/library/banners/banner-sanctum.png";
+import bannerSanctum from "../assets/images/library/banners/banner-sanctum.jpg";
 
 export default function SourceAttributionPage() {
   const { isHindi } = useLanguage();

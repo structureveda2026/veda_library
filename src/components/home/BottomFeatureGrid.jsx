@@ -1,12 +1,12 @@
-import React, { useState } from "react";
+﻿import React, { useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight, BookOpen, Check, AlertCircle } from "lucide-react";
 import { useLanguage } from "../../context/LanguageContext.jsx";
 import yagyaFireImg from "../../assets/images/library/cards/card-yagya-fire.jpg";
 import templeGhatImg from "../../assets/images/library/banners/banner-temple-ghat.jpg";
-import bannerSanctum from "../../assets/images/library/banners/banner-sanctum.png";
-import bannerFireRitual from "../../assets/images/library/banners/banner-fire-ritual.png";
-import bannerKashiGhat from "../../assets/images/library/banners/banner-kashi-ghat.png";
+import bannerSanctum from "../../assets/images/library/banners/banner-sanctum.jpg";
+import bannerFireRitual from "../../assets/images/library/banners/banner-fire-ritual.jpg";
+import bannerKashiGhat from "../../assets/images/library/banners/banner-kashi-ghat.jpg";
 
 const RECENTLY_ADDED = [
   {

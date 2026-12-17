@@ -1,10 +1,8 @@
-import { VEDIC_MANTRAS, getMantraById, ALL_VEDIC_MANTRAS } from "../data/vedicMantrasData.js";
-import { VEDA_HIERARCHY_TREE, findNodeById } from "../data/vedaHierarchyTree.js";
-import { SUBJECTS_DATA, CATEGORIES_DATA } from "../data/categoryTemplatesData.js";
-import {
-  MANTRAS_STOTRAS_LIST,
-  getMantraBySlug as getStaticMantraBySlug,
-} from "../data/mantraStotraData.js";
+const loadVedaTree = () => import("../data/vedaHierarchyTree.js");
+const loadCategoryTemplates = () => import("../data/categoryTemplatesData.js");
+
+const loadVedicMantras = () => import("../data/vedicMantrasData.js");
+const loadMantraStotra = () => import("../data/mantraStotraData.js");
 
 const RESOLVED_ENV_API_URL =
   (typeof import.meta !== "undefined" &&
@@ -488,26 +486,32 @@ function translateStatsToEn(statsStr) {
     .replace(/छंद/g, "Metre");
 }
 
+let _treeModCache = null;
 const localNodesList = [];
-function collectNodes(n) {
-  if (!n) return;
-  localNodesList.push(n);
-  if (n.children) n.children.forEach(collectNodes);
+function ensureLocalNodes(treeMod) {
+  if (_treeModCache) return _treeModCache;
+  _treeModCache = treeMod;
+  const collectNodes = (n) => {
+    if (!n) return;
+    localNodesList.push(n);
+    if (n.children) n.children.forEach(collectNodes);
+  };
+  collectNodes(treeMod.VEDA_HIERARCHY_TREE);
+  return treeMod;
 }
-collectNodes(VEDA_HIERARCHY_TREE);
 
 function findMatchingLocalTreeNode(remoteNode) {
   if (!remoteNode) return null;
   if (remoteNode.id) {
-    const res = findNodeById(remoteNode.id);
+    const res = _treeModCache?.findNodeById(remoteNode.id);
     if (res && res.node) return res.node;
   }
   if (remoteNode.slug) {
-    const res = findNodeById(remoteNode.slug);
+    const res = _treeModCache?.findNodeById(remoteNode.slug);
     if (res && res.node) return res.node;
   }
   if (remoteNode.mantraId) {
-    const res = findNodeById(remoteNode.mantraId);
+    const res = _treeModCache?.findNodeById(remoteNode.mantraId);
     if (res && res.node) return res.node;
   }
   if (remoteNode.enName) {
@@ -572,7 +576,7 @@ function mergeAvailableTexts(remoteTexts, fallbackTexts) {
 
     let treeMatch = null;
     if (remote.mantraId) {
-      const res = findNodeById(remote.mantraId);
+      const res = _treeModCache?.findNodeById(remote.mantraId);
       if (res && res.node) treeMatch = res.node;
     }
 
@@ -711,6 +715,12 @@ export const VedicLibraryService = {
         if (result && result.success && result.data) {
           const vedaData = result.data;
           const isCoreVeda = ["rigveda", "yajurveda", "samaveda", "atharvaveda"].includes(slug);
+          let SUBJECTS_DATA = {};
+          if (!isCoreVeda) {
+            const [tplMod, treeMod] = await Promise.all([loadCategoryTemplates(), loadVedaTree()]);
+            SUBJECTS_DATA = tplMod.SUBJECTS_DATA || {};
+            ensureLocalNodes(treeMod);
+          }
           const key = `veda/${slug}`;
           const fallbackSubject = isCoreVeda
             ? {}
@@ -798,6 +808,9 @@ export const VedicLibraryService = {
     if (["rigveda", "yajurveda", "samaveda", "atharvaveda"].includes(slug)) return null;
 
     // Keep local fallback for non-Veda scripture categories.
+    const [tplMod, treeMod] = await Promise.all([loadCategoryTemplates(), loadVedaTree()]);
+    const SUBJECTS_DATA = tplMod.SUBJECTS_DATA || {};
+    const { VEDA_HIERARCHY_TREE } = ensureLocalNodes(treeMod);
     const key = `veda/${slug}`;
     const subjectData =
       SUBJECTS_DATA[key] ||
@@ -889,6 +902,7 @@ export const VedicLibraryService = {
     if (apiOnly) return { mantra: null, isLive: false };
 
     // Local fallback for non-Veda reader routes.
+    const { getMantraById, ALL_VEDIC_MANTRAS } = await loadVedicMantras();
     const localMantra = getMantraById(mantraId) || ALL_VEDIC_MANTRAS[0];
     return {
       mantra: localMantra,
@@ -933,6 +947,7 @@ export const VedicLibraryService = {
     }
 
     // Local fallback search for non-Veda search flows.
+    const { ALL_VEDIC_MANTRAS } = await loadVedicMantras();
     const filtered = ALL_VEDIC_MANTRAS.filter((m) => {
       if (vedaId !== "all" && m.vedaId !== vedaId) return false;
       if (!query.trim()) return true;
@@ -992,6 +1007,7 @@ export const VedicLibraryService = {
       // Fallback to local static data when API is unreachable
     }
 
+    const { CATEGORIES_DATA } = await loadCategoryTemplates();
     const isMantraStotra = ["mantra", "stotra", "mantra-stotra"].includes(normalizedCat);
     const fallbackList =
       CATEGORIES_DATA[normalizedCat]?.subCategories ||
@@ -1034,6 +1050,7 @@ export const VedicLibraryService = {
       // Fallback to local static data when API is unreachable
     }
 
+    const { CATEGORIES_DATA } = await loadCategoryTemplates();
     const isMantraStotra = ["mantra", "stotra", "mantra-stotra"].includes(normalizedCat);
     const catSubs =
       CATEGORIES_DATA[normalizedCat]?.subCategories ||
@@ -1044,6 +1061,7 @@ export const VedicLibraryService = {
         (b) => (b.slug || b.id || "").toLowerCase() === String(slug).toLowerCase()
       ) || null;
 
+    const { MANTRAS_STOTRAS_LIST } = await loadMantraStotra();
     const normalizedSlug = String(slug).toLowerCase();
     const normalizedItems = MANTRAS_STOTRAS_LIST.map(normalizeMantraStotraItem)
       .filter(Boolean)
@@ -1133,6 +1151,7 @@ export const VedicLibraryService = {
       // Fallback to local static data when API is unreachable
     }
 
+    const { MANTRAS_STOTRAS_LIST } = await loadMantraStotra();
     let filtered = MANTRAS_STOTRAS_LIST.map(normalizeMantraStotraItem).filter(Boolean);
     if (type && type !== "all") {
       filtered = filtered.filter((item) => item.type === type);
@@ -1205,6 +1224,7 @@ export const VedicLibraryService = {
       // Fallback to local static data when API is unreachable
     }
 
+    const { getMantraBySlug: getStaticMantraBySlug } = await loadMantraStotra();
     const local = getStaticMantraBySlug(idOrSlug);
     return {
       item: local ? normalizeMantraStotraItem(local) : null,

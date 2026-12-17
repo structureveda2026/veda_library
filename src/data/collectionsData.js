@@ -1,12 +1,12 @@
-// Comprehensive Curated Collections Data
+﻿// Comprehensive Curated Collections Data
 // 100% Aligned with Veda Library Specification & Document Structure
 
-import sanctumImg from "../assets/images/library/banners/banner-sanctum.png";
-import sacredDetailsImg from "../assets/images/library/banners/banner-sacred-details.png";
-import fireRitualImg from "../assets/images/library/banners/banner-fire-ritual.png";
-import kashiGhatImg from "../assets/images/library/banners/banner-kashi-ghat.png";
-import yagyaHeroImg from "../assets/images/library/banners/banner-yagya-hero.png";
-import altarImg from "../assets/images/library/banners/banner-altar.png";
+import sanctumImg from "../assets/images/library/banners/banner-sanctum.jpg";
+import sacredDetailsImg from "../assets/images/library/banners/banner-sacred-details.jpg";
+import fireRitualImg from "../assets/images/library/banners/banner-fire-ritual.jpg";
+import kashiGhatImg from "../assets/images/library/banners/banner-kashi-ghat.jpg";
+import yagyaHeroImg from "../assets/images/library/banners/banner-yagya-hero.jpg";
+import altarImg from "../assets/images/library/banners/banner-altar.jpg";
 import bannerTempleGhat from "../assets/images/library/banners/banner-temple-ghat.jpg";
 
 import cardRigvedaImg from "../assets/images/library/cards/card-rigveda.jpg";

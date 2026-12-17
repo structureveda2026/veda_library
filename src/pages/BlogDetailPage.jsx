@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo } from "react";
+﻿import React, { useState, useEffect, useMemo } from "react";
 import { useParams, Link, useNavigate } from "react-router-dom";
 import { useLanguage } from "../context/LanguageContext.jsx";
 import SEO from "../components/common/SEO.jsx";
@@ -31,7 +31,7 @@ import BlogService from "../services/blogService.js";
 import BlogCard from "../components/blog/BlogCard.jsx";
 import AstromantraSidebar from "../components/blog/AstromantraSidebar.jsx";
 import { FALLBACK_BLOG_CATEGORIES, FALLBACK_BLOGS } from "../data/blogFallbackData.js";
-import bannerFireRitualImg from "../assets/images/library/banners/banner-fire-ritual.png";
+import bannerFireRitualImg from "../assets/images/library/banners/banner-fire-ritual.jpg";
 
 export default function BlogDetailPage() {
   const { isHindi, isEnglish } = useLanguage();

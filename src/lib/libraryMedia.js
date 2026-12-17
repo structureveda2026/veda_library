@@ -1,16 +1,16 @@
-import {
+﻿import {
   resolveMediaUrl,
   normalizeCategorySlugInput,
 } from "../services/vedicLibraryService.js";
 
 // Banners
 import bannerVedasHeritage from "../assets/images/library/banners/banner-vedas-heritage.jpg";
-import bannerSanctum from "../assets/images/library/banners/banner-sanctum.png";
-import bannerFireRitual from "../assets/images/library/banners/banner-fire-ritual.png";
-import bannerKashiGhat from "../assets/images/library/banners/banner-kashi-ghat.png";
-import bannerSacredDetails from "../assets/images/library/banners/banner-sacred-details.png";
+import bannerSanctum from "../assets/images/library/banners/banner-sanctum.jpg";
+import bannerFireRitual from "../assets/images/library/banners/banner-fire-ritual.jpg";
+import bannerKashiGhat from "../assets/images/library/banners/banner-kashi-ghat.jpg";
+import bannerSacredDetails from "../assets/images/library/banners/banner-sacred-details.jpg";
 import bannerTempleGhat from "../assets/images/library/banners/banner-temple-ghat.jpg";
-import bannerAltar from "../assets/images/library/banners/banner-altar.png";
+import bannerAltar from "../assets/images/library/banners/banner-altar.jpg";
 import bannerTempleHero from "../assets/images/library/banners/banner-temple-hero.jpg";
 import bannerRigveda from "../assets/images/library/banners/banner-rigveda.jpg";
 import bannerYajurveda from "../assets/images/library/banners/banner-yajurveda.jpg";

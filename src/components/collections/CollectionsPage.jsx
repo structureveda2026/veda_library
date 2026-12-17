@@ -24,7 +24,7 @@ import {
 } from "lucide-react";
 
 import { COLLECTIONS_LIST, getCollectionById } from "../../data/collectionsData";
-import kashiAartiImg from "../../assets/images/library/banners/banner-kashi-ghat.png";
+import kashiAartiImg from "../../assets/images/library/banners/banner-kashi-ghat.jpg";
 import { useLanguage } from "../../context/LanguageContext.jsx";
 
 const CATEGORY_TABS = [

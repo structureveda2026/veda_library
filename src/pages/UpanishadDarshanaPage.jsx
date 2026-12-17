@@ -1,4 +1,4 @@
-import React, { useState, useMemo, useEffect } from "react";
+﻿import React, { useState, useMemo, useEffect } from "react";
 import { useNavigate, useSearchParams, useLocation, Link } from "react-router-dom";
 import {
   BookOpen,
@@ -48,7 +48,7 @@ import SEO from "../components/common/SEO.jsx";
 import UpanishadsCategoryView from "../components/library/UpanishadsCategoryView.jsx";
 import ScriptureReaderView from "../components/common/ScriptureReaderView.jsx";
 import DarshanaTaxonomyView from "../components/knowledge/DarshanaTaxonomyView.jsx";
-import bannerKashiGhat from "../assets/images/library/banners/banner-kashi-ghat.png";
+import bannerKashiGhat from "../assets/images/library/banners/banner-kashi-ghat.jpg";
 import cardUpanishadImg from "../assets/images/library/cards/card-upanishad.jpg";
 
 export const READER_UPANISHADS = [

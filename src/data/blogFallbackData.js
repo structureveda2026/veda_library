@@ -7,7 +7,7 @@ import cardAtharvavedaImg from "../assets/images/library/cards/card-atharvaveda.
 import cardYagyaFireImg from "../assets/images/library/cards/card-yagya-fire.jpg";
 import cardSamskaraImg from "../assets/images/library/cards/card-samskara.jpg";
 import cardPuranaImg from "../assets/images/library/cards/card-purana.jpg";
-import bannerFireRitualImg from "../assets/images/library/banners/banner-fire-ritual.png";
+import bannerFireRitualImg from "../assets/images/library/banners/banner-fire-ritual.jpg";
 import bannerTemleHeroImg from "../assets/images/library/banners/banner-temple-hero.jpg";
 
 export const FALLBACK_BLOG_CATEGORIES = [

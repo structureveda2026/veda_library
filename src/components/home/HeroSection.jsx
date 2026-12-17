@@ -4,8 +4,6 @@ import { Search, X, ArrowRight, BookOpen, Sparkles, Scroll } from "lucide-react"
 import heroVedaSage from "../../assets/images/library/banners/hero-veda-sage-wide.jpg";
 import heroVedaSageCompact from "../../assets/images/library/banners/hero-veda-sage.jpg";
 import VedicLibraryService from "../../services/vedicLibraryService.js";
-import { MASTER_CATEGORIES } from "../../data/megaMenuData.js";
-import { GRANTHA_ARCHIVE } from "../../data/libraryHomeData.js";
 import { useLanguage } from "../../context/LanguageContext.jsx";
 
 const QUICK_CHIPS = [
@@ -41,6 +39,7 @@ export default function HeroSection() {
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
   const [apiMantras, setApiMantras] = useState([]);
   const [isSearching, setIsSearching] = useState(false);
+  const [extraSearchData, setExtraSearchData] = useState({ categories: [], granthas: [] });
   const searchInputRef = useRef(null);
   const containerRef = useRef(null);
   const navigate = useNavigate();
@@ -93,6 +92,30 @@ export default function HeroSection() {
     };
   }, [localQuery]);
 
+  // Lazy-load extended search datasets only when user opens search or types
+  useEffect(() => {
+    if ((!isDropdownOpen && !localQuery.trim()) || extraSearchData.categories.length > 0) {
+      return undefined;
+    }
+    let active = true;
+    Promise.all([
+      import("../../data/megaMenuData.js"),
+      import("../../data/libraryHomeData.js"),
+    ])
+      .then(([megaMod, homeMod]) => {
+        if (active) {
+          setExtraSearchData({
+            categories: megaMod.MASTER_CATEGORIES || [],
+            granthas: homeMod.GRANTHA_ARCHIVE || [],
+          });
+        }
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, [isDropdownOpen, localQuery, extraSearchData.categories.length]);
+
   const localMatches = useMemo(() => {
     const q = localQuery.trim().toLowerCase();
     if (!q) return QUICK_INDEX.slice(0, 6);
@@ -111,7 +134,7 @@ export default function HeroSection() {
       }
     });
 
-    (MASTER_CATEGORIES || []).forEach((cat) => {
+    (extraSearchData.categories || []).forEach((cat) => {
       const title = `${cat.enTitle || ""} ${cat.title || ""}`.trim();
       if (
         title.toLowerCase().includes(q) ||
@@ -131,7 +154,7 @@ export default function HeroSection() {
       }
     });
 
-    (GRANTHA_ARCHIVE || []).forEach((g) => {
+    (extraSearchData.granthas || []).forEach((g) => {
       const name = `${g.enTitle || g.title || ""} ${g.title || ""}`;
       if (name.toLowerCase().includes(q)) {
         const key = `grantha-${g.id || g.slug}`;
@@ -149,7 +172,7 @@ export default function HeroSection() {
     });
 
     return results.slice(0, 6);
-  }, [localQuery]);
+  }, [localQuery, extraSearchData]);
 
   const handleSelectResult = (path) => {
     setIsDropdownOpen(false);

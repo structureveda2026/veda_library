@@ -1,11 +1,12 @@
 import React, { useState, useEffect, Suspense, lazy } from "react";
-import { BrowserRouter, Routes, Route, useLocation, useParams, useNavigate } from "react-router-dom";
+import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
 import VedaNavbar from "./components/navbar/VedaNavbar.jsx";
-import SearchModal from "./components/common/SearchModal.jsx";
 import GlobalLoading from "./components/common/GlobalLoading.jsx";
 import LanguageBanner from "./components/common/LanguageBanner.jsx";
 import BackToTopButton from "./components/common/BackToTopButton.jsx";
 import VedaFooter from "./components/footer/VedaFooter.jsx";
+
+const SearchModal = lazy(() => import("./components/common/SearchModal.jsx"));
 
 // Eager Home Page for instant initial render; lazy-load secondary routes
 import HomePage from "./pages/HomePage.jsx";
@@ -39,91 +40,12 @@ const TermsOfServicePage = lazy(() => import("./pages/TermsOfServicePage.jsx"));
 const ContactPage = lazy(() => import("./pages/ContactPage.jsx"));
 const SourceAttributionPage = lazy(() => import("./pages/SourceAttributionPage.jsx"));
 const NotFoundPage = lazy(() => import("./pages/NotFoundPage.jsx"));
-import { getMantraById as getVedicMantraById } from "./data/vedicMantrasData.js";
-import { CATEGORIES_DATA } from "./data/categoryTemplatesData.js";
-import VedicLibraryService from "./services/vedicLibraryService.js";
-
-function VedaSuktaDeepLinkRoute() {
-  const { subject, article } = useParams();
-  const navigate = useNavigate();
-  const [resolved, setResolved] = useState(false);
-
-  useEffect(() => {
-    let active = true;
-    setResolved(false);
-    VedicLibraryService.getNodeById(article)
-      .then((node) => {
-        if (!active) return;
-        const firstRecord = Array.isArray(node?.mantras) ? node.mantras[0] : null;
-        const mantraId = firstRecord?.id || firstRecord?.mantraId || node?.mantraId;
-        if (mantraId && (firstRecord || String(node?.nodeType || "").toUpperCase() === "SUKTA")) {
-          navigate("/library/veda/" + subject + "/mantra/" + mantraId, { replace: true });
-          return;
-        }
-        if (Array.isArray(node?.children) && node.children.length > 0) {
-          navigate("/library/veda?veda=" + encodeURIComponent(node.id || article), { replace: true });
-          return;
-        }
-        setResolved(true);
-      })
-      .catch(() => { if (active) setResolved(true); });
-    return () => { active = false; };
-  }, [article, navigate, subject]);
-
-  if (!resolved) {
-    return <GlobalLoading label="Loading Veda structure…" />;
-  }
-  return (
-    <main className="grid min-h-[55vh] place-items-center bg-[#FFF9EF] px-4 py-12 text-[#111]">
-      <section className="max-w-lg space-y-3 text-center" role="status">
-        <h1 className="font-serif text-2xl font-bold">Veda text not available</h1>
-        <p className="text-sm leading-6 text-[#555]">This section has no published reader content yet. Return to the Veda divisions to choose another section.</p>
-        <button type="button" onClick={() => navigate("/library/veda?veda=" + encodeURIComponent(subject))} className="rounded-lg bg-[#7E0F15] text-white px-4 py-2 text-sm font-bold text-[#111]">Back to Veda divisions</button>
-      </section>
-    </main>
-  );
-}
-
-const KNOWN_MANTRA_BRANCH_SLUGS = new Set(
-  [
-    ...(CATEGORIES_DATA?.mantra?.subCategories || []).map((b) => b.slug),
-    ...(CATEGORIES_DATA?.["mantra-stotra"]?.subCategories || []).map((b) => b.slug),
-    "devi",
-    "hanuman",
-    "navagraha",
-  ]
-    .filter(Boolean)
-    .map((s) => String(s).toLowerCase())
+const VedaSuktaDeepLinkRoute = lazy(() =>
+  import("./pages/DeepLinkResolverRoutes.jsx").then((m) => ({ default: m.VedaSuktaDeepLinkRoute }))
 );
-
-export function MantraIdOrBranchRoute({ onOpenSearch }) {
-  const { mantraId } = useParams();
-  const normalizedId = String(mantraId || "").trim().toLowerCase();
-  const isBranchSlug =
-    !normalizedId ||
-    KNOWN_MANTRA_BRANCH_SLUGS.has(normalizedId) ||
-    !getVedicMantraById(mantraId);
-
-  if (isBranchSlug) {
-    return (
-      <SubjectDetailPage
-        onOpenSearch={onOpenSearch}
-        overrideCategory="mantra"
-        overrideSubject={mantraId}
-      />
-    );
-  }
-
-  return <MantraReaderPage onOpenSearch={onOpenSearch} />;
-}
-
-export function LibraryMantraSlugRoute({ onOpenSearch }) {
-  const { slug } = useParams();
-  if (getVedicMantraById(slug)) {
-    return <MantraReaderPage onOpenSearch={onOpenSearch} />;
-  }
-  return <MantraStotraDetailPage />;
-}
+const LibraryMantraSlugRoute = lazy(() =>
+  import("./pages/DeepLinkResolverRoutes.jsx").then((m) => ({ default: m.LibraryMantraSlugRoute }))
+);
 
 // Helper component to ensure smooth scrolling to top on route navigation
 function ScrollToTop() {
@@ -162,12 +84,16 @@ function MainLayout() {
       {/* Scroll restoration */}
       <ScrollToTop />
 
-      {/* Global Quick Search Modal */}
-      <SearchModal
-        isOpen={isSearchOpen}
-        onClose={() => setIsSearchOpen(false)}
-        initialQuery={searchInitialQuery}
-      />
+      {/* Global Quick Search Modal (lazy-loaded on demand) */}
+      {isSearchOpen && (
+        <Suspense fallback={null}>
+          <SearchModal
+            isOpen={isSearchOpen}
+            onClose={() => setIsSearchOpen(false)}
+            initialQuery={searchInitialQuery}
+          />
+        </Suspense>
+      )}
 
       {/* First-time Language Selection Modal */}
       <LanguageBanner />
