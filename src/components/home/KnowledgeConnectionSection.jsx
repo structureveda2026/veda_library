@@ -120,7 +120,7 @@ export default function KnowledgeConnectionSection() {
   return (
     <section id="connections" className="mt-12 px-4 sm:px-6 max-w-[1200px] mx-auto">
       <OrnamentalSectionHeading
-        title={isHindi ? "ज्ञान अंतर्संबंध रेखाचित्र" : "Discover Knowledge Connections"}
+        title={isHindi ? "एक मंत्र, पूरा संदर्भ" : "One Mantra, Full Context"}
       />
 
       {/* 5 Interactive Selectable Canonical Nodes */}
@@ -133,7 +133,7 @@ export default function KnowledgeConnectionSection() {
               key={node.id}
               type="button"
               onClick={() => setSelectedNodeId(node.id)}
-              className={`px-3.5 py-1.5 rounded-full text-xs sm:text-[13px] font-semibold transition-colors cursor-pointer ${
+              className={`px-3.5 py-2 rounded-full text-[13px] font-semibold transition-colors cursor-pointer ${
                 isSelected
                   ? "bg-[#7E0F15] text-white border border-[#7E0F15] shadow-xs"
                   : "bg-[#FFF9EF] text-[#3A2A1E] border border-[#F1DDBB] hover:border-[#D9A441] hover:bg-[#FFF6E0]"
@@ -149,13 +149,13 @@ export default function KnowledgeConnectionSection() {
       <div className="bg-[#FFF9EF] rounded-[10px] border border-[#D9A441]/75 shadow-[0_2px_8px_rgba(120,60,10,0.08)] p-4 sm:p-5 text-left">
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between pb-3 border-b border-[#F1DDBB] gap-2.5">
           <div>
-            <span className="text-[10px] font-bold uppercase tracking-wider text-[#D9A441] block">
-              {isHindi ? "प्रधान ग्रंथ संदर्भ" : "PRIMARY CORPUS ROOT"}
+            <span className="text-[12px] font-bold uppercase tracking-wider text-[#9A6B1F] block">
+              {isHindi ? "मूल ग्रंथ" : "Source text"}
             </span>
             <h3 className="font-serif text-lg font-bold text-[#7E0F15] mt-0.5">
               {rootText}
             </h3>
-            <p className="text-xs text-[#6B5A48] font-medium mt-0.5">{nodeLabel}</p>
+            <p className="text-[13px] text-[#6B5A48] font-medium mt-0.5">{nodeLabel}</p>
           </div>
 
           <button
@@ -163,7 +163,7 @@ export default function KnowledgeConnectionSection() {
             onClick={() => navigate(activeNode.targetRoute)}
             className="self-start sm:self-auto inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-[#7E0F15] hover:bg-[#5A0A0F] text-white font-semibold text-xs transition-colors cursor-pointer"
           >
-            <span>{isHindi ? "सम्बद्ध ग्रंथ पढ़ें" : "Read Connected Text"}</span>
+            <span>{isHindi ? "ग्रंथ पढ़ें" : "Read the text"}</span>
             <ArrowRight className="w-3.5 h-3.5" />
           </button>
         </div>
@@ -171,37 +171,37 @@ export default function KnowledgeConnectionSection() {
         {/* Central Connecting Grid: 4 Pillars */}
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 my-3.5">
           <div className="p-3 rounded-[10px] bg-gradient-to-b from-[#FFF6E0] to-[#F9E3C0] border border-[#F1DDBB] border-t-2 border-t-[#7E0F15]">
-            <span className="text-[10px] font-bold uppercase text-[#7E0F15] block mb-1">
-              {isHindi ? "मंत्र / ऋचा" : "Vedic Mantra"}
+            <span className="text-[12px] font-bold uppercase tracking-wide text-[#7E0F15] block mb-1">
+              {isHindi ? "मंत्र" : "Mantra"}
             </span>
-            <p className="font-devanagari text-xs sm:text-sm font-bold text-[#7E0F15] leading-snug line-clamp-2">
+            <p className="font-devanagari text-[13px] sm:text-sm font-bold text-[#7E0F15] leading-snug line-clamp-2">
               "{activeNode.mantra}"
             </p>
           </div>
 
           <div className="p-3 rounded-[10px] bg-gradient-to-b from-[#FFF6E0] to-[#F9E3C0] border border-[#F1DDBB] border-t-2 border-t-[#D9A441]">
-            <span className="text-[10px] font-bold uppercase text-[#6B5A48] block mb-1">
-              {isHindi ? "ऋषि / द्रष्टा" : "Vedic Seer (Rishi)"}
+            <span className="text-[12px] font-bold uppercase tracking-wide text-[#6B5A48] block mb-1">
+              {isHindi ? "ऋषि" : "Rishi"}
             </span>
-            <p className="text-xs sm:text-sm font-bold text-[#3A2A1E] leading-snug truncate">
+            <p className="text-[13px] sm:text-sm font-bold text-[#3A2A1E] leading-snug line-clamp-2">
               {rishiText}
             </p>
           </div>
 
           <div className="p-3 rounded-[10px] bg-gradient-to-b from-[#FFF6E0] to-[#F9E3C0] border border-[#F1DDBB] border-t-2 border-t-[#7E0F15]">
-            <span className="text-[10px] font-bold uppercase text-[#7E0F15] block mb-1">
-              {isHindi ? "उपास्य देवता" : "Presiding Deity"}
+            <span className="text-[12px] font-bold uppercase tracking-wide text-[#7E0F15] block mb-1">
+              {isHindi ? "देवता" : "Devata"}
             </span>
-            <p className="text-xs sm:text-sm font-bold text-[#3A2A1E] leading-snug truncate">
+            <p className="text-[13px] sm:text-sm font-bold text-[#3A2A1E] leading-snug line-clamp-2">
               {devataText}
             </p>
           </div>
 
           <div className="p-3 rounded-[10px] bg-gradient-to-b from-[#FFF6E0] to-[#F9E3C0] border border-[#F1DDBB] border-t-2 border-t-[#D9A441]">
-            <span className="text-[10px] font-bold uppercase text-[#6B5A48] block mb-1">
-              {isHindi ? "वैदिक छंद" : "Vedic Metre"}
+            <span className="text-[12px] font-bold uppercase tracking-wide text-[#6B5A48] block mb-1">
+              {isHindi ? "छंद" : "Chhanda"}
             </span>
-            <p className="text-xs sm:text-sm font-bold text-[#3A2A1E] leading-snug truncate">
+            <p className="text-[13px] sm:text-sm font-bold text-[#3A2A1E] leading-snug line-clamp-2">
               {chandasText}
             </p>
           </div>
@@ -211,7 +211,7 @@ export default function KnowledgeConnectionSection() {
         <div className="p-3.5 rounded-[10px] bg-[#FEF7E7] border border-[#F1DDBB] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
           <div>
             <h4 className="font-serif text-base font-bold text-[#7E0F15]">{subjectText}</h4>
-            <p className="text-xs text-[#6B5A48] mt-0.5 max-w-2xl line-clamp-2">{insightText}</p>
+            <p className="text-[13px] text-[#6B5A48] mt-0.5 max-w-2xl leading-relaxed">{insightText}</p>
           </div>
 
           <button
@@ -219,7 +219,7 @@ export default function KnowledgeConnectionSection() {
             onClick={() => navigate(activeNode.targetRoute)}
             className="shrink-0 text-xs font-bold text-[#7E0F15] hover:text-[#5A0A0F] flex items-center gap-1 cursor-pointer transition-colors"
           >
-            <span>{isHindi ? "अध्याय देखें" : "Explore Chapter"}</span>
+            <span>{isHindi ? "आगे पढ़ें" : "Continue reading"}</span>
             <ChevronRight className="w-4 h-4" />
           </button>
         </div>

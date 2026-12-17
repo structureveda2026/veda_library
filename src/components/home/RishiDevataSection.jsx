@@ -1,6 +1,7 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import { OrnamentalSectionHeading } from "../common/VedaOrnaments.jsx";
+import { useLanguage } from "../../context/LanguageContext.jsx";
 
 import rishiVishwamitra from "../../assets/images/library/rishis/rishi-vishwamitra.jpg";
 import rishiVashishtha from "../../assets/images/library/rishis/rishi-vashishtha.jpg";
@@ -14,19 +15,20 @@ import devataVaruna from "../../assets/images/library/rishis/devata-varuna.jpg";
 import devataSurya from "../../assets/images/library/rishis/devata-surya.jpg";
 
 const RISHI_DEVATA_LIST = [
-  { id: "vishwamitra", name: "विश्वामित्र", image: rishiVishwamitra, path: "/scholars" },
-  { id: "vashishtha", name: "वशिष्ठ", image: rishiVashishtha, path: "/scholars" },
-  { id: "atri", name: "अत्रि", image: rishiAtri, path: "/scholars" },
-  { id: "bharadwaja", name: "भारद्वाज", image: rishiBharadwaja, path: "/scholars" },
-  { id: "gautama", name: "गौतम", image: rishiGautama, path: "/scholars" },
-  { id: "kashyapa", name: "कश्यप", image: rishiKashyapa, path: "/scholars" },
-  { id: "agni", name: "अग्नि", image: devataAgni, path: "/library/mantra" },
-  { id: "indra", name: "इन्द्र", image: devataIndra, path: "/library/mantra" },
-  { id: "varuna", name: "वरुण", image: devataVaruna, path: "/library/mantra" },
-  { id: "surya", name: "सूर्य", image: devataSurya, path: "/library/mantra" },
+  { id: "vishwamitra", name: "विश्वामित्र", enName: "Vishwamitra", image: rishiVishwamitra, path: "/scholars" },
+  { id: "vashishtha", name: "वशिष्ठ", enName: "Vashishtha", image: rishiVashishtha, path: "/scholars" },
+  { id: "atri", name: "अत्रि", enName: "Atri", image: rishiAtri, path: "/scholars" },
+  { id: "bharadwaja", name: "भारद्वाज", enName: "Bharadwaja", image: rishiBharadwaja, path: "/scholars" },
+  { id: "gautama", name: "गौतम", enName: "Gautama", image: rishiGautama, path: "/scholars" },
+  { id: "kashyapa", name: "कश्यप", enName: "Kashyapa", image: rishiKashyapa, path: "/scholars" },
+  { id: "agni", name: "अग्नि", enName: "Agni", image: devataAgni, path: "/library/mantra" },
+  { id: "indra", name: "इन्द्र", enName: "Indra", image: devataIndra, path: "/library/mantra" },
+  { id: "varuna", name: "वरुण", enName: "Varuna", image: devataVaruna, path: "/library/mantra" },
+  { id: "surya", name: "सूर्य", enName: "Surya", image: devataSurya, path: "/library/mantra" },
 ];
 
 export default function RishiDevataSection() {
+  const { isHindi } = useLanguage();
   return (
     <section className="px-4 sm:px-6 max-w-[1200px] mx-auto">
       <OrnamentalSectionHeading title="Explore by Rishi & Devata" />
@@ -42,13 +44,13 @@ export default function RishiDevataSection() {
               <div className="w-full h-full rounded-full overflow-hidden border-2 border-[#FFF9EF] bg-[#FFF6E0]">
                 <img
                   src={item.image}
-                  alt={item.name}
+                  alt={isHindi ? item.name : item.enName}
                   className="w-full h-full object-cover object-top"
                 />
               </div>
             </div>
-            <span className="mt-1.5 font-serif text-[13px] font-semibold text-[#3A2A1E] group-hover:text-[#7E0F15] transition-colors">
-              {item.name}
+            <span className="mt-1.5 font-serif text-[14px] font-semibold text-[#3A2A1E] group-hover:text-[#7E0F15] transition-colors">
+              {isHindi ? item.name : item.enName}
             </span>
           </Link>
         ))}

@@ -20,6 +20,7 @@ import {
 } from "lucide-react";
 import featuredMantraDiya from "../../assets/images/library/cards/featured-mantra-diya.jpg";
 import { playTempleChime } from "../../lib/playTempleChime.js";
+import { useLanguage } from "../../context/LanguageContext.jsx";
 
 const FEATURED_MANTRA = {
   slug: "agni-sukta-1-1",
@@ -28,18 +29,21 @@ const FEATURED_MANTRA = {
   sanskritLine2: "होतारं रत्नधातमम् ॥",
   meaningHi:
     "अर्थ : मैं अग्नि की स्तुति करता हूँ, जो यज्ञ के पुरोहित, देवता और ऋत्विज हैं तथा श्रेष्ठ रत्नों को प्रदान करने वाले हैं।",
+  meaningEn:
+    "I praise Agni, the priest of the yajna, the divine ritvij who invokes the gods and bestows the finest treasures.",
   metadata: [
-    { label: "वेद : ऋग्वेद", Icon: BookOpen },
-    { label: "मण्डल : 1", Icon: Layers },
-    { label: "सूक्त : 1", Icon: Music },
-    { label: "ऋषि : मधुच्छन्दा वैश्वामित्र", Icon: User },
-    { label: "देवता : अग्नि", Icon: Flame },
-    { label: "छन्द : गायत्री", Icon: Sparkles },
+    { label: "वेद : ऋग्वेद", labelEn: "Veda: Rigveda", Icon: BookOpen },
+    { label: "मण्डल : 1", labelEn: "Mandala: 1", Icon: Layers },
+    { label: "सूक्त : 1", labelEn: "Sukta: 1", Icon: Music },
+    { label: "ऋषि : मधुच्छन्दा वैश्वामित्र", labelEn: "Rishi: Madhuchhanda Vaishvamitra", Icon: User },
+    { label: "देवता : अग्नि", labelEn: "Devata: Agni", Icon: Flame },
+    { label: "छन्द : गायत्री", labelEn: "Chhanda: Gayatri", Icon: Sparkles },
   ],
 };
 
 export default function DailyShlokaSection() {
   const navigate = useNavigate();
+  const { isHindi } = useLanguage();
   const [isPlaying, setIsPlaying] = useState(false);
   const [elapsedSeconds, setElapsedSeconds] = useState(0);
   const [copied, setCopied] = useState(false);
@@ -109,7 +113,7 @@ export default function DailyShlokaSection() {
   };
 
   const handleCopy = async () => {
-    const text = `${FEATURED_MANTRA.sanskritLine1}\n${FEATURED_MANTRA.sanskritLine2}\n\n${FEATURED_MANTRA.meaningHi}`;
+    const text = `${FEATURED_MANTRA.sanskritLine1}\n${FEATURED_MANTRA.sanskritLine2}\n\n${isHindi ? FEATURED_MANTRA.meaningHi : FEATURED_MANTRA.meaningEn}`;
     try {
       await navigator.clipboard.writeText(text);
       setCopied(true);
@@ -167,9 +171,15 @@ export default function DailyShlokaSection() {
                     <p className="text-[#7E0F15] font-bold text-[20px] sm:text-[23px] leading-snug">{FEATURED_MANTRA.sanskritLine2}</p>
                   </div>
 
-                  <p className="font-devanagari text-[14px] sm:text-[15px] text-[#3A2A1E] leading-relaxed">
-                    <span className="font-bold text-[#7E0F15]">अर्थ :</span> मैं अग्नि की स्तुति करता हूँ, जो यज्ञ के पुरोहित, देवता और ऋत्विज हैं तथा श्रेष्ठ रत्नों को प्रदान करने वाले हैं।
-                  </p>
+                  {isHindi ? (
+                    <p className="font-devanagari text-[14px] sm:text-[15px] text-[#3A2A1E] leading-relaxed">
+                      <span className="font-bold text-[#7E0F15]">अर्थ :</span> मैं अग्नि की स्तुति करता हूँ, जो यज्ञ के पुरोहित, देवता और ऋत्विज हैं तथा श्रेष्ठ रत्नों को प्रदान करने वाले हैं।
+                    </p>
+                  ) : (
+                    <p className="text-[14px] sm:text-[15px] text-[#3A2A1E] leading-relaxed">
+                      <span className="font-bold text-[#7E0F15]">Meaning:</span> {FEATURED_MANTRA.meaningEn}
+                    </p>
+                  )}
 
                   <div className="pt-0.5">
                     <button
@@ -185,10 +195,10 @@ export default function DailyShlokaSection() {
 
                 {/* Right Metadata List */}
                 <div className="md:col-span-5 md:border-l md:border-[#F1DDBB] md:pl-5 space-y-1.5 text-[13px] text-[#3A2A1E] font-devanagari">
-                  {FEATURED_MANTRA.metadata.map(({ label, Icon }) => (
+                  {FEATURED_MANTRA.metadata.map(({ label, labelEn, Icon }) => (
                     <div key={label} className="flex items-center gap-2.5">
                       <Icon className="w-3.5 h-3.5 text-[#7E0F15] shrink-0" />
-                      <span className="font-medium">{label}</span>
+                      <span className="font-medium">{isHindi ? label : labelEn}</span>
                     </div>
                   ))}
                 </div>
@@ -202,7 +212,7 @@ export default function DailyShlokaSection() {
                     type="button"
                     onClick={handleTogglePlay}
                     aria-label={isPlaying ? "Pause mantra audio" : "Play mantra audio"}
-                    className="w-7 h-7 rounded-full bg-[#3A2A1E] hover:bg-[#7E0F15] text-white flex items-center justify-center shrink-0 transition-colors cursor-pointer"
+                    className="w-8 h-8 rounded-full bg-[#3A2A1E] hover:bg-[#7E0F15] text-white flex items-center justify-center shrink-0 transition-colors cursor-pointer"
                   >
                     {isPlaying ? (
                       <Pause className="w-3.5 h-3.5" />
@@ -211,7 +221,7 @@ export default function DailyShlokaSection() {
                     )}
                   </button>
 
-                  <span className="text-[11.5px] font-medium text-[#3A2A1E] tabular-nums shrink-0">
+                  <span className="text-[12px] font-medium text-[#3A2A1E] tabular-nums shrink-0">
                     {formatTime(elapsedSeconds)} / 1:12
                   </span>
 
@@ -232,38 +242,38 @@ export default function DailyShlokaSection() {
                   <button
                     type="button"
                     onClick={handleTogglePlay}
-                    className="flex flex-col items-center gap-0.5 text-[11px] font-medium text-[#6B5A48] hover:text-[#7E0F15] transition-colors cursor-pointer"
+                    className="flex flex-col items-center gap-0.5 text-[12px] font-medium text-[#6B5A48] hover:text-[#7E0F15] transition-colors cursor-pointer"
                   >
-                    <span className="w-8 h-8 rounded-full border border-[#F1DDBB] bg-[#FFF9EF] flex items-center justify-center">
+                    <span className="w-9 h-9 rounded-full border border-[#F1DDBB] bg-[#FFF9EF] flex items-center justify-center">
                       <Headphones className="w-3.5 h-3.5" />
                     </span>
-                    <span>Listen</span>
+                    <span>{isHindi ? "सुनें" : "Listen"}</span>
                   </button>
 
                   <button
                     type="button"
                     onClick={handleCopy}
-                    className="flex flex-col items-center gap-0.5 text-[11px] font-medium text-[#6B5A48] hover:text-[#7E0F15] transition-colors cursor-pointer"
+                    className="flex flex-col items-center gap-0.5 text-[12px] font-medium text-[#6B5A48] hover:text-[#7E0F15] transition-colors cursor-pointer"
                   >
-                    <span className="w-8 h-8 rounded-full border border-[#F1DDBB] bg-[#FFF9EF] flex items-center justify-center">
+                    <span className="w-9 h-9 rounded-full border border-[#F1DDBB] bg-[#FFF9EF] flex items-center justify-center">
                       {copied ? (
                         <Check className="w-3.5 h-3.5 text-emerald-700" />
                       ) : (
                         <Copy className="w-3.5 h-3.5" />
                       )}
                     </span>
-                    <span>{copied ? "Copied" : "Copy"}</span>
+                    <span>{copied ? (isHindi ? "कॉपी हुआ" : "Copied") : (isHindi ? "कॉपी" : "Copy")}</span>
                   </button>
 
                   <button
                     type="button"
                     onClick={handleShare}
-                    className="flex flex-col items-center gap-0.5 text-[11px] font-medium text-[#6B5A48] hover:text-[#7E0F15] transition-colors cursor-pointer"
+                    className="flex flex-col items-center gap-0.5 text-[12px] font-medium text-[#6B5A48] hover:text-[#7E0F15] transition-colors cursor-pointer"
                   >
-                    <span className="w-8 h-8 rounded-full border border-[#F1DDBB] bg-[#FFF9EF] flex items-center justify-center">
+                    <span className="w-9 h-9 rounded-full border border-[#F1DDBB] bg-[#FFF9EF] flex items-center justify-center">
                       <Share2 className="w-3.5 h-3.5" />
                     </span>
-                    <span>Share</span>
+                    <span>{isHindi ? "शेयर" : "Share"}</span>
                   </button>
                 </div>
               </div>

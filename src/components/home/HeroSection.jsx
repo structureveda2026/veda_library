@@ -166,7 +166,7 @@ export default function HeroSection() {
         <img
           src={heroVedaSage}
           alt="Vedic Sage Reading Sacred Manuscripts on the Ganga Ghats"
-          className="w-full h-full object-cover object-right md:object-center"
+          className="w-full h-full object-cover object-[78%_center] md:object-center"
         />
         <div
           className="absolute inset-0 hidden md:block"
@@ -175,7 +175,7 @@ export default function HeroSection() {
               "radial-gradient(ellipse 32% 75% at 28% 50%, rgba(254, 247, 231, 0.35) 0%, rgba(254, 247, 231, 0) 100%)",
           }}
         />
-        <div className="absolute inset-0 bg-[#FEF7E7]/30 md:hidden" />
+        <div className="absolute inset-0 md:hidden bg-gradient-to-b from-[#FEF7E7]/90 via-[#FEF7E7]/80 to-[#FEF7E7]/55" />
       </div>
 
       {/* Hero Foreground Content */}
@@ -200,7 +200,7 @@ export default function HeroSection() {
             <span className="flex-1 h-[1px] bg-gradient-to-l from-transparent to-[#D9A441]" />
           </div>
 
-          <p className="text-xs sm:text-[14px] font-medium text-[#3A2A1E] leading-relaxed max-w-[380px]">
+          <p className="text-[14px] font-medium text-[#3A2A1E] leading-relaxed max-w-[380px]">
             Explore the timeless wisdom of the Vedas, mantras and ancient knowledge.
           </p>
 
@@ -220,7 +220,7 @@ export default function HeroSection() {
                   setLocalQuery(e.target.value);
                   setIsDropdownOpen(true);
                 }}
-                placeholder="Search Mantra, Sukta, Rishi, Devata..."
+                placeholder="Search mantra, sukta, rishi…"
                 className="flex-1 min-w-0 bg-transparent text-sm text-[#2D1C11] placeholder:text-[#8C7762] focus:outline-none py-1.5"
                 aria-label="Search Mantra, Sukta, Rishi, Devata"
                 autoComplete="off"
@@ -240,7 +240,7 @@ export default function HeroSection() {
               )}
               <button
                 type="submit"
-                className="px-6 py-2 rounded-full bg-[#7E0F15] hover:bg-[#5A0A0F] text-white text-xs sm:text-sm font-semibold shadow-sm transition-colors shrink-0 cursor-pointer"
+                className="px-5 sm:px-6 py-2 rounded-full bg-[#7E0F15] hover:bg-[#5A0A0F] text-white text-xs sm:text-sm font-semibold shadow-sm transition-colors shrink-0 cursor-pointer"
               >
                 Search
               </button>

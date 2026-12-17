@@ -19,16 +19,18 @@ const RECENTLY_ADDED = [
   {
     id: "navagraha-shanti",
     title: "नवग्रह शांति सूक्त",
+    titleEn: "Navagraha Shanti Sukta",
     meta: "Rigveda · Mandala 1",
-    date: "Nov 26, 2025",
+    type: "Sukta",
     image: yagyaFireImg,
     path: "/library/sukti",
   },
   {
     id: "shri-suktam",
     title: "श्री सूक्तम्",
+    titleEn: "Sri Suktam",
     meta: "Rigveda · Mandala 10",
-    date: "Nov 25, 2025",
+    type: "Sukta",
     image: templeGhatImg,
     path: "/library/sukti",
   },
@@ -60,7 +62,7 @@ export default function BottomFeatureGrid() {
   };
 
   return (
-    <section className="mt-6 pb-8 px-4 sm:px-6 max-w-[1200px] mx-auto">
+    <section className="mt-6 px-4 sm:px-6 max-w-[1200px] mx-auto">
       <div className="grid grid-cols-1 lg:grid-cols-[38fr_30fr_32fr] gap-4 items-stretch">
         {/* LEFT (38%): Recently Added */}
         <div className="rounded-[10px] border border-[#F1DDBB] bg-[#FFF9EF] p-4 shadow-[0_2px_8px_rgba(120,60,10,0.08)] flex flex-col justify-between">
@@ -88,19 +90,20 @@ export default function BottomFeatureGrid() {
                   <img
                     src={item.image}
                     alt={item.title}
-                    className="w-[110px] h-[48px] rounded-[6px] object-cover border border-[#F1DDBB] shrink-0"
+                    className="w-[88px] sm:w-[110px] h-[48px] rounded-[6px] object-cover border border-[#F1DDBB] shrink-0"
                   />
                   <div className="min-w-0">
-                    <p className="font-devanagari text-sm font-bold text-[#3A2A1E] group-hover:text-[#7E0F15] truncate">
+                    <p className="font-devanagari text-[15px] font-bold text-[#3A2A1E] group-hover:text-[#7E0F15] truncate">
                       {item.title}
                     </p>
-                    <p className="text-[11.5px] text-[#6B5A48] truncate">
+                    <p className="text-[12.5px] text-[#6B5A48] truncate">
+                      {`${item.titleEn} · `}
                       {item.meta}
                     </p>
                   </div>
                 </div>
-                <span className="text-[11px] font-medium text-[#6B5A48] shrink-0 whitespace-nowrap">
-                  {item.date}
+                <span className="hidden sm:inline text-[11px] font-semibold uppercase tracking-wide px-2 py-0.5 rounded-full bg-[#FFF6E0] border border-[#F1DDBB] text-[#7E0F15] shrink-0">
+                  {item.type}
                 </span>
               </Link>
             ))}
@@ -135,7 +138,7 @@ export default function BottomFeatureGrid() {
               Join Veda Library
             </h3>
 
-            <p className="text-[12.5px] text-[#3A2A1E] max-w-[240px] mt-1 leading-snug">
+            <p className="text-[13px] text-[#3A2A1E] max-w-[250px] mt-1 leading-snug">
               Get access to rare Vedic knowledge, mantras and insights.
             </p>
 
@@ -188,9 +191,9 @@ export default function BottomFeatureGrid() {
               <Link
                 key={label}
                 to={path}
-                className="group flex items-center gap-2 text-[12.5px] font-medium text-[#3A2A1E] hover:text-[#7E0F15] transition-colors"
+                className="group flex items-center gap-2 py-1 text-[13px] font-medium text-[#3A2A1E] hover:text-[#7E0F15] transition-colors"
               >
-                <span className="w-6 h-6 rounded-md bg-[#FFF6E0] border border-[#F1DDBB] flex items-center justify-center text-[#7E0F15] group-hover:bg-[#7E0F15] group-hover:text-white transition-colors shrink-0">
+                <span className="w-7 h-7 rounded-md bg-[#FFF6E0] border border-[#F1DDBB] flex items-center justify-center text-[#7E0F15] group-hover:bg-[#7E0F15] group-hover:text-white transition-colors shrink-0">
                   <Icon className="w-3.5 h-3.5" />
                 </span>
                 <span className="truncate">{label}</span>
