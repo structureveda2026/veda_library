@@ -59,37 +59,37 @@ export default function VedaFooter({ onOpenSearch }) {
 
       {/* Bottom-Left Detailed Sandstone Temple Illustration */}
       <div
-        className="pointer-events-none select-none hidden sm:block absolute left-0 bottom-0 w-56 md:w-72 h-28 md:h-32 overflow-hidden opacity-40 mix-blend-luminosity"
+        className="pointer-events-none select-none hidden sm:block absolute left-0 bottom-0 w-64 md:w-[340px] h-32 md:h-[150px] overflow-hidden opacity-75"
         style={{
           WebkitMaskImage:
-            "radial-gradient(ellipse 95% 95% at 15% 100%, rgba(0,0,0,1) 45%, rgba(0,0,0,0) 100%)",
+            "radial-gradient(ellipse 100% 100% at 0% 100%, rgba(0,0,0,1) 40%, rgba(0,0,0,0) 100%)",
           maskImage:
-            "radial-gradient(ellipse 95% 95% at 15% 100%, rgba(0,0,0,1) 45%, rgba(0,0,0,0) 100%)",
+            "radial-gradient(ellipse 100% 100% at 0% 100%, rgba(0,0,0,1) 40%, rgba(0,0,0,0) 100%)",
         }}
         aria-hidden="true"
       >
         <img
           src={footerTempleLeft}
           alt=""
-          className="w-full h-full object-cover object-bottom sepia-[0.65] brightness-110 contrast-125"
+          className="w-full h-full object-cover object-bottom sepia-[0.45] saturate-[1.3] brightness-105 contrast-110"
         />
       </div>
 
       {/* Bottom-Right Detailed Sandstone Temple Illustration */}
       <div
-        className="pointer-events-none select-none hidden sm:block absolute right-0 bottom-0 w-64 md:w-80 h-32 md:h-36 overflow-hidden opacity-45 mix-blend-luminosity"
+        className="pointer-events-none select-none hidden sm:block absolute right-0 bottom-0 w-72 md:w-[380px] h-36 md:h-[170px] overflow-hidden opacity-75"
         style={{
           WebkitMaskImage:
-            "radial-gradient(ellipse 95% 95% at 85% 100%, rgba(0,0,0,1) 45%, rgba(0,0,0,0) 100%)",
+            "radial-gradient(ellipse 100% 100% at 100% 100%, rgba(0,0,0,1) 40%, rgba(0,0,0,0) 100%)",
           maskImage:
-            "radial-gradient(ellipse 95% 95% at 85% 100%, rgba(0,0,0,1) 45%, rgba(0,0,0,0) 100%)",
+            "radial-gradient(ellipse 100% 100% at 100% 100%, rgba(0,0,0,1) 40%, rgba(0,0,0,0) 100%)",
         }}
         aria-hidden="true"
       >
         <img
           src={footerTempleRight}
           alt=""
-          className="w-full h-full object-cover object-bottom sepia-[0.65] brightness-110 contrast-125"
+          className="w-full h-full object-cover object-bottom sepia-[0.45] saturate-[1.3] brightness-105 contrast-110"
         />
       </div>
 
@@ -103,13 +103,13 @@ export default function VedaFooter({ onOpenSearch }) {
               onClick={(e) => handleLinkClick("/library", e)}
               className="inline-flex items-center group focus:outline-none cursor-pointer"
             >
-              <div className="rounded-[8px] bg-[#FFF9EF] px-2.5 py-1 shadow-xs border border-[#D9A441]/50">
-                <img
-                  src="/veda-structure-logo.avif"
-                  alt="Veda Structure Logo"
-                  className="h-[44px] w-auto object-contain transition-transform group-hover:scale-[1.03]"
-                />
-              </div>
+              <img
+                src="/veda-structure-logo-footer.webp"
+                alt="Veda Structure Logo"
+                width="500"
+                height="138"
+                className="h-[48px] w-auto object-contain transition-transform group-hover:scale-[1.03]"
+              />
             </Link>
 
             <p className="text-xs font-devanagari text-[#FBE9D0]/90 leading-relaxed max-w-sm">
