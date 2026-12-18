@@ -357,13 +357,13 @@ export default function UpanishadDarshanaPage({ onOpenSearch }) {
           <img
             src={bannerKashiGhat}
             alt="Sacred Kashi Ghat Philosophical Hermitage"
-            className="w-full h-full object-cover object-right opacity-90"
+            className="w-full h-full object-cover object-right"
           />
           <div
             className="absolute inset-0"
             style={{
               background:
-                "linear-gradient(90deg, rgba(254,247,231,0.94) 0%, rgba(254,247,231,0.8) 35%, rgba(254,247,231,0.25) 58%, rgba(254,247,231,0) 75%)",
+                "linear-gradient(90deg, rgba(254,247,231,0.86) 0%, rgba(254,247,231,0.6) 30%, rgba(254,247,231,0.16) 52%, rgba(254,247,231,0) 68%)",
             }}
           />
         </div>

@@ -157,24 +157,35 @@ export default function VedaNavbar({ onOpenSearch }) {
                     onMouseEnter={() => setIsLibraryMenuOpen(true)}
                     onMouseLeave={() => setIsLibraryMenuOpen(false)}
                   >
-                    <button
-                      type="button"
-                      onClick={() => setIsLibraryMenuOpen((v) => !v)}
-                      aria-haspopup="menu"
-                      aria-expanded={isLibraryMenuOpen}
-                      className={`inline-flex items-center gap-1 py-1.5 text-[12.5px] uppercase tracking-[0.06em] font-semibold transition-colors cursor-pointer ${
-                        active
-                          ? "text-[#7E0F15] font-bold"
-                          : "text-[#3A2A1E] hover:text-[#7E0F15]"
-                      }`}
-                    >
-                      <span>{item.label}</span>
-                      <ChevronDown
-                        className={`w-3.5 h-3.5 transition-transform duration-200 ${
-                          isLibraryMenuOpen ? "rotate-180" : ""
+                    <div className="inline-flex items-center gap-0.5">
+                      <Link
+                        to={item.path}
+                        onClick={(e) => handleNavClick(item.path, e)}
+                        className={`py-1.5 text-[12.5px] uppercase tracking-[0.06em] font-semibold transition-colors whitespace-nowrap ${
+                          active
+                            ? "text-[#7E0F15] font-bold"
+                            : "text-[#3A2A1E] hover:text-[#7E0F15]"
                         }`}
-                      />
-                    </button>
+                      >
+                        {item.label}
+                      </Link>
+                      <button
+                        type="button"
+                        onClick={() => setIsLibraryMenuOpen((v) => !v)}
+                        aria-haspopup="menu"
+                        aria-expanded={isLibraryMenuOpen}
+                        aria-label={isHindi ? "मंत्र व स्तोत्र उप-मेनू" : "Open Mantra & Stotra submenu"}
+                        className={`p-1 rounded cursor-pointer transition-colors ${
+                          active ? "text-[#7E0F15]" : "text-[#3A2A1E] hover:text-[#7E0F15]"
+                        }`}
+                      >
+                        <ChevronDown
+                          className={`w-3.5 h-3.5 transition-transform duration-200 ${
+                            isLibraryMenuOpen ? "rotate-180" : ""
+                          }`}
+                        />
+                      </button>
+                    </div>
 
                     {isLibraryMenuOpen && (
                       <div

@@ -569,8 +569,8 @@ export default function MantraStotraDetailPage() {
             alt=""
             className="w-full h-full object-cover object-center md:object-right"
           />
-          <div className="hidden md:block absolute inset-0 bg-[linear-gradient(90deg,rgba(254,247,231,0.97)_0%,rgba(254,247,231,0.9)_40%,rgba(254,247,231,0.45)_68%,rgba(254,247,231,0.1)_100%)]" />
-          <div className="md:hidden absolute inset-0 bg-gradient-to-b from-[#FEF7E7]/92 via-[#FEF7E7]/88 to-[#FEF7E7]/80" />
+          <div className="hidden md:block absolute inset-0 bg-[linear-gradient(90deg,rgba(254,247,231,0.86)_0%,rgba(254,247,231,0.6)_30%,rgba(254,247,231,0.16)_52%,rgba(254,247,231,0)_68%)]" />
+          <div className="md:hidden absolute inset-0 bg-gradient-to-b from-[#FEF7E7]/75 via-[#FEF7E7]/55 to-[#FEF7E7]/35" />
         </div>
         <div className="relative max-w-[1200px] mx-auto px-4 sm:px-6 pt-5 pb-14 sm:pb-16">
           <Breadcrumb
