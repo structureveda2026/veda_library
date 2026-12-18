@@ -11,7 +11,7 @@ import { OrnateHeading, SectionShell, InPageNav, PrimaryButton, SecondaryButton,
 import cardUpanishad from "../../assets/images/library/cards/card-upanishad.jpg";
 
 /** Short English summaries for the 11 Mukhya Upanishads (local data is Hindi-first). */
-const EN_META = {
+export const EN_META = {
   "isha-upanishad": { veda: "Shukla Yajurveda (Vajasaneyi Samhita, ch. 40)", count: "18 mantras", theme: "The Lord pervades all that exists — enjoy through renunciation, act without attachment." },
   "kena-upanishad": { veda: "Samaveda (Talavakara / Jaiminiya)", count: "4 khandas · 34 mantras", theme: "What moves the mind and senses? The parable of the Yaksha reveals Brahman as their source." },
   "katha-upanishad": { veda: "Krishna Yajurveda (Katha Shakha)", count: "2 adhyayas · 6 vallis", theme: "Nachiketa's dialogue with Yama on death, the Self, and choosing the good over the pleasant." },
