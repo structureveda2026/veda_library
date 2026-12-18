@@ -179,7 +179,32 @@ export default function VedaSubjectView({ subject, isHindi = false }) {
     );
   }, [levelNodes, levelFilter]);
 
-  const availableTexts = Array.isArray(subjectData.availableTexts) ? subjectData.availableTexts : [];
+  const listedTexts = useMemo(
+    () => (Array.isArray(subjectData.availableTexts) ? subjectData.availableTexts : []),
+    [subjectData.availableTexts],
+  );
+  // Some listed suktas have no published text yet; check each one so no card leads to "text not found".
+  const [readableIds, setReadableIds] = useState(null);
+  useEffect(() => {
+    let active = true;
+    setReadableIds(null);
+    const ids = listedTexts.map((t) => t.mantraId).filter(Boolean);
+    if (!ids.length) {
+      setReadableIds(new Set());
+      return undefined;
+    }
+    Promise.all(
+      ids.map((id) =>
+        VedicLibraryService.getMantraById(id, { apiOnly: true })
+          .then((res) => (res?.mantra ? id : null))
+          .catch(() => null),
+      ),
+    ).then((found) => active && setReadableIds(new Set(found.filter(Boolean))));
+    return () => {
+      active = false;
+    };
+  }, [listedTexts]);
+  const availableTexts = readableIds ? listedTexts.filter((t) => readableIds.has(t.mantraId)) : [];
   const rishis = Array.isArray(subjectData.rishis) ? subjectData.rishis : [];
   const devatas =
     Array.isArray(subjectData.devatas) && subjectData.devatas.length
