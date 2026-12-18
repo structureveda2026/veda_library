@@ -1224,35 +1224,6 @@ ${mantra.hinglishTranslation || ""}
         </div>
       )}
 
-      {availableSuktaMantras.length > 1 && (
-        <div>
-          <p className="mb-2 text-xs font-bold uppercase tracking-wide text-[#6B5A4A]">
-            {isHindi ? "मंत्र पर जाएँ" : "Jump to verse"}
-          </p>
-          <div className="flex gap-2 overflow-x-auto pb-1 lg:flex-wrap lg:overflow-visible">
-            {availableSuktaMantras.map((item) => {
-              const active = item.verseNumber === currentVerseNumber;
-              return (
-                <button
-                  key={`jump-${item.recordId}-${item.verseNumber}`}
-                  type="button"
-                  onClick={() => selectAvailableVerse(item)}
-                  aria-current={active ? "true" : undefined}
-                  aria-label={isHindi ? `मंत्र ${item.verseNumber}` : `Verse ${item.verseNumber}`}
-                  className={`h-10 min-w-10 shrink-0 rounded-full border text-sm font-bold transition-colors ${
-                    active
-                      ? "border-[#7E0F15] bg-[#7E0F15] text-white"
-                      : "border-[#E3D3B3] bg-white text-[#2A1A12] hover:border-[#D9A441] hover:bg-[#FFF6E0]"
-                  }`}
-                >
-                  {isHindi ? item.verseNumber.toLocaleString("hi-IN-u-nu-deva") : item.verseNumber}
-                </button>
-              );
-            })}
-          </div>
-        </div>
-      )}
-
       <div className="hidden border-t border-[#EADBC0] pt-4 lg:block">
         <p className="mb-2 text-xs font-bold uppercase tracking-wide text-[#6B5A4A]">
           {isHindi ? "पठन सेटिंग" : "Reading"}
@@ -1261,10 +1232,6 @@ ${mantra.hinglishTranslation || ""}
           <button type="button" onClick={() => setFontSizeIndex((size) => Math.max(0, size - 1))} disabled={fontSizeIndex <= 0} aria-label={isHindi ? "अक्षर छोटे करें" : "Decrease text size"} className="h-10 w-10 rounded-lg border border-[#E3D3B3] bg-white font-bold text-[#2A1A12] hover:border-[#D9A441] disabled:opacity-40">A−</button>
           <button type="button" onClick={() => setFontSizeIndex((size) => Math.min(FONT_SIZES.length - 1, size + 1))} disabled={fontSizeIndex >= FONT_SIZES.length - 1} aria-label={isHindi ? "अक्षर बड़े करें" : "Increase text size"} className="h-10 w-10 rounded-lg border border-[#E3D3B3] bg-white font-bold text-[#2A1A12] hover:border-[#D9A441] disabled:opacity-40">A+</button>
         </div>
-        <label className="mt-3 flex min-h-10 cursor-pointer items-center justify-between gap-3 text-sm font-semibold text-[#2A1A12]">
-          {isHindi ? "सभी अर्थ दिखाएँ" : "Show all meanings"}
-          <input type="checkbox" checked={showMeaning} onChange={(event) => setShowMeaning(event.target.checked)} className="h-5 w-5 accent-[#7E0F15]" />
-        </label>
       </div>
     </div>
   );
@@ -1379,10 +1346,7 @@ ${mantra.hinglishTranslation || ""}
           <div className="min-w-0 space-y-6">
             {/* Mobile reading controls */}
             <div className="flex items-center justify-between gap-3 rounded-xl border border-[#E3D3B3] bg-white px-3 py-2 lg:hidden">
-              <label className="flex min-h-10 items-center gap-2 text-sm font-semibold">
-                <input type="checkbox" checked={showMeaning} onChange={(event) => setShowMeaning(event.target.checked)} className="h-5 w-5 accent-[#7E0F15]" />
-                {isHindi ? "सभी अर्थ दिखाएँ" : "Show all meanings"}
-              </label>
+              <span className="text-sm font-semibold">{isHindi ? "अक्षर आकार" : "Text size"}</span>
               <div className="flex items-center gap-2">
                 <button type="button" onClick={() => setFontSizeIndex((size) => Math.max(0, size - 1))} disabled={fontSizeIndex <= 0} aria-label={isHindi ? "अक्षर छोटे करें" : "Decrease text size"} className="h-10 w-10 rounded-lg border border-[#E3D3B3] font-bold disabled:opacity-40">A−</button>
                 <button type="button" onClick={() => setFontSizeIndex((size) => Math.min(FONT_SIZES.length - 1, size + 1))} disabled={fontSizeIndex >= FONT_SIZES.length - 1} aria-label={isHindi ? "अक्षर बड़े करें" : "Increase text size"} className="h-10 w-10 rounded-lg border border-[#E3D3B3] font-bold disabled:opacity-40">A+</button>
@@ -1390,75 +1354,20 @@ ${mantra.hinglishTranslation || ""}
             </div>
 
             {/* Verses */}
-            <section aria-label={isHindi ? "मंत्र" : "Verses"} className="space-y-2.5">
-              {availableSuktaMantras.map((item) => {
-                const verseMeaning = getVerseMeaning(item);
-                const meaningOpen = showMeaning || openMeanings.has(item.verseNumber);
-                const meaning = meaningOpen ? verseMeaning : null;
-                const isCurrent = item.verseNumber === currentVerseNumber;
-                const reference = verseMetaByNumber.get(item.verseNumber)?.mantraNumber || item.mantraNumber;
-                return (
-                  <article
-                    id={`sukta-verse-${item.verseNumber}`}
-                    key={`${item.recordId}-${item.verseNumber}`}
-                    className={`scroll-mt-28 rounded-2xl border bg-white px-4 py-3 transition-colors sm:px-6 sm:py-4 ${
-                      isCurrent ? "border-[#D9A441] ring-2 ring-[#D9A441]/25" : "border-[#EADBC0]"
-                    }`}
-                  >
-                    <div className="mb-1 flex items-center justify-between gap-3">
-                      <span className="inline-flex items-center gap-2">
-                        <span className="inline-flex h-8 min-w-8 items-center justify-center rounded-full bg-[#7E0F15] px-2 text-sm font-bold text-white">
-                          {item.verseNumber}
-                        </span>
-                        {reference && (
-                          <span className="text-sm font-semibold text-[#6B5A4A]">
-                            {isHindi ? reference : toArabicDigits(reference)}
-                          </span>
-                        )}
-                      </span>
-                      <span className="flex items-center gap-1">
-                      {verseMeaning && !showMeaning && (
-                        <button
-                          type="button"
-                          onClick={() => toggleVerseMeaning(item.verseNumber)}
-                          aria-expanded={meaningOpen}
-                          className="inline-flex min-h-10 items-center gap-1 rounded-full px-3 text-sm font-semibold text-[#7E0F15] transition-colors hover:bg-[#FFF6E0]"
-                        >
-                          {meaningOpen ? (isHindi ? "अर्थ छिपाएँ" : "Hide meaning") : (isHindi ? "अर्थ देखें" : "Meaning")}
-                          <ChevronDown className={`h-4 w-4 transition-transform ${meaningOpen ? "rotate-180" : ""}`} />
-                        </button>
-                      )}
-                      <button
-                        type="button"
-                        onClick={() => handleCopyVerse(item)}
-                        aria-label={isHindi ? `मंत्र ${item.verseNumber} कॉपी करें` : `Copy verse ${item.verseNumber}`}
-                        className="inline-flex h-10 w-10 items-center justify-center rounded-full text-[#6B5A4A] transition-colors hover:bg-[#FFF6E0] hover:text-[#7E0F15]"
-                      >
-                        <Copy className="h-4 w-4" />
-                      </button>
-                      </span>
-                    </div>
-                    <p className={`whitespace-pre-line text-center font-devanagari font-semibold text-[#2A1A12] ${currentFontSize.cls} ${currentFontSize.lineCls}`}>
+            <section aria-label={isHindi ? "मंत्र" : "Verses"} className="rounded-2xl border border-[#EADBC0] bg-white px-4 py-5 sm:px-8 sm:py-7">
+              <div className="space-y-4 sm:space-y-5">
+                {availableSuktaMantras.map((item) => {
+                  return (
+                    <p
+                      id={`sukta-verse-${item.verseNumber}`}
+                      key={`${item.recordId}-${item.verseNumber}`}
+                      className={`scroll-mt-28 whitespace-pre-line rounded-lg text-center font-devanagari font-semibold text-[#2A1A12] ${currentFontSize.cls} ${currentFontSize.lineCls}`}
+                    >
                       {item.sanskrit}
                     </p>
-                    {meaning && (
-                      <div className="mt-2 rounded-xl bg-[#FFF6E6] px-4 py-2.5">
-                        <p className="mb-1 text-xs font-bold uppercase tracking-wide text-[#9A6B1F]">
-                          {meaning.hindi ? (isHindi ? "सरल हिन्दी अर्थ" : "Meaning (Hindi)") : "English meaning"}
-                        </p>
-                        <p className={`text-base leading-7 text-[#3A2A1E] ${meaning.hindi ? "font-devanagari" : "font-serif"}`}>
-                          {meaning.text}
-                        </p>
-                      </div>
-                    )}
-                  </article>
-                );
-              })}
-              {!isHindi && (showMeaning || openMeanings.size > 0) && availableSuktaMantras.some((item) => !String(item.englishTranslation || "").trim()) && (
-                <p className="text-center text-sm text-[#6B5A4A]">
-                  English translation for this sukta is being prepared. The Hindi meaning is shown for now.
-                </p>
-              )}
+                  );
+                })}
+              </div>
             </section>
 
             {/* About this sukta */}
