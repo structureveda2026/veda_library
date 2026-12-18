@@ -161,8 +161,13 @@ export const BlogService = {
       try {
         const result = await fetchWithTimeout(url);
         if (result && result.success && result.data) {
+          // API returns { data: { blog, ... } }; older versions returned the blog directly
+          const payload = result.data;
+          const blog = payload.blog && typeof payload.blog === "object" ? payload.blog : payload;
+          if (!blog || (!blog.title && !blog.titleHi && !blog.content && !blog.contentHi)) continue;
           return {
-            blog: result.data,
+            blog,
+            related: Array.isArray(payload.related) ? payload.related : Array.isArray(payload.relatedBlogs) ? payload.relatedBlogs : undefined,
             isLive: true,
           };
         }

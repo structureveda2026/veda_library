@@ -1,1058 +1,713 @@
-﻿import React, { useState, useEffect, useMemo } from "react";
+import React, { useState, useEffect, useMemo } from "react";
 import { useParams, Link, useNavigate } from "react-router-dom";
-import { useLanguage } from "../context/LanguageContext.jsx";
-import SEO from "../components/common/SEO.jsx";
 import {
-  Home,
-  Clock,
   Calendar,
+  Clock,
   Eye,
-  Sparkles,
   User,
   Share2,
   Bookmark,
+  BookmarkCheck,
   Printer,
-  ArrowLeft,
-  ArrowRight,
-  Copy,
   Check,
-  CheckCircle2,
-  BookOpen,
-  Tag,
-  Languages,
-  ChevronRight,
+  Copy,
   MessageCircle,
-  Flame,
-  Award,
-  ShieldCheck,
-  FileText,
+  Tag,
+  ArrowRight,
+  ArrowLeft,
+  ListTree,
+  ChevronDown,
+  Search,
+  Quote,
 } from "lucide-react";
+import SEO from "../components/common/SEO.jsx";
+import Breadcrumb from "../components/library/Breadcrumb.jsx";
+import { OrnateHeading, PrimaryButton, SecondaryButton } from "../components/library/vedaSubjectShared.jsx";
 import BlogService from "../services/blogService.js";
-import BlogCard from "../components/blog/BlogCard.jsx";
-import AstromantraSidebar from "../components/blog/AstromantraSidebar.jsx";
-import { FALLBACK_BLOG_CATEGORIES, FALLBACK_BLOGS } from "../data/blogFallbackData.js";
-import bannerFireRitualImg from "../assets/images/library/banners/banner-fire-ritual.jpg";
+import { useLanguage } from "../context/LanguageContext.jsx";
+import {
+  makeL,
+  normalizeBlog,
+  pickField,
+  plainExcerpt,
+  availableLanguages,
+  prepareArticleContent,
+  formatArticleDate,
+  formatReadTime,
+  topicLabel,
+  topicImage,
+  articleHref,
+  getSavedArticles,
+  toggleSavedArticle,
+} from "../components/blog/articleShared.js";
+
+const LANG_LABEL = { en: "English", hi: "हिन्दी", hinglish: "Hinglish" };
+const FONT_STEPS = ["text-[16px] sm:text-[17px]", "text-[17.5px] sm:text-[18.5px]", "text-[19px] sm:text-[20.5px]"];
 
 export default function BlogDetailPage() {
-  const { isHindi, isEnglish } = useLanguage();
   const { slug } = useParams();
   const navigate = useNavigate();
+  const { language = "en" } = useLanguage();
+  const L = makeL(language);
 
   const [blog, setBlog] = useState(null);
-  const [relatedBlogs, setRelatedBlogs] = useState([]);
-  const [categories, setCategories] = useState([]);
+  const [related, setRelated] = useState([]);
   const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(null);
-
-  // UI state: language mode ("both", "en", "hi")
-  const [langMode, setLangMode] = useState(() => (isHindi ? "hi" : "en"));
-
-  useEffect(() => {
-    setLangMode(isHindi ? "hi" : "en");
-  }, [isHindi]);
-
-  // UI state: font size multiplier
-  const [fontSize, setFontSize] = useState("normal"); // "normal", "large", "xlarge"
-  const [copied, setCopied] = useState(false);
+  const [notFound, setNotFound] = useState(false);
+  const [readLang, setReadLang] = useState(language);
+  const [fontStep, setFontStep] = useState(0);
+  const [progress, setProgress] = useState(0);
+  const [activeToc, setActiveToc] = useState("");
+  const [tocOpen, setTocOpen] = useState(false);
   const [saved, setSaved] = useState(false);
-  const [scrollProgress, setScrollProgress] = useState(0);
-  const [activeTocId, setActiveTocId] = useState("");
-  const [citationStyle, setCitationStyle] = useState("shastric");
-  const [citationCopied, setCitationCopied] = useState(false);
+  const [toast, setToast] = useState("");
+  const [citeStyle, setCiteStyle] = useState("apa");
+  const [searchText, setSearchText] = useState("");
 
-  // Reading progress tracker (Section 28 Compliance)
+  useEffect(() => setReadLang(language), [language]);
+
+  // Load the article and related reading (existing API calls)
   useEffect(() => {
-    const handleScroll = () => {
-      const totalHeight = document.documentElement.scrollHeight - window.innerHeight;
-      if (totalHeight > 0) {
-        const progress = (window.scrollY / totalHeight) * 100;
-        setScrollProgress(Math.min(100, Math.max(0, progress)));
-      }
-    };
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
-
-  useEffect(() => {
-    async function fetchCat() {
-      try {
-        const cats = await BlogService.getCategories();
-        setCategories(cats);
-      } catch (e) {
-        setCategories(FALLBACK_BLOG_CATEGORIES);
-      }
-    }
-    fetchCat();
-  }, []);
-
-  useEffect(() => {
-    let isCancelled = false;
-
-    async function loadArticle() {
-      setLoading(true);
-      setError(null);
-      try {
-        const result = await BlogService.getBlogPostBySlug(slug);
-        if (isCancelled) return;
-
-        if (result && result.blog) {
-          setBlog(result.blog);
-
-          // Fetch related articles from same category
-          const relatedRes = await BlogService.getBlogPosts({
-            category: result.blog.category,
-            limit: 4,
-          });
-          if (!isCancelled && relatedRes?.blogs) {
-            setRelatedBlogs(
-              relatedRes.blogs.filter(
-                (b) => b.slug !== slug && b.id !== result.blog.id,
-              ).slice(0, 3),
-            );
-          }
-        } else {
-          setError("Article not found");
-        }
-      } catch (err) {
-        if (!isCancelled) {
-          console.error("Error fetching article details:", err);
-          setError("Failed to load article");
-        }
-      } finally {
-        if (!isCancelled) setLoading(false);
-      }
-    }
-
-    loadArticle();
+    let cancelled = false;
+    setLoading(true);
+    setNotFound(false);
+    setRelated([]);
     window.scrollTo({ top: 0, behavior: "instant" });
 
+    (async () => {
+      try {
+        const result = await BlogService.getBlogPostBySlug(slug);
+        if (cancelled) return;
+        if (!result?.blog) {
+          setBlog(null);
+          setNotFound(true);
+          const latest = await BlogService.getBlogPosts({ limit: 3 });
+          if (!cancelled) setRelated((latest?.blogs || []).map(normalizeBlog));
+          return;
+        }
+        const b = normalizeBlog(result.blog);
+        setBlog(b);
+        setSaved(getSavedArticles().includes(b.slug || slug));
+
+        const same = await BlogService.getBlogPosts({ category: b.category, limit: 4 });
+        let list = (same?.blogs || []).map(normalizeBlog).filter((x) => x.slug !== b.slug && x.id !== b.id);
+        if (list.length < 3) {
+          const latest = await BlogService.getBlogPosts({ limit: 6 });
+          (latest?.blogs || []).map(normalizeBlog).forEach((x) => {
+            if (x.slug !== b.slug && x.id !== b.id && !list.some((y) => y.slug === x.slug)) list.push(x);
+          });
+        }
+        if (!cancelled) setRelated(list.slice(0, 3));
+      } catch (err) {
+        console.error("Error loading article:", err);
+        if (!cancelled) setNotFound(true);
+      } finally {
+        if (!cancelled) setLoading(false);
+      }
+    })();
     return () => {
-      isCancelled = true;
+      cancelled = true;
     };
   }, [slug]);
 
-  const formatDate = (dateString) => {
-    if (!dateString) return "ज्ञान परंपरा";
-    try {
-      const date = new Date(dateString);
-      return date.toLocaleDateString("en-US", {
-        month: "long",
-        day: "numeric",
-        year: "numeric",
-      });
-    } catch {
-      return "ज्ञान परंपरा";
-    }
-  };
-
-  const handleCopyLink = () => {
-    navigator.clipboard.writeText(window.location.href);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
-  };
-
-  const handleShare = (platform) => {
-    const url = encodeURIComponent(window.location.href);
-    const title = encodeURIComponent(blog?.title || "Veda Library Article");
-
-    if (platform === "whatsapp") {
-      window.open(`https://api.whatsapp.com/send?text=${title}%20${url}`, "_blank");
-    } else if (platform === "twitter") {
-      window.open(`https://twitter.com/intent/tweet?text=${title}&url=${url}`, "_blank");
-    } else if (platform === "linkedin") {
-      window.open(`https://www.linkedin.com/sharing/share-offsite/?url=${url}`, "_blank");
-    }
-  };
-
-  // Helper to extract headings for Clean Table of Contents (Section 28 Compliance)
-  const tocItems = useMemo(() => {
-    if (!blog) return [];
-    const content = blog.content || blog.contentHi || "";
-    const lines = content.split("\n");
-    const headings = [];
-    lines.forEach((line, index) => {
-      const trimmed = line.trim();
-      if (trimmed.startsWith("## ") || trimmed.startsWith("### ")) {
-        const level = trimmed.startsWith("## ") ? 2 : 3;
-        const text = trimmed.replace(/^#{2,3}\s+/, "").replace(/\*\*/g, "").trim();
-        const id = `sec-${index}-${text.toLowerCase().replace(/[^\w\u0900-\u097F]+/g, "-")}`;
-        headings.push({ id, text, level });
-      }
-    });
-    return headings;
+  // Reading progress
+  useEffect(() => {
+    const onScroll = () => {
+      const el = document.getElementById("article-body");
+      if (!el) return setProgress(0);
+      const start = el.offsetTop - 120;
+      const end = el.offsetTop + el.offsetHeight - window.innerHeight * 0.6;
+      const p = ((window.scrollY - start) / Math.max(1, end - start)) * 100;
+      setProgress(Math.max(0, Math.min(100, p)));
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+    return () => window.removeEventListener("scroll", onScroll);
   }, [blog]);
 
-  // Active anchor tracking for Table of Contents
+  const langs = useMemo(() => availableLanguages(blog), [blog]);
+  const effectiveLang = langs.includes(readLang) ? readLang : langs[0] || "en";
+  const content = useMemo(() => {
+    if (!blog) return { html: "", toc: [], words: 0 };
+    const raw = effectiveLang === "hi" ? blog.contentHi : effectiveLang === "hinglish" ? blog.contentHinglish : blog.content;
+    return prepareArticleContent(raw || blog.content || blog.contentHi || blog.contentHinglish || "");
+  }, [blog, effectiveLang]);
+
+  // Active heading tracking for the table of contents
   useEffect(() => {
-    if (tocItems.length === 0) return;
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            setActiveTocId(entry.target.id);
-          }
-        });
-      },
-      { rootMargin: "0px 0px -65% 0px", threshold: 0.1 }
+    if (!content.toc.length) return;
+    const obs = new IntersectionObserver(
+      (entries) => entries.forEach((e) => e.isIntersecting && setActiveToc(e.target.id)),
+      { rootMargin: "-120px 0px -65% 0px", threshold: 0 },
     );
+    const t = setTimeout(() => content.toc.forEach((i) => document.getElementById(i.id) && obs.observe(document.getElementById(i.id))), 50);
+    return () => {
+      clearTimeout(t);
+      obs.disconnect();
+    };
+  }, [content]);
 
-    tocItems.forEach((item) => {
-      const el = document.getElementById(item.id);
-      if (el) observer.observe(el);
-    });
+  const flash = (msg) => {
+    setToast(msg);
+    setTimeout(() => setToast(""), 2200);
+  };
 
-    return () => observer.disconnect();
-  }, [tocItems]);
+  const pageUrl = typeof window !== "undefined" ? window.location.href : `https://library.vedastructure.com/library/articles/${slug}`;
+  const title = blog ? pickField(blog, "title", effectiveLang) || pickField(blog, "title", language) : "";
+  const subtitle = blog ? pickField(blog, "subtitle", effectiveLang) : "";
 
-  const getCitationText = () => {
+  const copyText = async (text, msg) => {
+    try {
+      await navigator.clipboard.writeText(text);
+      flash(msg);
+    } catch {
+      flash(L("Could not copy", "कॉपी नहीं हो सका", "Copy nahi ho saka"));
+    }
+  };
+
+  const handleShare = async () => {
+    if (navigator.share) {
+      try {
+        await navigator.share({ title, url: pageUrl });
+        return;
+      } catch {
+        /* cancelled */
+      }
+    }
+    copyText(pageUrl, L("Link copied", "लिंक कॉपी हो गया", "Link copy ho gaya"));
+  };
+
+  const handleSave = () => {
+    const now = toggleSavedArticle(blog.slug || slug);
+    setSaved(now);
+    flash(now ? L("Saved on this device", "इस डिवाइस पर सहेजा गया", "Is device par save ho gaya") : L("Removed from saved", "सहेजे गए से हटाया", "Saved se hata diya"));
+  };
+
+  const scrollToHeading = (id) => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    const y = el.getBoundingClientRect().top + window.scrollY - 130;
+    window.scrollTo({ top: y, behavior: "smooth" });
+    setTocOpen(false);
+  };
+
+  const citation = useMemo(() => {
     if (!blog) return "";
-    const year = new Date(blog.createdAt || Date.now()).getFullYear();
-    const currentUrl = typeof window !== "undefined" ? window.location.href : `https://library.vedastructure.com/articles/${slug}`;
-    if (citationStyle === "shastric") {
-      return `वेद पुस्तकालय शास्त्रीय संदर्भ: "${blog.titleHi || blog.title}", संकलन: ${blog.author || "विद्वत समीक्षा परिषद"}, वर्ग: ${blog.category || "वैदिक वाङ्मय"}, संदर्भ संवत्: २०८३, कोष अभिलेख सं.: VEDA-${(blog.id || "ART").toUpperCase()}-${year}।`;
-    }
-    if (citationStyle === "chicago") {
-      return `${blog.author || "Veda Library Scholarly Editorial"}. "${blog.title}." Veda Library Research Repository (${year}). ${currentUrl}.`;
-    }
-    // APA style
-    return `${blog.author || "Veda Library Scholarly Editorial"}. (${year}). ${blog.title}. Veda Structure Canonical Digital Archive. Retrieved from ${currentUrl}`;
-  };
+    const year = new Date(blog.publishedAt || blog.createdAt || Date.now()).getFullYear();
+    const author = blog.author || "Veda Library Editorial Team";
+    const t = blog.title || blog.titleHi;
+    if (citeStyle === "chicago") return `${author}. "${t}." Veda Library, ${year}. ${pageUrl}.`;
+    if (citeStyle === "shastric")
+      return `वेद पुस्तकालय आलेख: "${blog.titleHi || t}", लेखक: ${author}, विषय: ${topicLabel(blog.category, "hi")}, वर्ष ${year}। ${pageUrl}`;
+    return `${author}. (${year}). ${t}. Veda Library. ${pageUrl}`;
+  }, [blog, citeStyle, pageUrl]);
 
-  const handleCopyCitation = () => {
-    const text = getCitationText();
-    navigator.clipboard.writeText(text);
-    setCitationCopied(true);
-    setTimeout(() => setCitationCopied(false), 2500);
-  };
-
-  // Helper to render markdown-like text nicely with Section 28 Master Palette (White foundation, Golden quotes, black typography)
-  const renderFormattedContent = (text) => {
-    if (!text) return null;
-
-    const lines = text.split("\n");
-    const elements = [];
-    let inBlockquote = false;
-    let blockquoteLines = [];
-    let inTable = false;
-    let tableRows = [];
-
-    const flushBlockquote = (key) => {
-      if (blockquoteLines.length > 0) {
-        elements.push(
-          <div
-            key={key}
-            className="my-6 p-5 sm:p-6 rounded-2xl bg-[#FFF9EF] border-l-4 border-[#D9A441] border-y border-r border-[#E3D3B3] shadow-xs font-devanagari space-y-2 relative overflow-hidden"
-          >
-            <div className="absolute right-3 top-2 text-4xl text-[#D9A441]/15 font-bold select-none pointer-events-none">
-              ॐ
-            </div>
-            {blockquoteLines.map((bLine, bIdx) => (
-              <p
-                key={bIdx}
-                className={
-                  bLine.startsWith("*")
-                    ? "font-sans text-xs sm:text-sm text-[#6B5A4A] italic font-normal"
-                    : "text-sm sm:text-base font-bold text-[#2A1A12] leading-relaxed"
-                }
-              >
-                {bLine.replace(/^>\s*/, "").replace(/\*\*/g, "").replace(/\*/g, "")}
-              </p>
-            ))}
-          </div>,
-        );
-        blockquoteLines = [];
-        inBlockquote = false;
-      }
-    };
-
-    const flushTable = (key) => {
-      if (tableRows.length > 0) {
-        const headerRow = tableRows[0];
-        const bodyRows = tableRows.slice(1).filter((r) => !r.every((c) => /^-+$/.test(c.trim())));
-
-        elements.push(
-          <div key={key} className="my-6 overflow-x-auto rounded-xl border border-[#E3D3B3] shadow-2xs">
-            <table className="w-full text-left text-xs sm:text-sm border-collapse">
-              <thead>
-                <tr className="bg-[#FFF6E0] border-b border-[#E3D3B3] text-[#2A1A12] font-serif font-bold">
-                  {headerRow.map((cell, cIdx) => (
-                    <th key={cIdx} className="p-3">
-                      {cell.replace(/\*\*/g, "").trim()}
-                    </th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-[#E3D3B3] bg-[#FFF9EF]">
-                {bodyRows.map((row, rIdx) => (
-                  <tr key={rIdx} className={rIdx % 2 === 0 ? "bg-[#FFF9EF]" : "bg-[#FFF6E0]/40"}>
-                    {row.map((cell, cIdx) => (
-                      <td key={cIdx} className="p-3 text-[#2A1A12]">
-                        {cell.replace(/\*\*/g, "").trim()}
-                      </td>
-                    ))}
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>,
-        );
-        tableRows = [];
-        inTable = false;
-      }
-    };
-
-    lines.forEach((line, idx) => {
-      const trimmed = line.trim();
-
-      // Check Table
-      if (trimmed.startsWith("|") && trimmed.endsWith("|")) {
-        if (inBlockquote) flushBlockquote(`bq-${idx}`);
-        inTable = true;
-        const cells = trimmed
-          .slice(1, -1)
-          .split("|")
-          .map((c) => c.trim());
-        tableRows.push(cells);
-        return;
-      } else if (inTable) {
-        flushTable(`tbl-${idx}`);
-      }
-
-      // Check Blockquote (Sanskrit quote in Golden Yellow #D9A441)
-      if (trimmed.startsWith(">")) {
-        inBlockquote = true;
-        blockquoteLines.push(trimmed);
-        return;
-      } else if (inBlockquote) {
-        flushBlockquote(`bq-${idx}`);
-      }
-
-      if (trimmed.startsWith("### ")) {
-        const text = trimmed.replace("### ", "").replace(/\*\*/g, "");
-        const headingId = `sec-${idx}-${text.toLowerCase().replace(/[^\w\u0900-\u097F]+/g, "-")}`;
-        elements.push(
-          <h3
-            key={idx}
-            id={headingId}
-            className="font-serif text-xl sm:text-2xl font-bold text-[#2A1A12] mt-8 mb-3 pl-3 border-l-4 border-[#D9A441] scroll-mt-24"
-          >
-            {text}
-          </h3>,
-        );
-      } else if (trimmed.startsWith("## ")) {
-        const text = trimmed.replace("## ", "").replace(/\*\*/g, "");
-        const headingId = `sec-${idx}-${text.toLowerCase().replace(/[^\w\u0900-\u097F]+/g, "-")}`;
-        elements.push(
-          <h2
-            key={idx}
-            id={headingId}
-            className="font-serif text-2xl sm:text-3xl font-bold text-[#2A1A12] mt-10 mb-4 pb-2 border-b border-[#E3D3B3] scroll-mt-24"
-          >
-            {text}
-          </h2>,
-        );
-      } else if (trimmed.startsWith("# ")) {
-        elements.push(
-          <h1
-            key={idx}
-            className="font-serif text-3xl sm:text-4xl font-bold text-[#2A1A12] mt-10 mb-4"
-          >
-            {trimmed.replace("# ", "")}
-          </h1>,
-        );
-      } else if (trimmed.startsWith("- ") || trimmed.startsWith("* ")) {
-        elements.push(
-          <li key={idx} className="ml-6 list-disc text-[#2A1A12] my-1.5 leading-[1.75]">
-            {trimmed.replace(/^[-*]\s+/, "")}
-          </li>,
-        );
-      } else if (/^\d+\.\s+/.test(trimmed)) {
-        elements.push(
-          <li key={idx} className="ml-6 list-decimal text-[#2A1A12] my-1.5 leading-[1.75] font-medium">
-            {trimmed.replace(/^\d+\.\s+/, "")}
-          </li>,
-        );
-      } else if (trimmed === "---") {
-        elements.push(
-          <hr key={idx} className="my-8 border-t border-[#E3D3B3]" />,
-        );
-      } else if (trimmed.length > 0) {
-        elements.push(
-          <p
-            key={idx}
-            className="my-3.5 text-[#2A1A12] leading-[1.75] font-sans"
-          >
-            {trimmed}
-          </p>,
-        );
-      }
-    });
-
-    if (inBlockquote) flushBlockquote("bq-last");
-    if (inTable) flushTable("tbl-last");
-
-    return elements;
-  };
-
+  /* ---------------- Loading ---------------- */
   if (loading) {
     return (
-      <div className="bg-[#FEF7E7] min-h-screen py-10">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 animate-pulse space-y-6">
-          <div className="h-6 bg-stone-100 rounded w-1/4" />
-          <div className="h-10 bg-stone-200 rounded w-3/4" />
-          <div className="h-4 bg-stone-100 rounded w-1/2" />
-          <div className="aspect-[16/9] bg-stone-100 rounded-3xl" />
-        </div>
-      </div>
-    );
-  }
-
-  if (error || !blog) {
-    return (
-      <div className="bg-[#FEF7E7] min-h-screen py-10 px-4">
-        <div className="max-w-md mx-auto text-center bg-[#FFF9EF] p-6 sm:p-8 rounded-3xl border border-[#E3D3B3] shadow-xs space-y-4">
-          <div className="w-16 h-16 rounded-full bg-[#FFF6E0] text-[#D9A441] flex items-center justify-center mx-auto border border-[#E3D3B3]">
-            <BookOpen className="w-8 h-8" />
+      <div className="bg-[#FEF7E7] min-h-screen">
+        <div className="max-w-[1200px] mx-auto px-4 sm:px-6 py-10 animate-pulse grid lg:grid-cols-2 gap-8">
+          <div className="space-y-4">
+            <div className="h-4 w-40 rounded bg-[#F1E6CF]" />
+            <div className="h-10 w-5/6 rounded bg-[#F1E6CF]" />
+            <div className="h-10 w-2/3 rounded bg-[#F1E6CF]" />
+            <div className="h-5 w-3/4 rounded bg-[#FFF1D6]" />
           </div>
-          <h2 className="font-serif text-2xl font-bold text-[#2A1A12]">
-            {isHindi ? "लेख उपलब्ध नहीं है" : "Article Not Found"}
-          </h2>
-          <p className="text-sm text-[#6B5A4A]">
-            {isHindi
-              ? "यह लेख स्थानांतरित अथवा अनुपलब्ध हो सकता है।"
-              : "The article you are looking for might have been moved or unpublished."}
-          </p>
-          <Link
-            to="/library/articles"
-            className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-[#7E0F15] text-white hover:bg-[#7E0F15] text-white/90 text-[#2A1A12] font-bold text-xs shadow-xs transition-all border border-[#D9A441] hover:border-[#D9A441]"
-          >
-            <ArrowLeft className="w-4 h-4" />
-            <span>Back to All Articles</span>
-          </Link>
+          <div className="aspect-[16/10] rounded-[18px] bg-[#F1E6CF]" />
+        </div>
+        <div className="max-w-[720px] mx-auto px-4 space-y-3 pb-16">
+          {[1, 2, 3, 4, 5].map((k) => (
+            <div key={k} className="h-4 rounded bg-[#F1E6CF]" />
+          ))}
         </div>
       </div>
     );
   }
 
-  const hasHindiContent = Boolean(blog.contentHi || blog.titleHi);
-  const imageSrc = blog.featuredImage || bannerFireRitualImg;
-
-  // Spiritual category detector for Master Palette (#7E0F15)
-  const isSpiritualCategory = (cat = "") => {
-    const c = (cat || "").toLowerCase();
+  /* ---------------- Not found ---------------- */
+  if (notFound || !blog) {
     return (
-      c.includes("puja") ||
-      c.includes("ritual") ||
-      c.includes("mantra") ||
-      c.includes("stotram") ||
-      c.includes("sadhana") ||
-      c.includes("shiva") ||
-      c.includes("yagya") ||
-      c.includes("vrat")
+      <div className="bg-[#FEF7E7] min-h-screen text-[#2A1A12]">
+        <SEO title="Article not found | Veda Library" description="This article could not be found." canonical="/library/articles" />
+        <div className="max-w-[720px] mx-auto px-4 sm:px-6 py-14 text-center">
+          <span className="font-serif text-[40px] text-[#D9A441]" aria-hidden="true">ॐ</span>
+          <h1 className="mt-2 font-serif text-[28px] sm:text-[34px] font-bold text-[#7E0F15]">
+            {L("We couldn't find this article", "यह लेख नहीं मिला", "Yeh lekh nahi mila")}
+          </h1>
+          <p className="mt-2 text-[15px] text-[#6B5A4A]">
+            {L("It may have moved or been unpublished. Search for it, or browse all articles.", "यह स्थानांतरित या अप्रकाशित हो सकता है। खोजें या सभी लेख देखें।", "Yeh move ya unpublish ho sakta hai. Khojen ya sabhi lekh dekhen.")}
+          </p>
+          <form
+            role="search"
+            onSubmit={(e) => {
+              e.preventDefault();
+              navigate(`/library/articles${searchText.trim() ? `?search=${encodeURIComponent(searchText.trim())}` : ""}`);
+            }}
+            className="mt-6 relative flex items-center max-w-[520px] mx-auto"
+          >
+            <Search className="absolute left-4 w-5 h-5 text-[#B8893A] pointer-events-none" aria-hidden="true" />
+            <input
+              type="search"
+              value={searchText}
+              onChange={(e) => setSearchText(e.target.value)}
+              aria-label={L("Search articles", "लेख खोजें", "Lekh khojen")}
+              placeholder={L("Search articles…", "लेख खोजें…", "Lekh khojen…")}
+              className="w-full min-h-[50px] pl-12 pr-[110px] rounded-full bg-white border border-[#E3D3B3] text-[15px] focus:outline-none focus:ring-2 focus:ring-[#D9A441]"
+            />
+            <button type="submit" className="absolute right-1.5 min-h-[40px] px-5 rounded-full bg-[#7E0F15] hover:bg-[#5A0A0F] text-white text-[14px] font-semibold cursor-pointer">
+              {L("Search", "खोजें", "Khojen")}
+            </button>
+          </form>
+          <div className="mt-5">
+            <SecondaryButton to="/library/articles">{L("All articles", "सभी लेख", "Sabhi lekh")}</SecondaryButton>
+          </div>
+        </div>
+        {related.length > 0 && <RelatedGrid items={related} language={language} L={L} title={L("Latest articles", "नवीनतम लेख", "Naye lekh")} />}
+      </div>
     );
-  };
-  const spiritual = isSpiritualCategory(blog.category);
+  }
 
-  const getFontSizeClass = () => {
-    if (fontSize === "large") return "text-lg sm:text-xl";
-    if (fontSize === "xlarge") return "text-xl sm:text-2xl";
-    return "text-base sm:text-lg";
-  };
+  /* ---------------- Article ---------------- */
+  const heroImage = blog.featuredImage || topicImage(blog.category);
+  const date = formatArticleDate(blog.publishedAt || blog.createdAt, language);
+  const updated = blog.updatedAt && blog.updatedAt !== blog.createdAt ? formatArticleDate(blog.updatedAt, language) : "";
+  const readTime = blog.readTime ? formatReadTime(blog.readTime, language) : formatReadTime(`${Math.max(1, Math.round(content.words / 200))}`, language);
+  const description = (blog.metaDescription || plainExcerpt(blog, "en", 160) || "").slice(0, 160);
+  const canonical = `/library/articles/${blog.slug || slug}`;
+  const langMissing = readLang !== effectiveLang;
+  const isDevanagari = effectiveLang === "hi";
 
-  const articleTitle = blog.title || blog.titleHi || "Veda Library Article";
-  const articleDesc = (blog.excerpt || blog.excerptHi || blog.content || "वैदिक ज्ञान परंपरा का विशेष आलेख।").slice(0, 160).replace(/\n/g, " ");
-  const canonicalUrl = `/articles/${slug}`;
-
-  const jsonLdSchema = [
+  const schema = [
     {
       "@type": "BreadcrumbList",
       itemListElement: [
-        {
-          "@type": "ListItem",
-          position: 1,
-          name: "होम (Home)",
-          item: "https://library.vedastructure.com/",
-        },
-        {
-          "@type": "ListItem",
-          position: 2,
-          name: "आलेख (Articles)",
-          item: "https://library.vedastructure.com/articles",
-        },
-        {
-          "@type": "ListItem",
-          position: 3,
-          name: articleTitle,
-          item: `https://library.vedastructure.com${canonicalUrl}`,
-        },
+        { "@type": "ListItem", position: 1, name: "Library", item: "https://library.vedastructure.com/library" },
+        { "@type": "ListItem", position: 2, name: "Articles", item: "https://library.vedastructure.com/library/articles" },
+        { "@type": "ListItem", position: 3, name: blog.title || title, item: `https://library.vedastructure.com${canonical}` },
       ],
     },
     {
       "@type": "Article",
-      headline: articleTitle,
-      description: articleDesc,
-      url: `https://library.vedastructure.com${canonicalUrl}`,
-      datePublished: blog.createdAt,
+      headline: blog.title || title,
+      description,
+      image: typeof heroImage === "string" && heroImage.startsWith("http") ? heroImage : undefined,
+      url: `https://library.vedastructure.com${canonical}`,
+      datePublished: blog.publishedAt || blog.createdAt,
       dateModified: blog.updatedAt || blog.createdAt,
-      author: {
-        "@type": "Person",
-        name: blog.author || "Veda Library Editorial Board",
-      },
+      author: { "@type": "Person", name: blog.author || "Veda Library Editorial Team" },
       publisher: {
         "@type": "Organization",
         name: "Veda Library",
         url: "https://library.vedastructure.com/",
-        logo: {
-          "@type": "ImageObject",
-          url: "https://library.vedastructure.com/veda-structure-icon.jpeg",
-        },
-      },
-      isPartOf: {
-        "@type": "WebSite",
-        name: "Veda Library",
-        url: "https://library.vedastructure.com/",
+        logo: { "@type": "ImageObject", url: "https://library.vedastructure.com/veda-structure-icon.jpeg" },
       },
     },
   ];
 
+  const ActionButton = ({ onClick, label, children, active = false, className = "" }) => (
+    <button
+      type="button"
+      onClick={onClick}
+      aria-label={label}
+      title={label}
+      className={`inline-flex items-center justify-center gap-1.5 min-h-[40px] px-3.5 rounded-full border text-[13.5px] font-semibold transition-colors cursor-pointer ${
+        active ? "bg-[#7E0F15] border-[#7E0F15] text-white" : "bg-[#FFF9EF] border-[#E3D3B3] text-[#7E0F15] hover:border-[#D9A441]"
+      } ${className}`}
+    >
+      {children}
+    </button>
+  );
+
+  const ReaderControls = () => (
+    <div className="space-y-3">
+      {langs.length > 1 && (
+        <div>
+          <p className="text-[12px] font-bold uppercase tracking-wider text-[#8A5A00]">{L("Read in", "भाषा", "Bhasha")}</p>
+          <div className="mt-1.5 inline-flex p-1 rounded-full bg-[#FFF6E0] border border-[#E3D3B3]">
+            {langs.map((lg) => (
+              <button
+                key={lg}
+                type="button"
+                aria-pressed={effectiveLang === lg}
+                onClick={() => setReadLang(lg)}
+                className={`min-h-[32px] px-3 rounded-full text-[13px] font-semibold cursor-pointer ${
+                  effectiveLang === lg ? "bg-[#7E0F15] text-white" : "text-[#7E0F15] hover:bg-[#F7E5B7]"
+                }`}
+              >
+                {LANG_LABEL[lg]}
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
+      <div>
+        <p className="text-[12px] font-bold uppercase tracking-wider text-[#8A5A00]">{L("Text size", "अक्षर आकार", "Text size")}</p>
+        <div className="mt-1.5 inline-flex p-1 rounded-full bg-[#FFF6E0] border border-[#E3D3B3]">
+          {["A", "A+", "A++"].map((lbl, i) => (
+            <button
+              key={lbl}
+              type="button"
+              aria-pressed={fontStep === i}
+              aria-label={`${L("Text size", "अक्षर आकार", "Text size")} ${lbl}`}
+              onClick={() => setFontStep(i)}
+              className={`min-h-[32px] min-w-[40px] px-2 rounded-full text-[13px] font-bold cursor-pointer ${
+                fontStep === i ? "bg-[#7E0F15] text-white" : "text-[#7E0F15] hover:bg-[#F7E5B7]"
+              }`}
+            >
+              {lbl}
+            </button>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+
+  const TocList = () => (
+    <ol className="space-y-0.5">
+      {content.toc.map((item) => (
+        <li key={item.id} className={item.level === 3 ? "pl-3" : ""}>
+          <button
+            type="button"
+            onClick={() => scrollToHeading(item.id)}
+            className={`w-full text-left py-1.5 pl-3 border-l-2 text-[14px] leading-snug transition-colors cursor-pointer ${
+              activeToc === item.id
+                ? "border-[#7E0F15] text-[#7E0F15] font-semibold"
+                : "border-[#E3D3B3] text-[#6B5A4A] hover:text-[#7E0F15] hover:border-[#D9A441]"
+            }`}
+          >
+            {item.text}
+          </button>
+        </li>
+      ))}
+    </ol>
+  );
+
   return (
-    <div className="bg-[#FEF7E7] min-h-screen pb-24 text-[#2A1A12]">
+    <div className="bg-[#FEF7E7] min-h-screen text-[#2A1A12] print:bg-white">
       <SEO
-        title={`${articleTitle} | Veda Library`}
-        description={articleDesc}
-        canonical={canonicalUrl}
-        schema={jsonLdSchema}
-        keywords={[articleTitle, blog.category, "Veda Library", "वैदिक आलेख"].filter(Boolean)}
+        title={`${blog.metaTitle || blog.title || title} | Veda Library`}
+        description={description}
+        canonical={canonical}
+        schema={schema}
+        keywords={[blog.title, blog.category, ...(blog.tags || []), "Veda Library"].filter(Boolean)}
       />
-      {/* 0. Top Reading Progress Indicator (Section 28 Compliance) */}
-      <div
-        className="fixed top-0 left-0 right-0 h-1 bg-[#E3D3B3] z-50 pointer-events-none"
-        role="progressbar"
-        aria-valuenow={scrollProgress}
-        aria-valuemin="0"
-        aria-valuemax="100"
-      >
-        <div
-          className="h-full bg-[#7E0F15] text-white transition-all duration-150 ease-out shadow-xs"
-          style={{ width: `${scrollProgress}%` }}
-        />
+
+      {/* Reading progress */}
+      <div className="fixed top-0 inset-x-0 h-[3px] z-[60] pointer-events-none print:hidden" aria-hidden="true">
+        <div className="h-full bg-[#7E0F15] transition-[width] duration-150" style={{ width: `${progress}%` }} />
       </div>
 
-      {/* 1. Sticky Navigation & Breadcrumbs Bar */}
-      <div className="bg-white/95 backdrop-blur-md border-b border-[#E3D3B3] sticky top-16 z-30 py-3 px-3.5 sm:px-6 lg:px-8 shadow-2xs">
-        <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3 text-xs">
-          {/* Breadcrumb path */}
-          <nav className="flex items-center gap-1.5 text-[#6B5A4A] font-medium overflow-hidden">
-            <Link
-              to="/library"
-              className="hover:text-[#2A1A12] transition-colors flex items-center gap-1 flex-shrink-0 cursor-pointer"
-            >
-              <Home className="w-3.5 h-3.5 text-[#D9A441]" />
-              <span>{isHindi ? "लाइब्रेरी" : "Library"}</span>
-            </Link>
-            <span className="text-[#D9A441]">›</span>
-            <Link
-              to="/library/articles"
-              className="hover:text-[#2A1A12] transition-colors flex-shrink-0 cursor-pointer"
-            >
-              {isHindi ? "आलेख" : "Articles"}
-            </Link>
-            <span className="text-[#D9A441]">›</span>
-            <span className="text-[#2A1A12] font-bold truncate max-w-[200px] sm:max-w-xs">
-              {isHindi ? (blog.titleHi || blog.title) : blog.title}
-            </span>
-          </nav>
+      {toast && (
+        <div className="fixed top-20 left-1/2 -translate-x-1/2 z-50 print:hidden" role="status">
+          <div className="flex items-center gap-2 px-4 py-2.5 rounded-full bg-[#FFF9EF] border border-[#D9A441] shadow-xl text-[13.5px] font-semibold">
+            <Check className="w-4 h-4 text-[#7E0F15]" aria-hidden="true" />
+            {toast}
+          </div>
+        </div>
+      )}
 
-          {/* Controls: Language switcher & font sizer */}
-          <div className="flex items-center gap-2 flex-shrink-0">
-            {hasHindiContent && (
-              <div className="flex items-center bg-[#FFF6E0] rounded-lg p-0.5 border border-[#E3D3B3] text-[13px] font-semibold">
-                <button
-                  onClick={() => setLangMode("en")}
-                  className={`px-2 py-0.5 rounded transition-all cursor-pointer ${
-                    langMode === "en" ? "bg-[#7E0F15] text-white font-bold shadow-xs" : "text-[#6B5A4A] hover:text-[#2A1A12]"
-                  }`}
-                >
-                  EN
-                </button>
-                <button
-                  onClick={() => setLangMode("hi")}
-                  className={`px-2 py-0.5 rounded transition-all font-devanagari cursor-pointer ${
-                    langMode === "hi" ? "bg-[#7E0F15] text-white font-bold shadow-xs" : "text-[#6B5A4A] hover:text-[#2A1A12]"
-                  }`}
-                >
-                  हिन्दी
-                </button>
-                <button
-                  onClick={() => setLangMode("both")}
-                  className={`px-2 py-0.5 rounded transition-all cursor-pointer ${
-                    langMode === "both" ? "bg-[#7E0F15] text-white font-bold shadow-xs" : "text-[#6B5A4A] hover:text-[#2A1A12]"
-                  }`}
-                >
-                  {isHindi ? "दोनों" : "Both"}
-                </button>
+      {/* HERO */}
+      <header className="border-b border-[#E3D3B3] bg-[linear-gradient(180deg,#FFF6E0_0%,#FEF7E7_100%)]">
+        <div className="max-w-[1200px] mx-auto px-4 sm:px-6 pt-5 pb-8 sm:pb-10">
+          <div className="print:hidden">
+            <Breadcrumb
+              items={[
+                { label: L("Library", "पुस्तकालय", "Library"), path: "/library" },
+                { label: L("Articles", "आलेख", "Lekh"), path: "/library/articles" },
+                { label: topicLabel(blog.category, language), path: `/library/articles?category=${encodeURIComponent(blog.category || "")}` },
+              ]}
+            />
+          </div>
+          <div className="mt-6 grid grid-cols-1 lg:grid-cols-[1.1fr_1fr] gap-7 lg:gap-10 items-center">
+            <div>
+              <Link
+                to={`/library/articles?category=${encodeURIComponent(blog.category || "")}`}
+                className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FFE9B0] border border-[#D9A441] text-[#7E0F15] text-[12.5px] font-bold hover:bg-[#F7E5B7]"
+              >
+                {topicLabel(blog.category, language)}
+              </Link>
+              <h1 className={`mt-3 font-serif text-[30px] sm:text-[40px] lg:text-[44px] font-bold text-[#7E0F15] leading-[1.15]! ${isDevanagari ? "font-shloka" : ""}`}>
+                {title}
+              </h1>
+              {subtitle && <p className="mt-3 text-[16px] sm:text-[17.5px] text-[#3A2A1E] leading-relaxed">{subtitle}</p>}
+
+              <div className="mt-5 flex items-center gap-3">
+                {blog.authorAvatar ? (
+                  <img src={blog.authorAvatar} alt="" className="w-11 h-11 rounded-full object-cover ring-2 ring-[#D9A441]" />
+                ) : (
+                  <span className="w-11 h-11 rounded-full bg-[#FFE9B0] border border-[#D9A441] inline-flex items-center justify-center">
+                    <User className="w-5 h-5 text-[#7E0F15]" aria-hidden="true" />
+                  </span>
+                )}
+                <div className="min-w-0">
+                  <p className="text-[14.5px] font-bold text-[#2A1A12]">{blog.author || "Veda Structure Team"}</p>
+                  <p className="flex flex-wrap items-center gap-x-3 gap-y-0.5 text-[13px] text-[#6B5A4A]">
+                    {date && (
+                      <span className="inline-flex items-center gap-1">
+                        <Calendar className="w-3.5 h-3.5" aria-hidden="true" />
+                        {date}
+                      </span>
+                    )}
+                    <span className="inline-flex items-center gap-1">
+                      <Clock className="w-3.5 h-3.5" aria-hidden="true" />
+                      {readTime}
+                    </span>
+                    {blog.viewsCount > 0 && (
+                      <span className="inline-flex items-center gap-1">
+                        <Eye className="w-3.5 h-3.5" aria-hidden="true" />
+                        {blog.viewsCount.toLocaleString("en-IN")} {L("reads", "पाठक", "reads")}
+                      </span>
+                    )}
+                  </p>
+                </div>
               </div>
-            )}
 
-            {/* Font Resizer */}
-            <div className="flex items-center bg-[#FFF6E0] rounded-lg p-0.5 border border-[#E3D3B3] text-[13px] font-bold">
-              <button
-                onClick={() => setFontSize("normal")}
-                className={`px-1.5 py-0.5 rounded cursor-pointer ${fontSize === "normal" ? "bg-[#7E0F15] text-white shadow-xs" : "text-[#6B5A4A] hover:text-[#2A1A12]"}`}
-                title="Normal Font Size"
-              >
-                A
-              </button>
-              <button
-                onClick={() => setFontSize("large")}
-                className={`px-1.5 py-0.5 rounded cursor-pointer ${fontSize === "large" ? "bg-[#7E0F15] text-white shadow-xs" : "text-[#6B5A4A] hover:text-[#2A1A12]"}`}
-                title="Large Font Size"
-              >
-                A+
-              </button>
+              <div className="mt-5 flex flex-wrap items-center gap-2 print:hidden">
+                <PrimaryButton onClick={() => document.getElementById("article-body")?.scrollIntoView({ behavior: "smooth" })}>
+                  {L("Start reading", "पढ़ना शुरू करें", "Padhna shuru karen")}
+                </PrimaryButton>
+                <ActionButton onClick={handleShare} label={L("Share", "साझा करें", "Share karen")}>
+                  <Share2 className="w-4 h-4" aria-hidden="true" />
+                  <span className="hidden sm:inline">{L("Share", "साझा करें", "Share")}</span>
+                </ActionButton>
+                <ActionButton
+                  onClick={() => window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(`${title} ${pageUrl}`)}`, "_blank", "noopener")}
+                  label={L("Share on WhatsApp", "व्हाट्सएप पर भेजें", "WhatsApp par bhejen")}
+                >
+                  <MessageCircle className="w-4 h-4" aria-hidden="true" />
+                </ActionButton>
+                <ActionButton onClick={handleSave} active={saved} label={saved ? L("Saved", "सहेजा गया", "Saved") : L("Save", "सहेजें", "Save")}>
+                  {saved ? <BookmarkCheck className="w-4 h-4" aria-hidden="true" /> : <Bookmark className="w-4 h-4" aria-hidden="true" />}
+                </ActionButton>
+                <ActionButton onClick={() => window.print()} label={L("Print", "प्रिंट करें", "Print")} className="hidden sm:inline-flex">
+                  <Printer className="w-4 h-4" aria-hidden="true" />
+                </ActionButton>
+              </div>
             </div>
+            <div className="relative rounded-[18px] overflow-hidden border border-[#D9A441]/60 shadow-[0_10px_28px_rgba(120,60,10,0.16)] aspect-[16/10] bg-[#2A1A12]">
+              <img
+                src={heroImage}
+                alt={blog.title || ""}
+                className="w-full h-full object-cover"
+                onError={(e) => {
+                  const fb = topicImage(blog.category);
+                  if (e.currentTarget.src !== fb) e.currentTarget.src = fb;
+                }}
+              />
+            </div>
+          </div>
+        </div>
+      </header>
+
+      {/* BODY */}
+      <div className="max-w-[1200px] mx-auto px-4 sm:px-6 pt-8 sm:pt-10 pb-12">
+        <div className="grid grid-cols-1 lg:grid-cols-[250px_minmax(0,1fr)] gap-8 lg:gap-12">
+          {/* Side rail (desktop) */}
+          <aside className="hidden lg:block print:hidden">
+            <div className="sticky top-[88px] space-y-6 max-h-[calc(100vh-110px)] overflow-y-auto pr-1 [scrollbar-width:thin]">
+              {content.toc.length > 1 && (
+                <nav aria-label={L("On this page", "इस लेख में", "Is lekh mein")}>
+                  <p className="flex items-center gap-1.5 text-[12px] font-bold uppercase tracking-wider text-[#8A5A00]">
+                    <ListTree className="w-4 h-4" aria-hidden="true" />
+                    {L("On this page", "इस लेख में", "Is lekh mein")}
+                  </p>
+                  <div className="mt-2">
+                    <TocList />
+                  </div>
+                </nav>
+              )}
+              <ReaderControls />
+            </div>
+          </aside>
+
+          <div className="min-w-0">
+            {/* Mobile: contents + controls */}
+            <div className="lg:hidden mb-6 rounded-[14px] border border-[#E3D3B3] bg-[#FFF9EF] print:hidden">
+              <button
+                type="button"
+                aria-expanded={tocOpen}
+                onClick={() => setTocOpen((v) => !v)}
+                className="w-full flex items-center justify-between gap-3 min-h-[48px] px-4 text-[14.5px] font-semibold text-[#7E0F15] cursor-pointer"
+              >
+                <span className="inline-flex items-center gap-2">
+                  <ListTree className="w-4 h-4" aria-hidden="true" />
+                  {content.toc.length > 1
+                    ? `${L("Contents", "विषय सूची", "Vishay suchi")} · ${content.toc.length}`
+                    : L("Reading options", "पठन विकल्प", "Reading options")}
+                </span>
+                <ChevronDown className={`w-4 h-4 transition-transform ${tocOpen ? "rotate-180" : ""}`} aria-hidden="true" />
+              </button>
+              {tocOpen && (
+                <div className="px-4 pb-4 space-y-4 border-t border-[#E3D3B3] pt-3">
+                  {content.toc.length > 1 && <TocList />}
+                  <ReaderControls />
+                </div>
+              )}
+            </div>
+
+            <article id="article-body" className="max-w-[720px] scroll-mt-24">
+              {langMissing && (
+                <p className="mb-5 rounded-[12px] border border-[#E3D3B3] bg-[#FFF6E0] px-4 py-3 text-[14px] text-[#6B5A4A]">
+                  {L(
+                    `This article isn't available in ${LANG_LABEL[readLang] || readLang} yet — showing ${LANG_LABEL[effectiveLang]}.`,
+                    `यह लेख अभी ${LANG_LABEL[readLang] || readLang} में उपलब्ध नहीं है — ${LANG_LABEL[effectiveLang]} में दिखाया जा रहा है।`,
+                    `Yeh lekh abhi ${LANG_LABEL[readLang] || readLang} mein nahi hai — ${LANG_LABEL[effectiveLang]} mein dikha rahe hain.`,
+                  )}
+                </p>
+              )}
+              {content.html ? (
+                <div
+                  className={`article-prose ${FONT_STEPS[fontStep]} ${isDevanagari ? "font-devanagari" : ""}`}
+                  dangerouslySetInnerHTML={{ __html: content.html }}
+                />
+              ) : (
+                <p className="text-[16px] text-[#6B5A4A]">{plainExcerpt(blog, effectiveLang, 600)}</p>
+              )}
+
+              {/* Tags */}
+              {blog.tags?.length > 0 && (
+                <div className="mt-10 flex flex-wrap items-center gap-2 print:hidden">
+                  <span className="inline-flex items-center gap-1 text-[13.5px] font-semibold text-[#6B5A4A] mr-1">
+                    <Tag className="w-4 h-4 text-[#B8893A]" aria-hidden="true" />
+                    {L("Topics", "विषय", "Vishay")}
+                  </span>
+                  {blog.tags.map((t) => (
+                    <Link
+                      key={t}
+                      to={`/library/articles?tag=${encodeURIComponent(t)}`}
+                      className="min-h-[34px] inline-flex items-center px-3.5 rounded-full border border-[#E3D3B3] bg-[#FFF6E0] text-[13px] font-semibold text-[#6B5A4A] hover:text-[#7E0F15] hover:border-[#D9A441]"
+                    >
+                      #{t}
+                    </Link>
+                  ))}
+                </div>
+              )}
+
+              {/* Author */}
+              <div className="mt-8 rounded-[16px] border border-[#E3D3B3] bg-[#FFF9EF] p-5 flex items-start gap-4">
+                {blog.authorAvatar ? (
+                  <img src={blog.authorAvatar} alt="" className="w-14 h-14 rounded-full object-cover ring-2 ring-[#D9A441] shrink-0" />
+                ) : (
+                  <span className="w-14 h-14 rounded-full bg-[#FFE9B0] border border-[#D9A441] inline-flex items-center justify-center shrink-0">
+                    <User className="w-6 h-6 text-[#7E0F15]" aria-hidden="true" />
+                  </span>
+                )}
+                <div className="min-w-0">
+                  <p className="text-[12px] font-bold uppercase tracking-wider text-[#8A5A00]">{L("Written by", "लेखक", "Lekhak")}</p>
+                  <p className="font-serif text-[19px] font-bold text-[#7E0F15]">{blog.author || "Veda Structure Team"}</p>
+                  <p className="mt-1 text-[14px] text-[#6B5A4A]">
+                    {date && `${L("Published", "प्रकाशित", "Published")} ${date}`}
+                    {updated && ` · ${L("Updated", "अद्यतन", "Updated")} ${updated}`}
+                  </p>
+                  <Link to="/library/scholars" className="mt-2 inline-flex items-center gap-1 text-[14px] font-semibold text-[#7E0F15] hover:underline underline-offset-4 print:hidden">
+                    {L("Meet our scholars", "हमारे विद्वान", "Hamare vidvan")} <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                  </Link>
+                </div>
+              </div>
+
+              {/* Cite */}
+              <details className="group mt-4 rounded-[16px] border border-[#E3D3B3] bg-[#FFF9EF] print:hidden">
+                <summary className="list-none flex items-center justify-between gap-3 min-h-[52px] px-5 cursor-pointer text-[15px] font-semibold text-[#7E0F15]">
+                  <span className="inline-flex items-center gap-2">
+                    <Quote className="w-4 h-4 text-[#B8893A]" aria-hidden="true" />
+                    {L("Cite this article", "इस लेख का संदर्भ दें", "Is lekh ka reference den")}
+                  </span>
+                  <ChevronDown className="w-4 h-4 transition-transform group-open:rotate-180" aria-hidden="true" />
+                </summary>
+                <div className="px-5 pb-5">
+                  <div className="inline-flex p-1 rounded-full bg-[#FFF6E0] border border-[#E3D3B3]">
+                    {[
+                      { id: "apa", l: "APA" },
+                      { id: "chicago", l: "Chicago" },
+                      { id: "shastric", l: "शास्त्रीय" },
+                    ].map((s) => (
+                      <button
+                        key={s.id}
+                        type="button"
+                        aria-pressed={citeStyle === s.id}
+                        onClick={() => setCiteStyle(s.id)}
+                        className={`min-h-[32px] px-3 rounded-full text-[13px] font-semibold cursor-pointer ${citeStyle === s.id ? "bg-[#7E0F15] text-white" : "text-[#7E0F15] hover:bg-[#F7E5B7]"}`}
+                      >
+                        {s.l}
+                      </button>
+                    ))}
+                  </div>
+                  <p className="mt-3 rounded-[10px] bg-[#FFF1D6] border border-[#F0DDB4] px-3.5 py-3 text-[14px] leading-relaxed break-words select-all">{citation}</p>
+                  <button
+                    type="button"
+                    onClick={() => copyText(citation, L("Citation copied", "संदर्भ कॉपी हुआ", "Citation copy ho gaya"))}
+                    className="mt-3 inline-flex items-center gap-1.5 min-h-[38px] px-4 rounded-full bg-[#7E0F15] hover:bg-[#5A0A0F] text-white text-[13.5px] font-semibold cursor-pointer"
+                  >
+                    <Copy className="w-4 h-4" aria-hidden="true" /> {L("Copy citation", "संदर्भ कॉपी करें", "Citation copy karen")}
+                  </button>
+                </div>
+              </details>
+
+              <div className="mt-8 print:hidden">
+                <Link to="/library/articles" className="inline-flex items-center gap-1.5 text-[14.5px] font-semibold text-[#7E0F15] hover:underline underline-offset-4">
+                  <ArrowLeft className="w-4 h-4" aria-hidden="true" /> {L("Back to all articles", "सभी लेखों पर वापस", "Sabhi lekhon par wapas")}
+                </Link>
+              </div>
+            </article>
           </div>
         </div>
       </div>
 
-      {/* 2. Main 70/30 Astromantra Reading Layout */}
-      <div className="max-w-7xl mx-auto px-[0.3rem] sm:px-6 lg:px-8 pt-6 sm:pt-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          {/* Left Column: 68-70% (8 Cols on LG) */}
-          <article className="lg:col-span-8 space-y-8 bg-[#FFF9EF]">
-            {/* Header */}
-            <header className="space-y-4">
-              <div className="flex flex-wrap items-center gap-2">
-                <Link
-                  to={`/library/articles?category=${encodeURIComponent(blog.category)}`}
-                  className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full font-bold text-xs shadow-xs transition-colors ${
-                    spiritual
-                      ? "bg-[#7E0F15] text-white"
-                      : "bg-[#7E0F15] text-white"
-                  }`}
-                >
-                  <Sparkles className="w-3.5 h-3.5" />
-                  <span>{blog.category || "Vedic Wisdom"}</span>
-                </Link>
+      {related.length > 0 && (
+        <div className="print:hidden">
+          <RelatedGrid
+            items={related}
+            language={language}
+            L={L}
+            title={L("Keep reading", "आगे पढ़ें", "Aage padhen")}
+            subtitle={L(`More on ${topicLabel(blog.category, "en")} and related practice.`, `${topicLabel(blog.category, "hi")} एवं संबंधित विषयों पर और लेख।`, `${topicLabel(blog.category, "hinglish")} aur related vishayon par aur lekh.`)}
+          />
+        </div>
+      )}
+    </div>
+  );
+}
 
-                {blog.isFeatured && (
-                  <span className="px-2.5 py-1 rounded-full bg-[#D9A441] text-[#2A1A12] text-xs font-bold shadow-2xs">
-                    {isHindi ? "विशिष्ट शोध" : "Featured Insight"}
-                  </span>
-                )}
-
-                {/* Editorial Verification Badge */}
-                <span className="inline-flex items-center gap-1 text-[13px] font-semibold px-2.5 py-1 rounded-full bg-stone-100 text-[#2A1A12] border border-[#E3D3B3]">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
-                  {isHindi ? "प्रमाणित स्रोत" : "Source Verified"}
+function RelatedGrid({ items, language, L, title, subtitle }) {
+  return (
+    <section className="border-t border-[#E3D3B3] bg-[#FFF6E0]">
+      <div className="max-w-[1200px] mx-auto px-4 sm:px-6 py-12 sm:py-14">
+        <OrnateHeading title={title} subtitle={subtitle} />
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          {items.map((b) => (
+            <Link
+              key={b.id || b.slug}
+              to={articleHref(b)}
+              className="group flex flex-col rounded-[16px] border border-[#E3D3B3] bg-[#FFF9EF] overflow-hidden hover:border-[#D9A441] hover:shadow-[0_10px_24px_rgba(120,60,10,0.12)] transition-all"
+            >
+              <span className="block aspect-[16/10] overflow-hidden bg-[#2A1A12]">
+                <img
+                  src={b.featuredImage || topicImage(b.category)}
+                  onError={(e) => {
+                    const fb = topicImage(b.category);
+                    if (e.currentTarget.src !== fb) e.currentTarget.src = fb;
+                  }}
+                  alt=""
+                  loading="lazy"
+                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                />
+              </span>
+              <span className="flex flex-col flex-1 p-4 sm:p-5">
+                <span className="text-[12px] font-bold uppercase tracking-wider text-[#8A5A00]">{topicLabel(b.category, language)}</span>
+                <span className="mt-1 font-serif text-[18px] font-bold text-[#7E0F15] leading-snug! line-clamp-2 group-hover:underline underline-offset-4">
+                  {pickField(b, "title", language)}
                 </span>
-              </div>
-
-              {/* Dual Titles - Black #2A1A12 & Golden Yellow #D9A441 */}
-              {(langMode === "en" || langMode === "both") && (
-                <h1 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-[#2A1A12] leading-tight">
-                  {blog.title}
-                </h1>
-              )}
-
-              {(langMode === "hi" || langMode === "both") && blog.titleHi && (
-                <h2 className="font-devanagari text-2xl sm:text-3xl lg:text-4xl font-bold text-[#D9A441] leading-snug">
-                  {blog.titleHi}
-                </h2>
-              )}
-
-              {/* Subtitles (Secondary #555555) */}
-              {(langMode === "en" || langMode === "both") && blog.subtitle && (
-                <p className="text-base sm:text-lg text-[#6B5A4A] italic font-serif leading-relaxed">
-                  {blog.subtitle}
-                </p>
-              )}
-              {(langMode === "hi" || langMode === "both") && blog.subtitleHi && (
-                <p className="font-devanagari text-sm sm:text-base text-[#6B5A4A] font-medium leading-relaxed">
-                  {blog.subtitleHi}
-                </p>
-              )}
-
-              {/* Metadata Strip: Author, Date, Read Time, Views, Editorial Review & Actions */}
-              <div className="py-4 border-y border-[#E3D3B3] flex flex-wrap items-center justify-between gap-4">
-                <div className="flex items-center gap-3">
-                  {blog.authorAvatar ? (
-                    <img
-                      src={blog.authorAvatar}
-                      alt={blog.author}
-                      className="w-11 h-11 rounded-full object-cover ring-2 ring-[#D9A441]"
-                    />
-                  ) : (
-                    <div className="w-11 h-11 rounded-full bg-stone-100 border border-[#E3D3B3] flex items-center justify-center text-[#2A1A12]">
-                      <User className="w-6 h-6" />
-                    </div>
-                  )}
-                  <div className="text-xs">
-                    <span className="font-bold text-[#2A1A12] text-sm block">
-                      {blog.author || "Veda Structure Team"}
-                    </span>
-                    <div className="flex items-center gap-2 text-[#6B5A4A] mt-0.5 flex-wrap">
-                      <span className="flex items-center gap-1">
-                        <Calendar className="w-3.5 h-3.5 text-[#D9A441]" />
-                        {formatDate(blog.publishedAt || blog.createdAt)}
-                      </span>
-                      <span>•</span>
-                      <span className="flex items-center gap-1">
-                        <Clock className="w-3.5 h-3.5 text-[#D9A441]" />
-                        {blog.readTime || (isHindi ? "५ मिनट पठन" : "5 min read")}
-                      </span>
-                      {typeof blog.viewsCount !== "undefined" && (
-                        <>
-                          <span>•</span>
-                          <span className="flex items-center gap-1">
-                            <Eye className="w-3.5 h-3.5 text-[#6B5A4A]" />
-                            {blog.viewsCount?.toLocaleString()} {isHindi ? "पाठक" : "views"}
-                          </span>
-                        </>
-                      )}
-                    </div>
-                  </div>
-                </div>
-
-                {/* Sharing & Bookmark Actions */}
-                <div className="flex items-center gap-2">
-                  <button
-                    onClick={handleCopyLink}
-                    className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#FFF9EF] border border-[#E3D3B3] hover:border-[#D9A441] text-[#2A1A12] text-xs font-semibold shadow-2xs transition-all cursor-pointer"
-                    title={isHindi ? "लिंक कॉपी करें" : "Copy Link"}
-                  >
-                    {copied ? (
-                      <>
-                        <Check className="w-3.5 h-3.5 text-emerald-600" />
-                        <span className="text-emerald-700 font-bold">{isHindi ? "कॉपी हो गया!" : "Copied!"}</span>
-                      </>
-                    ) : (
-                      <>
-                        <Share2 className="w-3.5 h-3.5 text-[#D9A441]" />
-                        <span>{isHindi ? "साझा करें" : "Share"}</span>
-                      </>
-                    )}
-                  </button>
-
-                  <button
-                    onClick={() => handleShare("whatsapp")}
-                    className="p-2 rounded-full bg-[#FFF6E0] text-emerald-700 border border-[#E3D3B3] hover:border-emerald-500 transition-colors cursor-pointer"
-                    title={isHindi ? "व्हाट्सएप पर साझा करें" : "Share on WhatsApp"}
-                  >
-                    <MessageCircle className="w-4 h-4" />
-                  </button>
-
-                  <button
-                    onClick={() => setSaved(!saved)}
-                    className={`p-2 rounded-full border transition-colors cursor-pointer ${
-                      saved
-                        ? "bg-[#7E0F15] text-white border-[#D9A441]"
-                        : "bg-[#FFF9EF] text-[#6B5A4A] border-[#E3D3B3] hover:border-[#D9A441] hover:text-[#2A1A12]"
-                    }`}
-                    title={isHindi ? "सहेजें" : "Bookmark"}
-                  >
-                    <Bookmark className="w-4 h-4" />
-                  </button>
-
-                  <button
-                    onClick={() => window.print()}
-                    className="p-2 rounded-full bg-[#FFF9EF] text-[#6B5A4A] border border-[#E3D3B3] hover:border-[#D9A441] hover:text-[#2A1A12] transition-colors cursor-pointer hidden sm:flex"
-                    title={isHindi ? "प्रिंट करें" : "Print Article"}
-                  >
-                    <Printer className="w-4 h-4" />
-                  </button>
-                </div>
-              </div>
-            </header>
-
-            {/* Featured Image with Clearly Visible Framing (Opacity 0.85 with subtle luminous overlay) */}
-            <div className="relative rounded-3xl overflow-hidden border border-[#E3D3B3] hover:border-[#D9A441] shadow-md aspect-[16/9] bg-stone-100 transition-colors">
-              <img
-                src={imageSrc}
-                alt={blog.title}
-                className="w-full h-full object-cover opacity-85 hover:opacity-100 transition-opacity duration-500"
-                onError={(e) => {
-                  e.currentTarget.src = bannerFireRitualImg;
-                }}
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-white/10 opacity-70" />
-              <div className="absolute bottom-3 left-4 right-4 flex items-center justify-between text-xs text-white font-devanagari font-semibold bg-black/65 backdrop-blur-md px-3 py-1.5 rounded-xl border border-white/20">
-                <span>{isHindi ? "वेद पुस्तकालय प्रामाणिक शोध प्रपत्र" : "Veda Library Canonical Research Paper"}</span>
-                <span className="font-serif text-[#D9A441]">ॐ शांतिः शांतिः शांतिः</span>
-              </div>
-            </div>
-
-            {/* Table of Contents with Active Anchor Tracking */}
-            {tocItems.length > 1 && (
-              <nav className="p-5 sm:p-6 rounded-2xl bg-[#FFF9EF] border border-[#E3D3B3] hover:border-[#D9A441] transition-colors shadow-2xs">
-                <div className="flex items-center justify-between pb-3 mb-3 border-b border-[#E3D3B3]">
-                  <div className="flex items-center gap-2 text-sm font-bold text-[#2A1A12]">
-                    <BookOpen className="w-4 h-4 text-[#D9A441]" />
-                    <span>{isHindi ? "विषय सूची" : "Table of Contents"}</span>
-                  </div>
-                  <span className="text-[13px] font-sans font-bold px-2.5 py-0.5 rounded-full bg-[#7E0F15] text-white shadow-2xs">
-                    {tocItems.length} {isHindi ? "अनुभाग" : "sections"}
-                  </span>
-                </div>
-                <ul className="space-y-1 text-xs sm:text-sm font-sans">
-                  {tocItems.map((item) => {
-                    const isActive = activeTocId === item.id;
-                    return (
-                      <li key={item.id} className={item.level === 3 ? "ml-4" : "ml-0"}>
-                        <a
-                          href={`#${item.id}`}
-                          onClick={(e) => {
-                            e.preventDefault();
-                            const el = document.getElementById(item.id);
-                            if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
-                          }}
-                          className={`flex items-center gap-2 py-1.5 px-2.5 rounded-lg transition-all group ${
-                            isActive
-                              ? "bg-[#7E0F15] text-white font-bold shadow-2xs border-l-3 border-[#7E0F15]"
-                              : "text-[#6B5A4A] hover:text-[#2A1A12] hover:bg-[#FFF6E0]"
-                          }`}
-                        >
-                          <span
-                            className={`w-1.5 h-1.5 rounded-full transition-all ${
-                              isActive ? "bg-[#7E0F15] scale-125" : "bg-[#D9A441] group-hover:scale-125"
-                            }`}
-                          />
-                          <span className="truncate">{item.text}</span>
-                        </a>
-                      </li>
-                    );
-                  })}
-                </ul>
-              </nav>
-            )}
-
-            {/* Article Body Content (Section 28 Typography: Black #2A1A12, Leading 1.75, Pure White Canvas) */}
-            <div className={`prose max-w-none ${getFontSizeClass()} text-[#2A1A12]`}>
-              {(langMode === "en" || langMode === "both") && blog.content && (
-                <div className="space-y-4">
-                  {langMode === "both" && hasHindiContent && (
-                    <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-md bg-stone-100 text-[#2A1A12] text-xs font-bold uppercase tracking-wider mb-2 border border-[#E3D3B3]">
-                      <Languages className="w-3.5 h-3.5 text-[#D9A441]" />
-                      <span>English Discourse</span>
-                    </div>
-                  )}
-                  {renderFormattedContent(blog.content)}
-                </div>
-              )}
-
-              {(langMode === "hi" || langMode === "both") && blog.contentHi && (
-                <div className={`space-y-4 ${langMode === "both" ? "mt-12 pt-8 border-t-2 border-dashed border-[#E3D3B3]" : ""}`}>
-                  {langMode === "both" && (
-                    <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-md bg-[#7E0F15] text-white text-xs font-bold uppercase tracking-wider mb-2 font-devanagari">
-                      <Languages className="w-3.5 h-3.5 text-[#2A1A12]" />
-                      <span>हिन्दी व्याख्या एवं शास्त्रीय विवेचन</span>
-                    </div>
-                  )}
-                  <div className="font-devanagari">
-                    {renderFormattedContent(blog.contentHi)}
-                  </div>
-                </div>
-              )}
-            </div>
-
-            {/* Verified Shastric Citation & Archive Box */}
-            <div className="px-3.5 sm:px-7 py-5 sm:py-7 rounded-2xl bg-[#FFF9EF] border border-[#E3D3B3] hover:border-[#D9A441] shadow-xs space-y-4 transition-all">
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-[#E3D3B3]">
-                <div className="flex items-center gap-2 text-[#2A1A12] font-bold text-sm">
-                  <BookOpen className="w-4 h-4 text-[#D9A441]" />
-                  <span>{isHindi ? "शास्त्रीय संदर्भ एवं प्रमाणिक स्रोत" : "Verified Shastric Citation & Sources"}</span>
-                </div>
-
-                {/* Citation Style Switcher */}
-                <div className="flex items-center bg-[#FFF6E0] rounded-lg p-0.5 border border-[#E3D3B3] text-[13px] font-semibold self-start sm:self-auto">
-                  <button
-                    type="button"
-                    onClick={() => setCitationStyle("shastric")}
-                    className={`px-2.5 py-1 rounded transition-all cursor-pointer font-devanagari ${
-                      citationStyle === "shastric"
-                        ? "bg-[#7E0F15] text-white font-bold shadow-2xs"
-                        : "text-[#6B5A4A] hover:text-[#2A1A12]"
-                    }`}
-                  >
-                    {isHindi ? "शास्त्रीय" : "Shastric"}
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setCitationStyle("chicago")}
-                    className={`px-2.5 py-1 rounded transition-all cursor-pointer ${
-                      citationStyle === "chicago"
-                        ? "bg-[#7E0F15] text-white font-bold shadow-2xs"
-                        : "text-[#6B5A4A] hover:text-[#2A1A12]"
-                    }`}
-                  >
-                    Chicago
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setCitationStyle("apa")}
-                    className={`px-2.5 py-1 rounded transition-all cursor-pointer ${
-                      citationStyle === "apa"
-                        ? "bg-[#7E0F15] text-white font-bold shadow-2xs"
-                        : "text-[#6B5A4A] hover:text-[#2A1A12]"
-                    }`}
-                  >
-                    APA 7th
-                  </button>
-                </div>
-              </div>
-
-              {/* Formatted Citation Display */}
-              <div className="p-3.5 rounded-xl bg-[#FFF6E0]/70 border border-[#E3D3B3] text-xs font-mono text-[#2A1A12] leading-relaxed relative group">
-                <p className="select-all break-words pr-20">{getCitationText()}</p>
-                <button
-                  type="button"
-                  onClick={handleCopyCitation}
-                  className="absolute top-2 right-2 flex items-center gap-1 px-2.5 py-1 rounded-md bg-[#7E0F15] text-white hover:bg-[#7E0F15] text-white/90 text-[#2A1A12] font-bold text-[13px] shadow-2xs transition-all cursor-pointer border border-[#D9A441]"
-                  title={isHindi ? "संदर्भ कॉपी करें" : "Copy Citation"}
-                >
-                  {citationCopied ? (
-                    <>
-                      <Check className="w-3 h-3 text-emerald-700" />
-                      <span className="text-emerald-800">{isHindi ? "कॉपी हो गया!" : "Copied!"}</span>
-                    </>
-                  ) : (
-                    <>
-                      <Copy className="w-3 h-3 text-[#2A1A12]" />
-                      <span>{isHindi ? "कॉपी" : "Copy"}</span>
-                    </>
-                  )}
-                </button>
-              </div>
-
-              {/* Scholarly Accreditations Strip */}
-              <div className="flex flex-wrap items-center gap-2 pt-1 text-[13px] font-semibold text-[#2A1A12]">
-                <span className="px-2.5 py-1 rounded-full bg-[#FFF6E0] border border-[#E3D3B3]">
-                  {isHindi ? "ग्रंथ: वेद पुस्तकालय डिजिटल संग्रह" : "Corpus: Veda Library Canonical Archive"}
+                <span className="mt-auto pt-3 inline-flex items-center gap-1 text-[14px] font-semibold text-[#7E0F15]">
+                  {L("Read", "पढ़ें", "Padhen")} <ArrowRight className="w-4 h-4" aria-hidden="true" />
                 </span>
-                <span className="px-2.5 py-1 rounded-full bg-[#FFF6E0] border border-[#E3D3B3]">
-                  Identifier: DOI 10.VEDA/CANON.{(blog.id || "001").toUpperCase()}
-                </span>
-                <span className="px-2.5 py-1 rounded-full bg-[#7E0F15] text-white font-bold">
-                  {isHindi ? "विद्वत परिषद द्वारा अनुमोदित" : "Editorial Approved"}
-                </span>
-              </div>
-            </div>
-
-            {/* Tags Cloud */}
-            {blog.tags && blog.tags.length > 0 && (
-              <div className="pt-2 flex flex-wrap items-center gap-2">
-                <span className="text-xs font-bold text-[#6B5A4A] flex items-center gap-1 mr-1">
-                  <Tag className="w-3.5 h-3.5 text-[#D9A441]" />
-                  {isHindi ? "संबंधित विषय:" : "Related Tags:"}
-                </span>
-                {blog.tags.map((tag, idx) => (
-                  <Link
-                    key={idx}
-                    to={`/library/articles?tag=${encodeURIComponent(tag.replace(/^#/, ""))}`}
-                    className="text-xs font-semibold px-3 py-1 rounded-full bg-[#FFF9EF] hover:bg-[#FFF6E0] text-[#2A1A12] border border-[#E3D3B3] hover:border-[#D9A441] transition-colors shadow-2xs cursor-pointer"
-                  >
-                    #{tag.replace(/^#/, "")}
-                  </Link>
-                ))}
-              </div>
-            )}
-
-            {/* Author Profile Card with Scholar Credentials */}
-            <div className="px-3.5 sm:px-7 py-5 sm:py-7 rounded-3xl bg-[#FFF9EF] border border-[#E3D3B3] hover:border-[#D9A441] transition-all shadow-sm space-y-4">
-              <div className="flex flex-col sm:flex-row items-center sm:items-start gap-5">
-                {blog.authorAvatar ? (
-                  <img
-                    src={blog.authorAvatar}
-                    alt={blog.author}
-                    className="w-18 h-18 rounded-full object-cover ring-2 ring-[#D9A441] ring-offset-2 flex-shrink-0 shadow-xs"
-                  />
-                ) : (
-                  <div className="w-18 h-18 rounded-full bg-[#FFF6E0] border-2 border-[#D9A441] flex items-center justify-center text-[#2A1A12] flex-shrink-0 shadow-xs">
-                    <User className="w-8 h-8 text-[#D9A441]" />
-                  </div>
-                )}
-                <div className="text-center sm:text-left space-y-2 flex-1">
-                  <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2">
-                    <h3 className="font-serif text-xl font-bold text-[#2A1A12]">
-                      {blog.author || "Dr. Acharya Vidyadhar Sharma"}
-                    </h3>
-                    <span className="text-[13px] font-bold px-2.5 py-0.5 rounded-full bg-[#7E0F15] text-white border border-[#D9A441] flex items-center gap-1">
-                      <Award className="w-3 h-3 text-[#2A1A12]" />
-                      {isHindi ? "प्रमाणित वैदिक विद्वान" : "Verified Vedic Scholar"}
-                    </span>
-                    <span className="text-[13px] font-semibold px-2.5 py-0.5 rounded-full bg-[#FFF6E0] text-[#6B5A4A] border border-[#E3D3B3]">
-                      {isHindi ? "विद्वत समीक्षा परिषद" : "Editorial Review Council"}
-                    </span>
-                  </div>
-
-                  <p className="text-xs text-[#6B5A4A] leading-relaxed font-sans">
-                    {isHindi
-                      ? "वरिष्ठ वैदिक शोधकर्ता एवं मुख्य संपादक। संपूर्णानंद संस्कृत विश्वविद्यालय एवं काशी हिन्दू विश्वविद्यालय से शास्त्रीय भाष्य व यजुर्वेद संहिता शोध में दीक्षित।"
-                      : "Senior Vedic Researcher & Chief Editor. Trained in classical commentaries and Yajurveda Samhita research at Sampurnanand Sanskrit University and BHU."}
-                  </p>
-
-                  <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2 pt-1 text-[13px] font-medium text-[#2A1A12]">
-                    <span className="px-2 py-0.5 rounded-md bg-[#FFF6E0] border border-[#E3D3B3]">
-                      {isHindi ? "परंपरा: शुक्ल यजुर्वेद माध्यन्दिन" : "Tradition: Shukla Yajurveda Madhyandina"}
-                    </span>
-                    <span className="px-2 py-0.5 rounded-md bg-[#FFF6E0] border border-[#E3D3B3]">
-                      {isHindi ? "शोध क्षेत्र: संहिता भाष्य व स्वर विज्ञान" : "Research: Samhita Bhashya & Swara Science"}
-                    </span>
-                    <Link
-                      to="/scholars/vidyadhar-sharma"
-                      className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-[#7E0F15] text-white hover:bg-[#7E0F15] text-white/90 text-[#2A1A12] font-bold text-[13px] border border-[#D9A441] hover:border-[#D9A441] transition-all ml-auto"
-                    >
-                      <span>{isHindi ? "विद्वान विवरण देखें" : "View Scholar Dossier"}</span>
-                      <ChevronRight className="w-3.5 h-3.5" />
-                    </Link>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            {/* Related Articles Section */}
-            {relatedBlogs.length > 0 && (
-              <div className="pt-8 border-t border-[#E3D3B3] space-y-6">
-                <div className="flex items-center justify-between">
-                  <div>
-                    <h3 className="font-serif text-2xl font-bold text-[#2A1A12]">
-                      {isHindi ? "संबंधित लेख एवं शोध" : "Related Articles & Insights"}
-                    </h3>
-                    <p className="text-xs text-[#6B5A4A] mt-0.5">
-                      {isHindi
-                        ? `${blog.category || "वैदिक ज्ञान"} का अन्वेषण जारी रखें`
-                        : `Continue your exploration of ${blog.category || "Vedic Wisdom"}`}
-                    </p>
-                  </div>
-
-                  <Link
-                    to="/library/articles"
-                    className="text-xs font-bold text-[#2A1A12] hover:text-[#D9A441] flex items-center gap-1 cursor-pointer"
-                  >
-                    <span>{isHindi ? "सभी लेख देखें" : "View All Articles"}</span>
-                    <ChevronRight className="w-4 h-4 text-[#D9A441]" />
-                  </Link>
-                </div>
-
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                  {relatedBlogs.map((relBlog) => (
-                    <BlogCard key={relBlog.id || relBlog.slug} blog={relBlog} />
-                  ))}
-                </div>
-              </div>
-            )}
-          </article>
-
-          {/* Right Column: 30-32% Astromantra Sidebar (4 Cols on LG) */}
-          <aside className="lg:col-span-4 sticky top-24 space-y-6">
-            <AstromantraSidebar
-              categories={categories}
-              currentCategory={blog.category}
-              trendingArticles={FALLBACK_BLOGS}
-            />
-          </aside>
+              </span>
+            </Link>
+          ))}
+        </div>
+        <div className="mt-8 flex justify-center">
+          <PrimaryButton to="/library/articles">{L("All articles", "सभी लेख", "Sabhi lekh")}</PrimaryButton>
         </div>
       </div>
-    </div>
+    </section>
   );
 }
