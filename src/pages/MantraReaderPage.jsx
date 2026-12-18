@@ -19,6 +19,7 @@ import {
   Layers,
   ChevronLeft,
   ChevronRight,
+  ChevronDown,
   Sun,
   Moon,
   Flame,
@@ -314,7 +315,20 @@ export default function MantraReaderPage({ onOpenSearch }) {
   const [focusMode, setFocusMode] = useState(false);
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [isSimpleReading, setIsSimpleReading] = useState(true);
-  const [showMeaning, setShowMeaning] = useState(true);
+  const [showMeaning, setShowMeaningState] = useState(() => localStorage.getItem("veda_reader_show_meaning") === "1");
+  const [openMeanings, setOpenMeanings] = useState(() => new Set());
+  const setShowMeaning = (value) => {
+    setShowMeaningState(value);
+    setOpenMeanings(new Set());
+    localStorage.setItem("veda_reader_show_meaning", value ? "1" : "0");
+  };
+  const toggleVerseMeaning = (verseNumber) =>
+    setOpenMeanings((prev) => {
+      const next = new Set(prev);
+      if (next.has(verseNumber)) next.delete(verseNumber);
+      else next.add(verseNumber);
+      return next;
+    });
 
   // Digital Japa Mala Recitation Counter
   const [showJapa, setShowJapa] = useState(false);
@@ -1088,8 +1102,12 @@ ${mantra.hinglishTranslation || ""}
     suktaLabel && `${isHindi ? "सूक्त" : "Sukta"} ${suktaLabel}`,
   ].filter(Boolean).join(" · ");
   const sectionIndex = sectionNode ? sectionOptions.findIndex((node) => node.id === sectionNode.id) : -1;
-  const previousSection = sectionIndex > 0 ? sectionOptions[sectionIndex - 1] : null;
-  const nextSection = sectionIndex >= 0 && sectionIndex < sectionOptions.length - 1 ? sectionOptions[sectionIndex + 1] : null;
+  const previousSection = sectionIndex > 0
+    ? [...sectionOptions.slice(0, sectionIndex)].reverse().find((node) => findFirstMantraId(node)) || null
+    : null;
+  const nextSection = sectionIndex >= 0
+    ? sectionOptions.slice(sectionIndex + 1).find((node) => findFirstMantraId(node)) || null
+    : null;
   const goToSection = (node) => {
     const firstMantraId = node && findFirstMantraId(node);
     if (!firstMantraId) {
@@ -1122,42 +1140,86 @@ ${mantra.hinglishTranslation || ""}
   const renderNavigator = () => (
     <div className="space-y-5">
       {sectionParentNode && sectionNode && (
-        <div className="grid grid-cols-2 gap-3 [&>*]:min-w-0 lg:grid-cols-1">
-          {sectionContextOptions.length > 1 && (
-            <label className="block space-y-1.5">
-              <span className="text-xs font-bold uppercase tracking-wide text-[#6B5A4A]">
+        <div className="space-y-4">
+          {sectionContextOptions.filter((node) => node.nodeType === sectionParentNode.nodeType && (node.nodeType !== "MANDALA" || /^\d+$/.test(String(getVedaNavigationLabel(node))))).length > 1 && (
+            <div>
+              <p className="mb-2 text-xs font-bold uppercase tracking-wide text-[#6B5A4A]">
                 {sectionParentNode.nodeType === "MANDALA"
-                  ? (isHindi ? "मण्डल" : "Mandala")
+                  ? (isHindi ? "मण्डल चुनें" : "Mandala")
                   : (isHindi ? "संहिता / पाठ" : "Samhita / text")}
-              </span>
-              <select
-                value={sectionParentNode.id}
-                onChange={(event) => goToSection(sectionContextOptions.find((node) => node.id === event.target.value))}
-                className={selectClass}
-              >
-                {sectionContextOptions.map((node) => (
-                  <option key={node.id} value={node.id}>{getVedaNavigationLabel(node)}</option>
-                ))}
-              </select>
-            </label>
+              </p>
+              <div role="tablist" aria-label={isHindi ? "मण्डल" : "Mandala"} className="flex gap-2 overflow-x-auto pb-1 lg:grid lg:grid-cols-5 lg:overflow-visible">
+                {sectionContextOptions.filter((node) => node.nodeType === sectionParentNode.nodeType && (node.nodeType !== "MANDALA" || /^\d+$/.test(String(getVedaNavigationLabel(node))))).map((node) => {
+                  const active = node.id === sectionParentNode.id;
+                  const available = Boolean(findFirstMantraId(node));
+                  return (
+                    <button
+                      key={node.id}
+                      type="button"
+                      role="tab"
+                      aria-selected={active}
+                      disabled={!available}
+                      title={available ? undefined : (isHindi ? "अभी उपलब्ध नहीं" : "Not available yet")}
+                      onClick={() => !active && goToSection(node)}
+                      className={`h-10 min-w-10 shrink-0 rounded-lg border text-sm font-bold transition-colors ${
+                        active
+                          ? "border-[#7E0F15] bg-[#7E0F15] text-white shadow-sm"
+                          : available
+                            ? "border-[#E3D3B3] bg-[#FFFBF3] text-[#2A1A12] hover:border-[#D9A441] hover:bg-[#FFF6E0]"
+                            : "cursor-not-allowed border-dashed border-[#E3D3B3] bg-transparent text-[#B9A88E]"
+                      }`}
+                    >
+                      {getVedaNavigationLabel(node)}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
           )}
-          {sectionOptions.length > 1 && (
-            <label className="block space-y-1.5">
-              <span className="text-xs font-bold uppercase tracking-wide text-[#6B5A4A]">
-                {String(sectionNode.nodeType).toUpperCase() === "SUKTA"
-                  ? (isHindi ? "सूक्त" : "Sukta")
-                  : isHindi ? sectionNode.badge || "खंड" : sectionNode.enBadge || "Section"}
-              </span>
-              <select
-                value={sectionNode.id}
-                onChange={(event) => goToSection(sectionOptions.find((node) => node.id === event.target.value))}
-                className={selectClass}
-              >
-                {sectionOptions.map((node) => (
-                  <option key={node.id} value={node.id}>{getVedaNavigationLabel(node)}</option>
-                ))}
-              </select>
-            </label>
+          {sectionOptions.length > 0 && (
+            <div>
+              <p className="mb-2 flex items-baseline justify-between text-xs font-bold uppercase tracking-wide text-[#6B5A4A]">
+                <span>
+                  {String(sectionNode.nodeType).toUpperCase() === "SUKTA"
+                    ? (isHindi ? "सूक्त" : "Suktas")
+                    : isHindi ? sectionNode.badge || "खंड" : sectionNode.enBadge || "Sections"}
+                </span>
+                <span className="font-semibold normal-case tracking-normal text-[#9A8873]">
+                  {sectionOptions.filter((node) => node.id === sectionNode.id || findFirstMantraId(node)).length}/{sectionOptions.length} {isHindi ? "उपलब्ध" : "available"}
+                </span>
+              </p>
+              <ul className="flex gap-2 overflow-x-auto pb-1 lg:max-h-64 lg:flex-col lg:gap-1 lg:overflow-y-auto lg:overflow-x-visible lg:pr-1">
+                {sectionOptions.map((node) => {
+                  const active = node.id === sectionNode.id;
+                  const name = stripLeadingNumber(getMantraDisplaySectionName(isHindi ? node.name : node.enName || node.name));
+                  const number = getVedaNavigationLabel(node);
+                  const available = active || Boolean(findFirstMantraId(node));
+                  return (
+                    <li key={node.id} className="shrink-0">
+                      <button
+                        type="button"
+                        aria-current={active ? "page" : undefined}
+                        disabled={!available}
+                        title={available ? undefined : (isHindi ? "अभी उपलब्ध नहीं" : "Not available yet")}
+                        onClick={() => !active && goToSection(node)}
+                        className={`flex min-h-10 w-full items-center gap-2.5 rounded-lg border px-2.5 py-1.5 text-left text-sm transition-colors ${
+                          active
+                            ? "border-[#D9A441] bg-[#FFF1D6] font-bold text-[#5A0B10]"
+                            : !available
+                              ? "cursor-not-allowed border-dashed border-[#E3D3B3] text-[#B9A88E] lg:border-transparent"
+                              : "border-[#EADBC0] bg-white text-[#2A1A12] hover:border-[#D9A441] hover:bg-[#FFF6E0] lg:border-transparent"
+                        }`}
+                      >
+                        <span className={`inline-flex h-7 min-w-7 items-center justify-center rounded-full px-1.5 text-xs font-bold ${active ? "bg-[#7E0F15] text-white" : "bg-[#FBEBD0] text-[#7E0F15]"}`}>
+                          {number}
+                        </span>
+                        <span className="whitespace-nowrap lg:truncate">{name && name !== number && !/^(Sukta|सूक्त)\s/.test(name) ? name : (isHindi ? `सूक्त ${number}` : `Sukta ${number}`)}</span>
+                      </button>
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
           )}
         </div>
       )}
@@ -1200,7 +1262,7 @@ ${mantra.hinglishTranslation || ""}
           <button type="button" onClick={() => setFontSizeIndex((size) => Math.min(FONT_SIZES.length - 1, size + 1))} disabled={fontSizeIndex >= FONT_SIZES.length - 1} aria-label={isHindi ? "अक्षर बड़े करें" : "Increase text size"} className="h-10 w-10 rounded-lg border border-[#E3D3B3] bg-white font-bold text-[#2A1A12] hover:border-[#D9A441] disabled:opacity-40">A+</button>
         </div>
         <label className="mt-3 flex min-h-10 cursor-pointer items-center justify-between gap-3 text-sm font-semibold text-[#2A1A12]">
-          {isHindi ? "अर्थ दिखाएँ" : "Show meaning"}
+          {isHindi ? "सभी अर्थ दिखाएँ" : "Show all meanings"}
           <input type="checkbox" checked={showMeaning} onChange={(event) => setShowMeaning(event.target.checked)} className="h-5 w-5 accent-[#7E0F15]" />
         </label>
       </div>
@@ -1319,7 +1381,7 @@ ${mantra.hinglishTranslation || ""}
             <div className="flex items-center justify-between gap-3 rounded-xl border border-[#E3D3B3] bg-white px-3 py-2 lg:hidden">
               <label className="flex min-h-10 items-center gap-2 text-sm font-semibold">
                 <input type="checkbox" checked={showMeaning} onChange={(event) => setShowMeaning(event.target.checked)} className="h-5 w-5 accent-[#7E0F15]" />
-                {isHindi ? "अर्थ दिखाएँ" : "Show meaning"}
+                {isHindi ? "सभी अर्थ दिखाएँ" : "Show all meanings"}
               </label>
               <div className="flex items-center gap-2">
                 <button type="button" onClick={() => setFontSizeIndex((size) => Math.max(0, size - 1))} disabled={fontSizeIndex <= 0} aria-label={isHindi ? "अक्षर छोटे करें" : "Decrease text size"} className="h-10 w-10 rounded-lg border border-[#E3D3B3] font-bold disabled:opacity-40">A−</button>
@@ -1330,7 +1392,9 @@ ${mantra.hinglishTranslation || ""}
             {/* Verses */}
             <section aria-label={isHindi ? "मंत्र" : "Verses"} className="space-y-2.5">
               {availableSuktaMantras.map((item) => {
-                const meaning = showMeaning ? getVerseMeaning(item) : null;
+                const verseMeaning = getVerseMeaning(item);
+                const meaningOpen = showMeaning || openMeanings.has(item.verseNumber);
+                const meaning = meaningOpen ? verseMeaning : null;
                 const isCurrent = item.verseNumber === currentVerseNumber;
                 const reference = verseMetaByNumber.get(item.verseNumber)?.mantraNumber || item.mantraNumber;
                 return (
@@ -1352,6 +1416,18 @@ ${mantra.hinglishTranslation || ""}
                           </span>
                         )}
                       </span>
+                      <span className="flex items-center gap-1">
+                      {verseMeaning && !showMeaning && (
+                        <button
+                          type="button"
+                          onClick={() => toggleVerseMeaning(item.verseNumber)}
+                          aria-expanded={meaningOpen}
+                          className="inline-flex min-h-10 items-center gap-1 rounded-full px-3 text-sm font-semibold text-[#7E0F15] transition-colors hover:bg-[#FFF6E0]"
+                        >
+                          {meaningOpen ? (isHindi ? "अर्थ छिपाएँ" : "Hide meaning") : (isHindi ? "अर्थ देखें" : "Meaning")}
+                          <ChevronDown className={`h-4 w-4 transition-transform ${meaningOpen ? "rotate-180" : ""}`} />
+                        </button>
+                      )}
                       <button
                         type="button"
                         onClick={() => handleCopyVerse(item)}
@@ -1360,12 +1436,13 @@ ${mantra.hinglishTranslation || ""}
                       >
                         <Copy className="h-4 w-4" />
                       </button>
+                      </span>
                     </div>
                     <p className={`whitespace-pre-line text-center font-devanagari font-semibold text-[#2A1A12] ${currentFontSize.cls} ${currentFontSize.lineCls}`}>
                       {item.sanskrit}
                     </p>
                     {meaning && (
-                      <div className="mt-3 rounded-xl bg-[#FFF6E6] px-4 py-2.5">
+                      <div className="mt-2 rounded-xl bg-[#FFF6E6] px-4 py-2.5">
                         <p className="mb-1 text-xs font-bold uppercase tracking-wide text-[#9A6B1F]">
                           {meaning.hindi ? (isHindi ? "सरल हिन्दी अर्थ" : "Meaning (Hindi)") : "English meaning"}
                         </p>
@@ -1377,7 +1454,7 @@ ${mantra.hinglishTranslation || ""}
                   </article>
                 );
               })}
-              {!isHindi && showMeaning && availableSuktaMantras.some((item) => !String(item.englishTranslation || "").trim()) && (
+              {!isHindi && (showMeaning || openMeanings.size > 0) && availableSuktaMantras.some((item) => !String(item.englishTranslation || "").trim()) && (
                 <p className="text-center text-sm text-[#6B5A4A]">
                   English translation for this sukta is being prepared. The Hindi meaning is shown for now.
                 </p>
