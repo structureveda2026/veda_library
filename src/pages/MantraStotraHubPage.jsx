@@ -1,4 +1,4 @@
-﻿import React, { useState, useMemo, useEffect, useRef } from "react";
+import React, { useState, useMemo, useEffect, useRef } from "react";
 import {
   Link,
   useSearchParams,
@@ -30,11 +30,13 @@ import {
   MANTRAS_STOTRAS_LIST,
   MANTRA_CATEGORIES,
 } from "../data/mantraStotraData.js";
+import SEO from "../components/common/SEO.jsx";
+import Breadcrumb from "../components/library/Breadcrumb.jsx";
 import {
-  FALLBACK_BLOG_CATEGORIES,
-  FALLBACK_BLOGS,
-} from "../data/blogFallbackData.js";
-import AstromantraSidebar from "../components/blog/AstromantraSidebar.jsx";
+  OrnateHeading,
+  PrimaryButton,
+  SecondaryButton,
+} from "../components/library/vedaSubjectShared.jsx";
 import VedicLibraryService, {
   normalizeCategorySlugInput,
 } from "../services/vedicLibraryService.js";
@@ -771,649 +773,636 @@ export default function MantraStotraHubPage() {
     currentTag,
   ]);
 
+  const L = (en, hi) => (isHindi ? hi : en);
+  const pick = (obj) =>
+    isHindi ? obj?.hi || obj?.en || "" : obj?.en || obj?.hi || "";
+  const isAllType = currentType === "all" || currentType === "mantra-stotra";
+  const hasActiveFilters = Boolean(
+    currentSearch ||
+      currentTag ||
+      !isAllType ||
+      currentCategory !== "all" ||
+      currentDeity !== "all",
+  );
+
+  const typeCounts = useMemo(() => {
+    const c = { all: items.length, mantra: 0, stotra: 0, sukti: 0 };
+    items.forEach((i) => {
+      const t = normalizeCategorySlugInput(i.type);
+      if (c[t] !== undefined) c[t] += 1;
+    });
+    return c;
+  }, [items]);
+
+  const featuredItems = useMemo(() => {
+    if (hasActiveFilters) return [];
+    const pool = items.filter((i) => i.isFeatured);
+    const list = (pool.length ? pool : items)
+      .slice()
+      .sort((a, b) => (b.viewsCount || 0) - (a.viewsCount || 0));
+    return list.slice(0, 3);
+  }, [items, hasActiveFilters]);
+
+  const popularTags = useMemo(() => {
+    const counts = new Map();
+    items.forEach((i) =>
+      (i.tags || []).forEach((t) => {
+        const k = String(t).trim();
+        if (k) counts.set(k, (counts.get(k) || 0) + 1);
+      }),
+    );
+    return [...counts.entries()]
+      .sort((a, b) => b[1] - a[1])
+      .slice(0, 14)
+      .map(([t]) => t);
+  }, [items]);
+
+  const breadcrumbItems = [
+    { label: L("Home", "होम"), path: "/" },
+    isAllType
+      ? { label: L("Mantra & Stotra", "मंत्र एवं स्तोत्र") }
+      : { label: L("Mantra & Stotra", "मंत्र एवं स्तोत्र"), path: "/library/mantra-stotra" },
+    ...(!isAllType ? [{ label: typeDisplayLabel }] : []),
+  ];
+
+  const heroTagline = {
+    all: L(
+      "Pure Devanagari texts of Vedic mantras, stotras and suktas — with meaning, Shadanga canon, chanting rules and audio.",
+      "वैदिक मंत्र, स्तोत्र एवं सूक्तों का शुद्ध देवनागरी पाठ — अर्थ, षडङ्ग विधान, जप विधि एवं सस्वर पाठ सहित।",
+    ),
+    mantra: L(
+      "Seed, Gayatri and Vedic mantras with Rishi, Chhandas, Devata and the traditional Japa vidhi.",
+      "बीज, गायत्री एवं वैदिक मंत्र — ऋषि, छन्द, देवता तथा पारम्परिक जप विधि सहित।",
+    ),
+    stotra: L(
+      "Complete hymns of praise verse by verse — Ashtakams, Kavachas and classic stotras with meaning.",
+      "सम्पूर्ण स्तुतियाँ श्लोक-दर-श्लोक — अष्टकम, कवच एवं प्रसिद्ध स्तोत्र, भावार्थ सहित।",
+    ),
+    sukti: L(
+      "Hymns drawn straight from the Vedic Samhitas, such as the Purusha and Shri Suktas.",
+      "वैदिक संहिताओं से लिए गए सूक्त — जैसे पुरुष सूक्त एवं श्री सूक्त।",
+    ),
+  };
+  const tagline = heroTagline[isAllType ? "all" : currentType] || heroTagline.all;
+
+  const TYPE_CARDS = [
+    { id: "all", en: "All Texts", hi: "सम्पूर्ण संग्रह", sub: L("Everything in one place", "सभी पाठ एक साथ"), Icon: Sparkles },
+    { id: "mantra", en: "Mantras", hi: "मंत्र", sub: L("Japa & Vedic mantras", "जप एवं वैदिक मंत्र"), Icon: Flame },
+    { id: "stotra", en: "Stotras", hi: "स्तोत्र", sub: L("Hymns of praise", "स्तुति एवं स्तोत्र"), Icon: BookOpen },
+    { id: "sukti", en: "Suktas", hi: "सूक्त", sub: L("From the Samhitas", "संहिताओं से"), Icon: Compass },
+  ];
+
+  const itemImage = (m) =>
+    resolveLibraryImage(
+      [m.resolvedFeaturedImage, m.featuredImage, m.branch?.resolvedImageUrl, m.branch?.imageKey],
+      `${m.deity?.en || ""} ${m.slug || ""}`,
+      m.categoryLabel?.en || m.type,
+      DEFAULT_ALTAR_FALLBACK,
+    );
+  const detailHref = (m) => `/library/mantra-stotra/${m.slug}`;
+  const firstLine = (m) =>
+    String(m.keyVerse?.sanskrit || m.verses?.[0]?.sanskrit || "")
+      .split("\n")
+      .map((s) => s.trim())
+      .filter(Boolean)[0] || "";
+  const typeBadge = (m) => {
+    const t = normalizeCategorySlugInput(m.type);
+    if (t === "stotra") return L("Stotra", "स्तोत्र");
+    if (t === "sukti" || t === "sukta") return L("Sukta", "सूक्त");
+    if (t === "mantra") return L("Mantra", "मंत्र");
+    return pick(m.categoryLabel) || m.type;
+  };
+
+  const renderCard = (m, variant = "grid") => {
+    const title = isHindi ? m.title?.hi || m.title?.en : m.title?.en || m.title?.hi;
+    const altTitle = isHindi ? m.title?.en : m.title?.hi;
+    const showAlt =
+      altTitle && altTitle.trim().toLowerCase() !== String(title || "").trim().toLowerCase();
+    const verseCount = m.verses?.length || 0;
+    const line = firstLine(m);
+    const isPlaying = playingAudioId === m.id;
+
+    if (variant === "list") {
+      return (
+        <article
+          key={m.id}
+          className="group flex gap-4 rounded-[14px] border border-[#E3D3B3] bg-[#FFF9EF] p-3 sm:p-4 hover:border-[#D9A441] hover:shadow-[0_6px_18px_rgba(120,60,10,0.10)] transition-all"
+        >
+          <Link to={detailHref(m)} className="shrink-0 w-20 h-20 sm:w-24 sm:h-24 rounded-[12px] overflow-hidden bg-[#F1E6CF]">
+            <img
+              src={itemImage(m)}
+              onError={handleImageError(DEFAULT_ALTAR_FALLBACK)}
+              alt=""
+              loading="lazy"
+              className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+            />
+          </Link>
+          <div className="min-w-0 flex-1">
+            <p className="text-[12px] font-bold uppercase tracking-wider text-[#8A5A00]">
+              {typeBadge(m)} · {pick(m.deity)}
+            </p>
+            <Link to={detailHref(m)}>
+              <h3 className="mt-0.5 font-serif text-[17px] sm:text-[18px] font-bold text-[#7E0F15] leading-snug! line-clamp-1 group-hover:underline underline-offset-4">
+                {title}
+              </h3>
+            </Link>
+            {line && (
+              <p className="mt-1 font-shloka text-[14.5px] text-[#3A2A1E] line-clamp-1">{line}</p>
+            )}
+            <div className="mt-2 flex items-center justify-between gap-3 text-[13px] text-[#6B5A4A]">
+              <span className="truncate">
+                {verseCount > 1 ? `${verseCount} ${L("verses", "श्लोक")}` : m.sourceRef || ""}
+              </span>
+              <Link to={detailHref(m)} className="shrink-0 inline-flex items-center gap-1 font-semibold text-[#7E0F15]">
+                {L("Read", "पाठ करें")} <ArrowRight className="w-4 h-4" aria-hidden="true" />
+              </Link>
+            </div>
+          </div>
+        </article>
+      );
+    }
+
+    return (
+      <article
+        key={m.id}
+        className="group flex flex-col rounded-[16px] border border-[#E3D3B3] bg-[#FFF9EF] overflow-hidden shadow-[0_1px_2px_rgba(60,30,10,0.06)] hover:border-[#D9A441] hover:shadow-[0_10px_24px_rgba(120,60,10,0.12)] hover:-translate-y-0.5 transition-all duration-300"
+      >
+        <Link to={detailHref(m)} className="relative block h-44 overflow-hidden bg-[#2A1A12]">
+          <img
+            src={itemImage(m)}
+            onError={handleImageError(DEFAULT_ALTAR_FALLBACK)}
+            alt={title || "Mantra"}
+            loading="lazy"
+            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#2A1A12]/70 via-transparent to-transparent" />
+          <span className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-[#FFF6E0] border border-[#D9A441] text-[#7E0F15] text-[12px] font-bold">
+            {typeBadge(m)}
+          </span>
+          {verseCount > 1 && (
+            <span className="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-[#2A1A12]/70 text-[#FFF6E0] text-[12px] font-semibold">
+              {verseCount} {L("verses", "श्लोक")}
+            </span>
+          )}
+          <span className="absolute bottom-3 left-3 inline-flex items-center gap-1 text-[13px] font-semibold text-white drop-shadow">
+            <Flame className="w-3.5 h-3.5 text-[#F4C95D]" aria-hidden="true" />
+            {pick(m.deity)}
+          </span>
+        </Link>
+        <div className="flex flex-col flex-1 p-4 sm:p-5">
+          <Link to={detailHref(m)}>
+            <h3 className="font-serif text-[18px] font-bold text-[#7E0F15] leading-snug! line-clamp-2 group-hover:underline underline-offset-4">
+              {title}
+            </h3>
+          </Link>
+          {showAlt && <p className="mt-0.5 text-[13.5px] text-[#6B5A4A] line-clamp-1">{altTitle}</p>}
+          {line && (
+            <p className="mt-3 rounded-[10px] bg-[#FFF1D6] border border-[#F0DDB4] px-3 py-2 font-shloka text-[15px] leading-relaxed text-[#3A2A1E] line-clamp-2">
+              {line}
+            </p>
+          )}
+          <div className="mt-auto pt-4 flex items-center justify-between gap-2">
+            <button
+              type="button"
+              onClick={(e) => handleToggleAudio(m, e)}
+              aria-label={isPlaying ? L("Stop audio", "ध्वनि रोकें") : L("Listen", "सुनें")}
+              className={`inline-flex items-center gap-1.5 min-h-[36px] px-3 rounded-full border text-[13px] font-semibold transition-colors cursor-pointer ${
+                isPlaying
+                  ? "bg-[#7E0F15] border-[#7E0F15] text-white"
+                  : "bg-[#FFF6E0] border-[#E3D3B3] text-[#7E0F15] hover:border-[#D9A441]"
+              }`}
+            >
+              <Volume2 className="w-4 h-4" aria-hidden="true" />
+              {isPlaying ? L("Stop", "रोकें") : L("Listen", "सुनें")}
+            </button>
+            <Link
+              to={detailHref(m)}
+              className="inline-flex items-center gap-1.5 min-h-[36px] px-4 rounded-full bg-[#7E0F15] hover:bg-[#5A0A0F] text-white text-[13.5px] font-semibold transition-colors"
+            >
+              {L("Read Text", "पाठ पढ़ें")} <ArrowRight className="w-4 h-4" aria-hidden="true" />
+            </Link>
+          </div>
+        </div>
+      </article>
+    );
+  };
+
+  const activeCategoryLabel = (() => {
+    const cat =
+      visibleCategories.find((c) => c.id === currentCategory) ||
+      MANTRA_CATEGORIES.find((c) => c.id === currentCategory);
+    return isHindi ? cat?.nameHi || currentCategory : cat?.nameEn || cat?.nameHi || currentCategory;
+  })();
+  const activeDeityLabel = (() => {
+    const d = deityOptions.find((x) => String(x.id).toLowerCase() === currentDeity.toLowerCase());
+    return isHindi ? d?.labelHi || currentDeity : d?.labelEn || d?.labelHi || currentDeity;
+  })();
+
+  const FilterChip = ({ children, onClear }) => (
+    <span className="inline-flex items-center gap-1.5 pl-3 pr-1.5 py-1 rounded-full bg-[#FFF6E0] border border-[#D9A441] text-[13px] font-semibold text-[#7E0F15]">
+      {children}
+      <button
+        type="button"
+        onClick={onClear}
+        aria-label={L("Remove filter", "फ़िल्टर हटाएँ")}
+        className="w-6 h-6 inline-flex items-center justify-center rounded-full hover:bg-[#F7E5B7] cursor-pointer"
+      >
+        <X className="w-3.5 h-3.5" aria-hidden="true" />
+      </button>
+    </span>
+  );
+
   return (
-    <div className="bg-[#FEF7E7] min-h-screen pb-20 text-[#2A1A12]">
-      {/* Toast Notification */}
+    <div className="bg-[#FEF7E7] min-h-screen text-[#2A1A12]">
+      <SEO
+        title={`${heroHeading} | Veda Library`}
+        description={tagline}
+        canonical={isAllType ? "/library/mantra-stotra" : `/library/${currentType}`}
+      />
+
       {toastMessage && (
-        <div className="fixed top-5 left-1/2 -translate-x-1/2 z-50 animate-bounce">
-          <div className="flex items-center gap-2 px-4 py-2 rounded-2xl bg-[#FEF7E7] text-[#2A1A12] border border-[#D9A441] shadow-2xl text-xs font-bold">
-            <Sparkles className="w-4 h-4 text-[#D9A441]" />
+        <div className="fixed top-20 left-1/2 -translate-x-1/2 z-50" role="status">
+          <div className="flex items-center gap-2 px-4 py-2.5 rounded-full bg-[#FFF9EF] text-[#2A1A12] border border-[#D9A441] shadow-xl text-[13.5px] font-semibold">
+            <Sparkles className="w-4 h-4 text-[#D9A441]" aria-hidden="true" />
             <span>{toastMessage}</span>
           </div>
         </div>
       )}
 
-      {/* 1. Sacred Vedic Ribbon & Breadcrumb */}
-      <div className="bg-[#FFF9EF] border-b border-[#E3D3B3] py-3.5 px-4 sm:px-6 lg:px-8 shadow-2xs">
-        <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3 text-xs">
-          <nav className="flex items-center gap-2 text-[#6B5A4A] font-medium">
-            <Link
-              to="/library"
-              className="hover:text-[#D9A441] transition-colors flex items-center gap-1 cursor-pointer"
-            >
-              <Home className="w-3.5 h-3.5 text-[#D9A441]" />
-              <span>{isHindi ? "पुस्तकालय" : "Library"}</span>
-            </Link>
-            <span className="text-[#D9A441]">›</span>
-            <span className="text-[#2A1A12] font-bold">
-              {isHindi
-                ? "मंत्र एवं स्तोत्र साधना"
-                : "Mantra & Stotra Sanctuary"}
+      {/* HERO — same visual language as the home & Veda pages */}
+      <section className="relative overflow-hidden border-b border-[#E3D3B3]">
+        <div className="absolute inset-0" aria-hidden="true">
+          <img src={bannerAltar} alt="" className="w-full h-full object-cover object-right brightness-105 contrast-105" />
+          <div className="hidden md:block absolute inset-0 bg-[linear-gradient(90deg,rgba(254,247,231,0.95)_0%,rgba(254,247,231,0.82)_38%,rgba(254,247,231,0.35)_65%,rgba(254,247,231,0.06)_100%)]" />
+          <div className="md:hidden absolute inset-0 bg-gradient-to-b from-[#FEF7E7]/90 via-[#FEF7E7]/80 to-[#FEF7E7]/70" />
+        </div>
+        <div className="relative max-w-[1200px] mx-auto px-4 sm:px-6 pt-5 pb-14 sm:pb-20">
+          <Breadcrumb items={breadcrumbItems} />
+          <div className="mt-6 max-w-[640px]">
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FFE9B0] border border-[#D9A441] text-[#7E0F15] text-[12.5px] font-bold">
+              <Sparkles className="w-3.5 h-3.5" aria-hidden="true" />
+              {L("Sacred Sound Library", "पावन ध्वनि संग्रह")}
             </span>
-          </nav>
-        </div>
-      </div>
+            <h1 className="mt-3 font-serif text-[34px] sm:text-[48px] font-bold text-[#7E0F15] leading-[1.1]!">
+              {heroHeading}
+            </h1>
+            <div className="mt-3 flex items-center gap-3 text-[#B8893A]" aria-hidden="true">
+              <span className="h-px w-12 bg-[#D9A441]" />
+              <span>❦</span>
+              <span className="h-px w-12 bg-[#D9A441]" />
+            </div>
+            <p className="mt-3 text-[15px] sm:text-[16.5px] text-[#3A2A1E] leading-relaxed">{tagline}</p>
 
-      {/* 2. Warm Editorial Parchment Hero */}
-      <section className="relative overflow-hidden bg-[#FEF7E7] text-[#2A1A12] border-b border-[#E3D3B3] py-6 sm:py-10 px-4 sm:px-6 lg:px-8">
-        <div className="absolute inset-0 z-0 pointer-events-none">
-          <img
-            src={bannerAltar}
-            alt="Vedic Mantra Altar"
-            className="w-full h-full object-cover object-right brightness-105 contrast-105"
-          />
-        </div>
-
-        <div className="relative z-10 max-w-7xl mx-auto text-center space-y-3 sm:space-y-4">
-          <h1 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-white tracking-tight drop-shadow-md">
-            {heroHeading}
-          </h1>
-
-          <p className="max-w-2xl mx-auto text-[14px] sm:text-base text-[#FEF7E7]/95 leading-relaxed drop-shadow-xs font-sans">
-            {isHindi ? (
-              <>
-                शुद्ध देवनागरी संस्कृत मन्त्र, षडङ्ग विधान एवं सस्वर जप पाठ।
-                <span className="hidden sm:inline">
-                  {" "}
-                  (ऋषि, छन्द, देवता, बीज, शक्ति, कीलकम्) एवं प्रमाणिक साधना
-                  विधि।
-                </span>
-              </>
-            ) : (
-              <>
-                Pristine Devanagari Sanskrit mantras with authentic chanting.
-                <span className="hidden sm:inline">
-                  {" "}
-                  Includes 6-fold Shadanga canon, audio pronunciation, and
-                  traditional Japa rules.
-                </span>
-              </>
-            )}
-          </p>
-
-          {/* Search Box */}
-          <div className="max-w-2xl mx-auto pt-1 sm:pt-3">
-            <form
-              onSubmit={handleSearchSubmit}
-              className="relative flex items-center shadow-lg rounded-2xl"
-            >
-              <div className="absolute left-4 text-[#D9A441] pointer-events-none">
-                <Search className="w-5 h-5" />
-              </div>
+            <form onSubmit={handleSearchSubmit} role="search" className="mt-6 relative flex items-center">
+              <Search className="absolute left-4 w-5 h-5 text-[#B8893A] pointer-events-none" aria-hidden="true" />
               <input
-                type="text"
+                type="search"
                 value={searchInput}
                 onChange={(e) => setSearchInput(e.target.value)}
-                placeholder={
-                  isHindi
-                    ? "मंत्र या स्तोत्र खोजें..."
-                    : "Search mantras or stotras..."
-                }
-                className="w-full pl-12 pr-24 sm:pr-28 py-3 sm:py-3.5 rounded-2xl bg-white/95 backdrop-blur-sm border border-[#E3D3B3] text-xs sm:text-sm text-[#2A1A12] placeholder:text-[#6B5A4A] focus:outline-none focus:ring-2 focus:ring-[#D9A441] focus:border-[#D9A441] transition-all shadow-md font-devanagari"
+                aria-label={L("Search mantras and stotras", "मंत्र एवं स्तोत्र खोजें")}
+                placeholder={L("Search by name, deity or a line of the text…", "नाम, देवता या पाठ की पंक्ति से खोजें…")}
+                className="w-full min-h-[52px] pl-12 pr-[118px] rounded-full bg-white border border-[#E3D3B3] text-[15px] text-[#2A1A12] placeholder:text-[#8B7A68] shadow-[0_4px_14px_rgba(120,60,10,0.10)] focus:outline-none focus:ring-2 focus:ring-[#D9A441] font-devanagari"
               />
               {searchInput && (
                 <button
                   type="button"
                   onClick={handleClearSearch}
-                  className="absolute right-20 sm:right-24 p-1.5 rounded-full text-stone-400 hover:text-stone-700 transition-colors"
+                  aria-label={L("Clear search", "खोज साफ़ करें")}
+                  className="absolute right-[104px] w-8 h-8 inline-flex items-center justify-center rounded-full text-[#8B7A68] hover:text-[#2A1A12] cursor-pointer"
                 >
-                  <X className="w-4 h-4" />
+                  <X className="w-4 h-4" aria-hidden="true" />
                 </button>
               )}
               <button
                 type="submit"
-                className="absolute right-1.5 sm:right-2 px-4 sm:px-5 py-2 rounded-xl bg-[#7E0F15] hover:bg-[#5A0A0F] text-white font-bold text-xs shadow-md transition-all cursor-pointer border border-[#D9A441]"
+                className="absolute right-1.5 min-h-[42px] px-5 rounded-full bg-[#7E0F15] hover:bg-[#5A0A0F] text-white text-[14px] font-semibold cursor-pointer"
               >
-                {isHindi ? "खोजें" : "Search"}
+                {L("Search", "खोजें")}
               </button>
             </form>
+
+            {!loading && isAllType && items.length > 0 && (
+              <p className="mt-4 text-[14px] font-semibold text-[#6B5A4A]">
+                {typeCounts.mantra} {L("Mantras", "मंत्र")} · {typeCounts.stotra} {L("Stotras", "स्तोत्र")}
+                {typeCounts.sukti > 0 && ` · ${typeCounts.sukti} ${L("Suktas", "सूक्त")}`}
+                {deityOptions.length > 1 && ` · ${deityOptions.length - 1} ${L("deities", "देवता")}`}
+              </p>
+            )}
           </div>
         </div>
       </section>
 
-      {/* 3. Main 70/30 Astromantra Layout */}
-      <div className="max-w-7xl 2xl:max-w-[1600px] mx-auto px-3 sm:px-6 lg:px-8 pt-6 sm:pt-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          {/* Left Column: 68-70% on LG, 75% on 2XL */}
-          <main className="lg:col-span-8 2xl:col-span-9 space-y-6">
-            {/* Type Tabs (All / Mantras / Stotras) + Category Filter Pills & Counter Bar */}
-            <div className="space-y-3 pb-3 border-b border-[#E3D3B3]">
-              <div className="flex flex-wrap items-center justify-between gap-3">
-                <div className="inline-flex items-center gap-1 p-1 rounded-xl bg-[#FFF6E0] border border-[#E3D3B3] text-xs">
-                  {[
-                    { id: "all", labelHi: "सभी (All)", labelEn: "All" },
-                    {
-                      id: "mantra",
-                      labelHi: "मंत्र (Mantras)",
-                      labelEn: "Mantras",
-                    },
-                    {
-                      id: "stotra",
-                      labelHi: "स्तोत्र (Stotras)",
-                      labelEn: "Stotras",
-                    },
-                    {
-                      id: "sukti",
-                      labelHi: "सूक्त (Suktis)",
-                      labelEn: "Suktis",
-                    },
-                  ].map((tab) => {
-                    const isActive = currentType === tab.id;
-                    return (
-                      <button
-                        key={tab.id}
-                        type="button"
-                        onClick={() =>
-                          updateParams({ type: tab.id, category: "all" })
-                        }
-                        className={`px-3.5 py-1.5 rounded-lg font-bold transition-all cursor-pointer ${
-                          isActive
-                            ? "bg-[#7E0F15] text-white shadow-2xs border border-[#D9A441]"
-                            : "text-[#6B5A4A] hover:text-[#2A1A12] hover:bg-[#FFF9EF]"
-                        }`}
-                      >
-                        {isHindi ? tab.labelHi : tab.labelEn}
-                      </button>
-                    );
-                  })}
-                </div>
-
-                {/* Count Indicator & View Toggle */}
-                <div className="flex items-center gap-3 shrink-0">
-                  <div className="text-xs font-semibold text-[#6B5A4A]">
-                    <span>{isHindi ? "उपलब्ध: " : "Available: "}</span>
-                    <strong className="text-[#2A1A12] font-bold">
-                      {filteredMantras.length}
-                    </strong>
-                    <span>
-                      {isHindi ? " पावन मंत्र व स्तोत्र" : " Mantras & Stotras"}
-                    </span>
-                  </div>
-
-                  {/* Grid / List Switcher */}
-                  <div className="inline-flex items-center p-0.5 rounded-lg bg-stone-100 border border-[#E3D3B3]">
-                    <button
-                      type="button"
-                      onClick={() => setViewMode("grid")}
-                      className={`p-1.5 rounded-md transition-colors cursor-pointer ${
-                        viewMode === "grid"
-                          ? "bg-[#FFF9EF] text-[#2A1A12] shadow-2xs font-bold"
-                          : "text-[#6B5A4A] hover:text-[#2A1A12]"
-                      }`}
-                      title={isHindi ? "ग्रिड व्यू (कार्ड)" : "Grid View"}
-                    >
-                      <LayoutGrid className="w-3.5 h-3.5" />
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => setViewMode("list")}
-                      className={`p-1.5 rounded-md transition-colors cursor-pointer ${
-                        viewMode === "list"
-                          ? "bg-[#FFF9EF] text-[#2A1A12] shadow-2xs font-bold"
-                          : "text-[#6B5A4A] hover:text-[#2A1A12]"
-                      }`}
-                      title={isHindi ? "लिस्ट व्यू" : "List View"}
-                    >
-                      <List className="w-3.5 h-3.5" />
-                    </button>
-                  </div>
-                </div>
-              </div>
-
-              {/* Category Pills (Filtered by Active Type, Auto-Centers Active Pill on Click) */}
-              <div
-                ref={categoryScrollRef}
-                className="flex items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0 scrollbar-none scroll-smooth text-xs"
+      {/* TYPE CARDS */}
+      <div className="max-w-[1200px] mx-auto px-4 sm:px-6 -mt-8 relative z-10">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
+          {TYPE_CARDS.map(({ id, en, hi, sub, Icon }) => {
+            const active = id === "all" ? isAllType : currentType === id;
+            const count = isAllType ? typeCounts[id] : active ? filteredMantras.length : null;
+            return (
+              <button
+                key={id}
+                type="button"
+                aria-pressed={active}
+                onClick={() => updateParams({ type: id, category: "all", deity: "all" })}
+                className={`text-left rounded-[14px] border p-3.5 sm:p-4 transition-all cursor-pointer ${
+                  active
+                    ? "bg-[#7E0F15] border-[#7E0F15] text-white shadow-[0_8px_20px_rgba(126,15,21,0.25)]"
+                    : "bg-[#FFF9EF] border-[#E3D3B3] text-[#2A1A12] hover:border-[#D9A441] shadow-[0_2px_8px_rgba(120,60,10,0.06)]"
+                }`}
               >
-                {visibleCategories.map((cat) => {
-                  const isActive = currentCategory === cat.id;
-                  return (
-                    <button
-                      key={cat.id}
-                      type="button"
-                      data-active-category={isActive ? "true" : "false"}
-                      onClick={() => updateParams({ category: cat.id })}
-                      className={`px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition-all duration-200 cursor-pointer border shrink-0 ${
-                        isActive
-                          ? "bg-[#7E0F15] text-white border-[#D9A441] shadow-2xs font-bold ring-2 ring-[#D9A441]/30"
-                          : "bg-[#FFF9EF] text-[#6B5A4A] hover:text-[#2A1A12] hover:border-[#D9A441] border-[#E3D3B3]"
-                      }`}
-                    >
-                      <span>{isHindi ? cat.nameHi : cat.nameEn}</span>
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
+                <span className="flex items-center justify-between">
+                  <span className={`w-9 h-9 rounded-full inline-flex items-center justify-center ${active ? "bg-white/15" : "bg-[#FFE9B0]"}`}>
+                    <Icon className={`w-4.5 h-4.5 ${active ? "text-[#F4C95D]" : "text-[#7E0F15]"}`} aria-hidden="true" />
+                  </span>
+                  {count !== null && count !== undefined && !loading && (
+                    <span className={`text-[13px] font-bold ${active ? "text-[#F4C95D]" : "text-[#8A5A00]"}`}>{count}</span>
+                  )}
+                </span>
+                <span className="mt-2 block font-serif text-[17px] sm:text-[18px] font-bold leading-tight!">{isHindi ? hi : en}</span>
+                <span className={`mt-0.5 block text-[12.5px] ${active ? "text-white/80" : "text-[#6B5A4A]"}`}>{sub}</span>
+              </button>
+            );
+          })}
+        </div>
+      </div>
 
-            {/* In-Stream Deity Filter Chips (Auto-Centers Active Chip on Click) */}
-            <div
-              ref={deityScrollRef}
-              className="flex items-center gap-1.5 overflow-x-auto pb-1 scrollbar-none scroll-smooth text-xs"
-            >
-              <span className="text-[#6B5A4A] font-bold mr-1 shrink-0 flex items-center gap-1">
-                <Flame className="w-3.5 h-3.5 text-[#7E0F15]" />
-                <span>{isHindi ? "देवता:" : "Deity:"}</span>
-              </span>
-              {deityOptions.map((deity) => {
-                const isActive =
-                  currentDeity.toLowerCase() === String(deity.id).toLowerCase();
-                return (
-                  <button
-                    key={deity.id}
-                    type="button"
-                    data-active-deity={isActive ? "true" : "false"}
-                    onClick={() => updateParams({ deity: deity.id })}
-                    className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-all duration-200 cursor-pointer border shrink-0 ${
-                      isActive
-                        ? "bg-[#7E0F15] text-white border-[#D9A441] shadow-2xs font-bold ring-2 ring-[#D9A441]/30"
-                        : "bg-[#FFF9EF] text-[#6B5A4A] hover:text-[#2A1A12] hover:border-[#D9A441] border-[#E3D3B3]"
+      {/* BROWSE BY DEITY */}
+      {deityOptions.length > 1 && (
+        <section className="max-w-[1200px] mx-auto px-4 sm:px-6 pt-10 sm:pt-12">
+          <OrnateHeading
+            title={L("Browse by Deity", "देवता के अनुसार")}
+            subtitle={L("Pick a deity to see the mantras and stotras dedicated to them.", "देवता चुनें और उनके मंत्र व स्तोत्र देखें।")}
+          />
+          <div
+            ref={deityScrollRef}
+            className="flex items-start gap-4 sm:gap-6 overflow-x-auto pb-2 snap-x [scrollbar-width:none] sm:justify-center sm:flex-wrap"
+          >
+            {deityOptions.map((deity) => {
+              const active = currentDeity.toLowerCase() === String(deity.id).toLowerCase();
+              return (
+                <button
+                  key={deity.id}
+                  type="button"
+                  data-active-deity={active ? "true" : "false"}
+                  aria-pressed={active}
+                  onClick={() => updateParams({ deity: deity.id })}
+                  className="group shrink-0 snap-start w-[92px] sm:w-[104px] text-center cursor-pointer"
+                >
+                  <span
+                    className={`block w-[72px] h-[72px] sm:w-[80px] sm:h-[80px] mx-auto rounded-full p-[3px] transition-all ${
+                      active
+                        ? "bg-[#7E0F15] shadow-[0_0_0_3px_#F4C95D]"
+                        : "bg-gradient-to-br from-[#F4C95D] via-[#D9A441] to-[#9A6A1E] group-hover:shadow-[0_6px_14px_rgba(120,60,10,0.22)]"
                     }`}
                   >
-                    {deity.imageUrl && (
+                    {deity.imageUrl ? (
                       <img
                         src={deity.imageUrl}
+                        onError={handleImageError(DEFAULT_ALTAR_FALLBACK)}
                         alt=""
-                        className="w-4 h-4 sm:w-5 sm:h-5 rounded-full object-cover shrink-0 border border-[#D9A441]"
                         loading="lazy"
+                        className="w-full h-full rounded-full object-cover bg-[#F1E6CF] border-2 border-[#FFF9EF]"
                       />
+                    ) : (
+                      <span className="w-full h-full rounded-full bg-[#FFF6E0] border-2 border-[#FFF9EF] flex items-center justify-center font-serif text-[26px] text-[#7E0F15]">
+                        ॐ
+                      </span>
                     )}
-                    <span>{isHindi ? deity.labelHi : deity.labelEn}</span>
+                  </span>
+                  <span className={`mt-2 block text-[13px] leading-snug line-clamp-2 ${active ? "font-bold text-[#7E0F15]" : "font-semibold text-[#2A1A12]"}`}>
+                    {isHindi ? deity.labelHi : deity.labelEn}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+        </section>
+      )}
+
+      {/* FEATURED (only on the unfiltered view) */}
+      {featuredItems.length > 0 && (
+        <section className="max-w-[1200px] mx-auto px-4 sm:px-6 pt-10 sm:pt-12">
+          <OrnateHeading
+            title={L("Most Chanted", "सर्वाधिक पठित")}
+            subtitle={L("Start with the texts readers return to most.", "पाठकों द्वारा सबसे अधिक पढ़े जाने वाले पाठ।")}
+          />
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5">
+            {featuredItems.map((m) => (
+              <Link
+                key={m.id}
+                to={detailHref(m)}
+                className="group relative block h-[240px] rounded-[16px] overflow-hidden border border-[#D9A441]/60 shadow-[0_6px_18px_rgba(120,60,10,0.12)]"
+              >
+                <img
+                  src={itemImage(m)}
+                  onError={handleImageError(DEFAULT_ALTAR_FALLBACK)}
+                  alt=""
+                  loading="lazy"
+                  className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#2A1A12]/90 via-[#2A1A12]/40 to-transparent" />
+                <div className="absolute inset-x-0 bottom-0 p-5">
+                  <span className="text-[12px] font-bold uppercase tracking-wider text-[#F4C95D]">
+                    {typeBadge(m)} · {pick(m.deity)}
+                  </span>
+                  <h3 className="mt-1 font-serif text-[20px] font-bold text-white leading-snug! line-clamp-2">
+                    {isHindi ? m.title?.hi || m.title?.en : m.title?.en || m.title?.hi}
+                  </h3>
+                  {firstLine(m) && (
+                    <p className="mt-1 font-shloka text-[14.5px] text-[#FFF1D6]/90 line-clamp-1">{firstLine(m)}</p>
+                  )}
+                </div>
+              </Link>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {/* LIBRARY — filters + results */}
+      <section id="collection" className="max-w-[1200px] mx-auto px-4 sm:px-6 pt-10 sm:pt-12 pb-14 scroll-mt-24">
+        <OrnateHeading
+          title={isAllType ? L("The Collection", "सम्पूर्ण संग्रह") : typeDisplayLabel}
+          subtitle={L("Filter by category, or switch to list view for a quicker scan.", "श्रेणी से छाँटें, या जल्दी देखने के लिए सूची दृश्य चुनें।")}
+        />
+
+        <div className="sticky top-[56px] lg:top-[64px] z-20 -mx-4 sm:mx-0 px-4 sm:px-0 py-2.5 bg-[#FEF7E7]/95 backdrop-blur border-b border-[#E3D3B3] sm:border sm:rounded-[14px] sm:px-3">
+          <div className="flex items-center gap-3">
+            <div
+              ref={categoryScrollRef}
+              className="flex-1 min-w-0 flex items-center gap-2 overflow-x-auto [scrollbar-width:none]"
+            >
+              {visibleCategories.map((cat) => {
+                const active = currentCategory === cat.id;
+                return (
+                  <button
+                    key={cat.id}
+                    type="button"
+                    data-active-category={active ? "true" : "false"}
+                    aria-pressed={active}
+                    onClick={() => updateParams({ category: cat.id })}
+                    className={`shrink-0 min-h-[36px] px-4 rounded-full text-[13.5px] font-semibold border transition-colors cursor-pointer whitespace-nowrap ${
+                      active
+                        ? "bg-[#7E0F15] border-[#7E0F15] text-white"
+                        : "bg-[#FFF9EF] border-[#E3D3B3] text-[#7E0F15] hover:border-[#B8893A] hover:bg-[#FFF1D6]"
+                    }`}
+                  >
+                    {isHindi ? cat.nameHi : cat.nameEn}
                   </button>
                 );
               })}
             </div>
-
-            {/* Active Filters Bar (if active) */}
-            {(currentSearch ||
-              currentTag ||
-              currentType !== "all" ||
-              currentCategory !== "all" ||
-              currentDeity !== "all") && (
-              <div className="flex flex-wrap items-center gap-2 p-3 rounded-xl bg-[#FFF6E0] border border-[#E3D3B3] text-xs">
-                <span className="font-bold text-[#2A1A12] flex items-center gap-1">
-                  <Filter className="w-3.5 h-3.5 text-[#D9A441]" />
-                  {isHindi ? "सक्रिय फ़िल्टर:" : "Active Filters:"}
-                </span>
-
-                {currentType !== "all" && (
-                  <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-[#FFF9EF] border border-[#E3D3B3] font-semibold text-[#2A1A12]">
-                    {isHindi ? "प्रकार: " : "Type: "}
-                    {currentType === "stotra"
-                      ? isHindi
-                        ? "स्तोत्र"
-                        : "Stotra"
-                      : currentType === "sukti"
-                        ? isHindi
-                          ? "सूक्त"
-                          : "Sukti"
-                        : isHindi
-                          ? "मंत्र"
-                          : "Mantra"}
-                    <button
-                      onClick={() => updateParams({ type: "all" })}
-                      className="text-stone-400 hover:text-stone-800 ml-1"
-                    >
-                      <X className="w-3 h-3" />
-                    </button>
-                  </span>
-                )}
-
-                {currentCategory !== "all" && (
-                  <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-[#FFF9EF] border border-[#E3D3B3] font-semibold text-[#2A1A12]">
-                    {isHindi ? "श्रेणी: " : "Category: "}
-                    {(() => {
-                      const cat =
-                        visibleCategories.find(
-                          (c) => c.id === currentCategory,
-                        ) ||
-                        MANTRA_CATEGORIES.find((c) => c.id === currentCategory);
-                      return isHindi
-                        ? cat?.nameHi || currentCategory
-                        : cat?.nameEn || cat?.nameHi || currentCategory;
-                    })()}
-                    <button
-                      onClick={() => updateParams({ category: "all" })}
-                      className="text-stone-400 hover:text-stone-800 ml-1"
-                    >
-                      <X className="w-3 h-3" />
-                    </button>
-                  </span>
-                )}
-
-                {currentDeity !== "all" && (
-                  <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-[#FFF9EF] border border-[#E3D3B3] font-semibold text-[#2A1A12]">
-                    {isHindi ? "देवता: " : "Deity: "}
-                    {(() => {
-                      const deity = deityOptions.find(
-                        (d) =>
-                          String(d.id).toLowerCase() ===
-                          currentDeity.toLowerCase(),
-                      );
-                      return isHindi
-                        ? deity?.labelHi || currentDeity
-                        : deity?.labelEn || deity?.labelHi || currentDeity;
-                    })()}
-                    <button
-                      onClick={() => updateParams({ deity: "all" })}
-                      className="text-stone-400 hover:text-stone-800 ml-1"
-                    >
-                      <X className="w-3 h-3" />
-                    </button>
-                  </span>
-                )}
-
-                {currentSearch && (
-                  <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-[#FFF9EF] border border-[#E3D3B3] font-semibold text-[#2A1A12]">
-                    {isHindi ? "खोज: " : "Search: "} "{currentSearch}"
-                    <button
-                      onClick={handleClearSearch}
-                      className="text-stone-400 hover:text-stone-800 ml-1"
-                    >
-                      <X className="w-3 h-3" />
-                    </button>
-                  </span>
-                )}
-
+            <div className="shrink-0 inline-flex items-center p-1 rounded-full bg-[#FFF6E0] border border-[#E3D3B3]">
+              {[
+                { id: "grid", Icon: LayoutGrid, label: L("Grid view", "ग्रिड दृश्य") },
+                { id: "list", Icon: List, label: L("List view", "सूची दृश्य") },
+              ].map(({ id, Icon, label }) => (
                 <button
-                  onClick={() => setSearchParams({})}
-                  className="text-xs font-bold text-[#2A1A12] hover:text-[#D9A441] underline ml-auto cursor-pointer"
+                  key={id}
+                  type="button"
+                  aria-label={label}
+                  aria-pressed={viewMode === id}
+                  onClick={() => setViewMode(id)}
+                  className={`w-8 h-8 inline-flex items-center justify-center rounded-full transition-colors cursor-pointer ${
+                    viewMode === id ? "bg-[#7E0F15] text-white" : "text-[#7E0F15] hover:bg-[#F7E5B7]"
+                  }`}
                 >
-                  {isHindi ? "सभी फ़िल्टर रीसेट करें" : "Reset All Filters"}
+                  <Icon className="w-4 h-4" aria-hidden="true" />
                 </button>
-              </div>
-            )}
-
-            {/* Mantras & Stotras Stream Cards */}
-            {loading && items.length === 0 ? (
-              <div className="space-y-6">
-                {[1, 2, 3].map((sk) => (
-                  <div
-                    key={sk}
-                    className="bg-[#FFF9EF] rounded-2xl border border-[#E3D3B3] p-6 animate-pulse space-y-4"
-                  >
-                    <div className="h-44 rounded-xl bg-stone-100" />
-                    <div className="h-5 w-2/3 rounded bg-stone-100" />
-                    <div className="h-24 rounded-xl bg-[#FFF6E0]" />
-                  </div>
-                ))}
-              </div>
-            ) : filteredMantras.length === 0 ? (
-              <div className="bg-[#FFF9EF] rounded-2xl border border-[#E3D3B3] p-6 sm:p-8 text-center space-y-3">
-                <BookOpen className="w-10 h-10 text-[#D9A441] mx-auto opacity-70" />
-                <h3 className="font-serif text-lg font-bold text-[#2A1A12]">
-                  {isHindi
-                    ? "कोई मंत्र या स्तोत्र नहीं मिला"
-                    : "No Mantras or Stotras Found"}
-                </h3>
-                <p className="text-xs text-[#6B5A4A] max-w-sm mx-auto">
-                  {isHindi
-                    ? "कृपया भिन्न कीवर्ड अथवा श्रेणी का चयन करें।"
-                    : "Please select a different keyword or category."}
-                </p>
-                <button
-                  onClick={() => setSearchParams({})}
-                  className="px-4 py-2 rounded-xl bg-[#7E0F15] hover:bg-[#5A0A0F] text-white font-bold text-xs shadow-xs cursor-pointer transition-colors border border-[#D9A441]"
-                >
-                  {isHindi ? "सभी मंत्र देखें" : "View All Mantras"}
-                </button>
-              </div>
-            ) : viewMode === "grid" ? (
-              /* Responsive Grid: 3-cols on Laptop (XL), 4-cols on Large Screens / Desktop (2XL) */
-              <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4 gap-4 sm:gap-4.5">
-                {filteredMantras.map((mantra) => {
-                  const cardImg = resolveLibraryImage(
-                    [
-                      mantra.resolvedFeaturedImage,
-                      mantra.featuredImage,
-                      mantra.branch?.resolvedImageUrl,
-                      mantra.branch?.imageKey,
-                    ],
-                    `${mantra.deity?.en || ""} ${mantra.slug || ""}`,
-                    mantra.categoryLabel?.en || mantra.type,
-                    DEFAULT_ALTAR_FALLBACK,
-                  );
-                  const primaryTitle = isHindi
-                    ? mantra.title?.hi || mantra.title?.en
-                    : mantra.title?.en || mantra.title?.hi;
-                  const secondaryTitle = isHindi
-                    ? mantra.title?.en
-                    : mantra.title?.hi;
-                  const showSecondaryTitle =
-                    secondaryTitle &&
-                    secondaryTitle.trim().toLowerCase() !==
-                      String(primaryTitle || "")
-                        .trim()
-                        .toLowerCase();
-
-                  return (
-                    <article
-                      key={mantra.id}
-                      className="bg-[#FFF9EF] rounded-2xl border border-[#E3D3B3] hover:border-[#D9A441] shadow-2xs hover:shadow-md transition-all duration-300 flex flex-col group overflow-hidden"
-                    >
-                      {/* Compact Image Thumbnail (Height 140px-150px) */}
-                      <Link
-                        to={`/library/mantra-stotra/${mantra.slug}`}
-                        className="relative h-36 sm:h-40 w-full overflow-hidden bg-stone-900 block shrink-0"
-                      >
-                        <img
-                          src={cardImg}
-                          onError={handleImageError(DEFAULT_ALTAR_FALLBACK)}
-                          alt={primaryTitle || "Vedic Mantra"}
-                          loading="lazy"
-                          className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
-                        />
-                        <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/15 to-transparent" />
-
-                        {/* Top Badges */}
-                        <div className="absolute top-2.5 left-2.5 right-2.5 flex items-center justify-between pointer-events-none">
-                          <span className="px-2 py-0.5 rounded-md bg-[#7E0F15] text-white font-bold text-[13px] uppercase tracking-wider shadow-xs">
-                            {isHindi
-                              ? mantra.categoryLabel?.hi || mantra.category
-                              : mantra.categoryLabel?.en ||
-                                mantra.categoryLabel?.hi ||
-                                mantra.category}
-                          </span>
-                          <span className="px-2 py-0.5 rounded-md bg-black/60 backdrop-blur-xs text-white text-[13px] font-semibold">
-                            {mantra.verses?.length > 1
-                              ? `${mantra.verses.length} ${isHindi ? "श्लोक" : "Verses"}`
-                              : mantra.readTime}
-                          </span>
-                        </div>
-
-                        {/* Bottom Deity Badge on Image */}
-                        <span className="absolute bottom-2 left-2.5 text-[13px] font-bold text-white flex items-center gap-1 drop-shadow-md">
-                          <Flame className="w-3.5 h-3.5 text-[#D9A441]" />
-                          {isHindi
-                            ? mantra.deity?.hi || mantra.deity?.en
-                            : mantra.deity?.en || mantra.deity?.hi}
-                        </span>
-                      </Link>
-
-                      {/* Compact Content Body */}
-                      <div className="p-3.5 sm:p-4 flex flex-col flex-grow justify-between space-y-2.5">
-                        <div className="space-y-1">
-                          <Link
-                            to={`/library/mantra-stotra/${mantra.slug}`}
-                            className="group-hover:text-[#D9A441] transition-colors block"
-                          >
-                            <h3 className="font-serif text-base font-bold text-[#2A1A12] leading-snug line-clamp-1 group-hover:text-[#D9A441] transition-colors">
-                              {primaryTitle}
-                            </h3>
-                          </Link>
-                        </div>
-
-                        {/* Source Scripture Pill */}
-                        {mantra.sourceRef && (
-                          <div className="flex items-center gap-1 text-[13px] font-semibold text-[#888888] pt-1">
-                            <BookOpen className="w-3 h-3 text-[#D9A441] shrink-0" />
-                            <span className="truncate">{mantra.sourceRef}</span>
-                          </div>
-                        )}
-
-                        {/* Card Action Footer */}
-                        <div className="pt-2.5 border-t border-[#E3D3B3] flex items-center justify-between text-xs">
-                          <span className="text-[13px] font-medium text-[#777777] flex items-center gap-1">
-                            <Eye className="w-3 h-3 text-[#D9A441]" />
-                            {mantra.viewsCount?.toLocaleString()}{" "}
-                            {isHindi ? "पाठ" : "chants"}
-                          </span>
-
-                          <Link
-                            to={`/library/mantra-stotra/${mantra.slug}`}
-                            className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl text-xs font-bold bg-[#7E0F15] hover:bg-[#5A0A0F] text-white shadow-2xs transition-all group-hover:translate-x-0.5 cursor-pointer border border-[#D9A441]"
-                          >
-                            <span>{isHindi ? "पाठ पढ़ें" : "Read Text"}</span>
-                            <ArrowRight className="w-3 h-3 text-[#2A1A12]" />
-                          </Link>
-                        </div>
-                      </div>
-                    </article>
-                  );
-                })}
-              </div>
-            ) : (
-              /* Compact Horizontal List View */
-              <div className="space-y-3.5">
-                {filteredMantras.map((mantra) => {
-                  const cardImg = resolveLibraryImage(
-                    [
-                      mantra.resolvedFeaturedImage,
-                      mantra.featuredImage,
-                      mantra.branch?.resolvedImageUrl,
-                      mantra.branch?.imageKey,
-                    ],
-                    `${mantra.deity?.en || ""} ${mantra.slug || ""}`,
-                    mantra.categoryLabel?.en || mantra.type,
-                    DEFAULT_ALTAR_FALLBACK,
-                  );
-                  const primaryTitle = isHindi
-                    ? mantra.title?.hi || mantra.title?.en
-                    : mantra.title?.en || mantra.title?.hi;
-                  const secondaryTitle = isHindi
-                    ? mantra.title?.en
-                    : mantra.title?.hi;
-                  const showSecondaryTitle =
-                    secondaryTitle &&
-                    secondaryTitle.trim().toLowerCase() !==
-                      String(primaryTitle || "")
-                        .trim()
-                        .toLowerCase();
-
-                  return (
-                    <article
-                      key={mantra.id}
-                      className="bg-[#FFF9EF] rounded-2xl border border-[#E3D3B3] hover:border-[#D9A441] shadow-2xs hover:shadow-md transition-all duration-300 flex flex-col sm:flex-row group overflow-hidden"
-                    >
-                      {/* Left Thumbnail */}
-                      <Link
-                        to={`/library/mantra-stotra/${mantra.slug}`}
-                        className="relative w-full sm:w-44 h-36 sm:h-auto shrink-0 overflow-hidden bg-stone-900 block"
-                      >
-                        <img
-                          src={cardImg}
-                          onError={handleImageError(DEFAULT_ALTAR_FALLBACK)}
-                          alt={primaryTitle || "Vedic Mantra"}
-                          loading="lazy"
-                          className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
-                        />
-                        <span className="absolute top-2 left-2 px-2 py-0.5 rounded-md bg-[#7E0F15] text-white font-bold text-[13px] uppercase tracking-wider">
-                          {isHindi
-                            ? mantra.categoryLabel?.hi || mantra.category
-                            : mantra.categoryLabel?.en ||
-                              mantra.categoryLabel?.hi ||
-                              mantra.category}
-                        </span>
-                      </Link>
-
-                      {/* Right Details */}
-                      <div className="p-4 flex flex-col justify-between flex-grow space-y-2">
-                        <div>
-                          <div className="flex items-center gap-2 text-xs mb-1">
-                            <span className="font-bold text-[#7E0F15] flex items-center gap-1 text-[13px]">
-                              <Flame className="w-3.5 h-3.5 text-[#7E0F15]" />
-                              {isHindi
-                                ? mantra.deity?.hi || mantra.deity?.en
-                                : mantra.deity?.en || mantra.deity?.hi}
-                            </span>
-                            {mantra.verses?.length > 1 && (
-                              <>
-                                <span className="text-[#E3D3B3]">•</span>
-                                <span className="text-[13px] text-[#777777] font-semibold">
-                                  {mantra.verses.length}{" "}
-                                  {isHindi ? "श्लोक" : "Verses"}
-                                </span>
-                              </>
-                            )}
-                            <span className="text-[#E3D3B3]">•</span>
-                            <span className="text-[13px] text-[#777777] font-semibold">
-                              {mantra.readTime}
-                            </span>
-                          </div>
-
-                          <Link
-                            to={`/library/mantra-stotra/${mantra.slug}`}
-                            className="group-hover:text-[#D9A441] transition-colors"
-                          >
-                            <h3 className="font-serif text-base sm:text-lg font-bold text-[#2A1A12] leading-snug line-clamp-1">
-                              {primaryTitle}
-                            </h3>
-                          </Link>
-                        </div>
-
-                        <div className="pt-2 border-t border-[#E3D3B3] flex items-center justify-between text-xs">
-                          {mantra.sourceRef ? (
-                            <span className="text-[13px] font-semibold text-[#888888] flex items-center gap-1">
-                              <BookOpen className="w-3 h-3 text-[#D9A441]" />
-                              <span className="truncate max-w-[200px]">
-                                {mantra.sourceRef}
-                              </span>
-                            </span>
-                          ) : (
-                            <span className="text-[13px] text-[#777777] flex items-center gap-1">
-                              <Eye className="w-3 h-3 text-[#D9A441]" />
-                              {mantra.viewsCount?.toLocaleString()}{" "}
-                              {isHindi ? "पाठ" : "chants"}
-                            </span>
-                          )}
-
-                          <Link
-                            to={`/library/mantra-stotra/${mantra.slug}`}
-                            className="inline-flex items-center gap-1 px-3.5 py-1.5 rounded-xl text-xs font-bold bg-[#7E0F15] hover:bg-[#5A0A0F] text-white shadow-2xs transition-all group-hover:translate-x-0.5 cursor-pointer border border-[#D9A441]"
-                          >
-                            <span>{isHindi ? "पाठ पढ़ें" : "Read More"}</span>
-                            <ArrowRight className="w-3.5 h-3.5 text-[#2A1A12]" />
-                          </Link>
-                        </div>
-                      </div>
-                    </article>
-                  );
-                })}
-              </div>
-            )}
-          </main>
-
-          {/* Right Column: 30-32% on LG, 25% on 2XL */}
-          <aside className="lg:col-span-4 2xl:col-span-3 sticky top-20 space-y-6">
-            <AstromantraSidebar
-              categories={FALLBACK_BLOG_CATEGORIES}
-              trendingArticles={FALLBACK_BLOGS}
-              currentTag={currentTag}
-              onSelectTag={(tag) => updateParams({ tag })}
-            />
-          </aside>
+              ))}
+            </div>
+          </div>
         </div>
-      </div>
+
+        <div className="mt-4 flex flex-wrap items-center gap-2 min-h-[32px]">
+          <p className="text-[14px] text-[#6B5A4A] mr-1">
+            {loading ? (
+              L("Loading…", "लोड हो रहा है…")
+            ) : (
+              <>
+                <strong className="text-[#2A1A12]">{filteredMantras.length}</strong>{" "}
+                {L(filteredMantras.length === 1 ? "text" : "texts", "पाठ")}
+              </>
+            )}
+          </p>
+          {currentCategory !== "all" && (
+            <FilterChip onClear={() => updateParams({ category: "all" })}>{activeCategoryLabel}</FilterChip>
+          )}
+          {currentDeity !== "all" && (
+            <FilterChip onClear={() => updateParams({ deity: "all" })}>{activeDeityLabel}</FilterChip>
+          )}
+          {currentTag && <FilterChip onClear={() => updateParams({ tag: "" })}>#{currentTag}</FilterChip>}
+          {currentSearch && <FilterChip onClear={handleClearSearch}>“{currentSearch}”</FilterChip>}
+          {(currentCategory !== "all" || currentDeity !== "all" || currentTag || currentSearch) && (
+            <button
+              type="button"
+              onClick={() => setSearchParams(isAllType ? {} : defaultType === currentType ? {} : { type: currentType })}
+              className="text-[13.5px] font-semibold text-[#7E0F15] underline underline-offset-4 cursor-pointer ml-1"
+            >
+              {L("Clear all", "सब हटाएँ")}
+            </button>
+          )}
+        </div>
+
+        <div className="mt-5">
+          {loading && items.length === 0 ? (
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+              {[1, 2, 3, 4, 5, 6].map((k) => (
+                <div key={k} className="rounded-[16px] border border-[#E3D3B3] bg-[#FFF9EF] overflow-hidden animate-pulse">
+                  <div className="h-44 bg-[#F1E6CF]" />
+                  <div className="p-5 space-y-3">
+                    <div className="h-5 w-3/4 rounded bg-[#F1E6CF]" />
+                    <div className="h-12 rounded bg-[#FFF1D6]" />
+                  </div>
+                </div>
+              ))}
+            </div>
+          ) : filteredMantras.length === 0 ? (
+            <div className="rounded-[16px] border border-dashed border-[#D9A441] bg-[#FFF9EF] px-6 py-12 text-center">
+              <span className="font-serif text-[34px] text-[#D9A441]" aria-hidden="true">ॐ</span>
+              <h3 className="mt-2 font-serif text-[22px] font-bold text-[#7E0F15]">
+                {currentType === "sukti" && !hasActiveFilters
+                  ? L("Suktas are being added", "सूक्त शीघ्र जोड़े जा रहे हैं")
+                  : L("Nothing matches these filters", "इन फ़िल्टर से कोई पाठ नहीं मिला")}
+              </h3>
+              <p className="mt-2 text-[14.5px] text-[#6B5A4A] max-w-md mx-auto">
+                {currentType === "sukti"
+                  ? L("Meanwhile, read the Suktas directly inside the Vedas.", "तब तक वेदों में सीधे सूक्त पढ़ें।")
+                  : L("Try another word, deity or category.", "कोई दूसरा शब्द, देवता या श्रेणी चुनें।")}
+              </p>
+              <div className="mt-5 flex flex-wrap justify-center gap-3">
+                {currentType === "sukti" && <PrimaryButton to="/library/veda/rigveda">{L("Open Rigveda", "ऋग्वेद खोलें")}</PrimaryButton>}
+                <SecondaryButton to="/library/mantra-stotra">{L("View all texts", "सम्पूर्ण संग्रह देखें")}</SecondaryButton>
+              </div>
+            </div>
+          ) : viewMode === "grid" ? (
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+              {filteredMantras.map((m) => renderCard(m, "grid"))}
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-3">
+              {filteredMantras.map((m) => renderCard(m, "list"))}
+            </div>
+          )}
+        </div>
+
+        {popularTags.length > 0 && (
+          <div className="mt-10 rounded-[16px] border border-[#E3D3B3] bg-[#FFF9EF] p-5 sm:p-6">
+            <h3 className="flex items-center gap-2 font-serif text-[18px] font-bold text-[#7E0F15]">
+              <Tag className="w-4 h-4 text-[#B8893A]" aria-hidden="true" />
+              {L("Popular topics", "लोकप्रिय विषय")}
+            </h3>
+            <div className="mt-3 flex flex-wrap gap-2">
+              {popularTags.map((t) => {
+                const active = currentTag.toLowerCase() === t.toLowerCase();
+                return (
+                  <button
+                    key={t}
+                    type="button"
+                    aria-pressed={active}
+                    onClick={() => {
+                      updateParams({ tag: active ? "" : t });
+                      document.getElementById("collection")?.scrollIntoView({ behavior: "smooth" });
+                    }}
+                    className={`min-h-[34px] px-3.5 rounded-full border text-[13px] font-semibold transition-colors cursor-pointer ${
+                      active
+                        ? "bg-[#7E0F15] border-[#7E0F15] text-white"
+                        : "bg-[#FFF6E0] border-[#E3D3B3] text-[#6B5A4A] hover:text-[#7E0F15] hover:border-[#D9A441]"
+                    }`}
+                  >
+                    #{t}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        )}
+      </section>
+
+      {/* CONTINUE EXPLORING */}
+      <section className="border-t border-[#E3D3B3] bg-[#FFF6E0]">
+        <div className="max-w-[1200px] mx-auto px-4 sm:px-6 py-12 sm:py-14">
+          <OrnateHeading title={L("Continue Exploring", "आगे पढ़ें")} />
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            {[
+              { to: "/library/veda", t: L("The Four Vedas", "चार वेद"), d: L("Read mantras in their original Samhita context.", "मंत्रों को उनकी मूल संहिता में पढ़ें।") },
+              { to: "/library/upanishad", t: L("Upanishads", "उपनिषद"), d: L("The philosophy behind the mantras.", "मंत्रों के पीछे का दर्शन।") },
+              { to: "/library/articles", t: L("Articles", "आलेख"), d: L("Guides on japa, puja and their meaning.", "जप, पूजा और उनके अर्थ पर लेख।") },
+            ].map((c) => (
+              <Link
+                key={c.to}
+                to={c.to}
+                className="group rounded-[14px] border border-[#E3D3B3] bg-[#FFF9EF] p-5 hover:border-[#D9A441] hover:shadow-[0_6px_18px_rgba(120,60,10,0.10)] transition-all"
+              >
+                <h3 className="font-serif text-[19px] font-bold text-[#7E0F15]">{c.t}</h3>
+                <p className="mt-1 text-[14px] text-[#6B5A4A]">{c.d}</p>
+                <span className="mt-3 inline-flex items-center gap-1 text-[14px] font-semibold text-[#7E0F15]">
+                  {L("Explore", "देखें")} <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" aria-hidden="true" />
+                </span>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
     </div>
   );
 }
