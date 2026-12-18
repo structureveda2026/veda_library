@@ -18,6 +18,8 @@ import {
   getScriptureReaderData,
   ALL_SCRIPTURE_READER_LIBRARY,
 } from "../data/scriptures/index.js";
+import UpanishadReaderPage from "./UpanishadReaderPage.jsx";
+import { UPANISHADS_SCRIPTURE_DATA } from "../data/scriptures/upanishadsScriptureData.js";
 import bannerVedaHero from "../assets/images/library/banners/banner-veda-hero-clean.jpg";
 
 export default function ScriptureReaderPage({ onOpenSearch }) {
@@ -29,6 +31,13 @@ export default function ScriptureReaderPage({ onOpenSearch }) {
     if (!slug) return ALL_SCRIPTURE_READER_LIBRARY["bhagavad-gita"] || null;
     return getScriptureReaderData(slug);
   }, [slug]);
+
+  const upanishadSlug = Object.keys(UPANISHADS_SCRIPTURE_DATA).find(
+    (key) => UPANISHADS_SCRIPTURE_DATA[key] === scriptureData,
+  );
+  if (upanishadSlug) {
+    return <UpanishadReaderPage key={upanishadSlug} slug={upanishadSlug} scripture={scriptureData} />;
+  }
 
   if (!scriptureData) {
     return (
