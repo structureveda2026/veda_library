@@ -142,10 +142,7 @@
   /* Section 40/41: Mobile Minimum Touch Target Helper (>= 44px) */
   .touch-target {
     min-height: 44px;
-    min-width: 44px;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
+    min-width: max(44px, min-content);
   }
 }
 
@@ -266,4 +263,16 @@
 @media print {
   .article-prose { font-size: 12pt; }
   header, footer, nav { box-shadow: none !important; }
+}
+
+/* Mobile: comfortable 44px tap targets inside dense reader/list controls */
+@media (max-width: 767px) {
+  .touch-44 button,
+  .touch-44 select,
+  .touch-44 input:not([type="checkbox"]):not([type="radio"]) {
+    min-height: 44px;
+  }
+  .touch-44 button {
+    min-width: max(44px, min-content);
+  }
 }

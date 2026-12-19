@@ -18,7 +18,7 @@ export default function PrinciplesSection() {
           <p className={`text-xs sm:text-sm text-[#555555] mt-1 ${isHindi ? "font-devanagari" : ""}`}>
             {isHindi
               ? "Veda Library ज्ञान को सतही रूप से नहीं, अपितु प्रामाणिक शास्त्रीय आधार पर प्रस्तुत करती है।"
-              : "Veda Library presents knowledge not superficially, but grounded firmly in canonical authority."}
+              : "Veda Library presents knowledge carefully, always tied back to the original texts."}
           </p>
         </div>
 

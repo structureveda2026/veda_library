@@ -26,11 +26,11 @@ export const CATEGORIES_DATA = {
     enName: "The Vedas",
     eyebrow: "VEDA LIBRARY",
     description: "ऋग्वेद, यजुर्वेद, सामवेद और अथर्ववेद—वैदिक ज्ञान परंपरा के चार प्रमुख वेदों को एक व्यवस्थित डिजिटल संग्रह के रूप में explore करें।",
-    enDescription: "Explore Rigveda, Yajurveda, Samaveda, and Atharvaveda — the four canonical pillars of sacred Vedic wisdom in an authentic, text-first digital archive.",
+    enDescription: "Explore Rigveda, Yajurveda, Samaveda, and Atharvaveda — the four Vedas, with their original texts, in one place.",
     detailedDescription: "यहाँ प्रत्येक वेद की संरचना, संबंधित शाखाएँ, संहिता, मंत्र, सूक्त, ऋषि, देवता, छंद और उपलब्ध संदर्भों को विषय एवं ग्रंथ के अनुसार समझने और पढ़ने की सुविधा होगी।",
-    enDetailedDescription: "Explore the internal architecture of each Veda: Shakhas, Samhitas, Mantras, Suktas, Rishis, Devatas, and Metres organized by canonical tradition.",
+    enDetailedDescription: "Explore the internal architecture of each Veda: Shakhas, Samhitas, Mantras, Suktas, Rishis, Devatas, and Metres organized the traditional way.",
     quickStats: "४ प्रमुख वेद • ११३१+ शाखाएँ (प्राचीन) • २०,०००+ मंत्र",
-    enQuickStats: "4 Canonical Vedas • 1,131+ Ancient Shakhas • 20,000+ Verses",
+    enQuickStats: "4 Vedas • 1,131+ Ancient Shakhas • 20,000+ Verses",
     exploreBy: "Veda · Shakha · Samhita · Sukta · Mantra · Rishi · Deity · Chandas",
     primaryCta: "चारों वेदों का अन्वेषण करें →",
     enPrimaryCta: "Explore the Four Vedas →",
@@ -39,7 +39,7 @@ export const CATEGORIES_DATA = {
     introHeading: "वेदों को समझने की शुरुआत",
     enIntroHeading: "Introduction to the Four Sacred Vedas",
     introText: "वेद भारतीय वैदिक ज्ञान परंपरा के प्रमुख ग्रंथ-संग्रह हैं। Veda Library में वेदों से संबंधित सामग्री को केवल लेखों के रूप में नहीं, बल्कि ग्रंथ, संरचना, मंत्र, सूक्त, ऋषि, देवता और विषय के आपसी संबंधों के साथ व्यवस्थित किया जाएगा। पाठक किसी वेद से सीधे शुरुआत कर सकता है या किसी विशेष मंत्र, सूक्त, ऋषि, देवता अथवा विषय के माध्यम से संबंधित सामग्री तक पहुँच सकता है।",
-    enIntroText: "The Vedas constitute the eternal bedrock of classical Indian knowledge and spiritual civilization. In Veda Library, sacred texts are not presented merely as isolated articles, but interconnected through their living classical hierarchy — canonical granthas, recensions (Shakhas), accented mantras, suktas, seer-sages (Rishis), deities (Devatas), and metres (Chhandas). Seekers and scholars can begin directly from any Veda or navigate by hymns, topics, and liturgical traditions.",
+    enIntroText: "The Vedas are the oldest texts of the Indian tradition. Here each Veda is laid out the way it is traditionally studied: its Shakhas, Samhitas, suktas and mantras, along with the Rishi, Devata and Chhanda of each hymn. Start from any Veda, or browse by hymn or topic.",
     structureHierarchy: [
       { level: "वेद", en: "Veda", desc: "मूल श्रुति ज्ञान (ऋक्, यजुष्, साम, अथर्व)", enDesc: "Primary Shruti revelation (Rik, Yajus, Sama, Atharva)" },
       { level: "शाखा", en: "Shakha", desc: "पाठ-परंपरा (शाकल, तैत्तिरीय, कौथुम आदि)", enDesc: "Recension tradition (Shakala, Taittiriya, Kauthuma, etc.)" },
@@ -57,7 +57,7 @@ export const CATEGORIES_DATA = {
         name: "ऋग्वेद",
         enName: "Rigveda",
         desc: "ऋचाओं और सूक्तों का प्रमुख वैदिक संग्रह। संबंधित मंत्रों, ऋषियों, देवताओं और छंदों को explore करें।",
-        enDesc: "The oldest and supreme canonical collection of Vedic hymns, preserving foundational mantras, sages, deities, and cosmic consciousness.",
+        enDesc: "The oldest collection of Vedic hymns, with its mantras, sages and deities.",
         stats: "१० मण्डल • १०२८ सूक्त • १०,५५२ मंत्र",
         enStats: "10 Mandalas • 1,028 Suktas • 10,552 Verses",
         priest: "होतृ (Hotri)",
@@ -148,15 +148,15 @@ export const CATEGORIES_DATA = {
     faqs: [
       {
         q: "वेद कितने हैं?",
-        enQ: "How many canonical Vedas are there?",
+        enQ: "How many Vedas are there?",
         a: "Veda Library में चार प्रमुख वेद—ऋग्वेद, यजुर्वेद, सामवेद और अथर्ववेद—के लिए विस्तृत संरचना, शाखाएँ और अध्ययन सामग्री उपलब्ध हैं।",
-        enA: "There are four primary canonical Vedas — Rigveda, Yajurveda, Samaveda, and Atharvaveda — each meticulously organized with internal recensions, branches, and verses."
+        enA: "There are four Vedas — Rigveda, Yajurveda, Samaveda, and Atharvaveda — each meticulously organized with internal recensions, branches, and verses."
       },
       {
         q: "क्या मैं किसी मंत्र को सीधे खोज सकता हूँ?",
         enQ: "Can I directly search for a specific mantra?",
         a: "हाँ। Library Global Search (⌘K) के माध्यम से मंत्र, सूक्त, विषय, ऋषि, देवता अथवा ग्रंथ के आधार पर सीधे खोज की जा सकती है।",
-        enA: "Yes. Through the Library Global Search (⌘K), you can search directly by mantra text, Sukta, topic, seer-sage (Rishi), deity, or canonical scripture."
+        enA: "Yes. Through the Library Global Search (⌘K), you can search directly by mantra text, Sukta, topic, seer-sage (Rishi), deity, or scripture."
       },
       {
         q: "क्या मूल संस्कृत पाठ उपलब्ध होगा?",
@@ -182,9 +182,9 @@ export const CATEGORIES_DATA = {
     description: "वैदिक मंत्रों, देवता मंत्रों, शांति मंत्रों, सूक्तों, स्तोत्रों और प्रार्थनाओं का प्रामाणिक डिजिटल संग्रह।",
     enDescription: "Authentic digital archive of Vedic mantras, deity chants, peace prayers, Suktas, and sacred Stotras.",
     detailedDescription: "शुद्ध स्वर, पदच्छेद, ऋषि, देवता, छंद एवं शास्त्रीय संदर्भों के साथ कल्याणकारी मंत्रों का अध्ययन करें।",
-    enDetailedDescription: "Study auspicious mantras and hymns with pure Devanagari text, Seer-Sage (Rishi), presiding Deity, Metre, and canonical references.",
+    enDetailedDescription: "Study auspicious mantras and hymns with pure Devanagari text, Seer-Sage (Rishi), presiding Deity, Metre and source references.",
     quickStats: "१०+ श्रेणियाँ • ५००+ मंत्र व सूक्त • प्रामाणिक संदर्भ",
-    enQuickStats: "10+ Branches • 500+ Mantras & Stotras • Canonical References",
+    enQuickStats: "10+ Branches • 500+ Mantras & Stotras • Source References",
     exploreBy: "Mantra · Sukta · Stotra · Kavacha · Sahasranama · Rishi · Devata · Chandas",
     enExploreBy: "Mantra · Sukta · Stotra · Kavacha · Sahasranama · Rishi · Devata · Chandas",
     primaryCta: "मंत्र एवं स्तोत्र शाखाएँ देखें →",
@@ -1218,7 +1218,7 @@ export const SUBJECTS_DATA = {
     eyebrow: "वेद → ऋग्वेद",
     enEyebrow: "VEDA → RIGVEDA",
     intro: "ऋग्वेद वैदिक ज्ञान परंपरा के प्रमुख ग्रंथ-संग्रहों में से एक है। Veda Library में ऋग्वेद से संबंधित उपलब्ध पाठ, सूक्त, मंत्र, ऋषि, देवता, छंद, विषय, ग्रंथ-संदर्भ और अध्ययन सामग्री को व्यवस्थित रूप से explore किया जा सकता है।",
-    enIntro: "The Rigveda is the premier foundational scripture of the Vedic knowledge tradition. In Veda Library, explore available texts, suktas, mantras, seer-sages, deities, metres, topics, and canonical references.",
+    enIntro: "The Rigveda is the premier foundational scripture of the Vedic knowledge tradition. In Veda Library, explore available texts, suktas, mantras, seer-sages, deities, metres, topics and references.",
     quickInfo: {
       type: "Veda (श्रुति)",
       enType: "Veda (Shruti)",

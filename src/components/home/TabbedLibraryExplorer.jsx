@@ -41,7 +41,7 @@ const EXPLORER_TABS = [
         countHi: "शुक्ल एवं कृष्ण • ४० अध्याय • १९७५ मंत्र",
         countEn: "Shukla & Krishna • 40 Adhyayas • 1,975 Mantras",
         descHi: "यज्ञ एवं वैदिक कर्म परंपरा, शतपथ ब्राह्मण और रुद्राध्याय।",
-        descEn: "Canonical ritual liturgy, Shatapatha Brahmana, and Sri Rudram.",
+        descEn: "Ritual liturgy, Shatapatha Brahmana, and Sri Rudram.",
         route: "/library/veda?veda=yajurveda",
         image: yajurvedaImg,
       },

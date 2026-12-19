@@ -56,7 +56,7 @@ export default function GranthaArchiveSection({ onNavigateCollections }) {
             >
               {isHindi
                 ? "प्रमुख भारतीय ग्रंथों को उनके विषय, अध्याय, प्रामाणिक भाष्य और संदर्भ के साथ खोजें।"
-                : "Explore canonical Indian scriptures by subject, chapter, and traditional context."}
+                : "Explore Indian scriptures by subject, chapter, and traditional context."}
             </p>
           </div>
 
@@ -167,7 +167,7 @@ export default function GranthaArchiveSection({ onNavigateCollections }) {
               <span>
                 {isHindi
                   ? "प्रस्थानत्रयी, आदिकाव्य, इतिहास, उपनिषद, पुराण, दर्शन एवं आयुर्वेद के अमर प्रामाणिक ग्रंथ संग्रह।"
-                  : "Preserving the canonical Prasthanatrayi, Epics, Upanishads, Puranas, and Darshanas."}
+                  : "The Prasthanatrayi, Epics, Upanishads, Puranas, and Darshanas."}
               </span>
             </span>
             <button

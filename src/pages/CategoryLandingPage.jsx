@@ -378,7 +378,7 @@ const CANONICAL_SCRIPTURES = [
     stats: "१०२८ सूक्त • १०,५५२ ऋचाएँ",
     enStats: "1,028 Suktas • 10,552 Verses",
     desc: "अग्नि सूक्त, पुरुष सूक्त, नासदीय सूक्त एवं गायत्री महामंत्र का मूल वैदिक संकलन।",
-    enDesc: "Foundational canonical compilation including Agni Sukta, Purusha Sukta, Nasadiya Sukta, and the Gayatri Mantra.",
+    enDesc: "The oldest collection, including Agni Sukta, Purusha Sukta, Nasadiya Sukta, and the Gayatri Mantra.",
     link: "/library/veda/rigveda"
   },
   {
@@ -742,10 +742,10 @@ export default function CategoryLandingPage({ onOpenSearch }) {
           : "Browse the ten Mandalas and Ashtaka Krama of the Shakala Rigveda Samhita.")
       : (isHindi
         ? `${hierarchyNodesPath[hierarchyNodesPath.length - 1].name} का प्रामाणिक वैदिक संग्रह, शाखा, संहिता, ब्राह्मण, आरण्यक एवं उपनिषद विवरण।`
-        : `Authentic canonical archive of ${hierarchyNodesPath[hierarchyNodesPath.length - 1].enName || hierarchyNodesPath[hierarchyNodesPath.length - 1].name} — recensions, Samhitas, Brahmanas, Aranyakas, and Upanishads.`)
+        : `A text-first archive of ${hierarchyNodesPath[hierarchyNodesPath.length - 1].enName || hierarchyNodesPath[hierarchyNodesPath.length - 1].name} — recensions, Samhitas, Brahmanas, Aranyakas, and Upanishads.`)
     : (isHindi
         ? (catData.desc || `${catData.name} (${catData.enName}) का प्रामाणिक, त्रिभाषी डिजिटल संग्रह।`)
-        : (catData.enDescription || `Authentic canonical digital library of ${catData.enName || catData.name}.`));
+        : (catData.enDescription || `A text-first library of ${catData.enName || catData.name}.`));
 
   const canonicalPath = isVedaDrilled && hierarchyNodesPath.length > 0
     ? `/library/${category}?sub=${hierarchyNodesPath[hierarchyNodesPath.length - 1].id}`
@@ -1215,7 +1215,7 @@ export default function CategoryLandingPage({ onOpenSearch }) {
                 <div className="text-[13px] text-[#5A4634] font-devanagari flex items-center gap-1.5">
                   <span className="w-1.5 h-1.5 rounded-full bg-[#D9A441]" />
                   <span>
-                    {sortBy === "curated" && (isHindi ? "पारंपरिक वैदिक श्रुति क्रम अनुसार" : "Canonical Vedic Shruti order")}
+                    {sortBy === "curated" && (isHindi ? "पारंपरिक वैदिक श्रुति क्रम अनुसार" : "Traditional order")}
                     {sortBy === "title" && (isHindi ? "वर्णमाला (अ-ज्ञ / A-Z) अनुसार" : "Alphabetical order (A-Z)")}
                     {sortBy === "depth" && (isHindi ? "सर्वाधिक मंत्र, शाखा व सामग्री विस्तार अनुसार" : "Ranked by depth of contents & branches")}
                   </span>
@@ -1542,7 +1542,7 @@ export default function CategoryLandingPage({ onOpenSearch }) {
               <p className="text-xs sm:text-sm text-[#5A4634] font-devanagari mt-1">
                 {isHindi
                   ? "वैदिक सामग्री को उसके मूल शास्त्रीय एवं संरचनात्मक स्तरों के अनुसार explore करें।"
-                  : "Explore sacred texts through their canonical classical and structural levels."}
+                  : "Explore sacred texts by text, section and chapter."}
               </p>
             </div>
 
@@ -1779,7 +1779,7 @@ export default function CategoryLandingPage({ onOpenSearch }) {
                 <span>
                   {isHindi
                     ? "प्रमुख प्रामाणिक ग्रंथ एवं संहिताएँ"
-                    : "Relevant Canonical Scriptures"}
+                    : "Related scriptures"}
                 </span>
               </h3>
             </div>

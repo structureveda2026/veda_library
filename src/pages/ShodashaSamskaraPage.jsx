@@ -140,7 +140,7 @@ export default function ShodashaSamskaraPage() {
   ];
 
   return (
-    <div className="bg-[#FEF7E7] min-h-screen text-[#2A1A12]">
+    <div className="touch-44 bg-[#FEF7E7] min-h-screen text-[#2A1A12]">
       <SEO
         title={
           isHindi
@@ -347,7 +347,7 @@ export default function ShodashaSamskaraPage() {
                         <span className="text-[13px] font-bold px-2 py-0.5 rounded-md bg-[#7E0F15] text-[#D9A441]">
                           {isHindi ? samskara.titleTagHi : samskara.titleTagEn}
                         </span>
-                        <span className="text-[13px] text-[#777777] flex items-center gap-1 font-sans">
+                        <span className={`text-[13px] text-[#6B5A4A] items-center gap-1 font-sans ${isExpanded ? "flex" : "hidden sm:flex"}`}>
                           <Clock className="w-3 h-3 text-[#D9A441]" />
                           <span>{isHindi ? samskara.timingHi : samskara.timingEn}</span>
                         </span>
@@ -356,7 +356,7 @@ export default function ShodashaSamskaraPage() {
                       <h3 className="font-serif text-lg sm:text-xl font-bold text-[#2A1A12]">
                         {isHindi ? samskara.nameHi : samskara.nameEn}
                         {!isHindi && (
-                          <span className="text-sm font-normal text-[#666666] ml-2">
+                          <span className="block sm:inline text-sm font-normal text-[#6B5A4A] sm:ml-2">
                             ({samskara.nameHi})
                           </span>
                         )}
@@ -374,11 +374,12 @@ export default function ShodashaSamskaraPage() {
                       type="button"
                       onClick={(e) => handleShare(samskara.slug, e)}
                       title="Share / Copy Direct Link"
-                      className="w-8 h-8 rounded-lg bg-[#F5F5F5] hover:bg-[#7E0F15] text-white hover:text-[#2A1A12] text-[#777777] flex items-center justify-center transition-colors cursor-pointer"
+                      className={`w-8 h-8 rounded-lg bg-[#F5EFE3] hover:bg-[#7E0F15] text-[#6B5A4A] hover:text-white items-center justify-center transition-colors cursor-pointer ${isExpanded ? "flex" : "hidden sm:flex"}`}
+                      aria-label={isHindi ? "लिंक साझा करें" : "Share link"}
                     >
                       <Share2 className="w-3.5 h-3.5" />
                     </button>
-                    <div className="w-8 h-8 rounded-lg bg-[#F5F5F5] flex items-center justify-center text-[#2A1A12]">
+                    <div className="w-10 h-10 sm:w-8 sm:h-8 rounded-lg bg-[#F5EFE3] flex items-center justify-center text-[#2A1A12]" aria-hidden="true">
                       {isExpanded ? (
                         <ChevronUp className="w-4 h-4 text-[#D9A441]" />
                       ) : (
@@ -395,7 +396,7 @@ export default function ShodashaSamskaraPage() {
                     <span>
                       {isHindi
                         ? `सीधा लिंक कॉपी हो गया: #${samskara.slug}`
-                        : `Direct deep-link copied to clipboard: #${samskara.slug}`}
+                        : `Link copied: #${samskara.slug}`}
                     </span>
                   </div>
                 )}
@@ -409,7 +410,7 @@ export default function ShodashaSamskaraPage() {
                         <BookOpen className="w-3.5 h-3.5 text-[#D9A441] shrink-0" />
                         <div>
                           <strong className="text-[#2A1A12] block">
-                            {isHindi ? "शास्त्रीय प्रमाण:" : "Canonical Authority:"}
+                            {isHindi ? "शास्त्रीय प्रमाण:" : "Source:"}
                           </strong>
                           <span>{samskara.grihyasutraRef}</span>
                         </div>
@@ -442,7 +443,7 @@ export default function ShodashaSamskaraPage() {
                           <span>
                             {isHindi
                               ? "सस्वर वैदिक मन्त्र (उदात्त-अनुदात्त-स्वरित)"
-                              : "Canonical Vedic Mantra (Accented)"}
+                              : "Vedic mantra (with accents)"}
                           </span>
                         </div>
                         <span className="text-[13px] text-[#D9A441] bg-white/10 px-2 py-0.5 rounded font-sans">
@@ -485,7 +486,7 @@ export default function ShodashaSamskaraPage() {
                       {/* Canonical Bhavartha */}
                       <div className="mt-3 pt-3 border-t border-white/10 text-xs sm:text-sm text-stone-200 leading-relaxed font-devanagari">
                         <strong className="text-[#FEF7E7]">
-                          {isHindi ? "भावार्थ: " : "Canonical Meaning: "}
+                          {isHindi ? "भावार्थ: " : "Meaning: "}
                         </strong>
                         {samskara.mantra.meaningHi}
                       </div>
@@ -719,7 +720,7 @@ export default function ShodashaSamskaraPage() {
               <p className="text-xs sm:text-sm text-stone-300 leading-relaxed max-w-2xl font-devanagari">
                 {isHindi
                   ? "वेदों के कल्प वेदाङ्ग के अंतर्गत गृह्यसूत्रों की रचना हुई। ऋग्वेद की परंपरा आश्वलायन गृह्यसूत्र द्वारा, शुक्ल यजुर्वेद की परंपरा पारस्कर गृह्यसूत्र द्वारा, और कृष्ण यजुर्वेद की परंपरा बौधायन/आपस्तम्ब गृह्यसूत्र द्वारा संचालित होती है। प्रत्येक मनुष्य जीवन को पावन, अनुशासित और सुसंस्कृत बनाने का यह प्राचीनतम वैज्ञानिक विधान है।"
-                  : "Grihyasutras are the canonical domestic manuals of the Kalpa Vedanga. They articulate every milestone ceremony from birth to death with scientific precision, moral discipline, and cosmic attunement across Rigveda, Yajurveda, and Samaveda traditions."}
+                  : "Grihyasutras are the household ritual manuals of the Kalpa Vedanga. They articulate every milestone ceremony from birth to death with scientific precision, moral discipline, and cosmic attunement across Rigveda, Yajurveda, and Samaveda traditions."}
               </p>
             </div>
 

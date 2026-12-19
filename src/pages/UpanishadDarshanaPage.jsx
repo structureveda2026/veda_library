@@ -711,7 +711,7 @@ export default function UpanishadDarshanaPage({ onOpenSearch }) {
                       </span>
                       {item.isComplete && (
                         <span
-                          className={`text-[12px] px-1.5 py-0.5 rounded font-mono ${
+                          className={`text-[12px] px-1.5 py-0.5 rounded ${
                             isSelected ? "bg-emerald-700 text-white" : "bg-emerald-100 text-emerald-800"
                           }`}
                         >

@@ -18,7 +18,7 @@ export default function RoadmapSection() {
           <p className={`text-xs sm:text-sm text-[#555555] mt-1 leading-relaxed max-w-xl mx-auto ${isHindi ? "font-devanagari" : ""}`}>
             {isHindi
               ? "Veda Library को चरणबद्ध रूप से विकसित किया जा रहा है। वर्तमान में हमारा focus structured text collection और source-based knowledge organization पर है।"
-              : "Veda Library is being expanded in structured phases, currently focusing on authentic textual collections and canonical categorization."}
+              : "Veda Library is being expanded in structured phases, currently focusing on authentic textual collections and clear categorization."}
           </p>
         </div>
 

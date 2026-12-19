@@ -209,7 +209,7 @@ export default function FeaturedKnowledgeSection({ onNavigateKnowledge }) {
           <div className="text-center py-12 text-[#555555] text-sm">
             {isHindi
               ? "इस श्रेणी में शीघ्र ही और सामग्री उपलब्ध होगी।"
-              : "More canonical content in this category will be available soon."}
+              : "More content in this category will be available soon."}
           </div>
         )}
       </div>

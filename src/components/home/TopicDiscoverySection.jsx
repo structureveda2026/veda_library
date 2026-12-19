@@ -21,7 +21,7 @@ export default function TopicDiscoverySection({ onNavigateKnowledge }) {
         <p className={`text-xs sm:text-sm text-[#555555] mt-1 max-w-xl mx-auto ${isHindi ? "font-devanagari" : ""}`}>
           {isHindi
             ? "यदि आपको किसी विशेष वेद या ग्रंथ का नाम नहीं पता, तो अपनी रुचि के विषय से खोज शुरू करें।"
-            : "If you don't have a specific text in mind, start exploring canonical knowledge by your topic of interest."}
+            : "If you don't have a specific text in mind, start with a topic you care about."}
         </p>
 
         {/* 18 Compact Chips Grid */}
@@ -58,7 +58,7 @@ export default function TopicDiscoverySection({ onNavigateKnowledge }) {
             <span>
               {isHindi
                 ? "समस्त ५००+ शास्त्रीय विषय देखें"
-                : "Explore All Topics (500+ Canonical Subjects)"}
+                : "Explore All Topics (500+ subjects)"}
             </span>
             <ArrowRight className="w-3.5 h-3.5" />
           </button>

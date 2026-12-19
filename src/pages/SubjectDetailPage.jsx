@@ -757,7 +757,7 @@ function resolve5Pillars(subject = "", category = "", subjectData = {}, isHindi 
   const q = subjectData?.quickInfo || {};
 
   let veda = isHindi ? (q.type || q.veda || "वैदिक श्रुति परंपरा") : (q.enType || q.enVeda || "Vedic Shruti Tradition");
-  let shakha = isHindi ? (q.shakha || "प्रामाणिक शाखा") : (q.enShakha || "Canonical Recension");
+  let shakha = isHindi ? (q.shakha || "प्रामाणिक शाखा") : (q.enShakha || "Traditional recension");
   let rishi = isHindi ? (q.chiefRishis || "परंपरागत वैदिक महर्षि") : (q.enChiefRishis || "Traditional Vedic Seers");
   let chhandas = isHindi ? (q.chhandas || "गायत्री, त्रिष्टुप्, अनुष्टुप्") : (q.enChhandas || "Gayatri, Trishtup, Anushtup");
   let devata = isHindi ? (q.devata || "अग्नि, इन्द्र, सविता") : (q.enDevata || "Agni, Indra, Savita");
@@ -1349,7 +1349,7 @@ export default function SubjectDetailPage({
   const seoDescription = (
     isHindi
       ? `${subjectData.name} (${subjectData.enName}) — ${catData.name} के अंतर्गत शाखाएँ, संहिता, ब्राह्मण, आरण्यक, उपनिषद एवं सूक्त संग्रह। ${subjectData.description || subjectData.introText || ""}`
-      : `${subjectData.enName || subjectData.name} — ${catData.enName || catData.name} branches, texts and canonical Vedic literature. ${subjectData.enDesc || subjectData.enIntro || ""}`
+      : `${subjectData.enName || subjectData.name} — ${catData.enName || catData.name} branches, texts and Vedic literature. ${subjectData.enDesc || subjectData.enIntro || ""}`
   )
     .trim()
     .slice(0, 160);
@@ -1529,6 +1529,8 @@ export default function SubjectDetailPage({
                 "linear-gradient(90deg, rgba(254,247,231,0.86) 0%, rgba(254,247,231,0.6) 30%, rgba(254,247,231,0.16) 52%, rgba(254,247,231,0) 68%)",
             }}
           />
+          {/* Mobile: image sits behind the text, so lighten it evenly for readability */}
+          <div className="absolute inset-0 bg-[#FEF7E7]/85 md:hidden" />
         </div>
 
         <div className="relative z-10 max-w-[1200px] mx-auto px-4 sm:px-6 py-6 sm:py-8">
@@ -1596,16 +1598,18 @@ export default function SubjectDetailPage({
                 {subjectData.enName}
               </p>
             )}
-            {(subjectData.intro || subjectData.overviewText) && (
+            {(isHindi
+              ? subjectData.intro || subjectData.overviewText
+              : subjectData.enIntro || subjectData.enOverviewText) && (
               <p className="text-[14px] sm:text-[15px] text-[#3A2A1E] mt-2 leading-relaxed line-clamp-2 max-w-xl">
                 {isHindi
                   ? subjectData.intro || subjectData.overviewText
-                  : subjectData.enIntro || subjectData.enOverviewText || subjectData.intro}
+                  : subjectData.enIntro || subjectData.enOverviewText}
               </p>
             )}
 
             {/* Real Stats Strip */}
-            <div className="mt-4 inline-flex flex-wrap items-stretch rounded-[12px] border border-[#E3D3B3] bg-[#FFF9EF]/95 shadow-[0_1px_2px_rgba(60,30,10,0.06)] divide-x divide-[#E3D3B3]">
+            <div className="mt-4 grid grid-cols-2 sm:inline-flex sm:flex-wrap items-stretch rounded-[12px] border border-[#E3D3B3] bg-[#FFF9EF]/95 shadow-[0_1px_2px_rgba(60,30,10,0.06)] sm:divide-x divide-[#E3D3B3]">
               <div className="flex items-center gap-2.5 px-4 py-2.5">
                 <BookOpen className="w-4 h-4 text-[#B8893A] shrink-0" />
                 <div>
@@ -1617,7 +1621,7 @@ export default function SubjectDetailPage({
                   </span>
                 </div>
               </div>
-              <div className="flex items-center gap-2.5 px-4 py-2.5">
+              <div className="border-l border-[#E3D3B3] sm:border-l-0 flex items-center gap-2.5 px-4 py-2.5">
                 <Layers className="w-4 h-4 text-[#B8893A] shrink-0" />
                 <div>
                   <span className="block text-[14px] font-bold text-[#2A1A12] leading-tight">
@@ -1628,10 +1632,10 @@ export default function SubjectDetailPage({
                   </span>
                 </div>
               </div>
-              <div className="flex items-center gap-2.5 px-4 py-2.5">
+              <div className="col-span-2 border-t border-[#E3D3B3] sm:border-t-0 flex items-center gap-2.5 px-4 py-2.5">
                 <User className="w-4 h-4 text-[#B8893A] shrink-0" />
                 <div>
-                  <span className="block text-[14px] font-bold text-[#2A1A12] leading-tight truncate max-w-[140px]">
+                  <span className="block text-[14px] font-bold text-[#2A1A12] leading-tight truncate max-w-[240px] sm:max-w-[140px]">
                     {pillars.rishi || "—"}
                   </span>
                   <span className="block text-[12px] text-[#6B5A4A]">
@@ -1679,7 +1683,7 @@ export default function SubjectDetailPage({
               </span>
             </div>
             <span className="text-[13px] text-[#6B5A4A] mt-1 font-devanagari">
-              {isHindi ? "प्रामाणिक परम्परा पाठ" : "Canonical Recension Text"}
+              {isHindi ? "प्रामाणिक परम्परा पाठ" : "Traditional text"}
             </span>
           </div>
 
@@ -1825,7 +1829,7 @@ export default function SubjectDetailPage({
                   {drillPath.length === 0
                     ? (isHindi
                         ? `क्लाइंट द्वारा निर्धारित प्रामाणिक विभाजन के अनुसार किसी भी शाखा या प्रकार पर क्लिक करें (${displayBranchCards.length} प्रकार उपलब्ध)`
-                        : `Browse branches and canonical divisions (${displayBranchCards.length} available)`)
+                        : `Browse branches and divisions (${displayBranchCards.length} available)`)
                     : (isHindi
                         ? `${activeNode.name} — नीचे दिए गए उप-प्रकार व ग्रंथ (${displayBranchCards.length} उपलब्ध)`
                         : `${activeNode.enName || activeNode.name} — Sub-divisions and texts (${displayBranchCards.length} available)`)}
@@ -2121,7 +2125,7 @@ export default function SubjectDetailPage({
           subjectData.structureCards && (
             <section id="structure">
               <h2 className="font-serif text-2xl font-bold text-[#2A1A12] mb-4">
-                {isHindi ? `${subjectData.name} की संरचना एवं मुख्य विभाजन` : `Structure & Canonical Divisions of ${subjectData.enName || subjectData.name}`}
+                {isHindi ? `${subjectData.name} की संरचना एवं मुख्य विभाजन` : `Structure and main divisions of ${subjectData.enName || subjectData.name}`}
               </h2>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
                 {subjectData.structureCards.map((st, idx) =>
@@ -2197,7 +2201,7 @@ export default function SubjectDetailPage({
                           : "मूल ग्रंथ पाठ • प्रामाणिक पाठांश वाचन"
                         : isMultiPage
                           ? "Scripture Reader • Paginated Text"
-                          : "Original Text • Canonical Excerpts"}
+                          : "Original text • Selected excerpts"}
                     </h2>
                     <p className="text-xs sm:text-sm text-[#6B5A4A] font-devanagari mt-1 max-w-2xl leading-relaxed">
                       {isHindi ? "पारंपरिक परिमाण: " : "Traditional corpus: "}
@@ -2208,7 +2212,7 @@ export default function SubjectDetailPage({
                       </span>{" "}
                       • {isHindi ? "लाइब्रेरी में उपलब्ध: " : "Available in the library: "}
                       <span className="font-bold text-[#D9A441]">
-                        {totalVerses} {isHindi ? "प्रामाणिक श्लोक" : "canonical verses"}
+                        {totalVerses} {isHindi ? "प्रामाणिक श्लोक" : "verses"}
                       </span>{" "}
                       {isMultiPage
                         ? isHindi
@@ -2255,7 +2259,7 @@ export default function SubjectDetailPage({
                 <p className="text-xs sm:text-sm text-[#6B5A4A] font-devanagari mt-1 max-w-2xl leading-relaxed">
                   {isHindi
                     ? `${subjectData.name} के सर्वाधिक पवित्र, प्रामाणिक एवं नित्य पठनीय पाठ। किसी भी मंत्र या स्तोत्र पर क्लिक करके उसका शुद्ध देवनागरी पाठ, विधि व फलश्रुति पढ़ें।`
-                    : `Most sacred, canonical mantras and stotras of ${subjectData.enName || subjectData.name}. Click any item to read pure Devanagari Sanskrit text, Vidhi, and meaning.`}
+                    : `Well-known mantras and stotras of ${subjectData.enName || subjectData.name}. Click any item to read pure Devanagari Sanskrit text, Vidhi, and meaning.`}
                 </p>
               </div>
 
@@ -2509,7 +2513,7 @@ export default function SubjectDetailPage({
                   {isHindi ? `${subjectData.name} के प्रमुख ग्रंथ व सूक्त` : `Browse ${subjectData.enName || subjectData.name} Texts`}
                 </h2>
                 <p className="text-xs text-[#6B5A4A] font-devanagari mt-0.5">
-                  {isHindi ? "प्रमुख सूक्त, ऋचाएँ एवं प्रामाणिक संदर्भ" : "Key suktas, verses and canonical references"}
+                  {isHindi ? "प्रमुख सूक्त, ऋचाएँ एवं प्रामाणिक संदर्भ" : "Key suktas, verses and references"}
                 </p>
               </div>
 
@@ -2708,7 +2712,7 @@ export default function SubjectDetailPage({
                 <p className="text-xs text-[#6B5A4A] font-devanagari mt-0.5">
                   {isHindi
                     ? `${subjectData.name} से संबंधित प्रामाणिक संहिताएँ, ब्राह्मण, आरण्यक, उपनिषद एवं सायण भाष्य`
-                    : `Canonical Samhitas, Brahmanas, Aranyakas, Upanishads & commentaries related to ${subjectData.enName || subjectData.name}`}
+                    : `Samhitas, Brahmanas, Aranyakas, Upanishads & commentaries related to ${subjectData.enName || subjectData.name}`}
                 </p>
               </div>
               <span className="text-xs font-semibold text-[#2A1A12] bg-[#7E0F15] text-white border border-[#7E0F15] px-3 py-1 rounded-full">

@@ -10,7 +10,7 @@ const TRUST_CARDS = [
     titleHi: "प्रामाणिक मूल स्रोत",
     titleEn: "Authentic Sources",
     descHi: "प्रत्येक मंत्र व ग्रंथ सायण भाष्य, संहिता पाठ और शास्त्रीय संदर्भों के साथ सत्यापित है।",
-    descEn: "Every mantra and text is verified against Sayana Bhashya and canonical Samhita editions.",
+    descEn: "Every mantra and text is verified against Sayana Bhashya and standard Samhita editions.",
     path: "/source-attribution",
     Icon: ShieldCheck,
   },

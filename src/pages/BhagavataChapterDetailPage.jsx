@@ -474,7 +474,7 @@ export default function BhagavataChapterDetailPage() {
               </h3>
             </div>
             <span className="text-[13px] font-bold px-2.5 py-0.5 rounded-full bg-[#7E0F15] text-white border border-[#D9A441]">
-              {isHindi ? "महापुराण प्रामाण्य" : "Mahapurana Canonical Evidence"}
+              {isHindi ? "महापुराण प्रामाण्य" : "Sources"}
             </span>
           </div>
 

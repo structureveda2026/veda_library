@@ -266,7 +266,7 @@ export default function ScriptureReaderView({ scripture, initialChapterId = null
   };
 
   return (
-    <div className="rounded-2xl border border-[#E3D3B3] bg-[#FFF9EF] p-5 md:p-6 shadow-xs">
+    <div className="touch-44 rounded-2xl border border-[#E3D3B3] bg-[#FFF9EF] p-5 md:p-6 shadow-xs">
       {/* 1. Header Controls: Chapter Selector & View Mode & Font Resizer */}
       <div className="flex flex-col gap-4 xl:flex-row xl:items-center xl:justify-between pb-4 border-b border-[#E3D3B3]">
         {/* Left: Chapter Selector & View Mode Switcher */}

@@ -8,7 +8,7 @@ const PILLARS = [
     statHi: "४ वेद • १०८ उपनिषद्",
     statEn: "4 Vedas • 108 Upanishads",
     title: "प्रामाणिक मूल पाठ",
-    enTitle: "Canonical Scriptures",
+    enTitle: "Original Scriptures",
   },
   {
     icon: Flame,
