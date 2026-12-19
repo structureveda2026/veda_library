@@ -193,6 +193,16 @@
   background: #D9A441;
 }
 
+/* Hide native browser clear (X) button on type="search" inputs so only custom clear button renders */
+input[type="search"]::-webkit-search-cancel-button,
+input[type="search"]::-webkit-search-decoration,
+input[type="search"]::-webkit-search-results-button,
+input[type="search"]::-webkit-search-results-decoration {
+  -webkit-appearance: none;
+  appearance: none;
+  display: none;
+}
+
 /* Mandala slow rotation animation */
 @keyframes spinSlow {
   from {
