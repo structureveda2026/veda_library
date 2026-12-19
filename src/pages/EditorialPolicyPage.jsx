@@ -1,27 +1,74 @@
-﻿import React from "react";
-import { Link } from "react-router-dom";
+import React from "react";
+import { AlertCircle, CheckCircle2, Languages, ListChecks, Lock, ShieldCheck, Workflow, BadgeCheck } from "lucide-react";
 import SEO from "../components/common/SEO.jsx";
 import { useLanguage } from "../context/LanguageContext.jsx";
-import {
-  ShieldCheck,
-  CheckCircle2,
-  FileText,
-  AlertCircle,
-  BookOpen,
-  Scale,
-  Sparkles,
-  ArrowRight,
-  GitBranch,
-  Layers,
-  Lock,
-  UserCheck,
-  Award,
-  Home
-} from "lucide-react";
-import bannerSanctum from "../assets/images/library/banners/banner-sanctum.jpg";
+import PolicyLayout, { Callout, InfoGrid, P } from "../components/legal/PolicyLayout.jsx";
+
+const STAGES = [
+  {
+    step: "Draft",
+    stepHi: "प्रारूप",
+    roleEn: "Contributor / Volunteer",
+    roleHi: "योगदानकर्ता / स्वयंसेवक",
+    descHi: "स्वयंसेवक या अनुवादक द्वारा प्रारंभिक पाठ व विवरण तैयार करना। यह सार्वजनिक रूप से अदृश्य रहता है।",
+    descEn: "A volunteer or translator prepares the first text and notes. It is not visible to the public.",
+  },
+  {
+    step: "In Review",
+    stepHi: "समीक्षाधीन",
+    roleEn: "Vedic Reviewer",
+    roleHi: "वैदिक समीक्षक",
+    descHi: "शास्त्रीय समीक्षक द्वारा मूल संस्कृत पाठ, पदच्छेद, छंद, ऋषि और देवता की प्रामाणिकता की जांच।",
+    descEn: "A classical reviewer checks the Sanskrit text, word division, metre, Rishi and Devata.",
+  },
+  {
+    step: "Approved",
+    stepHi: "अनुमोदित",
+    roleEn: "Senior Scholar",
+    roleHi: "वरिष्ठ विद्वान",
+    descHi: "वरिष्ठ संस्कृत विद्वान द्वारा भाषाई भावार्थ और सायण/शंकर भाष्य संदर्भ की पुष्टि।",
+    descEn: "A senior Sanskrit scholar confirms the meaning and the Sayana / Shankara commentary references.",
+  },
+  {
+    step: "Published",
+    stepHi: "प्रकाशित",
+    roleEn: "Authorized Editor / Admin",
+    roleHi: "अधिकृत संपादक / एडमिन",
+    descHi: "अंतिम स्रोत मेटाडेटा, SEO टैग्स व कैनोनिकल यूआरएल के साथ डिजिटल लाइब्रेरी में लाइव।",
+    descEn: "Goes live in the library with final source metadata, SEO tags and a canonical URL.",
+  },
+  {
+    step: "Archived",
+    stepHi: "अभिलेखागार",
+    roleEn: "Archivist",
+    roleHi: "अभिलेखपाल",
+    descHi: "ऐतिहासिक संस्करण व पांडुलिपि तुलना हेतु पुराने पाठ को बिना ब्रोकन लिंक के सुरक्षित रखना।",
+    descEn: "Older versions are kept for comparison with manuscripts, without breaking existing links.",
+  },
+];
+
+const FIELDS = [
+  { hi: "मूल ग्रंथ का नाम", en: "Canonical scripture title", ex: "ऋग्वेद शाकल संहिता" },
+  { hi: "शाखा व सम्प्रदाय", en: "Shakha & tradition", ex: "माध्यन्दिन / तैत्तिरीय / शौनक" },
+  { hi: "विभाजन संदर्भ", en: "Division reference", ex: "Mandala / Kanda / Sukta / Adhyaya / Verse" },
+  { hi: "ऋषि, देवता एवं छंद", en: "Rishi, Devata & Chandas", ex: "Seer, presiding deity, metre" },
+  { hi: "पारंपरिक भाष्य", en: "Traditional commentary", ex: "Sayana, Shankara, Uvata, Mahidhara" },
+  { hi: "प्रकाशक व संस्करण", en: "Publisher & edition", ex: "Publisher, edition year, critical apparatus" },
+  { hi: "पांडुलिपि संदर्भ", en: "Manuscript reference", ex: "Manuscript ID & digital archive (where available)" },
+  { hi: "सत्यापनकर्ता विद्वान", en: "Verifying scholar", ex: "Reviewer / editor sign-off" },
+  { hi: "कॉपीराइट व लाइसेंस", en: "Copyright & licence", ex: "Open heritage digital commons licence" },
+];
+
+const ROLES = [
+  { role: "Contributor", hi: "केवल ड्राफ्ट बना सकते हैं और सबमिट कर सकते हैं। सीधे प्रकाशन का अधिकार नहीं है।", en: "Can create and submit drafts only. Cannot publish directly." },
+  { role: "Reviewer", hi: "मूल पाठ, छंद, ऋषि और स्रोत की प्रामाणिकता की जांच और समीक्षा टिप्पणियां जोड़ते हैं।", en: "Verifies text, metre, Rishi and source, and adds review comments." },
+  { role: "Editor", hi: "अनुमोदित सामग्री का अंतिम संपादन, एसईओ मेटाडेटा सेट करना और लाइव पब्लिश करना।", en: "Final edits on approved content, sets SEO metadata and publishes." },
+  { role: "Administrator", hi: "श्रेणी प्रबंधन, ग्रंथ पदानुक्रम, रिडायरेक्ट्स, आर्काइवल और उपयोगकर्ता अनुमतियां।", en: "Manages categories, text hierarchy, redirects, archiving and user permissions." },
+];
 
 export default function EditorialPolicyPage() {
   const { isHindi } = useLanguage();
+  const t = (hi, en) => (isHindi ? hi : en);
 
   const editorialSchema = [
     {
@@ -35,276 +82,168 @@ export default function EditorialPolicyPage() {
         "@type": "Organization",
         name: "Veda Library",
         url: "https://library.vedastructure.com/",
-        logo: "https://library.vedastructure.com/veda-structure-icon.jpeg"
-      }
+        logo: "https://library.vedastructure.com/veda-structure-icon.jpeg",
+      },
     },
     {
       "@type": "BreadcrumbList",
       itemListElement: [
-        {
-          "@type": "ListItem",
-          position: 1,
-          name: "होम (Home)",
-          item: "https://library.vedastructure.com/"
-        },
-        {
-          "@type": "ListItem",
-          position: 2,
-          name: "संपादकीय नीति (Editorial Policy)",
-          item: "https://library.vedastructure.com/editorial-policy"
-        }
-      ]
-    }
+        { "@type": "ListItem", position: 1, name: "होम (Home)", item: "https://library.vedastructure.com/" },
+        { "@type": "ListItem", position: 2, name: "संपादकीय नीति (Editorial Policy)", item: "https://library.vedastructure.com/editorial-policy" },
+      ],
+    },
+  ];
+
+  const sections = [
+    {
+      id: "review-workflow",
+      icon: Workflow,
+      title: t("सामग्री समीक्षा एवं अनुमोदन चक्र (५ चरण)", "Content review & approval (5 stages)"),
+      content: (
+        <>
+          <P>{t("प्रत्येक पाठ, मंत्र और आलेख प्रकाशित होने से पहले इन पाँच चरणों से गुजरता है:", "Every text, mantra and article passes through these five stages before and after it goes live:")}</P>
+          <ol className="relative space-y-3">
+            {STAGES.map((s, i) => (
+              <li key={s.step} className="flex gap-4">
+                <div className="flex flex-col items-center">
+                  <span className="w-9 h-9 rounded-full bg-[#7E0F15] text-white font-bold inline-flex items-center justify-center shrink-0">{i + 1}</span>
+                  {i < STAGES.length - 1 && <span className="flex-1 w-px bg-[#D9A441] my-1" aria-hidden="true" />}
+                </div>
+                <div className="flex-1 rounded-[14px] border border-[#E3D3B3] bg-[#FEF7E7] p-4 mb-1">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="font-semibold text-[#7E0F15] text-[16px]">{isHindi ? s.stepHi : s.step}</span>
+                    <span className="px-2 py-0.5 rounded-full bg-[#FFE9B0] text-[#7E0F15] text-[12px] font-semibold">{isHindi ? s.roleHi : s.roleEn}</span>
+                  </div>
+                  <p className="mt-1.5 text-[14.5px] text-[#3A2A1E] leading-relaxed">{isHindi ? s.descHi : s.descEn}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </>
+      ),
+    },
+    {
+      id: "source-metadata",
+      icon: ListChecks,
+      title: t("अनिवार्य स्रोत मेटाडेटा", "Mandatory source metadata"),
+      content: (
+        <>
+          <P>
+            {t(
+              "बिना प्रमाणित स्रोत संदर्भ के किसी भी पाठ को 'Source Verified' बैज नहीं दिया जाता। प्रत्येक प्रविष्टि में निम्न विवरण दर्ज होना अनिवार्य है:",
+              "No content is certified as 'Source Verified' without complete provenance metadata. Every authoritative entry must include:",
+            )}
+          </P>
+          <InfoGrid items={FIELDS.map((f) => ({ title: isHindi ? f.hi : f.en, text: f.ex }))} />
+        </>
+      ),
+    },
+    {
+      id: "script-language",
+      icon: Languages,
+      title: t("विशुद्ध देवनागरी एवं त्रिविध भाषा नीति", "Devanagari script & three-language policy"),
+      content: (
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+          <div className="rounded-[14px] border border-[#E3D3B3] bg-[#FEF7E7] p-4">
+            <p className="flex items-center gap-2 font-semibold text-[#7E0F15]">
+              <AlertCircle className="w-4.5 h-4.5" aria-hidden="true" />
+              {t("मूल संस्कृत केवल देवनागरी में", "Sacred Sanskrit: Devanagari only")}
+            </p>
+            <p className="mt-2 text-[14.5px] text-[#3A2A1E] leading-relaxed">
+              {t(
+                "वेदमंत्र, सूक्त, स्तोत्र और उपनिषद केवल विशुद्ध देवनागरी लिपि में प्रस्तुत किए जाते हैं। पवित्र संस्कृत मंत्रों के लिए रोमन/IAST लिप्यंतरण का उपयोग नहीं किया जाता ताकि मंत्रों की ध्वनि-शुचिता और उच्चारण-परंपरा सुरक्षित रहे।",
+                "Sacred mantras, suktas, and stotras are rendered in pure Devanagari script. Roman/IAST transliteration is omitted in sacred verses to preserve traditional phonetics and chanting sanctity.",
+              )}
+            </p>
+          </div>
+          <div className="rounded-[14px] border border-[#E3D3B3] bg-[#FEF7E7] p-4">
+            <p className="flex items-center gap-2 font-semibold text-[#7E0F15]">
+              <CheckCircle2 className="w-4.5 h-4.5" aria-hidden="true" />
+              {t("त्रिविध भाषा भावार्थ", "Three translation formats")}
+            </p>
+            <ul className="mt-2 space-y-1.5 text-[14.5px] text-[#3A2A1E] leading-relaxed">
+              <li><strong>हिन्दी (Hindi):</strong> {t("पद-पाठ, अन्वय और आध्यात्मिक भावार्थ।", "word division, prose order and spiritual meaning.")}</li>
+              <li><strong>English:</strong> {t("स्पष्ट और अकादमिक दृष्टि से सटीक अंग्रेजी अनुवाद।", "a clear, academically accurate translation.")}</li>
+              <li><strong>{t("सरल हिंग्लिश (Hinglish):", "Simple Hinglish:")}</strong> {t("युवाओं व वैश्विक जिज्ञासुओं हेतु सहज रोमन-हिन्दी व्याख्या।", "an easy Roman-Hindi explanation for young and global readers.")}</li>
+            </ul>
+          </div>
+        </div>
+      ),
+    },
+    {
+      id: "roles",
+      icon: Lock,
+      title: t("भूमिका एवं अधिकार", "Roles & permissions"),
+      content: (
+        <div className="overflow-x-auto rounded-[14px] border border-[#E3D3B3]">
+          <table className="w-full text-left text-[14.5px]">
+            <thead className="bg-[#FFF1D6] text-[#7E0F15]">
+              <tr>
+                <th scope="col" className="px-4 py-3 font-semibold w-[160px]">{t("भूमिका", "Role")}</th>
+                <th scope="col" className="px-4 py-3 font-semibold">{t("अधिकार", "What they can do")}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {ROLES.map((r) => (
+                <tr key={r.role} className="border-t border-[#EFE2C6] bg-[#FFFBF3]">
+                  <th scope="row" className="px-4 py-3 font-semibold text-[#2A1A12] align-top">{r.role}</th>
+                  <td className="px-4 py-3 text-[#3A2A1E] leading-relaxed">{isHindi ? r.hi : r.en}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      ),
+    },
   ];
 
   return (
-    <div className="bg-[#FEF7E7] min-h-screen text-[#2A1A12] selection:bg-[#7E0F15] text-white selection:text-[#2A1A12]">
+    <>
       <SEO
-        title="Editorial Policy & Sources — वेद लाइब्रेरी संपादकीय नीति एवं स्रोत प्रमाण"
+        title={t("संपादकीय नीति एवं स्रोत प्रमाण | वेद पुस्तकालय", "Editorial Policy & Classical Standards | Veda Library")}
         description="वेद लाइब्रेरी पर सामग्री प्रकाशन के कड़े मानक: शुद्ध देवनागरी पाठ, सायण एवं शंकराचार्य भाष्य संदर्भ, ५-स्तरीय संपादकीय समीक्षा और त्रिभाषी व्याख्या नीति।"
         canonical="/editorial-policy"
         schema={editorialSchema}
       />
-
-      {/* Standardized Breadcrumbs Bar */}
-      <div className="bg-[#FFF9EF] border-b border-[#E3D3B3] py-3.5 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-7xl mx-auto flex items-center gap-2 text-xs text-[#6B5A4A]">
-          <Link to="/library" className="hover:text-[#2A1A12] flex items-center gap-1 font-medium transition-colors">
-            <Home className="w-3.5 h-3.5 text-[#D9A441]" />
-            <span>{isHindi ? "पुस्तकालय" : "Library"}</span>
-          </Link>
-          <span className="text-[#D9A441]">›</span>
-          <Link to="/about" className="hover:text-[#2A1A12] transition-colors">
-            <span>{isHindi ? "परिचय" : "About"}</span>
-          </Link>
-          <span className="text-[#D9A441]">›</span>
-          <span className="text-[#2A1A12] font-bold">
-            {isHindi ? "संपादकीय नीति" : "Editorial Policy & Classical Standards"}
-          </span>
-        </div>
-      </div>
-
-      {/* Header Banner */}
-      <section className="relative bg-[#FEF7E7] text-[#2A1A12] py-5 sm:py-8 px-3.5 sm:px-6 lg:px-8 border-b-2 border-[#D9A441] overflow-hidden">
-        <div className="absolute inset-0 z-0">
-          <img
-            src={bannerSanctum}
-            alt="Editorial Policy"
-            className="w-full h-full object-cover object-center opacity-85 scale-102 transition-transform duration-1000"
-          />
-          <div className="absolute inset-0 bg-gradient-to-b from-black/45 via-black/30 to-black/60" />
-          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-transparent via-black/20 to-black/40" />
-        </div>
-
-        <div className="relative z-10 max-w-4xl mx-auto text-center space-y-3">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#1C1C1C] border border-[#D9A441]/50 text-[#D9A441] text-xs font-bold uppercase tracking-wider">
-            <ShieldCheck className="w-3.5 h-3.5" />
-            <span>{isHindi ? "संपादकीय सत्यनिष्ठा एवं स्रोत प्रमाण" : "Editorial Integrity & Source Standards"}</span>
-          </div>
-
-          <h1 className="font-serif text-3xl sm:text-4xl font-bold tracking-tight text-white">
-            {isHindi ? "संपादकीय नीति, स्रोत सत्यापन एवं शास्त्रीय मानदंड" : "Editorial Policy, Source Verification & Classical Standards"}
-          </h1>
-
-          <p className="max-w-2xl mx-auto font-devanagari text-sm sm:text-base text-stone-300">
-            {isHindi
-              ? "सनातन ज्ञान परंपरा की शुचिता, प्रामाणिकता और विशुद्धता को अक्षुण्ण रखने हेतु Veda Library द्वारा निर्धारित आचार संहिता।"
-              : "Strict governance standards established by Veda Library to maintain canonical accuracy, textual integrity, and academic rigor."}
-          </p>
-        </div>
-      </section>
-
-      {/* Main Content */}
-      <div className="max-w-5xl mx-auto px-[0.3rem] sm:px-6 lg:px-8 py-5 sm:py-8 space-y-6 sm:space-y-8">
-        {/* 1. Five Stage Publishing Workflow (Document Section 7) */}
-        <section className="space-y-4">
-          <div className="border-b border-[#E3D3B3] pb-3">
-            <span className="text-xs font-bold uppercase tracking-wider text-[#2A1A12] bg-[#7E0F15] text-white px-2.5 py-0.5 rounded border border-[#D9A441]">
-              {isHindi ? "५-चरणीय प्रकाशन प्रवाह" : "5-Stage Editorial Lifecycle"}
-            </span>
-            <h2 className="font-serif text-2xl font-bold text-[#2A1A12] mt-2">
-              {isHindi ? "सामग्री समीक्षा एवं अनुमोदन चक्र" : "Content Review & Approval Stages"}
-            </h2>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-5 gap-3 pt-2">
-            {[
-              {
-                step: "१. Draft",
-                role: "Contributor / Volunteer",
-                badge: "प्रारूप",
-                desc: "स्वयंसेवक या अनुवादक द्वारा प्रारंभिक पाठ व विवरण तैयार करना। यह सार्वजनिक रूप से अदृश्य रहता है।"
-              },
-              {
-                step: "२. In Review",
-                role: "Vedic Reviewer",
-                badge: "समीक्षाधीन",
-                desc: "शास्त्रीय समीक्षक द्वारा मूल संस्कृत पाठ, पदच्छेद, छंद, ऋषि और देवता की प्रामाणिकता की जांच।"
-              },
-              {
-                step: "३. Approved",
-                role: "Senior Scholar",
-                badge: "अनुमोदित",
-                desc: "वरिष्ठ संस्कृत विद्वान द्वारा भाषाई भावार्थ और सायण/शंकर भाष्य संदर्भ की पुष्टि।"
-              },
-              {
-                step: "४. Published",
-                role: "Authorized Editor / Admin",
-                badge: "प्रकाशित",
-                desc: "अंतिम स्रोत मेटाडेटा, SEO टैग्स व कैनोनिकल यूआरएल के साथ डिजिटल लाइब्रेरी में लाइव।"
-              },
-              {
-                step: "५. Archived",
-                role: "Archivist",
-                badge: "अभिलेखागार",
-                desc: "ऐतिहासिक संस्करण व पांडुलिपि तुलना हेतु पुराने पाठ को बिना ब्रोकन लिंक के सुरक्षित रखना।"
-              }
-            ].map((st, idx) => (
-              <div
-                key={idx}
-                className="p-4 rounded-xl border border-[#E3D3B3] bg-[#FEF7E7] hover:border-[#D9A441] hover:shadow-xs transition-all flex flex-col justify-between space-y-2 group"
-              >
-                <div>
-                  <span className="inline-block text-[13px] font-bold uppercase tracking-wider text-[#2A1A12] bg-[#FFF6E0] border border-[#D9A441]/60 px-2 py-0.5 rounded-full mb-1">
-                    {st.badge}
-                  </span>
-                  <h3 className="font-serif text-sm font-bold text-[#2A1A12] mt-1">{st.step}</h3>
-                  <span className="inline-block text-[13px] font-medium text-[#6B5A4A] bg-[#FAF7F2] px-1.5 py-0.5 rounded border border-[#E3D3B3] mt-1">
-                    {st.role}
-                  </span>
-                  <p className="text-xs text-[#6B5A4A] font-devanagari mt-2.5 leading-relaxed">
-                    {st.desc}
-                  </p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        {/* 2. Source & Attribution Policy (Document Section 8) */}
-        <section className="space-y-4">
-          <div className="border-b border-[#E3D3B3] pb-3">
-            <span className="text-xs font-bold uppercase tracking-wider text-[#2A1A12] bg-[#7E0F15] text-white px-2.5 py-0.5 rounded border border-[#D9A441]">
-              {isHindi ? "स्रोत एवं उद्धरण मानक" : "Source & Bibliographic Standards"}
-            </span>
-            <h2 className="font-serif text-2xl font-bold text-[#2A1A12] mt-2">
-              {isHindi ? "अनिवार्य स्रोत मेटाडेटा फ़ील्ड्स" : "Mandatory Metadata Fields for Authoritative Records"}
-            </h2>
-          </div>
-
-          <div className="px-3.5 sm:px-6 py-5 sm:py-6 rounded-2xl bg-[#FFF9EF] border border-[#E3D3B3] shadow-xs space-y-4">
-            <p className="text-sm font-devanagari text-[#6B5A4A] leading-relaxed">
-              {isHindi
-                ? "बिना प्रमाणित स्रोत संदर्भ के किसी भी पाठ को 'Source Verified' बैज नहीं दिया जाता। प्रत्येक प्रविष्टि में निम्न विवरण दर्ज होना अनिवार्य है:"
-                : "No content is certified as 'Source Verified' without complete provenance metadata. Every authoritative entry must include:"}
-            </p>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3 text-xs">
-              {[
-                { label: "मूल ग्रंथ का नाम", en: "Canonical Scripture Title (e.g., ऋग्वेद शाकल संहिता)" },
-                { label: "शाखा व सम्प्रदाय", en: "Shakha & Tradition (e.g., माध्यन्दिन / तैत्तिरीय / शौनक)" },
-                { label: "विभाजन संदर्भ", en: "Mandala / Kanda / Sukta / Adhyaya / Verse numbers" },
-                { label: "ऋषि, देवता एवं छंद", en: "Seer (Rishi), Presiding Devata, Metric Metre (Chandas)" },
-                { label: "पारंपरिक भाष्य", en: "Commentary reference (Sayana, Shankara, Uvata, Mahidhara)" },
-                { label: "प्रकाशक व संस्करण", en: "Publisher, Edition Year, Critical Apparatus identifier" },
-                { label: "पांडुलिपि संदर्भ", en: "Manuscript ID & Digital Archive source (where available)" },
-                { label: "सत्यापनकर्ता विद्वान", en: "Verified Reviewer / Editor signature" },
-                { label: "कॉपीराइट व लाइसेंस", en: "Open Heritage Digital Commons license" }
-              ].map((f, i) => (
-                <div key={i} className="p-3 rounded-lg bg-[#FFF6E0] border border-[#E3D3B3]">
-                  <p className="font-bold text-[#2A1A12]">{f.label}</p>
-                  <p className="text-[13px] text-[#6B5A4A] mt-0.5">{f.en}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* 3. Pure Devanagari & 3-Language Translation Policy */}
-        <section className="space-y-4">
-          <div className="border-b border-[#E3D3B3] pb-3">
-            <span className="text-xs font-bold uppercase tracking-wider text-[#2A1A12] bg-[#7E0F15] text-white px-2.5 py-0.5 rounded border border-[#D9A441]">
-              {isHindi ? "भाषा एवं लिपि नीति" : "Script & Linguistic Standard"}
-            </span>
-            <h2 className="font-serif text-2xl font-bold text-[#2A1A12] mt-2">
-              {isHindi ? "विशुद्ध देवनागरी एवं त्रिविध भाषा दर्शन" : "Devanagari Sanskrit & 3-Tier Commentary System"}
-            </h2>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <div className="p-6 rounded-2xl bg-[#FFF9EF] border border-[#E3D3B3] shadow-xs space-y-3">
-              <div className="flex items-center gap-2 text-[#7E0F15] font-bold text-sm">
-                <AlertCircle className="w-4 h-4" />
-                <span>{isHindi ? "मूल संस्कृत केवल देवनागरी में" : "Sacred Sanskrit: Pure Devanagari Only"}</span>
-              </div>
-              <p className="text-xs sm:text-sm font-devanagari text-[#6B5A4A] leading-relaxed">
-                {isHindi
-                  ? "वेदमंत्र, सूक्त, स्तोत्र और उपनिषद केवल विशुद्ध देवनागरी लिपि में प्रस्तुत किए जाते हैं। पवित्र संस्कृत मंत्रों के लिए रोमन/IAST लिप्यंतरण का उपयोग नहीं किया जाता ताकि मंत्रों की ध्वनि-शुचिता और उच्चारण-परंपरा सुरक्षित रहे।"
-                  : "Sacred mantras, suktas, and stotras are strictly rendered in pure Devanagari script. Roman/IAST transliteration is omitted in sacred verses to preserve traditional phonetics and sacred chanting sanctity."}
-              </p>
-            </div>
-
-            <div className="p-6 rounded-2xl bg-[#FFF9EF] border border-[#E3D3B3] shadow-xs space-y-3">
-              <div className="flex items-center gap-2 text-[#2A1A12] font-bold text-sm">
-                <CheckCircle2 className="w-4 h-4 text-[#D9A441]" />
-                <span>{isHindi ? "त्रिविध भाषा भावार्थ" : "Three Mandatory Translation Formats"}</span>
-              </div>
-              <ul className="text-xs sm:text-sm font-devanagari text-[#6B5A4A] space-y-2">
-                <li>• <strong>हिन्दी (Hindi):</strong> पद-पाठ, अन्वय और आध्यात्मिक भावार्थ।</li>
-                <li>• <strong>English:</strong> स्पष्ट और अकादमिक दृष्टि से सटीक अंग्रेजी अनुवाद।</li>
-                <li>• <strong>सरल हिंग्लिश (Hinglish):</strong> युवाओं व वैश्विक जिज्ञासुओं हेतु सहज रोमन-हिन्दी व्याख्या।</li>
-              </ul>
-            </div>
-          </div>
-        </section>
-
-        {/* 4. Role Based Permissions (Document Section 7) */}
-        <section className="px-3.5 sm:px-6 py-5 sm:py-6 rounded-2xl bg-[#FEF7E7] border border-[#E3D3B3] space-y-4 shadow-xs">
-          <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#2A1A12]">
-            <Lock className="w-4 h-4 text-[#D9A441]" />
-            <span>{isHindi ? "भूमिका एवं अधिकार (Role-Based Permissions)" : "Role-Based Content Governance"}</span>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-4 gap-4 text-xs">
-            <div className="p-4 rounded-xl bg-[#FAF7F2] border border-[#E3D3B3]">
-              <span className="font-bold text-[#2A1A12] block mb-1">Contributor</span>
-              <p className="text-[#6B5A4A]">केवल ड्राफ्ट बना सकते हैं और सबमिट कर सकते हैं। सीधे प्रकाशन का अधिकार नहीं है।</p>
-            </div>
-            <div className="p-4 rounded-xl bg-[#FAF7F2] border border-[#E3D3B3]">
-              <span className="font-bold text-[#2A1A12] block mb-1">Reviewer</span>
-              <p className="text-[#6B5A4A]">मूल पाठ, छंद, ऋषि और स्रोत की प्रामाणिकता की जांच और समीक्षा टिप्पणियां जोड़ते हैं।</p>
-            </div>
-            <div className="p-4 rounded-xl bg-[#FAF7F2] border border-[#E3D3B3]">
-              <span className="font-bold text-[#2A1A12] block mb-1">Editor</span>
-              <p className="text-[#6B5A4A]">अनुमोदित सामग्री का अंतिम संपादन, एसईओ मेटाडेटा सेट करना और लाइव पब्लिश करना।</p>
-            </div>
-            <div className="p-4 rounded-xl bg-[#FAF7F2] border border-[#E3D3B3]">
-              <span className="font-bold text-[#2A1A12] block mb-1">Administrator</span>
-              <p className="text-[#6B5A4A]">श्रेणी प्रबंधन, ग्रंथ पदानुक्रम, रिडायरेक्ट्स, आर्काइवल और उपयोगकर्ता अनुमतियां।</p>
-            </div>
-          </div>
-        </section>
-
-        {/* CTA to Contribute */}
-        <div className="p-8 rounded-2xl bg-[#FFF9EF] border border-[#E3D3B3] shadow-xs flex flex-col sm:flex-row items-center justify-between gap-4">
-          <div>
-            <h3 className="font-serif text-xl font-bold text-[#2A1A12]">
-              {isHindi ? "क्या आप वैदिक शोधकर्ता या अनुवादक हैं?" : "Are you a Vedic scholar, translator or researcher?"}
-            </h3>
-            <p className="text-xs sm:text-sm text-[#6B5A4A] font-devanagari mt-1">
-              {isHindi
-                ? "हमारी संपादकीय समिति में स्वयंसेवक या समीक्षक के रूप में योगदान दें।"
-                : "Join our verified editorial review board or volunteer for sacred manuscript digitization."}
-            </p>
-          </div>
-          <Link
-            to="/contribute"
-            className="px-5 py-2.5 rounded-xl bg-[#7E0F15] text-white font-bold text-xs hover:bg-[#D9A441] transition-colors whitespace-nowrap cursor-pointer shadow-xs"
-          >
-            {isHindi ? "योगदान निर्देशिका देखें" : "View Contribution Guidelines"}
-          </Link>
-        </div>
-      </div>
-    </div>
+      <PolicyLayout
+        current="editorial"
+        hero={{
+          crumbs: [
+            { label: t("पुस्तकालय", "Library"), path: "/library" },
+            { label: t("परिचय", "About"), path: "/about" },
+            { label: t("संपादकीय नीति", "Editorial Policy") },
+          ],
+          eyebrow: t("संपादकीय सत्यनिष्ठा एवं स्रोत प्रमाण", "Editorial integrity & source standards"),
+          title: t("संपादकीय नीति", "Editorial Policy"),
+          subtitle: t(
+            "सनातन ज्ञान परंपरा की शुचिता, प्रामाणिकता और विशुद्धता को अक्षुण्ण रखने हेतु Veda Library द्वारा निर्धारित आचार संहिता।",
+            "The standards Veda Library follows to keep every text canonically accurate, faithfully sourced and academically rigorous.",
+          ),
+          meta: [t("५-चरणीय समीक्षा", "5-stage review"), t("स्रोत-सत्यापित प्रकाशन", "Source-verified publishing")],
+        }}
+        intro={
+          <Callout icon={ShieldCheck} title={t("मूल नियम", "The core rule")}>
+            {t(
+              "कोई भी असत्यापित सामग्री सीधे प्रकाशित नहीं होती — हर प्रविष्टि की समीक्षा, स्रोत-मिलान और विद्वत अनुमोदन आवश्यक है।",
+              "Nothing unverified is published directly — every entry is reviewed, matched to its sources and approved by a scholar.",
+            )}
+          </Callout>
+        }
+        highlights={[
+          { icon: Workflow, title: t("५ चरणों में समीक्षा", "Reviewed in 5 stages"), text: t("प्रारूप से प्रकाशन और संग्रहण तक।", "From draft to publication and archive.") },
+          { icon: BadgeCheck, title: t("९ अनिवार्य स्रोत विवरण", "9 required source details"), text: t("तभी 'Source Verified' बैज।", "Before any 'Source Verified' badge.") },
+          { icon: Languages, title: t("देवनागरी + ३ भाषाएँ", "Devanagari + 3 languages"), text: t("हिन्दी, English और हिंग्लिश भावार्थ।", "Hindi, English and Hinglish meaning.") },
+        ]}
+        sections={sections}
+        contact={{
+          title: t("क्या आप वैदिक शोधकर्ता या अनुवादक हैं?", "Are you a Vedic scholar, translator or researcher?"),
+          note: t(
+            "हमारी संपादकीय समिति में स्वयंसेवक या समीक्षक के रूप में योगदान दें।",
+            "Join our editorial review board or volunteer for manuscript digitization.",
+          ),
+          action: { to: "/contribute", label: t("योगदान निर्देशिका देखें", "View contribution guidelines") },
+        }}
+      />
+    </>
   );
 }

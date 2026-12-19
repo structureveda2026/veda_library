@@ -1,554 +1,403 @@
-﻿import React from "react";
-import { Link, useNavigate } from "react-router-dom";
+import React from "react";
+import { Link } from "react-router-dom";
+import { ArrowRight, BookOpen, CheckCircle2, HeartHandshake, Scale, ShieldCheck, Users } from "lucide-react";
 import SEO from "../components/common/SEO.jsx";
 import { useLanguage } from "../context/LanguageContext.jsx";
-import {
-  BookOpen,
-  Sparkles,
-  ShieldCheck,
-  Users,
-  Feather,
-  CheckCircle2,
-  ArrowRight,
-  Flame,
-  Layers,
-  HeartHandshake,
-  Compass,
-  FileText,
-  Search,
-  Scale,
-  Home,
-  GraduationCap,
-  Scroll,
-  Sun,
-  Award,
-  Globe2,
-  Cpu
-} from "lucide-react";
-import bannerSanctum from "../assets/images/library/banners/banner-sanctum.jpg";
+import { PageHero, RelatedPolicies } from "../components/legal/PolicyLayout.jsx";
+import { InPageNav, OrnateHeading, PrimaryButton, SecondaryButton } from "../components/library/vedaSubjectShared.jsx";
+import bannerHeritage from "../assets/images/library/banners/banner-vedas-heritage.jpg";
 import bannerKashiGhat from "../assets/images/library/banners/banner-kashi-ghat.jpg";
 
-export default function AboutPage({ onOpenSearch }) {
-  const navigate = useNavigate();
+const PRINCIPLES = [
+  {
+    icon: BookOpen,
+    hi: "मूल पाठ प्राथमिकता (Text-First)",
+    en: "Canonical text first",
+    dHi: "प्रत्येक श्लोक, मंत्र व सूक्त को शुद्ध देवनागरी लिपि में पदच्छेद (पद-पाठ), अन्वय और स्वर-चिह्नों के साथ संकलित किया जाता है। किसी भी प्रकार की विकृति से रहित मूल पाठ ही सर्वोच्च है।",
+    dEn: "Every verse and mantra is curated in pure Devanagari script with word divisions (pada-patha), prose order (anvaya), and exact svara accents.",
+  },
+  {
+    icon: Scale,
+    hi: "त्रिविध भाषा प्रणाली",
+    en: "Three languages",
+    dHi: "मूल संस्कृत के साथ शास्त्रीय हिन्दी भावार्थ, विद्वत्तापूर्ण अंग्रेज़ी अनुवाद (IAST diacritics सहित) एवं जनसाधारण हेतु सरल हिंग्लिश व्याख्या उपलब्ध कराई जाती है।",
+    dEn: "Original Sanskrit is accompanied by Hindi bhāvārtha, a scholarly English translation, and a simple Hinglish explanation for everyday readers.",
+  },
+  {
+    icon: ShieldCheck,
+    hi: "शत-प्रतिशत शास्त्रीय प्रमाण",
+    en: "Every claim cited",
+    dHi: "सायण भाष्य, महीधर भाष्य, आदि शंकराचार्य भाष्य एवं प्रामाणिक संहिताओं के मण्डल, काण्ड, सूक्त, अध्याय व श्लोक संख्या का प्रत्यक्ष उद्धरण दिया जाता है।",
+    dEn: "Exact book, chapter and verse references matching canonical recensions and commentaries (Sayana, Mahidhara, Shankaracharya).",
+  },
+];
+
+const VIDYA = [
+  {
+    n: "४", nEn: "4", hi: "चार मुख्य वेद", en: "Four Vedas",
+    items: [
+      ["ऋग्वेद", "ज्ञान कांड (१०२८ सूक्त)", "Rigveda", "hymns of knowledge (1,028 suktas)"],
+      ["यजुर्वेद", "कर्म कांड (शुक्ल व कृष्ण)", "Yajurveda", "ritual action (Shukla & Krishna)"],
+      ["सामवेद", "उपासना कांड (सामगान)", "Samaveda", "worship through chant"],
+      ["अथर्ववेद", "विज्ञान व समाज व्यवस्था", "Atharvaveda", "knowledge of life and society"],
+    ],
+  },
+  {
+    n: "६", nEn: "6", hi: "षडंग वेदाङ्ग", en: "Six Vedangas",
+    items: [
+      ["शिक्षा", "स्वर व उच्चारण शास्त्र", "Shiksha", "phonetics"],
+      ["कल्प", "श्रौत, गृह्य व शुल्ब सूत्र", "Kalpa", "ritual sutras"],
+      ["व्याकरण", "पाणिनि अष्टाध्यायी", "Vyakarana", "grammar (Panini)"],
+      ["निरुक्त", "यास्क कृत शब्द-निर्वचन", "Nirukta", "etymology (Yaska)"],
+      ["छन्द", "पिंगल वैदिक छंद शास्त्र", "Chandas", "metre (Pingala)"],
+      ["ज्योतिष", "काल व खगोल विज्ञान", "Jyotisha", "time & astronomy"],
+    ],
+  },
+  {
+    n: "४", nEn: "4", hi: "चार उपवेद", en: "Four Upavedas",
+    items: [
+      ["आयुर्वेद", "चरक-सुश्रुत स्वास्थ्य विज्ञान", "Ayurveda", "health (Charaka, Sushruta)"],
+      ["धनुर्वेद", "सामरिक व रक्षा विज्ञान", "Dhanurveda", "martial science"],
+      ["गन्धर्ववेद", "संगीत व नाट्यशास्त्र", "Gandharvaveda", "music & drama"],
+      ["स्थापत्यवेद (वास्तु)", "मानसार व मयमत", "Sthapatyaveda (Vastu)", "architecture"],
+    ],
+  },
+  {
+    n: "४", nEn: "4", hi: "चार मुख्य शास्त्र", en: "Four Shastras",
+    items: [
+      ["पुराण व इतिहास", "१८ महापुराण, रामायण, महाभारत", "Purana & Itihasa", "18 Puranas, Ramayana, Mahabharata"],
+      ["न्याय व वैशेषिक", "तर्क व परमाणु दर्शन", "Nyaya & Vaisheshika", "logic & atomism"],
+      ["मीमांसा व वेदांत", "धर्म व आत्मतत्व निर्णय", "Mimamsa & Vedanta", "dharma & the Self"],
+      ["धर्मशास्त्र", "मनु, याज्ञवल्क्य व पराशर स्मृति", "Dharmashastra", "Manu, Yajnavalkya, Parashara smritis"],
+    ],
+  },
+];
+
+const STRATA = [
+  { num: "०१", hi: "संहिता", en: "Samhita", dHi: "अपौरुषेय मूल मंत्र, सूक्त एवं ऋचाएँ — विश्वामित्र, वसिष्ठ, अत्रि आदि महर्षियों द्वारा अनुभूत दिव्य चेतना।", dEn: "The mantra collections — hymns, prayers and invocations revealed to the ancient Rishis." },
+  { num: "०२", hi: "ब्राह्मण", en: "Brahmana", dHi: "मंत्रों का यज्ञीय व अनुष्ठानिक विनियोग, वैज्ञानिक कालक्रम, इतिहास एवं गंभीर दार्शनिक व्याख्याएँ।", dEn: "Prose explaining the ritual use of the mantras and their meaning." },
+  { num: "०३", hi: "आरण्यक", en: "Aranyaka", dHi: "यज्ञ का अंतर-रूपांतरण, प्राणोपासना, वानप्रस्थ साधना एवं प्रतीकात्मक आध्यात्मिक चिंतन।", dEn: "Forest treatises on inner meditation, prana-vidya and symbolic sacrifice." },
+  { num: "०४", hi: "उपनिषद्", en: "Upanishad", dHi: "ब्रह्मविद्या, आत्मज्ञान, कैवल्य एवं प्रस्थानत्रयी का परम शिखर — 'अहं ब्रह्मास्मि' और 'तत्त्वमसि' का उद्घोष।", dEn: "The culmination (Vedanta): the identity of Atman and Brahman." },
+];
+
+const VEDAS = [
+  { hi: "ऋग्वेद", en: "Rigveda", sHi: "१० मण्डल • १०२८ सूक्त", sEn: "10 Mandalas • 1,028 Suktas", priest: "होतृ (Hotri)", to: "/library/veda/rigveda" },
+  { hi: "यजुर्वेद", en: "Yajurveda", sHi: "शुक्ल व कृष्ण शाखा", sEn: "Shukla & Krishna recensions", priest: "अध्वर्यु (Adhvaryu)", to: "/library/veda/yajurveda" },
+  { hi: "सामवेद", en: "Samaveda", sHi: "गान एवं साम ऋचाएँ", sEn: "1,875 melodic samas", priest: "उद्गातृ (Udgatri)", to: "/library/veda/samaveda" },
+  { hi: "अथर्ववेद", en: "Atharvaveda", sHi: "२० काण्ड • ७३० सूक्त", sEn: "20 Kandas • 730 Suktas", priest: "ब्रह्मा (Brahma)", to: "/library/veda/atharvaveda" },
+];
+
+const DARSHANAS = [
+  { rishi: "महर्षि गौतम", rEn: "Gautama", hi: "न्याय", en: "Nyaya", dHi: "१६ पदार्थों का विवेचन — प्रत्यक्ष, अनुमान, उपमान व शब्द प्रमाण द्वारा यथार्थ ज्ञान की सिद्धि।", dEn: "Logic: 16 topics and 4 valid means of knowledge." },
+  { rishi: "महर्षि कणाद", rEn: "Kanada", hi: "वैशेषिक", en: "Vaisheshika", dHi: "परमाणुवाद एवं ७ पदार्थों (द्रव्य, गुण, कर्म, सामान्य, विशेष, समवाय, अभाव) का वैज्ञानिक विश्लेषण।", dEn: "Atomism and the categories of the universe." },
+  { rishi: "महर्षि कपिल", rEn: "Kapila", hi: "सांख्य", en: "Sankhya", dHi: "प्रकृति एवं पुरुष का विवेक — त्रिगुण (सत्व, रज, तम) एवं २४ भौतिक-मानसिक तत्वों की सृष्टि-प्रक्रिया।", dEn: "Prakriti and Purusha, the three gunas and 24 evolutes." },
+  { rishi: "महर्षि पतंजलि", rEn: "Patanjali", hi: "योग", en: "Yoga", dHi: "चित्तवृत्ति निरोध — यम, नियम, आसन, प्राणायाम, प्रत्याहार, धारणा, ध्यान एवं समाधि (अष्टांग योग)।", dEn: "The eight-limbed path of stilling the mind." },
+  { rishi: "महर्षि जैमिनि", rEn: "Jaimini", hi: "पूर्व मीमांसा", en: "Purva Mimamsa", dHi: "वैदिक कर्मकांड, यज्ञीय विधि-विधान, मंत्रों का अपौरुषेयत्व एवं कर्तव्य (धर्म) का दार्शनिक औचित्य।", dEn: "Rules of Vedic interpretation, ritual and dharma." },
+  { rishi: "महर्षि बादरायण व्यास", rEn: "Badarayana Vyasa", hi: "उत्तर मीमांसा (वेदांत)", en: "Uttara Mimamsa (Vedanta)", dHi: "ब्रह्मसूत्र, उपनिषद एवं गीता (प्रस्थानत्रयी) — जीव, जगत और ब्रह्म का अद्वैत एवं विशिष्टाद्वैत साक्षात्कार।", dEn: "Inquiry into Brahman through the Brahma Sutras, Upanishads and Gita." },
+];
+
+const SOURCES = [
+  { hi: "वैदिक हेरिटेज पोर्टल (IGNCA)", en: "Vedic Heritage Portal (IGNCA)", tHi: "संस्कृति मंत्रालय, भारत सरकार", tEn: "Ministry of Culture, Govt. of India", dHi: "सस्वर वैदिक संहिताएं, श्रौत सूत्र एवं पांडुलिपि डिजिटल आर्काइव।", dEn: "Accented Vedic samhitas, shrauta sutras and manuscript archive." },
+  { hi: "विजडम लाइब्रेरी (WisdomLib)", en: "Wisdom Library", tHi: "अंतरराष्ट्रीय संस्कृत आर्काइव", tEn: "International Sanskrit archive", dHi: "गृह्यसूत्र, सायण भाष्य, शतपथ ब्राह्मण व चरक संहिता शारीरस्थान।", dEn: "Grihya sutras, Sayana bhashya, Shatapatha Brahmana, Charaka Samhita." },
+  { hi: "गीताप्रेस गोरखपुर", en: "Gita Press Gorakhpur", tHi: "प्रामाणिक सनातन प्रकाशन", tEn: "Traditional publisher", dHi: "नित्यकर्म पूजा प्रकाश, रुद्राष्टाध्यायी, संस्कार प्रकाश व उपनिषद भाष्य।", dEn: "Nityakarma Puja Prakash, Rudrashtadhyayi, Upanishad commentaries." },
+  { hi: "भक्तिलोक (Bhaktilok)", en: "Bhaktilok", tHi: "सनातन अनुष्ठान संग्रह", tEn: "Ritual collection", dHi: "षोडश संस्कार विधि, दैनिक पूजा विधान, आरती, स्तोत्र एवं व्रत कथा संग्रह।", dEn: "Samskara vidhi, daily puja, aartis, stotras and vrata kathas." },
+  { hi: "दृक पंचांग (Drik Panchang)", en: "Drik Panchang", tHi: "खगोल एवं मुहूर्त ज्योतिष", tEn: "Astronomy & muhurta", dHi: "षोडशोपचार क्रम, पंचामृत अभिषेक एवं वैदिक नक्षत्र कालगणना।", dEn: "Shodashopachara order, abhisheka and nakshatra timekeeping." },
+  { hi: "शैवम् (Shaivam.org)", en: "Shaivam.org", tHi: "शैव आगम एवं श्रीरुद्रम्", tEn: "Shaiva agama & Sri Rudram", dHi: "शुक्ल व कृष्ण यजुर्वेदीय नमकम्-चमकम्, बिल्वाष्टकम् व शिव उपासना।", dEn: "Namakam-Chamakam, Bilvashtakam and Shiva worship." },
+  { hi: "चौखम्भा संस्कृत प्रतिष्ठान", en: "Chaukhamba Series", tHi: "वाराणसी शास्त्रीय ग्रंथालय", tEn: "Varanasi classical press", dHi: "कर्मकाण्ड भास्कर, संस्कार विधि, मानसार, मयमत एवं विश्वकर्मा प्रकाश।", dEn: "Karmakanda Bhaskar, Manasara, Mayamata, Vishvakarma Prakash." },
+  { hi: "संस्कृत डॉक्यूमेंट्स एवं DSAL", en: "SanskritDocuments / DSAL", tHi: "शिकागो वि.वि. एवं डिजिटल पांडुलिपि", tEn: "Univ. of Chicago & digital texts", dHi: "शुद्ध देवनागरी यूनिकोड, IAST लिप्यंतरण एवं पद-पाठ शुद्धि।", dEn: "Clean Devanagari Unicode, IAST and pada-patha checks." },
+];
+
+const STEPS = [
+  ["प्रारूप", "Draft"],
+  ["विद्वत समीक्षा", "Scholar review"],
+  ["शास्त्रीय सत्यापन", "Source verification"],
+  ["प्रकाशन", "Publish"],
+  ["स्थायी संचयन", "Archive"],
+];
+
+function Card({ children, className = "", to }) {
+  const cls = `block rounded-[16px] border border-[#E3D3B3] bg-[#FFF9EF] shadow-[0_2px_10px_rgba(120,60,10,0.06)] ${
+    to ? "hover:border-[#D9A441] hover:shadow-[0_8px_22px_rgba(120,60,10,0.12)] transition-all" : ""
+  } ${className}`;
+  return to ? <Link to={to} className={cls}>{children}</Link> : <div className={cls}>{children}</div>;
+}
+
+function Section({ id, alt, children }) {
+  return (
+    <section id={id} className={`scroll-mt-32 ${alt ? "bg-[#FFF5DE] border-y border-[#EFE2C6]" : ""}`}>
+      <div className="max-w-[1200px] mx-auto px-4 sm:px-6 py-12 sm:py-14">{children}</div>
+    </section>
+  );
+}
+
+export default function AboutPage() {
   const { isHindi } = useLanguage();
+  const t = (hi, en) => (isHindi ? hi : en);
 
   const aboutSchema = [
     {
       "@type": "AboutPage",
       name: "About Veda Structure — वेद संरचना परिचय एवं मिशन",
       url: "https://library.vedastructure.com/about",
-      description:
-        "वेद संरचना का उद्देश्य: वैदिक एवं सनातन ज्ञान परंपरा का डिजिटल संरक्षण, प्रामाणिक संदर्भ और शोध-आधारित सुलभता।",
+      description: "वेद संरचना का उद्देश्य: वैदिक एवं सनातन ज्ञान परंपरा का डिजिटल संरक्षण, प्रामाणिक संदर्भ और शोध-आधारित सुलभता।",
       inLanguage: ["hi", "en", "sa"],
       publisher: {
         "@type": "Organization",
         name: "Veda Structure",
         url: "https://library.vedastructure.com/",
-        logo: "https://library.vedastructure.com/veda-structure-icon.jpeg"
-      }
+        logo: "https://library.vedastructure.com/veda-structure-icon.jpeg",
+      },
     },
     {
       "@type": "BreadcrumbList",
       itemListElement: [
-        {
-          "@type": "ListItem",
-          position: 1,
-          name: "होम (Home)",
-          item: "https://library.vedastructure.com/"
-        },
-        {
-          "@type": "ListItem",
-          position: 2,
-          name: "परिचय (About Veda Structure)",
-          item: "https://library.vedastructure.com/about"
-        }
-      ]
-    }
+        { "@type": "ListItem", position: 1, name: "होम (Home)", item: "https://library.vedastructure.com/" },
+        { "@type": "ListItem", position: 2, name: "परिचय (About Veda Structure)", item: "https://library.vedastructure.com/about" },
+      ],
+    },
+  ];
+
+  const nav = [
+    { href: "#mission", label: t("उद्देश्य", "Mission") },
+    { href: "#knowledge", label: t("१८ विद्याएँ", "18 disciplines") },
+    { href: "#vedas", label: t("वेद", "Vedas") },
+    { href: "#darshanas", label: t("दर्शन", "Darshanas") },
+    { href: "#sources", label: t("स्रोत", "Sources") },
+    { href: "#how-we-work", label: t("कार्यपद्धति", "How we work") },
   ];
 
   return (
-    <div className="bg-[#FEF7E7] min-h-screen text-[#2A1A12] selection:bg-[#7E0F15] text-white selection:text-[#2A1A12]">
+    <div className="min-h-screen bg-[#FEF7E7] text-[#2A1A12]">
       <SEO
-        title={isHindi ? "About Veda Structure — मिशन, शास्त्रीय दृष्टिकोण एवं अष्टादश विद्या परंपरा" : "About Veda Structure — Mission, Scholarly Lineage & Indic Knowledge Systems"}
-        description={isHindi ? "वेद संरचना का ध्येय: चार वेद, उपनिषद, पुराण, षड् दर्शन, षोडश संस्कार एवं वैदिक मंत्रों का शुद्ध सस्वर देवनागरी पाठ, प्रामाणिक संदर्भ और शोध-आधारित डिजिटल संरक्षण।" : "Veda Structure Mission: Digital preservation of the 4 Vedas, Upanishads, Puranas, 6 Classical Darshanas, 16 Samskaras, and Vedic liturgies with rigorous canonical citations."}
+        title={t("About Veda Structure — मिशन, शास्त्रीय दृष्टिकोण एवं अष्टादश विद्या परंपरा", "About Veda Structure — Mission, Scholarly Lineage & Indic Knowledge Systems")}
+        description={t(
+          "वेद संरचना का ध्येय: चार वेद, उपनिषद, पुराण, षड् दर्शन, षोडश संस्कार एवं वैदिक मंत्रों का शुद्ध सस्वर देवनागरी पाठ, प्रामाणिक संदर्भ और शोध-आधारित डिजिटल संरक्षण।",
+          "Veda Structure Mission: Digital preservation of the 4 Vedas, Upanishads, Puranas, 6 Classical Darshanas, 16 Samskaras, and Vedic liturgies with rigorous canonical citations.",
+        )}
         canonical="/about"
         schema={aboutSchema}
       />
 
-      {/* Standardized Breadcrumbs Bar */}
-      <div className="bg-[#FFF9EF] border-b border-[#E3D3B3] py-3.5 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-7xl mx-auto flex items-center gap-2 text-xs text-[#6B5A4A]">
-          <Link to="/library" className="hover:text-[#2A1A12] flex items-center gap-1 font-medium transition-colors">
-            <Home className="w-3.5 h-3.5 text-[#D9A441]" />
-            <span>{isHindi ? "पुस्तकालय" : "Library"}</span>
-          </Link>
-          <span className="text-[#D9A441]">›</span>
-          <span className="text-[#2A1A12] font-bold">
-            {isHindi ? "परिचय (About Veda Structure)" : "About Veda Structure"}
-          </span>
+      <PageHero
+        image={bannerHeritage}
+        crumbs={[{ label: t("पुस्तकालय", "Library"), path: "/library" }, { label: t("परिचय", "About") }]}
+        eyebrow={t("वेद संरचना डिजिटल ज्ञानकोष", "Veda Structure digital archive")}
+        title={t("वैदिक ज्ञान परंपरा का प्रामाणिक डिजिटल संग्रह", "Preserving the living wisdom of the Vedic tradition")}
+        subtitle={t(
+          "Veda Structure सनातन धर्म, चारों वेदों, उपनिषदों, दर्शनों, गृह्यसूत्रों एवं षोडश संस्कारों का एक खुला डिजिटल संस्थान है, जहाँ प्रत्येक ऋचा अपने मूल सस्वर रूप और प्रामाणिक भाष्य के साथ सुरक्षित है।",
+          "Veda Structure is a free, text-first and source-referenced digital library of India's scriptures — the Vedas, Upanishads, Darshanas, Grihya Sutras and Samskaras — with accurate Sanskrit and clear translations.",
+        )}
+      >
+        <div className="mt-5 flex flex-wrap gap-2">
+          <PrimaryButton to="/library/veda">{t("चारों वेद देखें", "Explore the 4 Vedas")}</PrimaryButton>
+          <SecondaryButton to="/library/samskaras">{t("षोडश संस्कार", "16 Samskaras")}</SecondaryButton>
+          <SecondaryButton to="/editorial-policy">{t("संपादकीय नीति", "Editorial Policy")}</SecondaryButton>
         </div>
-      </div>
+      </PageHero>
 
-      {/* 1. Warm Editorial Parchment Hero */}
-      <section className="relative bg-[#FEF7E7] text-[#2A1A12] py-8 sm:py-12 px-4 sm:px-6 lg:px-8 border-b border-[#E3D3B3] overflow-hidden">
-        <div className="absolute inset-0 z-0 pointer-events-none">
-          <img
-            src={bannerSanctum}
-            alt="Veda Structure Sanctum"
-            className="w-full h-full object-cover object-right brightness-105 contrast-105"
-          />
-        </div>
+      <InPageNav items={nav} label={t("इस पृष्ठ पर", "On this page")} />
 
-        <div className="relative z-10 max-w-5xl mx-auto text-center space-y-4">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#FFE9B0] border border-[#D9A441] text-[#7E0F15] text-[13px] font-bold uppercase tracking-wider">
-            <Sparkles className="w-3.5 h-3.5 text-[#7E0F15]" />
-            <span>{isHindi ? "वेद संरचना डिजिटल ज्ञानकोष" : "Veda Structure Digital Knowledge Archive"}</span>
-          </div>
-
-          <h1 className="font-serif text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-white leading-tight drop-shadow-md">
-            {isHindi
-              ? "वैदिक एवं भारतीय ज्ञान परंपरा का प्रामाणिक डिजिटल संग्रह"
-              : "Preserving and Digitizing the Living Wisdom of Vedic Traditions"}
-          </h1>
-
-          <p className="max-w-3xl mx-auto font-devanagari text-[14px] sm:text-base md:text-lg text-[#FEF7E7]/95 leading-relaxed drop-shadow-xs font-normal">
-            {isHindi
-              ? "Veda Structure सनातन धर्म, चारों वेदों, उपनिषदों, दर्शनों, गृह्यसूत्रों एवं षोडश संस्कारों का एक ऐसा खुला डिजिटल संस्थान है, जहाँ प्रत्येक ऋचा अपने मूल सस्वर रूप, प्रामाणिक भाष्य और वैज्ञानिक संगति के साथ सुरक्षित है।"
-              : "Veda Structure is an authentic, text-first, source-referenced digital knowledge archive dedicated to preserving India's eternal intellectual heritage with phonological precision and philosophical rigor."}
-          </p>
-
-          <div className="pt-4 flex flex-wrap justify-center gap-3">
-            <Link
-              to="/library/veda"
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#7E0F15] hover:bg-[#5A0A0F] text-white font-bold text-sm transition-all shadow-md cursor-pointer border border-[#D9A441]"
-            >
-              <BookOpen className="w-4 h-4 text-[#2A1A12]" />
-              <span>{isHindi ? "चारों वेद अन्वेषण करें" : "Explore The 4 Vedas"}</span>
-            </Link>
-            <Link
-              to="/library/samskaras"
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white font-semibold text-sm border border-white/25 transition-all cursor-pointer backdrop-blur-xs"
-            >
-              <Flame className="w-4 h-4 text-[#D9A441]" />
-              <span>{isHindi ? "षोडश संस्कार वितान" : "16 Vedic Samskaras"}</span>
-            </Link>
-            <Link
-              to="/editorial-policy"
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white font-semibold text-sm border border-white/25 transition-all cursor-pointer backdrop-blur-xs"
-            >
-              <ShieldCheck className="w-4 h-4 text-[#D9A441]" />
-              <span>{isHindi ? "संपादकीय नीति" : "Editorial Policy"}</span>
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      {/* 2. Foundational Philosophy & Purpose (तात्विक अधिष्ठान) */}
-      <section className="py-8 sm:py-12 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto space-y-8">
-        <div className="bg-[#FFF6E0] border border-[#E3D3B3] rounded-3xl p-6 sm:p-10 shadow-xs space-y-6">
-          <div className="max-w-3xl space-y-2">
-            <span className="text-xs font-bold uppercase tracking-wider text-[#2A1A12] bg-[#7E0F15] text-white px-3 py-1 rounded-full border border-[#D9A441]">
-              {isHindi ? "तात्विक अधिष्ठान एवं उत्पत्ति" : "Foundational Philosophy & Genesis"}
-            </span>
-            <h2 className="font-serif text-2xl sm:text-3xl font-extrabold text-[#2A1A12] leading-snug">
-              {isHindi
-                ? "श्रुति परंपरा से डिजिटल काल तक: ज्ञान का सार्वभौमिक संरक्षण"
-                : "From Oral Shruti Tradition to the Digital Age: Universal Preservation"}
+      {/* Mission */}
+      <Section id="mission">
+        <div className="grid grid-cols-1 lg:grid-cols-[1fr_1.2fr] gap-8 items-start">
+          <div>
+            <p className="text-[12.5px] font-bold uppercase tracking-wide text-[#B8893A]">{t("तात्विक अधिष्ठान", "Why we exist")}</p>
+            <h2 className="mt-2 font-serif text-[26px] sm:text-[32px] font-bold text-[#7E0F15] leading-tight">
+              {t("श्रुति परंपरा से डिजिटल काल तक", "From the oral Shruti tradition to the digital age")}
             </h2>
-            <p className="text-sm text-[#6B5A4A] font-devanagari leading-relaxed">
-              {isHindi
-                ? "प्राचीन काल में वेदों का संरक्षण 'श्रुति' (कर्ण-परंपरा) द्वारा किया गया। उदात्त, अनुदात्त और स्वरित के त्रि-स्तरीय स्वर-विधान ने सहस्रों वर्षों तक मंत्रों को बिना एक भी मात्रा बदले सुरक्षित रखा। Veda Structure का उद्देश्य उसी अपौरुषेय सत्य को आधुनिक डिजिटल युग में विशुद्ध रूप से पुनर्स्थापित करना है।"
-                : "In antiquity, the Vedic corpus was preserved through an immaculate oral mnemonic science (Shruti) with exact pitch accents (Udatta, Anudatta, Svarita). Veda Structure bridges that unbroken oral lineage with modern digital precision."}
+            <p className="mt-4 text-[15.5px] text-[#3A2A1E] leading-[1.75]">
+              {t(
+                "प्राचीन काल में वेदों का संरक्षण 'श्रुति' (कर्ण-परंपरा) द्वारा किया गया। उदात्त, अनुदात्त और स्वरित के त्रि-स्तरीय स्वर-विधान ने सहस्रों वर्षों तक मंत्रों को बिना एक भी मात्रा बदले सुरक्षित रखा। Veda Structure का उद्देश्य उसी अपौरुषेय सत्य को आधुनिक डिजिटल युग में विशुद्ध रूप से पुनर्स्थापित करना है।",
+                "For millennia the Vedas were preserved orally (Shruti), with exact pitch accents — udatta, anudatta and svarita — keeping every syllable intact. Veda Structure carries that same care into a digital library anyone can read.",
+              )}
             </p>
           </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-5 pt-2">
-            <div className="p-5 rounded-2xl bg-[#FFF9EF] border border-[#E3D3B3] shadow-xs space-y-2.5">
-              <div className="w-10 h-10 rounded-xl bg-[#FFF6E0] border border-[#D9A441] flex items-center justify-center text-[#2A1A12]">
-                <BookOpen className="w-5 h-5 text-[#D9A441]" />
-              </div>
-              <h3 className="font-serif text-base font-bold text-[#2A1A12]">
-                {isHindi ? "१. मूल पाठ प्राथमिकता (Text-First)" : "1. Canonical Text-First"}
-              </h3>
-              <p className="text-xs sm:text-sm text-[#6B5A4A] font-devanagari leading-relaxed">
-                {isHindi
-                  ? "प्रत्येक श्लोक, मंत्र व सूक्त को शुद्ध देवनागरी लिपि में पदच्छेद (पद-पाठ), अन्वय और स्वर-चिह्नों के साथ संकलित किया जाता है। किसी भी प्रकार की विकृति से रहित मूल पाठ ही सर्वोच्च है।"
-                  : "Every verse and mantra is curated in pure Devanagari script with word divisions (pada-patha), logical syntax (anvaya), and exact svara accents."}
-              </p>
-            </div>
-
-            <div className="p-5 rounded-2xl bg-[#FFF9EF] border border-[#E3D3B3] shadow-xs space-y-2.5">
-              <div className="w-10 h-10 rounded-xl bg-[#FFF6E0] border border-[#D9A441] flex items-center justify-center text-[#2A1A12]">
-                <Scale className="w-5 h-5 text-[#D9A441]" />
-              </div>
-              <h3 className="font-serif text-base font-bold text-[#2A1A12]">
-                {isHindi ? "२. त्रिविध भाषा प्रणाली" : "2. Trilingual Precision"}
-              </h3>
-              <p className="text-xs sm:text-sm text-[#6B5A4A] font-devanagari leading-relaxed">
-                {isHindi
-                  ? "मूल संस्कृत के साथ शास्त्रीय हिन्दी भावार्थ, विद्वत्तापूर्ण अंग्रेज़ी अनुवाद (IAST diacritics सहित) एवं जनसाधारण हेतु सरल हिंग्लिश व्याख्या उपलब्ध कराई जाती है।"
-                  : "Original Sanskrit is accompanied by authoritative Hindi bhāvartha, international standard IAST transliteration, and scholarly English expositions."}
-              </p>
-            </div>
-
-            <div className="p-5 rounded-2xl bg-[#FFF9EF] border border-[#E3D3B3] shadow-xs space-y-2.5">
-              <div className="w-10 h-10 rounded-xl bg-[#FFF6E0] border border-[#D9A441] flex items-center justify-center text-[#2A1A12]">
-                <ShieldCheck className="w-5 h-5 text-[#D9A441]" />
-              </div>
-              <h3 className="font-serif text-base font-bold text-[#2A1A12]">
-                {isHindi ? "३. शत-प्रतिशत शास्त्रीय प्रमाण" : "3. 100% Canonical Verification"}
-              </h3>
-              <p className="text-xs sm:text-sm text-[#6B5A4A] font-devanagari leading-relaxed">
-                {isHindi
-                  ? "सायण भाष्य, महीधर भाष्य, आदि शंकराचार्य भाष्य एवं प्रामाणिक संहिताओं के मण्डल, काण्ड, सूक्त, अध्याय व श्लोक संख्या का प्रत्यक्ष उद्धरण दिया जाता है।"
-                  : "Complete citations with exact book, chapter, and verse references matching canonical recensions (Sayana, Mahidhara, and Shankaracharya Bhashyas)."}
-              </p>
-            </div>
-          </div>
-        </div>
-
-        {/* 3. The 18 Canonical Disciplines (अष्टादश विद्याएं) */}
-        <div className="space-y-6">
-          <div className="max-w-3xl space-y-1.5">
-            <span className="text-xs font-bold uppercase tracking-wider text-[#2A1A12] bg-[#7E0F15] text-white px-3 py-1 rounded-full border border-[#D9A441]">
-              {isHindi ? "अष्टादश विद्यास्थान — १८ ज्ञान-शाखाएं" : "The 18 Disciplines of Indian Knowledge (Ashtadasha Vidyasthana)"}
-            </span>
-            <h2 className="font-serif text-2xl sm:text-3xl font-extrabold text-[#2A1A12]">
-              {isHindi
-                ? "समग्र वैदिक वाङ्मय का १८-आयामी वर्गीकरण"
-                : "The Complete 18-Dimensional Taxonomy of Indic Wisdom"}
-            </h2>
-            <p className="text-xs sm:text-sm text-[#6B5A4A] font-devanagari leading-relaxed">
-              {isHindi
-                ? "प्राचीन शास्त्रों (विष्णु पुराण ३.६ एवं याज्ञवल्क्य स्मृति १.३) के अनुसार सनातन ज्ञान १८ शाखाओं में विभाजित है। Veda Structure इन सभी १८ विधाओं को व्यवस्थित रूप से प्रस्तुत करता है:"
-                : "Classical treatises classify universal knowledge into 18 foundational disciplines encompassing core revelation, auxiliary sciences, and practical technologies:"}
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            <div className="p-5 rounded-2xl bg-[#FFF9EF] border border-[#E3D3B3] shadow-xs space-y-3">
-              <div className="flex items-center gap-2">
-                <span className="w-8 h-8 rounded-lg bg-[#7E0F15] text-white font-bold text-xs flex items-center justify-center font-mono">४</span>
-                <h3 className="font-serif text-base font-bold text-[#2A1A12]">{isHindi ? "चार मुख्य वेद" : "4 Primary Vedas"}</h3>
-              </div>
-              <ul className="text-xs text-[#6B5A4A] space-y-1.5 font-medium">
-                <li>• <strong>ऋग्वेद:</strong> ज्ञान कांड (१०२८ सूक्त)</li>
-                <li>• <strong>यजुर्वेद:</strong> कर्म कांड (शुक्ल व कृष्ण)</li>
-                <li>• <strong>सामवेद:</strong> उपासना कांड (सामगान)</li>
-                <li>• <strong>अथर्ववेद:</strong> विज्ञान व समाज व्यवस्था</li>
-              </ul>
-            </div>
-
-            <div className="p-5 rounded-2xl bg-[#FFF9EF] border border-[#E3D3B3] shadow-xs space-y-3">
-              <div className="flex items-center gap-2">
-                <span className="w-8 h-8 rounded-lg bg-[#7E0F15] text-white font-bold text-xs flex items-center justify-center font-mono">६</span>
-                <h3 className="font-serif text-base font-bold text-[#2A1A12]">{isHindi ? "षडंग वेदाङ्ग" : "6 Auxiliary Vedangas"}</h3>
-              </div>
-              <ul className="text-xs text-[#6B5A4A] space-y-1.5 font-medium">
-                <li>• <strong>शिक्षा:</strong> स्वर व उच्चारण शास्त्र</li>
-                <li>• <strong>कल्प:</strong> श्रौत, गृह्य व शुल्ब सूत्र</li>
-                <li>• <strong>व्याकरण:</strong> पाणिनि अष्टाध्यायी</li>
-                <li>• <strong>निरुक्त:</strong> यास्क कृत शब्द-निर्वचन</li>
-                <li>• <strong>छन्द:</strong> पिंगल वैदिक छंद शास्त्र</li>
-                <li>• <strong>ज्योतिष:</strong> काल व खगोल विज्ञान</li>
-              </ul>
-            </div>
-
-            <div className="p-5 rounded-2xl bg-[#FFF9EF] border border-[#E3D3B3] shadow-xs space-y-3">
-              <div className="flex items-center gap-2">
-                <span className="w-8 h-8 rounded-lg bg-[#7E0F15] text-white font-bold text-xs flex items-center justify-center font-mono">४</span>
-                <h3 className="font-serif text-base font-bold text-[#2A1A12]">{isHindi ? "चार उपवेद" : "4 Applied Upavedas"}</h3>
-              </div>
-              <ul className="text-xs text-[#6B5A4A] space-y-1.5 font-medium">
-                <li>• <strong>आयुर्वेद:</strong> चरक-सुश्रुत स्वास्थ्य विज्ञान</li>
-                <li>• <strong>धनुर्वेद:</strong> सामरिक व रक्षा विज्ञान</li>
-                <li>• <strong>गन्धर्ववेद:</strong> संगीत व नाट्यशास्त्र</li>
-                <li>• <strong>स्थापत्यवेद (वास्तु):</strong> मानसार व मयमत</li>
-              </ul>
-            </div>
-
-            <div className="p-5 rounded-2xl bg-[#FFF9EF] border border-[#E3D3B3] shadow-xs space-y-3">
-              <div className="flex items-center gap-2">
-                <span className="w-8 h-8 rounded-lg bg-[#7E0F15] text-white font-bold text-xs flex items-center justify-center font-mono">४</span>
-                <h3 className="font-serif text-base font-bold text-[#2A1A12]">{isHindi ? "चार मुख्य शास्त्र" : "4 Classical Shastras"}</h3>
-              </div>
-              <ul className="text-xs text-[#6B5A4A] space-y-1.5 font-medium">
-                <li>• <strong>पुराण व इतिहास:</strong> १८ महापुराण, रामायण, महाभारत</li>
-                <li>• <strong>न्याय व वैशेषिक:</strong> तर्क व परमाणु दर्शन</li>
-                <li>• <strong>मीमांसा व वेदांत:</strong> धर्म व आत्मतत्व निर्णय</li>
-                <li>• <strong>धर्मशास्त्र:</strong> मनु, याज्ञवल्क्य व पराशर स्मृति</li>
-              </ul>
-            </div>
-          </div>
-        </div>
-
-        {/* 4. Archival Architecture Overview — 4 Layers of Vedic Canon */}
-        <div className="px-4 sm:px-8 py-6 sm:py-8 rounded-2xl bg-[#FFF6E0] border border-[#E3D3B3] space-y-6">
-          <div className="max-w-3xl space-y-2">
-            <span className="text-xs font-bold uppercase tracking-wider text-[#2A1A12] bg-[#7E0F15] text-white px-3 py-1 rounded-full border border-[#D9A441]">
-              {isHindi ? "चतुर्विध वाङ्मय संरचना" : "The 4 Canonical Strata"}
-            </span>
-            <h3 className="font-serif text-2xl font-bold text-[#2A1A12]">
-              {isHindi ? "संहिता, ब्राह्मण, आरण्यक एवं उपनिषद्" : "Samhita, Brahmana, Aranyaka & Upanishad"}
-            </h3>
-            <p className="text-sm text-[#6B5A4A] font-devanagari leading-relaxed">
-              {isHindi
-                ? "वैदिक साहित्य केवल मंत्रों का संकलन नहीं है, बल्कि प्रत्येक वेद-शाखा में चार सुव्यवस्थित आंतरिक स्तर विद्यमान हैं। Veda Structure इन चारों स्तरों को उनके मूल संबंध सहित प्रस्तुत करता है:"
-                : "The Vedic canon is hierarchically arranged into four canonical layers across all traditional schools, each fulfilling a vital role from primeval hymns to non-dual realization."}
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            {[
-              {
-                num: "०१",
-                titleHi: "संहिता (Samhita)",
-                titleEn: "Samhita (Mantra Canon)",
-                descHi: "अपौरुषेय मूल मंत्र, सूक्त एवं ऋचाएँ — विश्वामित्र, वसिष्ठ, अत्रि आदि महर्षियों द्वारा अनुभूत दिव्य चेतना।",
-                descEn: "The primeval mantra collections of sacred hymns, prayers, and invocations revealed to the ancient Rishis."
-              },
-              {
-                num: "०२",
-                titleHi: "ब्राह्मण (Brahmana)",
-                titleEn: "Brahmana (Liturgical Exegesis)",
-                descHi: "मंत्रों का यज्ञीय व अनुष्ठानिक विनियोग, वैज्ञानिक कालक्रम, इतिहास एवं गंभीर दार्शनिक व्याख्याएँ।",
-                descEn: "Prose exegesis explaining the ritual context, sacrificial applications, and liturgical science of mantras."
-              },
-              {
-                num: "०३",
-                titleHi: "आरण्यक (Aranyaka)",
-                titleEn: "Aranyaka (Forest Meditations)",
-                descHi: "यज्ञ का अंतर-रूपांतरण, प्राणोपासना, वानप्रस्थ साधना एवं प्रतीकात्मक आध्यात्मिक चिंतन।",
-                descEn: "Contemplative forest treatises detailing esoteric meditations, prana-vidya, and symbolic inner sacrifices."
-              },
-              {
-                num: "०४",
-                titleHi: "उपनिषद् (Upanishad)",
-                titleEn: "Upanishad (Vedanta Metaphysics)",
-                descHi: "ब्रह्मविद्या, आत्मज्ञान, कैवल्य एवं प्रस्थानत्रयी का परम शिखर — 'अहं ब्रह्मास्मि' और 'तत्त्वमसि' का उद्घोष।",
-                descEn: "The culmination of Vedic wisdom (Vedanta) revealing the non-dual identity of Atman and Supreme Brahman."
-              }
-            ].map((layer) => (
-              <div key={layer.num} className="p-4 rounded-xl bg-[#FFF9EF] border border-[#E3D3B3] space-y-1.5 shadow-2xs">
-                <span className="text-xs font-mono font-bold text-[#D9A441]">{layer.num}</span>
-                <h4 className="font-serif text-base font-bold text-[#2A1A12]">
-                  {isHindi ? layer.titleHi : layer.titleEn}
-                </h4>
-                <p className="text-xs text-[#6B5A4A] leading-relaxed">
-                  {isHindi ? layer.descHi : layer.descEn}
-                </p>
-              </div>
-            ))}
-          </div>
-
-          {/* Four Holy Vedas Grid */}
-          <div className="pt-4 border-t border-[#E3D3B3]">
-            <h4 className="font-serif text-lg font-bold text-[#2A1A12] mb-3">
-              {isHindi ? "चार प्रमुख वेद एवं उनके ऋत्विक" : "The Four Holy Vedas & Presiding Priests"}
-            </h4>
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3.5">
-              {[
-                { title: "ऋग्वेद", enTitle: "Rigveda", subHi: "१० मण्डल • १०२८ सूक्त", subEn: "10 Mandalas • 1,028 Suktas", priest: "होतृ (Hotri)", link: "/library/veda?sub=rigveda" },
-                { title: "यजुर्वेद", enTitle: "Yajurveda", subHi: "शुक्ल व कृष्ण शाखा", subEn: "Shukla & Krishna Recensions", priest: "अध्वर्यु (Adhvaryu)", link: "/library/veda?sub=yajurveda" },
-                { title: "सामवेद", enTitle: "Samaveda", subHi: "गान एवं साम ऋचाएँ", subEn: "1,875 Melodic Samas", priest: "उद्गातृ (Udgatri)", link: "/library/veda?sub=samaveda" },
-                { title: "अथर्ववेद", enTitle: "Atharvaveda", subHi: "२० काण्ड • ७३० सूक्त", subEn: "20 Kandas • 5,977 Mantras", priest: "ब्रह्मा (Brahma)", link: "/library/veda?sub=atharvaveda" },
-              ].map((v) => (
-                <Link
-                  key={v.title}
-                  to={v.link}
-                  className="p-3.5 rounded-xl bg-[#FFF9EF] border border-[#E3D3B3] hover:border-[#D9A441] transition-all group shadow-2xs"
-                >
-                  <h5 className="font-serif text-base font-bold text-[#2A1A12] group-hover:text-[#D9A441]">
-                    {isHindi ? v.title : v.enTitle}
-                  </h5>
-                  <p className="text-xs text-[#6B5A4A] mt-0.5">{isHindi ? v.subHi : v.subEn}</p>
-                  <span className="inline-block mt-1.5 text-[13px] font-bold text-[#2A1A12] bg-[#7E0F15] text-white px-2 py-0.5 rounded border border-[#D9A441]">
-                    {v.priest}
-                  </span>
-                </Link>
-              ))}
-            </div>
-          </div>
-        </div>
-
-        {/* 5. The Six Astika Darshanas (षड् आस्तिक दर्शन) */}
-        <div className="p-6 sm:p-8 rounded-3xl bg-[#FFF9EF] border border-[#E3D3B3] shadow-xs space-y-6">
-          <div className="max-w-3xl space-y-1.5">
-            <span className="text-xs font-bold uppercase tracking-wider text-[#2A1A12] bg-[#7E0F15] text-white px-3 py-1 rounded-full border border-[#D9A441]">
-              {isHindi ? "षड् आस्तिक दर्शन — भारतीय तत्वमीमांसा" : "The 6 Astika Darshanas (Orthodox Philosophical Systems)"}
-            </span>
-            <h2 className="font-serif text-2xl sm:text-3xl font-extrabold text-[#2A1A12]">
-              {isHindi ? "प्रत्यक्ष प्रमाण, तर्क, सृष्टि-रचना एवं मोक्ष विचार" : "Epistemology, Logic, Cosmology & Liberation"}
-            </h2>
-            <p className="text-xs sm:text-sm text-[#6B5A4A] font-devanagari leading-relaxed">
-              {isHindi
-                ? "वेदों को प्रमाण मानने वाले छह प्रमुख दर्शन जीवन, जगत और चेतना के गहनतम प्रश्नों का तार्किक व वैज्ञानिक उत्तर देते हैं:"
-                : "The six orthodox schools of Indian philosophy providing rigorous logical, psychological, and metaphysical analyses of existence:"}
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            {[
-              {
-                sutra: "महर्षि गौतम",
-                nameHi: "न्याय दर्शन (Nyaya)",
-                nameEn: "Nyaya (Epistemology & Logic)",
-                descHi: "१६ पदार्थों का विवेचन — प्रत्यक्ष, अनुमान, उपमान व शब्द प्रमाण द्वारा यथार्थ ज्ञान की सिद्धि।",
-                descEn: "Logical framework of 16 philosophical topics and 4 valid sources of knowledge."
-              },
-              {
-                sutra: "महर्षि कणाद",
-                nameHi: "वैशेषिक दर्शन (Vaisheshika)",
-                nameEn: "Vaisheshika (Atomism & Metaphysics)",
-                descHi: "परमाणुवाद एवं ७ पदार्थों (द्रव्य, गुण, कर्म, सामान्य, विशेष, समवाय, अभाव) का वैज्ञानिक विश्लेषण।",
-                descEn: "Atomic cosmology postulating the physical composition and categories of the universe."
-              },
-              {
-                sutra: "महर्षि कपिल",
-                nameHi: "सांख्य दर्शन (Sankhya)",
-                nameEn: "Sankhya (Dualistic Evolution)",
-                descHi: "प्रकृति एवं पुरुष का विवेक — त्रिगुण (सत्व, रज, तम) एवं २४ भौतिक-मानसिक तत्वों की सृष्टि-प्रक्रिया।",
-                descEn: "Systematic dualism distinguishing unmanifest Prakriti, eternal Purusha, and 24 evolutes."
-              },
-              {
-                sutra: "महर्षि पतंजलि",
-                nameHi: "योग दर्शन (Yoga)",
-                nameEn: "Yoga (Psychology & Samadhi)",
-                descHi: "चित्तवृत्ति निरोध — यम, नियम, आसन, प्राणायाम, प्रत्याहार, धारणा, ध्यान एवं समाधि (अष्टांग योग)।",
-                descEn: "8-limbed path of consciousness purification and union with the transcendent Self."
-              },
-              {
-                sutra: "महर्षि जैमिनि",
-                nameHi: "पूर्व मीमांसा (Purva Mimamsa)",
-                nameEn: "Purva Mimamsa (Dharma & Hermeneutics)",
-                descHi: "वैदिक कर्मकांड, यज्ञीय विधि-विधान, मंत्रों का अपौरुषेयत्व एवं कर्तव्य (धर्म) का दार्शनिक औचित्य।",
-                descEn: "Rules of Vedic interpretation, sacrificial karma, and the inviolable authority of Shruti."
-              },
-              {
-                sutra: "महर्षि बादरायण व्यास",
-                nameHi: "उत्तर मीमांसा (वेदांत)",
-                nameEn: "Uttara Mimamsa (Vedanta)",
-                descHi: "ब्रह्मसूत्र, उपनिषद एवं गीता (प्रस्थानत्रयी) — जीव, जगत और ब्रह्म का अद्वैत एवं विशिष्टाद्वैत साक्षात्कार।",
-                descEn: "The supreme non-dual inquiry into ultimate Brahman, Maya, and Self-realization."
-              }
-            ].map((d, idx) => (
-              <div key={idx} className="p-4 rounded-xl bg-[#FFF6E0] border border-[#E3D3B3] space-y-1.5 shadow-2xs">
-                <div className="flex items-center justify-between">
-                  <h4 className="font-serif text-sm sm:text-base font-bold text-[#2A1A12]">
-                    {isHindi ? d.nameHi : d.nameEn}
-                  </h4>
-                  <span className="text-[13px] font-bold text-[#D9A441] bg-[#FFF9EF] px-2 py-0.5 rounded border border-[#E3D3B3]">
-                    {d.sutra}
-                  </span>
+          <div className="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-1 gap-3">
+            {PRINCIPLES.map(({ icon: Icon, hi, en, dHi, dEn }) => (
+              <Card key={en} className="p-5 flex gap-4">
+                <span className="w-11 h-11 rounded-full bg-[#FFE9B0] text-[#7E0F15] inline-flex items-center justify-center shrink-0" aria-hidden="true">
+                  <Icon className="w-5 h-5" />
+                </span>
+                <div>
+                  <h3 className="font-serif text-[18px] font-bold text-[#7E0F15]">{isHindi ? hi : en}</h3>
+                  <p className="mt-1 text-[14px] text-[#4A3A2C] leading-relaxed">{isHindi ? dHi : dEn}</p>
                 </div>
-                <p className="text-xs text-[#6B5A4A] leading-relaxed">
-                  {isHindi ? d.descHi : d.descEn}
-                </p>
-              </div>
+              </Card>
             ))}
           </div>
         </div>
+      </Section>
 
-        {/* 6. Research Quality & Academic Canonical Portals (८+ प्रमाण स्रोत) */}
-        <div className="p-6 sm:p-8 rounded-3xl bg-[#FFF6E0] border border-[#E3D3B3] space-y-6">
-          <div className="max-w-3xl space-y-1.5">
-            <span className="text-xs font-bold uppercase tracking-wider text-[#2A1A12] bg-[#7E0F15] text-white px-3 py-1 rounded-full border border-[#D9A441]">
-              {isHindi ? "प्रमाण एवं अनुसंधान स्रोत" : "Canonical Research Authorities & Portals"}
-            </span>
-            <h2 className="font-serif text-2xl sm:text-3xl font-extrabold text-[#2A1A12]">
-              {isHindi
-                ? "८+ प्रतिष्ठित राष्ट्रीय एवं अंतरराष्ट्रीय संदर्भ संस्थान"
-                : "Cross-Verified Across 8+ Global Indological Canons"}
-            </h2>
-            <p className="text-xs sm:text-sm text-[#6B5A4A] font-devanagari leading-relaxed">
-              {isHindi
-                ? "Veda Structure पर प्रस्तुत प्रत्येक मंत्र, श्लोक और विधि को निम्नलिखित ८ सर्वोच्च प्रामाणिक स्रोतों से मिलान करके प्रकाशित किया जाता है:"
-                : "Every verse, ritual sequence, and bhashya is cross-referenced against authoritative national and scholarly archives:"}
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
-            {[
-              { name: "वैदिक हेरिटेज पोर्टल (IGNCA)", enName: "Vedic Heritage Portal", tag: "संस्कृति मंत्रालय, भारत सरकार", desc: "सस्वर वैदिक संहिताएं, श्रौत सूत्र एवं पांडुलिपि डिजिटल आर्काइव।" },
-              { name: "विजडम लाइब्रेरी (WisdomLib)", enName: "Wisdom Library", tag: "अंतरराष्ट्रीय संस्कृत आर्काइव", desc: "गृह्यसूत्र, सायण भाष्य, शतपथ ब्राह्मण व चरक संहिता शारीरस्थान।" },
-              { name: "गीताप्रेस गोरखपुर", enName: "Gita Press Gorakhpur", tag: "प्रामाणिक सनातन प्रकाशन", desc: "नित्यकर्म पूजा प्रकाश, रुद्राष्टाध्यायी, संस्कार प्रकाश व उपनिषद भाष्य।" },
-              { name: "भक्तिलोक (Bhaktilok)", enName: "Bhaktilok Portal", tag: "सनातन अनुष्ठान संग्रह", desc: "षोडश संस्कार विधि, दैनिक पूजा विधान, आरती, स्तोत्र एवं व्रत कथा संग्रह।" },
-              { name: "दृक पंचांग (Drik Panchang)", enName: "Drik Panchang", tag: "खगोल एवं मुहूर्त ज्योतिष", desc: "षोडशोपचार क्रम, पंचामृत अभिषेक एवं वैदिक नक्षत्र कालगणना।" },
-              { name: "शैवम् (Shaivam.org)", enName: "Shaivam.org Archive", tag: "शैव आगम एवं श्रीरुद्रम्", desc: "शुक्ल व कृष्ण यजुर्वेदीय नमकम्-चमकम्, बिल्वाष्टकम् व शिव उपासना।" },
-              { name: "चौखम्भा संस्कृत प्रतिष्ठान", enName: "Chaukhamba Series", tag: "वाराणसी शास्त्रीय ग्रंथालय", desc: "कर्मकाण्ड भास्कर, संस्कार विधि, मानसार, मयमत एवं विश्वकर्मा प्रकाश।" },
-              { name: "संस्कृत डॉक्यूमेंट्स एवं DSAL", enName: "SanskritDocuments / DSAL", tag: "शिकागो वि.वि. एवं डिजिटल पांडुलिपि", desc: "शुद्ध देवनागरी यूनिकोड, IAST लिप्यंतरण एवं पद-पाठ शुद्धि।" },
-            ].map((s, idx) => (
-              <div key={idx} className="p-3.5 rounded-xl bg-[#FFF9EF] border border-[#E3D3B3] space-y-1 shadow-2xs">
-                <span className="text-[13px] font-bold text-[#D9A441] block">{s.tag}</span>
-                <h4 className="font-serif text-sm font-bold text-[#2A1A12]">
-                  {isHindi ? s.name : s.enName}
-                </h4>
-                <p className="text-xs text-[#666666] leading-relaxed">
-                  {s.desc}
-                </p>
+      {/* 18 disciplines */}
+      <Section id="knowledge" alt>
+        <OrnateHeading
+          title={t("अष्टादश विद्यास्थान", "The 18 disciplines of knowledge")}
+          subtitle={t(
+            "प्राचीन शास्त्रों (विष्णु पुराण ३.६ एवं याज्ञवल्क्य स्मृति १.३) के अनुसार सनातन ज्ञान १८ शाखाओं में विभाजित है। Veda Structure इन्हीं के अनुसार व्यवस्थित है।",
+            "Classical texts (Vishnu Purana 3.6, Yajnavalkya Smriti 1.3) divide traditional knowledge into 18 branches. The library is organised along the same lines.",
+          )}
+        />
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          {VIDYA.map((g) => (
+            <Card key={g.en} className="p-5">
+              <div className="flex items-center gap-3">
+                <span className="w-10 h-10 rounded-full bg-[#7E0F15] text-white font-bold inline-flex items-center justify-center" aria-hidden="true">
+                  {isHindi ? g.n : g.nEn}
+                </span>
+                <h3 className="font-serif text-[18px] font-bold text-[#7E0F15]">{isHindi ? g.hi : g.en}</h3>
               </div>
-            ))}
-          </div>
+              <ul className="mt-4 space-y-2">
+                {g.items.map(([nHi, dHi, nEn, dEn]) => (
+                  <li key={nEn} className="text-[14px] leading-snug">
+                    <span className="font-semibold text-[#2A1A12]">{isHindi ? nHi : nEn}</span>
+                    <span className="text-[#6B5A4A]"> — {isHindi ? dHi : dEn}</span>
+                  </li>
+                ))}
+              </ul>
+            </Card>
+          ))}
         </div>
+      </Section>
 
-        {/* 7. Contribution and Volunteer Governance */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-center pt-4">
-          <div className="space-y-4">
-            <span className="text-xs font-bold uppercase tracking-wider text-[#2A1A12] bg-[#7E0F15] text-white px-3 py-1 rounded-full border border-[#D9A441]">
-              {isHindi ? "विद्वान एवं स्वयंसेवक सहयोग" : "Scholars & Volunteers"}
-            </span>
-            <h2 className="font-serif text-2xl sm:text-3xl font-bold text-[#2A1A12]">
-              {isHindi
-                ? "वैदिक विद्वानों और शोधार्थियों का खुला सहयोग"
-                : "Open Scholarly Collaboration & Peer-Review Governance"}
+      {/* Vedas & strata */}
+      <Section id="vedas">
+        <OrnateHeading
+          title={t("चार वेद एवं चतुर्विध वाङ्मय", "The four Vedas and their four layers")}
+          subtitle={t(
+            "प्रत्येक वेद-शाखा में चार आंतरिक स्तर विद्यमान हैं — संहिता, ब्राह्मण, आरण्यक और उपनिषद्।",
+            "Each Veda has four layers — Samhita, Brahmana, Aranyaka and Upanishad — each with its own role.",
+          )}
+        />
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          {VEDAS.map((v) => (
+            <Card key={v.en} to={v.to} className="p-5 group">
+              <h3 className="font-serif text-[22px] font-bold text-[#7E0F15]">{isHindi ? v.hi : v.en}</h3>
+              <p className="mt-1 text-[14px] text-[#5A4636]">{isHindi ? v.sHi : v.sEn}</p>
+              <p className="mt-3 text-[13px] text-[#6B5A4A]">
+                {t("ऋत्विक", "Priest")}: <span className="font-semibold text-[#2A1A12]">{v.priest}</span>
+              </p>
+              <span className="mt-4 inline-flex items-center gap-1 text-[14px] font-semibold text-[#7E0F15]">
+                {t("पढ़ें", "Open")} <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+              </span>
+            </Card>
+          ))}
+        </div>
+        <ol className="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+          {STRATA.map((s) => (
+            <li key={s.en} className="rounded-[14px] border border-dashed border-[#D9A441] bg-[#FEF7E7] p-4">
+              <span className="text-[12px] font-bold text-[#B8893A]">{s.num}</span>
+              <h3 className="font-semibold text-[#7E0F15] text-[16px]">{isHindi ? s.hi : s.en}</h3>
+              <p className="mt-1 text-[13.5px] text-[#4A3A2C] leading-relaxed">{isHindi ? s.dHi : s.dEn}</p>
+            </li>
+          ))}
+        </ol>
+      </Section>
+
+      {/* Darshanas */}
+      <Section id="darshanas" alt>
+        <OrnateHeading
+          title={t("षड् आस्तिक दर्शन", "The six Darshanas")}
+          subtitle={t(
+            "वेदों को प्रमाण मानने वाले छह प्रमुख दर्शन जीवन, जगत और चेतना के गहनतम प्रश्नों का उत्तर देते हैं।",
+            "The six classical schools of Indian philosophy that accept the authority of the Vedas.",
+          )}
+          action={<SecondaryButton to="/library/darshana">{t("दर्शन पढ़ें", "Read the Darshanas")}</SecondaryButton>}
+        />
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          {DARSHANAS.map((d) => (
+            <Card key={d.en} className="p-5">
+              <div className="flex items-start justify-between gap-3">
+                <h3 className="font-serif text-[19px] font-bold text-[#7E0F15]">{isHindi ? d.hi : d.en}</h3>
+                <span className="shrink-0 px-2.5 py-0.5 rounded-full bg-[#FFE9B0] text-[#7E0F15] text-[12px] font-semibold">
+                  {isHindi ? d.rishi : d.rEn}
+                </span>
+              </div>
+              <p className="mt-2 text-[14px] text-[#4A3A2C] leading-relaxed">{isHindi ? d.dHi : d.dEn}</p>
+            </Card>
+          ))}
+        </div>
+      </Section>
+
+      {/* Sources */}
+      <Section id="sources">
+        <OrnateHeading
+          title={t("हम किन स्रोतों से मिलान करते हैं", "Sources we cross-check against")}
+          subtitle={t(
+            "प्रस्तुत प्रत्येक मंत्र, श्लोक और विधि को इन प्रामाणिक स्रोतों से मिलान करके प्रकाशित किया जाता है।",
+            "Every verse, ritual sequence and commentary is checked against these reference archives and publishers.",
+          )}
+          action={<SecondaryButton to="/source-attribution">{t("स्रोत नीति पढ़ें", "Read the source policy")}</SecondaryButton>}
+        />
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+          {SOURCES.map((s) => (
+            <Card key={s.en} className="p-4">
+              <span className="block text-[12px] font-bold text-[#B8893A]">{isHindi ? s.tHi : s.tEn}</span>
+              <h3 className="mt-0.5 font-semibold text-[#7E0F15] text-[15.5px] leading-snug">{isHindi ? s.hi : s.en}</h3>
+              <p className="mt-1 text-[13.5px] text-[#4A3A2C] leading-relaxed">{isHindi ? s.dHi : s.dEn}</p>
+            </Card>
+          ))}
+        </div>
+      </Section>
+
+      {/* How we work */}
+      <Section id="how-we-work" alt>
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+          <div>
+            <p className="text-[12.5px] font-bold uppercase tracking-wide text-[#B8893A]">{t("विद्वान एवं स्वयंसेवक", "Scholars & volunteers")}</p>
+            <h2 className="mt-2 font-serif text-[26px] sm:text-[32px] font-bold text-[#7E0F15] leading-tight">
+              {t("कोई भी असत्यापित सामग्री सीधे प्रकाशित नहीं होती", "Nothing unverified goes live")}
             </h2>
-            <p className="text-sm text-[#6B5A4A] font-devanagari leading-relaxed">
-              {isHindi
-                ? "Veda Structure पर कोई भी असत्यापित सामग्री सीधे प्रकाशित नहीं की जाती। सभी आलेख, मंत्र और अनुवाद एक कठोर ५-चरणीय समीक्षा प्रक्रिया (प्रारूप ➔ विद्वत समीक्षा ➔ शास्त्रीय सत्यापन ➔ प्रकाशन ➔ स्थायी संचयन) से होकर गुजरते हैं।"
-                : "No unverified content is published directly. All submissions, translations, and manuscript transcriptions pass through a rigorous 5-stage editorial review workflow before going live."}
+            <p className="mt-3 text-[15.5px] text-[#3A2A1E] leading-relaxed">
+              {t(
+                "सभी आलेख, मंत्र और अनुवाद एक ५-चरणीय समीक्षा प्रक्रिया से होकर गुजरते हैं:",
+                "All submissions, translations and manuscript transcriptions pass through a 5-stage review:",
+              )}
             </p>
-            <div className="space-y-2 pt-2">
-              <div className="flex items-center gap-2 text-xs font-medium text-[#2A1A12]">
-                <CheckCircle2 className="w-4 h-4 text-emerald-600 flex-shrink-0" />
-                <span>{isHindi ? "प्रमाणित वैदिक पंडितों और संस्कृत शोधार्थियों द्वारा सत्यापन" : "Peer-reviewed by verified Vedic Pandits and Sanskrit scholars"}</span>
-              </div>
-              <div className="flex items-center gap-2 text-xs font-medium text-[#2A1A12]">
-                <CheckCircle2 className="w-4 h-4 text-emerald-600 flex-shrink-0" />
-                <span>{isHindi ? "निःशुल्क, सार्वभौमिक एवं सर्व-सुलभ डिजिटल ज्ञान का अधिकार" : "Free, universal open access for practitioners, students, and researchers"}</span>
-              </div>
-              <div className="flex items-center gap-2 text-xs font-medium text-[#2A1A12]">
-                <CheckCircle2 className="w-4 h-4 text-emerald-600 flex-shrink-0" />
-                <span>{isHindi ? "पाण्डुलिपि संरक्षण एवं दुर्लभ ग्रंथों का डिजिटलीकरण" : "Digital preservation of endangered palm-leaf manuscripts and rare commentaries"}</span>
-              </div>
-            </div>
-
-            <div className="pt-3 flex flex-wrap gap-3">
+            <ol className="mt-4 flex flex-wrap gap-2">
+              {STEPS.map(([hi, en], i) => (
+                <li key={en} className="inline-flex items-center gap-2 pl-1 pr-3 py-1 rounded-full bg-[#FFF9EF] border border-[#E3D3B3] text-[13.5px] font-semibold text-[#2A1A12]">
+                  <span className="w-6 h-6 rounded-full bg-[#7E0F15] text-white text-[12px] inline-flex items-center justify-center">{i + 1}</span>
+                  {isHindi ? hi : en}
+                </li>
+              ))}
+            </ol>
+            <ul className="mt-5 space-y-2">
+              {[
+                t("प्रमाणित वैदिक पंडितों और संस्कृत शोधार्थियों द्वारा सत्यापन", "Peer-reviewed by Vedic pandits and Sanskrit scholars"),
+                t("निःशुल्क, सार्वभौमिक एवं सर्व-सुलभ डिजिटल ज्ञान का अधिकार", "Free, open access for practitioners, students and researchers"),
+                t("पाण्डुलिपि संरक्षण एवं दुर्लभ ग्रंथों का डिजिटलीकरण", "Digital preservation of rare manuscripts and commentaries"),
+              ].map((x) => (
+                <li key={x} className="flex gap-2 text-[14.5px] text-[#3A2A1E]">
+                  <CheckCircle2 className="w-5 h-5 text-[#2E7D32] shrink-0" aria-hidden="true" />
+                  {x}
+                </li>
+              ))}
+            </ul>
+            <div className="mt-6 flex flex-wrap gap-2">
               <Link
                 to="/contribute"
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#7E0F15] hover:bg-[#5A0A0F] text-white font-bold text-xs transition-all shadow-xs border border-[#D9A441]"
+                className="inline-flex items-center gap-2 min-h-[44px] px-5 rounded-full bg-[#7E0F15] hover:bg-[#5A0A0F] text-white text-[14px] font-semibold"
               >
-                <HeartHandshake className="w-4 h-4 text-[#2A1A12]" />
-                <span>{isHindi ? "योगदान निर्देशिका पढ़ें" : "Contribution Guidelines"}</span>
+                <HeartHandshake className="w-4 h-4" aria-hidden="true" /> {t("योगदान करें", "Contribute")}
               </Link>
               <Link
                 to="/scholars"
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#FFF9EF] border border-[#E3D3B3] hover:border-[#D9A441] text-[#2A1A12] font-bold text-xs transition-colors"
+                className="inline-flex items-center gap-2 min-h-[44px] px-5 rounded-full border border-[#D9A441] bg-[#FFF6E0] text-[#7E0F15] text-[14px] font-semibold hover:bg-[#F7E5B7]"
               >
-                <Users className="w-4 h-4 text-[#D9A441]" />
-                <span>{isHindi ? "विद्वान मंडल देखें" : "Scholars & Editors"}</span>
+                <Users className="w-4 h-4" aria-hidden="true" /> {t("विद्वान मंडल", "Scholars & editors")}
               </Link>
             </div>
           </div>
-
-          <div className="rounded-2xl border border-[#E3D3B3] overflow-hidden shadow-sm">
-            <img
-              src={bannerKashiGhat}
-              alt="Sacred Tradition"
-              className="w-full h-80 object-cover object-center"
-            />
-          </div>
+          <img
+            src={bannerKashiGhat}
+            alt={t("काशी घाट पर गंगा आरती", "Ganga aarti at a Kashi ghat")}
+            loading="lazy"
+            className="w-full h-[260px] sm:h-[360px] object-cover rounded-[20px] border border-[#E3D3B3] shadow-[0_10px_30px_rgba(120,60,10,0.15)]"
+          />
         </div>
-      </section>
+      </Section>
+
+      <RelatedPolicies current="about" />
     </div>
   );
 }

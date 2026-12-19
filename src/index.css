@@ -64,6 +64,7 @@
     background-color: #FFFFFF;
     color: #111111;
     overflow-x: hidden;
+    overflow-x: clip; /* clip (not hidden) keeps position: sticky working */
   }
 
   body {
@@ -73,6 +74,7 @@
     margin: 0;
     padding: 0;
     overflow-x: hidden;
+    overflow-x: clip;
     font-size: 16px;
     line-height: 1.75;
     -webkit-tap-highlight-color: transparent;
