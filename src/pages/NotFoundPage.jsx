@@ -72,7 +72,7 @@ export default function NotFoundPage({ onOpenSearch }) {
         {/* Canonical Jump Links */}
         <div className="mt-12 pt-8 border-t border-[#E3D3B3] text-left">
           <h2 className="text-xs font-bold uppercase tracking-widest text-[#6B5A4A] mb-4 text-center">
-            {isHindi ? "प्रमुख ज्ञान अनुभाग" : "Canonical Knowledge Sections"}
+            {isHindi ? "प्रमुख ज्ञान अनुभाग" : "Main Library Sections"}
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             {QUICK_PATHS.map((item) => (

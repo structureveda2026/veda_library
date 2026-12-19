@@ -44,13 +44,13 @@ export default function ScriptureReaderPage({ onOpenSearch }) {
       <div className="min-h-[75vh] bg-[#FEF7E7] flex items-center justify-center p-6 text-center">
         <div className="max-w-lg bg-[#FFF9EF] rounded-2xl border border-[#E3D3B3] p-8 shadow-xs space-y-4">
           <BookOpen className="w-12 h-12 text-[#D9A441] mx-auto opacity-70" />
-          <h1 className="font-serif text-2xl font-bold text-[#2A1A12]">
-            {isHindi ? "ग्रंथ पाठ उपलब्ध नहीं है" : "Scripture Reader Not Found"}
+          <h1 className="font-serif text-2xl font-bold text-[#7E0F15]">
+            {isHindi ? "सामग्री शीघ्र आ रही है" : "Content coming soon"}
           </h1>
           <p className="text-xs sm:text-sm text-[#6B5A4A] font-devanagari">
             {isHindi
               ? `क्षमा करें, '${slug}' का डिजिटल वाचन संकलन अभी तैयार हो रहा है। कृपया नीचे दिए गए प्रमुख ग्रंथों में से चुनें:`
-              : `The digital recension for '${slug}' is currently being curated. Please explore from our featured canonical scriptures:`}
+              : `Content for '${slug}' is coming soon. Meanwhile, you can read one of these texts:`}
           </p>
 
           <div className="flex flex-wrap gap-2 justify-center pt-2">

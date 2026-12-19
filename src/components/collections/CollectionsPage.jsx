@@ -143,7 +143,7 @@ export default function CollectionsPage({ onSelectArticle }) {
                 to="/library/collections"
                 className="hover:text-white transition-colors cursor-pointer"
               >
-                {isHindi ? "विशिष्ट संग्रह" : "Curated Collections"}
+                {isHindi ? "विशिष्ट संग्रह" : "Collections"}
               </Link>
               <span className="text-[#D9A441]">›</span>
               <span className="text-[#D9A441] font-semibold">
@@ -158,7 +158,7 @@ export default function CollectionsPage({ onSelectArticle }) {
                 className="inline-flex items-center gap-2 text-xs font-semibold text-[#2A1A12] bg-[#7E0F15] text-white hover:bg-[#ffe052] transition-colors cursor-pointer px-3.5 py-1.5 rounded-full border border-[#D9A441] shadow-xs"
               >
                 <ArrowLeft className="w-3.5 h-3.5" />
-                <span>{isHindi ? "← सभी विशिष्ट संग्रह" : "← All Curated Collections"}</span>
+                <span>{isHindi ? "← सभी विशिष्ट संग्रह" : "← All Collections"}</span>
               </Link>
             </div>
 
@@ -409,7 +409,7 @@ export default function CollectionsPage({ onSelectArticle }) {
                   to="/library/collections"
                   className="block text-center py-2.5 px-4 rounded-xl bg-[#7E0F15] hover:bg-[#5A0A0F] text-white font-bold text-xs shadow-xs transition-colors cursor-pointer border border-[#D9A441]"
                 >
-                  {isHindi ? "सभी ९ संग्रह देखें" : "View All 9 Curated Collections"}
+                  {isHindi ? "सभी ९ संग्रह देखें" : "View All 9 Collections"}
                 </Link>
               </div>
             </div>
@@ -425,8 +425,8 @@ export default function CollectionsPage({ onSelectArticle }) {
   return (
     <div className="bg-[#FEF7E7] min-h-screen text-[#2A1A12]">
       <SEO
-        title={isHindi ? "संग्रह एवं संकलन" : "Curated Collections"}
-        description={isHindi ? "वेद लाइब्रेरी के क्यूरेटेड ज्ञान संग्रह — ग्रंथ, मंत्र, स्तोत्र और पुराण संकलन।" : "Curated knowledge collections of Veda Library — grantha, mantra, stotra, and Purana compilations."}
+        title={isHindi ? "संग्रह एवं संकलन" : "Collections"}
+        description={isHindi ? "वेद लाइब्रेरी के क्यूरेटेड ज्ञान संग्रह — ग्रंथ, मंत्र, स्तोत्र और पुराण संकलन।" : "Knowledge collections of Veda Library — grantha, mantra, stotra, and Purana compilations."}
         canonical="/library/collections"
       />
       {/* Warm Editorial Parchment Hero Banner */}
@@ -458,21 +458,21 @@ export default function CollectionsPage({ onSelectArticle }) {
               {isHindi ? "वेद पुस्तकालय" : "Veda Library"}
             </Link>
             <span className="text-[#D9A441]">›</span>
-            <span className="text-[#FFE9B0] font-bold">{isHindi ? "विशिष्ट संग्रह" : "Curated Archives"}</span>
+            <span className="text-[#FFE9B0] font-bold">{isHindi ? "विशिष्ट संग्रह" : "Collections"}</span>
           </div>
 
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FFE9B0] text-[#7E0F15] border border-[#D9A441] text-[13px] font-bold tracking-wider uppercase mb-3">
             <Sparkles className="w-3.5 h-3.5 text-[#7E0F15]" />
-            <span>{isHindi ? "विशिष्ट संग्रह • प्रमुख संकलन" : "CURATED ARCHIVES • FEATURED COLLECTIONS"}</span>
+            <span>{isHindi ? "विशिष्ट संग्रह • प्रमुख संकलन" : "COLLECTIONS • FEATURED"}</span>
           </div>
 
           <h1 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-white mb-2 leading-tight drop-shadow-md">
-            {isHindi ? "विशिष्ट ज्ञान संग्रह" : "Curated Knowledge Collections"}
+            {isHindi ? "विशिष्ट ज्ञान संग्रह" : "Knowledge Collections"}
           </h1>
           <p className="text-[14px] sm:text-base text-[#FEF7E7]/95 font-devanagari max-w-3xl leading-relaxed mb-6">
             {isHindi
               ? "इस समय पुस्तकालय में सर्वाधिक अध्ययन किए जा रहे प्रमुख वैदिक, मंत्र, पूजा, यज्ञ, संस्कार, दर्शन एवं इतिहास संग्रह।"
-              : "The most explored canonical collections across Vedic scriptures, mantras, pujas, yagyas, samskaras, darshana, and sacred history."}
+              : "Popular collections across Vedic texts, mantras, rituals, and philosophy."}
           </p>
 
           {/* Search Bar inside Collections */}

@@ -38,7 +38,7 @@ export default function VedaFooter({ onOpenSearch }) {
   const resourceLinks = [
     { label: isHindi ? "ग्रंथ संग्रह" : "Grantha Archive", path: "/library/collections" },
     { label: isHindi ? "शास्त्रीय आलेख" : "Articles & Research", path: "/library/articles" },
-    { label: isHindi ? "विषय सूची" : "Canonical Topics", path: "/library/knowledge" },
+    { label: isHindi ? "विषय सूची" : "All Topics", path: "/library/knowledge" },
     { label: isHindi ? "विद्वान निर्देशिका" : "Scholars Directory", path: "/scholars" },
     { label: isHindi ? "संदर्भ एवं भाष्य" : "Source Attribution", path: "/source-attribution" },
   ];
@@ -137,7 +137,7 @@ export default function VedaFooter({ onOpenSearch }) {
                 <span>
                   {isHindi
                     ? "पद-पाठ एवं शास्त्रीय संरचना आधारित"
-                    : "Text-First Canonical Structure"}
+                    : "Original Text First"}
                 </span>
               </div>
             </div>

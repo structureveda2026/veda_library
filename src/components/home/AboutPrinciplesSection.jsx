@@ -50,7 +50,7 @@ export default function AboutPrinciplesSection() {
                 <p className="text-xs text-[#6B543E] font-devanagari leading-relaxed">
                   {isHindi
                     ? "प्रामाणिक शास्त्रीय आधार पर आधारित संग्रह"
-                    : "Grounded firmly in canonical authority"}
+                    : "Based on original texts"}
                 </p>
               </div>
             </div>

@@ -233,6 +233,8 @@ export default function UpanishadDarshanaPage({ onOpenSearch }) {
   const [muktikaVedaFilter, setMuktikaVedaFilter] = useState("all");
   const [muktikaCategoryFilter, setMuktikaCategoryFilter] = useState("all");
   const [muktikaSearch, setMuktikaSearch] = useState("");
+  const [showAllUpanishads, setShowAllUpanishads] = useState(false);
+  const [showAllMuktika, setShowAllMuktika] = useState(false);
 
   const filtered108Upanishads = useMemo(() => {
     return (MUKTIKA_108_UPANISHADS_DATA || []).filter((u) => {
@@ -372,11 +374,11 @@ export default function UpanishadDarshanaPage({ onOpenSearch }) {
         <div className="relative z-10 max-w-[1200px] mx-auto">
           {/* Breadcrumb */}
           <div className="flex items-center gap-1.5 text-[13px] text-[#6B5A4A] mb-3 font-medium">
-            <Link to="/" className="hover:text-[#7E0F15] transition-colors">
+            <Link to="/" className="hover:text-[#7E0F15] transition-colors min-h-[44px] md:min-h-0 inline-flex items-center">
               {isHindi ? "होम" : "Home"}
             </Link>
             <span className="text-[#B8893A]">›</span>
-            <Link to="/library" className="hover:text-[#7E0F15] transition-colors">
+            <Link to="/library" className="hover:text-[#7E0F15] transition-colors min-h-[44px] md:min-h-0 inline-flex items-center">
               {isHindi ? "वैदिक ज्ञानकोष" : "Library"}
             </Link>
             <span className="text-[#B8893A]">›</span>
@@ -419,7 +421,7 @@ export default function UpanishadDarshanaPage({ onOpenSearch }) {
                         handleToggleSound("hero-shanti", e)
                       }
                       title={isHindi ? "ध्वनि श्रवण" : "Listen Audio"}
-                      className={`px-2.5 py-1 rounded-lg text-xs font-semibold flex items-center gap-1 transition-all cursor-pointer ${
+                      className={`min-h-[44px] md:min-h-0 px-2.5 py-1 rounded-lg text-xs font-semibold flex items-center gap-1 transition-all cursor-pointer ${
                         playingId === "hero-shanti"
                           ? "bg-[#7E0F15] text-white shadow-xs animate-pulse font-bold"
                           : "bg-[#FFF9EF] hover:bg-[#FFF6E0] text-[#2A1A12] border border-[#E3D3B3]"
@@ -446,7 +448,7 @@ export default function UpanishadDarshanaPage({ onOpenSearch }) {
                         )
                       }
                       title={isHindi ? "मंत्र कॉपी करें" : "Copy Mantra"}
-                      className="p-1.5 rounded-lg bg-[#FFF9EF] hover:bg-[#FFF6E0] text-[#2A1A12] border border-[#E3D3B3] transition-colors cursor-pointer"
+                      className="min-h-[44px] min-w-[44px] md:min-h-0 md:min-w-0 inline-flex items-center justify-center p-1.5 rounded-lg bg-[#FFF9EF] hover:bg-[#FFF6E0] text-[#2A1A12] border border-[#E3D3B3] transition-colors cursor-pointer"
                     >
                       {copiedId === "hero-shanti" ? (
                         <Check className="w-3.5 h-3.5 text-emerald-600" />
@@ -580,7 +582,7 @@ export default function UpanishadDarshanaPage({ onOpenSearch }) {
               {
                 id: "muktika",
                 label: "१०८ मुक्तिक कोष",
-                en: "108 Muktika Canon",
+                en: "108 Muktika Upanishads",
                 icon: Sun,
               },
             ].map((t) => {
@@ -590,7 +592,7 @@ export default function UpanishadDarshanaPage({ onOpenSearch }) {
                 <button
                   key={t.id}
                   onClick={() => handleTabChange(t.id)}
-                  className={`px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold flex items-center gap-2 whitespace-nowrap transition-all duration-200 cursor-pointer border ${
+                  className={`min-h-[44px] md:min-h-0 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold flex items-center gap-2 whitespace-nowrap transition-all duration-200 cursor-pointer border ${
                     isActive
                       ? "bg-[#7E0F15] text-white border-[#D9A441] shadow-xs font-bold scale-[1.02]"
                       : "bg-[#FFF9EF] text-[#2A1A12] hover:border-[#D9A441] border-[#E3D3B3] shadow-2xs"
@@ -647,7 +649,7 @@ export default function UpanishadDarshanaPage({ onOpenSearch }) {
                     setReaderCategory("upanishads");
                     setSelectedReaderSlug("prashna-upanishad");
                   }}
-                  className={`px-3.5 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+                  className={`min-h-[44px] md:min-h-0 px-3.5 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
                     readerCategory === "upanishads"
                       ? "bg-[#7E0F15] hover:bg-[#5A0A0F] text-white shadow-xs font-bold"
                       : "text-stone-700 hover:text-[#78350F] hover:bg-[#FFF9EF]"
@@ -661,7 +663,7 @@ export default function UpanishadDarshanaPage({ onOpenSearch }) {
                     setReaderCategory("darshanas");
                     setSelectedReaderSlug("yoga");
                   }}
-                  className={`px-3.5 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+                  className={`min-h-[44px] md:min-h-0 px-3.5 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
                     readerCategory === "darshanas"
                       ? "bg-[#7E0F15] hover:bg-[#5A0A0F] text-white shadow-xs font-bold"
                       : "text-stone-700 hover:text-[#78350F] hover:bg-[#FFF9EF]"
@@ -693,7 +695,7 @@ export default function UpanishadDarshanaPage({ onOpenSearch }) {
                       key={item.slug}
                       type="button"
                       onClick={() => setSelectedReaderSlug(item.slug)}
-                      className={`px-3.5 py-2 rounded-xl text-xs font-bold flex items-center gap-2 transition-all cursor-pointer border ${
+                      className={`min-h-[44px] md:min-h-0 px-3.5 py-2 rounded-xl text-xs font-bold flex items-center gap-2 transition-all cursor-pointer border ${
                         isSelected
                           ? "bg-[#7E0F15] hover:bg-[#5A0A0F] text-white border-amber-800 shadow-xs"
                           : "bg-[#FBF9F5] text-[#1E293B] hover:bg-[#FFF9EF] hover:text-[#78350F] border-amber-200/70 hover:-translate-y-0.5"
@@ -831,7 +833,9 @@ export default function UpanishadDarshanaPage({ onOpenSearch }) {
                   <div
                     key={u.id}
                     onClick={() => navigate(`/library/upanishad/${u.slug}`)}
-                    className={`bg-[#FFF9EF] rounded-2xl border border-[#E3D3B3] hover:border-[#D9A441] shadow-2xs hover:shadow-lg hover:-translate-y-1 transition-all duration-300 p-5 sm:p-6 flex flex-col justify-between group relative cursor-pointer ${
+                    className={`bg-[#FFF9EF] rounded-2xl border border-[#E3D3B3] hover:border-[#D9A441] shadow-2xs hover:shadow-lg hover:-translate-y-1 transition-all duration-300 p-5 sm:p-6 ${
+                      idx >= 6 && !showAllUpanishads ? "hidden md:flex" : "flex"
+                    } flex-col justify-between group relative cursor-pointer ${
                       u.slug === "brihadaranyaka-upanishad" ? "md:col-span-2 lg:col-span-2 border-[#D9A441]/70" : ""
                     }`}
                   >
@@ -896,10 +900,10 @@ export default function UpanishadDarshanaPage({ onOpenSearch }) {
                           e.stopPropagation();
                           navigate(`/library/upanishad/${u.slug}`);
                         }}
-                        className="text-xs font-bold text-[#6B5A4A] hover:text-[#2A1A12] flex items-center gap-1 cursor-pointer transition-colors"
+                        className="min-h-[44px] md:min-h-0 text-xs font-bold text-[#6B5A4A] hover:text-[#2A1A12] flex items-center gap-1 cursor-pointer transition-colors"
                       >
                         <Info className="w-3.5 h-3.5 text-[#D9A441]" />
-                        <span>{isHindi ? "दार्शनिक सार" : "Philosophical Essence"}</span>
+                        <span>{isHindi ? "दार्शनिक सार" : "Key Teachings"}</span>
                       </button>
 
                       <div className="flex items-center gap-1.5">
@@ -911,16 +915,16 @@ export default function UpanishadDarshanaPage({ onOpenSearch }) {
                             setSelectedReaderSlug(u.slug);
                             handleTabChange("reader", u.slug);
                           }}
-                          className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-[#7E0F15] text-white hover:bg-[#7E0F15] text-white/90 text-[#2A1A12] font-bold text-xs transition-colors shadow-2xs cursor-pointer border border-[#D9A441] hover:border-[#D9A441]"
+                          className="min-h-[44px] md:min-h-0 inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-[#7E0F15] text-white hover:bg-[#5A0A0F] font-bold text-xs transition-colors shadow-2xs cursor-pointer border border-[#D9A441]"
                           title={isHindi ? "मूल मन्त्र एवं अनुवाद पढ़ें" : "Read Verses & Translation"}
                         >
-                          <BookOpen className="w-3 h-3 text-[#2A1A12]" />
+                          <BookOpen className="w-3 h-3 text-white" />
                           <span>{isHindi ? "मन्त्र वाचन" : "Read Verses"}</span>
                         </button>
                         <Link
                           to={`/library/upanishad/${u.slug}`}
                           onClick={(e) => e.stopPropagation()}
-                          className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-[#FFF9EF] text-[#2A1A12] hover:border-[#D9A441] border border-[#E3D3B3] font-bold text-xs transition-colors"
+                          className="min-h-[44px] md:min-h-0 inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-[#FFF9EF] text-[#2A1A12] hover:border-[#D9A441] border border-[#E3D3B3] font-bold text-xs transition-colors"
                           title={isHindi ? "विस्तृत उपनिषद संरचना" : "Detailed Structure"}
                         >
                           <span>{isHindi ? "संरचना" : "Structure"}</span>
@@ -932,6 +936,21 @@ export default function UpanishadDarshanaPage({ onOpenSearch }) {
                 );
               })}
             </div>
+            {filteredUpanishads.length > 6 && (
+              <div className="md:hidden flex justify-center pt-2">
+                <button
+                  type="button"
+                  onClick={() => setShowAllUpanishads((prev) => !prev)}
+                  className="min-h-[44px] px-6 py-2.5 rounded-xl bg-[#7E0F15] hover:bg-[#5A0A0F] text-white text-sm font-bold shadow-xs transition-colors cursor-pointer"
+                >
+                  {showAllUpanishads
+                    ? (isHindi ? "कम दिखाएँ" : "Show less")
+                    : (isHindi
+                        ? `और दिखाएँ (${filteredUpanishads.length - 6} शेष)`
+                        : `Show more (${filteredUpanishads.length - 6} more)`)}
+                </button>
+              </div>
+            )}
           </div>
         )}
 
@@ -1096,7 +1115,7 @@ export default function UpanishadDarshanaPage({ onOpenSearch }) {
                     </div>
 
                     <div className="mt-3 text-xs text-stone-600 font-devanagari">
-                      <strong>{isHindi ? "स्वीकृत प्रमाण:" : "Epistemic Means (Pramanas):"}</strong> {d.pramanas.join(", ")}
+                      <strong>{isHindi ? "स्वीकृत प्रमाण:" : "Means of Knowledge (Pramanas):"}</strong> {d.pramanas.join(", ")}
                     </div>
                   </div>
 
@@ -1211,7 +1230,7 @@ export default function UpanishadDarshanaPage({ onOpenSearch }) {
               <p className="text-sm text-[#6B5A4A] font-devanagari leading-relaxed">
                 {isHindi
                   ? "मुक्तिक उपनिषद में मर्यादा पुरुषोत्तम भगवान श्रीराम ने पवनपुत्र श्री हनुमान जी को समस्त १०८ उपनिषदों का प्रामाणिक क्रम एवं मुक्ति-मार्ग का उपदेश दिया। वेदों (ऋक्, यजुष्, साम, अथर्व) एवं साधना-परंपराओं (सामान्य वेदान्त, संन्यास, शाक्त, वैष्णव, शैव, योग) के अनुसार इनका सुव्यवस्थित विभाजन।"
-                  : "In the Muktika Upanishad, Lord Rama imparts to Hanuman the canonical order of the 108 Upanishads and the path to liberation, organized across the four Vedas and seven traditions."}
+                  : "In the Muktika Upanishad, Lord Rama shares with Hanuman the traditional list of the 108 Upanishads and the path to liberation, organized across the four Vedas and seven traditions."}
               </p>
 
               {/* By Veda Bento Bar */}
@@ -1308,8 +1327,11 @@ export default function UpanishadDarshanaPage({ onOpenSearch }) {
                     <button
                       key={cat.id}
                       type="button"
-                      onClick={() => setMuktikaCategoryFilter(cat.id)}
-                      className={`px-3 py-1 rounded-full whitespace-nowrap font-medium text-[13px] border transition-all cursor-pointer ${
+                      onClick={() => {
+                        setMuktikaCategoryFilter(cat.id);
+                        setShowAllMuktika(false);
+                      }}
+                      className={`min-h-[44px] md:min-h-0 px-3 py-1 rounded-full whitespace-nowrap font-medium text-[13px] border transition-all cursor-pointer ${
                         isSelected
                           ? "bg-[#7E0F15] text-white border-[#D9A441] font-bold shadow-2xs"
                           : "bg-[#FFF9EF] text-[#6B5A4A] border-[#E3D3B3] hover:border-[#D9A441] hover:text-[#2A1A12]"
@@ -1324,7 +1346,7 @@ export default function UpanishadDarshanaPage({ onOpenSearch }) {
 
             {/* 108 Upanishads Bento Cards Grid */}
             <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
-              {filtered108Upanishads.map((u) => {
+              {filtered108Upanishads.map((u, idx) => {
                 const isMukhya = u.category.includes("दशोपनिषद्");
                 const uSlug =
                   u.slug ||
@@ -1340,7 +1362,9 @@ export default function UpanishadDarshanaPage({ onOpenSearch }) {
                   <div
                     key={u.order}
                     onClick={() => navigate(`/library/upanishad/${uSlug}`)}
-                    className={`p-4 sm:p-5 rounded-2xl bg-[#FFF9EF] border border-[#E3D3B3] hover:border-[#D9A441] shadow-2xs hover:shadow-md hover:-translate-y-0.5 transition-all flex flex-col justify-between group cursor-pointer ${
+                    className={`p-4 sm:p-5 rounded-2xl bg-[#FFF9EF] border border-[#E3D3B3] hover:border-[#D9A441] shadow-2xs hover:shadow-md hover:-translate-y-0.5 transition-all ${
+                      idx >= 6 && !showAllMuktika ? "hidden sm:flex" : "flex"
+                    } flex-col justify-between group cursor-pointer ${
                       isMukhya ? "border-[#D9A441]/50 bg-[#FFF6E0]/20" : ""
                     }`}
                   >
@@ -1384,9 +1408,9 @@ export default function UpanishadDarshanaPage({ onOpenSearch }) {
                             setSelectedReaderSlug(readerMatch.slug);
                             handleTabChange("reader", readerMatch.slug);
                           }}
-                          className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-[#7E0F15] text-white hover:bg-[#7E0F15] text-white/90 text-[#2A1A12] font-bold text-[13px] shadow-2xs border border-[#D9A441] cursor-pointer"
+                          className="min-h-[44px] md:min-h-0 inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-[#7E0F15] text-white hover:bg-[#5A0A0F] font-bold text-[13px] shadow-2xs border border-[#D9A441] cursor-pointer"
                         >
-                          <BookOpen className="w-3 h-3 text-[#2A1A12]" />
+                          <BookOpen className="w-3 h-3 text-white" />
                           <span>{isHindi ? "मूल पाठ" : "Root Text"}</span>
                         </button>
                       ) : (
@@ -1400,6 +1424,22 @@ export default function UpanishadDarshanaPage({ onOpenSearch }) {
                 );
               })}
             </div>
+
+            {filtered108Upanishads.length > 6 && (
+              <div className="sm:hidden flex justify-center pt-2">
+                <button
+                  type="button"
+                  onClick={() => setShowAllMuktika((prev) => !prev)}
+                  className="min-h-[44px] px-6 py-2.5 rounded-xl bg-[#7E0F15] hover:bg-[#5A0A0F] text-white text-sm font-bold shadow-xs transition-colors cursor-pointer"
+                >
+                  {showAllMuktika
+                    ? (isHindi ? "कम दिखाएँ" : "Show less")
+                    : (isHindi
+                        ? `और दिखाएँ (${filtered108Upanishads.length - 6} शेष)`
+                        : `Show more (${filtered108Upanishads.length - 6} more)`)}
+                </button>
+              </div>
+            )}
 
             {filtered108Upanishads.length === 0 && (
               <div className="p-6 sm:p-8 text-center bg-[#FFF9EF] rounded-2xl border border-[#E3D3B3] text-[#6B5A4A]">

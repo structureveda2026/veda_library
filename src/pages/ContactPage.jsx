@@ -367,7 +367,7 @@ export default function ContactPage() {
                 </div>
                 <div>
                   <h4 className="font-serif font-bold text-sm text-[#2A1A12]">
-                    {isHindi ? "वैदिक शोध पीठ (Research Sanctum)" : "Vedic Research Hub"}
+                    {isHindi ? "वैदिक शोध पीठ" : "Vedic Research Hub"}
                   </h4>
                   <p className="text-xs text-[#6B5A4A] mt-1 leading-relaxed">
                     {isHindi

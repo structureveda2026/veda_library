@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useMemo } from "react";
-import { useParams, useNavigate, useSearchParams, Link } from "react-router-dom";
+import { useParams, useNavigate, useSearchParams, useLocation, Link } from "react-router-dom";
 import SEO from "../components/common/SEO.jsx";
 import GlobalLoading from "../components/common/GlobalLoading.jsx";
 import {
@@ -829,14 +829,27 @@ export default function SubjectDetailPage({
   overrideSubject,
 } = {}) {
   const params = useParams();
+  const location = useLocation();
   const slug =
     overrideSubject ??
     params.slug ??
     params.subject ??
     params.subcategorySlug ??
     "rigveda";
+  const pathLower = location.pathname.toLowerCase();
+  const inferredCategory = pathLower.startsWith("/library/purana")
+    ? "purana"
+    : pathLower.startsWith("/library/itihasa")
+      ? "itihasa"
+      : pathLower.startsWith("/library/darshana")
+        ? "darshana"
+        : pathLower.startsWith("/library/upanishad")
+          ? "upanishad"
+          : pathLower.startsWith("/library/samhita")
+            ? "samhita"
+            : "veda";
   const rawCategory =
-    overrideCategory ?? params.category ?? params.categorySlug ?? "veda";
+    overrideCategory ?? params.category ?? params.categorySlug ?? inferredCategory;
   const normalizedCategory = normalizeCategorySlugInput(rawCategory);
   const category = normalizedCategory;
   const isVedaHierarchyCategory = ["veda", "samhita"].includes(category);
@@ -1423,23 +1436,58 @@ export default function SubjectDetailPage({
 
   if (isVedaHierarchyCategory && !liveData?.isLive) {
     return (
-      <main className="grid min-h-[60vh] place-items-center bg-[#FFF9EF] px-4 py-12 text-[#2A1A12]">
-        <section className="max-w-lg text-center" role={vedaLoading ? "status" : "alert"}>
-          <h1 className="font-serif text-2xl font-bold">
+      <main className="grid min-h-[60vh] place-items-center bg-[#FEF7E7] px-4 py-12 text-[#2A1A12]">
+        <section className="max-w-lg rounded-2xl border border-[#E3D3B3] bg-[#FFF9EF] p-8 text-center shadow-xs" role={vedaLoading ? "status" : "alert"}>
+          <h1 className="font-serif text-2xl font-bold text-[#7E0F15]">
             {vedaLoading
               ? (isHindi ? "वेद डेटा लोड हो रहा है…" : "Loading Veda content…")
-              : (isHindi ? "वेद सामग्री उपलब्ध नहीं है" : "Veda content not available")}
+              : (isHindi ? "वेद सामग्री उपलब्ध नहीं है" : "Content coming soon")}
           </h1>
           {!vedaLoading && (
             <p className="mt-2 text-sm leading-6 text-[#6B5A4A]">
               {isHindi
-                ? "यह वेद या इसकी संरचना अभी API में उपलब्ध नहीं है। कृपया बाद में पुनः प्रयास करें।"
-                : "This Veda or its structure is not available from the library API yet. Please try again later."}
+                ? "यह पाठ अभी तैयार किया जा रहा है। कृपया बाद में पुनः प्रयास करें।"
+                : "This section is being prepared. Please check back soon."}
             </p>
           )}
-          <Link to="/library/veda" className="mt-5 inline-flex rounded-lg bg-[#7E0F15] text-white px-4 py-2 text-sm font-bold hover:bg-[#ffe052]">
-            {isHindi ? "सभी वेद देखें" : "Browse all Vedas"}
+          <Link to="/library/veda" className="mt-5 min-h-[44px] inline-flex items-center justify-center rounded-lg bg-[#7E0F15] text-white px-5 py-2.5 text-sm font-bold hover:bg-[#5A0A0F] transition-colors">
+            {isHindi ? "सभी वेद देखें" : "Back to Vedas"}
           </Link>
+        </section>
+      </main>
+    );
+  }
+
+  const isEmptyPuranaOrItihasa =
+    (category === "purana" || category === "itihasa") &&
+    !isLiveDataValid &&
+    !SUBJECTS_DATA[key] &&
+    !SUBJECTS_DATA[subject];
+
+  if (isEmptyPuranaOrItihasa) {
+    return (
+      <main className="grid min-h-[65vh] place-items-center bg-[#FEF7E7] px-4 py-12 text-[#2A1A12]">
+        <section className="max-w-lg rounded-2xl border border-[#E3D3B3] bg-[#FFF9EF] p-8 text-center shadow-xs space-y-4">
+          <div className="w-12 h-12 rounded-full bg-[#FEF7E7] border border-[#E3D3B3] text-[#7E0F15] flex items-center justify-center mx-auto">
+            <BookOpen className="w-6 h-6" aria-hidden="true" />
+          </div>
+          <h1 className="font-serif text-2xl sm:text-3xl font-bold text-[#7E0F15]">
+            {isHindi ? "सामग्री शीघ्र आ रही है" : "Content coming soon"}
+          </h1>
+          <p className="text-sm leading-relaxed text-[#6B5A4A]">
+            {isHindi
+              ? `${subjectData?.name || slug} का पाठ अभी तैयार किया जा रहा है।`
+              : `The text for ${subjectData?.enName || slug} is being prepared and will be added soon.`}
+          </p>
+          <div className="pt-2">
+            <Link
+              to="/puranas"
+              className="min-h-[44px] inline-flex items-center justify-center gap-2 rounded-xl bg-[#7E0F15] hover:bg-[#5A0A0F] text-white px-5 py-2.5 text-sm font-bold transition-colors"
+            >
+              <ArrowLeft className="w-4 h-4" aria-hidden="true" />
+              <span>{isHindi ? "पुराण एवं इतिहास पर लौटें" : "Back to Puranas & Epics"}</span>
+            </Link>
+          </div>
         </section>
       </main>
     );

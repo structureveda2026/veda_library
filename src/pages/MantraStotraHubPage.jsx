@@ -140,7 +140,7 @@ export default function MantraStotraHubPage() {
       currentType === "all" ||
       currentType === "mantra-stotra"
     ) {
-      return isHindi ? "मंत्र एवं स्तोत्र साधना" : "Mantra & Stotra Sanctuary";
+      return isHindi ? "मंत्र एवं स्तोत्र साधना" : "Mantra & Stotra Library";
     }
     const TYPE_LABELS = {
       mantra: { hi: "वैदिक महामंत्र", en: "Vedic Mantras" },
@@ -226,6 +226,7 @@ export default function MantraStotraHubPage() {
   const deityScrollRef = useRef(null);
 
   const [viewMode, setViewMode] = useState("grid"); // "grid" | "list"
+  const [showAllMobile, setShowAllMobile] = useState(false);
   const [toastMessage, setToastMessage] = useState(null);
 
   const triggerToast = (msg) => {
@@ -966,7 +967,7 @@ export default function MantraStotraHubPage() {
               type="button"
               onClick={(e) => handleToggleAudio(m, e)}
               aria-label={isPlaying ? L("Stop audio", "ध्वनि रोकें") : L("Listen", "सुनें")}
-              className={`inline-flex items-center gap-1.5 min-h-[36px] px-3 rounded-full border text-[13px] font-semibold transition-colors cursor-pointer ${
+              className={`inline-flex items-center gap-1.5 min-h-[44px] sm:min-h-[36px] px-3 rounded-full border text-[13px] font-semibold transition-colors cursor-pointer ${
                 isPlaying
                   ? "bg-[#7E0F15] border-[#7E0F15] text-white"
                   : "bg-[#FFF6E0] border-[#E3D3B3] text-[#7E0F15] hover:border-[#D9A441]"
@@ -1240,7 +1241,7 @@ export default function MantraStotraHubPage() {
                     data-active-category={active ? "true" : "false"}
                     aria-pressed={active}
                     onClick={() => updateParams({ category: cat.id })}
-                    className={`shrink-0 min-h-[36px] px-4 rounded-full text-[13.5px] font-semibold border transition-colors cursor-pointer whitespace-nowrap ${
+                    className={`shrink-0 min-h-[44px] sm:min-h-[36px] px-4 rounded-full text-[13.5px] font-semibold border transition-colors cursor-pointer whitespace-nowrap ${
                       active
                         ? "bg-[#7E0F15] border-[#7E0F15] text-white"
                         : "bg-[#FFF9EF] border-[#E3D3B3] text-[#7E0F15] hover:border-[#B8893A] hover:bg-[#FFF1D6]"
@@ -1262,7 +1263,7 @@ export default function MantraStotraHubPage() {
                   aria-label={label}
                   aria-pressed={viewMode === id}
                   onClick={() => setViewMode(id)}
-                  className={`w-8 h-8 inline-flex items-center justify-center rounded-full transition-colors cursor-pointer ${
+                  className={`w-11 h-11 sm:w-8 sm:h-8 inline-flex items-center justify-center rounded-full transition-colors cursor-pointer ${
                     viewMode === id ? "bg-[#7E0F15] text-white" : "text-[#7E0F15] hover:bg-[#F7E5B7]"
                   }`}
                 >
@@ -1296,7 +1297,7 @@ export default function MantraStotraHubPage() {
             <button
               type="button"
               onClick={() => setSearchParams(isAllType ? {} : defaultType === currentType ? {} : { type: currentType })}
-              className="text-[13.5px] font-semibold text-[#7E0F15] underline underline-offset-4 cursor-pointer ml-1"
+              className="min-h-[44px] sm:min-h-0 inline-flex items-center text-[13.5px] font-semibold text-[#7E0F15] underline underline-offset-4 cursor-pointer ml-1"
             >
               {L("Clear all", "सब हटाएँ")}
             </button>
@@ -1335,13 +1336,51 @@ export default function MantraStotraHubPage() {
               </div>
             </div>
           ) : viewMode === "grid" ? (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-              {filteredMantras.map((m) => renderCard(m, "grid"))}
-            </div>
+            <>
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                {filteredMantras.map((m, idx) => (
+                  <div key={m.id || m.slug || idx} className={idx >= 6 && !showAllMobile ? "hidden sm:block" : "block"}>
+                    {renderCard(m, "grid")}
+                  </div>
+                ))}
+              </div>
+              {filteredMantras.length > 6 && (
+                <div className="sm:hidden flex justify-center mt-6">
+                  <button
+                    type="button"
+                    onClick={() => setShowAllMobile((prev) => !prev)}
+                    className="min-h-[44px] px-6 py-2.5 rounded-xl bg-[#7E0F15] hover:bg-[#5A0A0F] text-white text-sm font-bold shadow-xs transition-colors cursor-pointer"
+                  >
+                    {showAllMobile
+                      ? L("Show less", "कम दिखाएँ")
+                      : L(`Show more (${filteredMantras.length - 6} more)`, `और दिखाएँ (${filteredMantras.length - 6} शेष)`)}
+                  </button>
+                </div>
+              )}
+            </>
           ) : (
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-3">
-              {filteredMantras.map((m) => renderCard(m, "list"))}
-            </div>
+            <>
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-3">
+                {filteredMantras.map((m, idx) => (
+                  <div key={m.id || m.slug || idx} className={idx >= 6 && !showAllMobile ? "hidden sm:block" : "block"}>
+                    {renderCard(m, "list")}
+                  </div>
+                ))}
+              </div>
+              {filteredMantras.length > 6 && (
+                <div className="sm:hidden flex justify-center mt-6">
+                  <button
+                    type="button"
+                    onClick={() => setShowAllMobile((prev) => !prev)}
+                    className="min-h-[44px] px-6 py-2.5 rounded-xl bg-[#7E0F15] hover:bg-[#5A0A0F] text-white text-sm font-bold shadow-xs transition-colors cursor-pointer"
+                  >
+                    {showAllMobile
+                      ? L("Show less", "कम दिखाएँ")
+                      : L(`Show more (${filteredMantras.length - 6} more)`, `और दिखाएँ (${filteredMantras.length - 6} शेष)`)}
+                  </button>
+                </div>
+              )}
+            </>
           )}
         </div>
 
@@ -1363,7 +1402,7 @@ export default function MantraStotraHubPage() {
                       updateParams({ tag: active ? "" : t });
                       document.getElementById("collection")?.scrollIntoView({ behavior: "smooth" });
                     }}
-                    className={`min-h-[34px] px-3.5 rounded-full border text-[13px] font-semibold transition-colors cursor-pointer ${
+                    className={`min-h-[44px] sm:min-h-[34px] px-3.5 rounded-full border text-[13px] font-semibold transition-colors cursor-pointer ${
                       active
                         ? "bg-[#7E0F15] border-[#7E0F15] text-white"
                         : "bg-[#FFF6E0] border-[#E3D3B3] text-[#6B5A4A] hover:text-[#7E0F15] hover:border-[#D9A441]"

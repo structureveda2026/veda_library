@@ -19,7 +19,7 @@ export const CORE_HUB_BENTO_CARDS = [
     pillCounter: "४ संहिताएँ • २१+ शाखाएँ",
     enPillCounter: "4 Samhitas • 20,000+ Verses",
     desc: "अपौरुषेय श्रुति एवं सनातन ज्ञान का मूल स्रोत। संहिता, ब्राह्मण, आरण्यक एवं प्रामाणिक शाखा परंपरा।",
-    enDesc: "The primeval shruti corpus of Samhitas, Brahmanas, Aranyakas, and canonical Shakhas.",
+    enDesc: "Samhitas, Brahmanas, Aranyakas, and traditional Shakhas.",
     keyTags: ["ऋग्वेद", "यजुर्वेद", "सामवेद", "अथर्ववेद"],
     enKeyTags: ["Rigveda", "Yajurveda", "Samaveda", "Atharvaveda"],
     topBorder: "border-t-[#D9A441]",
@@ -146,7 +146,7 @@ export default function ExploreKnowledgeSection({ onSelectCategory, onNavigateKn
             <p className={`text-xs sm:text-sm text-[#555555] mt-1 max-w-2xl leading-relaxed ${isHindi ? "font-devanagari" : ""}`}>
               {isHindi
                 ? "छह प्रमुख ज्ञान केंद्र — अपनी रुचि के अनुसार किसी भी ज्ञान परंपरा से शुरुआत करें और प्रामाणिक ग्रंथों का अध्ययन करें।"
-                : "Six Core Knowledge Hubs — Discover canonical Vedic traditions, sacred chants, Upanishads, and authentic rituals."}
+                : "Six main areas — Vedas, Upanishads, Puranas, Mantras, Jyotisha, and rituals."}
             </p>
           </div>
 

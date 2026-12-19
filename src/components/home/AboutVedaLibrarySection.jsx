@@ -81,7 +81,7 @@ export default function AboutVedaLibrarySection({ onNavigateKnowledge }) {
           <p className={`text-xs sm:text-sm text-[#555555] leading-relaxed ${isHindi ? "font-devanagari" : ""}`}>
             {isHindi
               ? "चारों वेद, उपनिषद, पुराण, दर्शन, मंत्र, स्तोत्र, ज्योतिष, वास्तु, संस्कार एवं तीर्थ—समस्त शास्त्रीय विषयों का संदर्भ सहित व्यवस्थित अनुशीलन।"
-              : "From the Rigveda to classical Upanishads, Puranas, Mantras, Stotras, Jyotisha and Vastu—explore sacred traditions with canonical clarity."}
+              : "Read the Vedas, Upanishads, Puranas, Mantras, Stotras, Jyotisha, and Vastu in one clear library."}
           </p>
 
           <div className="pt-1">

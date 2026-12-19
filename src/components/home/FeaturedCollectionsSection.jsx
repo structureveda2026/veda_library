@@ -28,7 +28,7 @@ export default function FeaturedCollectionsSection({ onNavigateCollections }) {
             <div className="flex items-center gap-1.5 mb-1">
               <Sparkles className="w-3.5 h-3.5 text-[#D9A441]" />
               <span className="text-[11px] font-bold uppercase tracking-widest text-[#555555]">
-                {isHindi ? "विशिष्ट संग्रह" : "CURATED ARCHIVES"}
+                {isHindi ? "विशिष्ट संग्रह" : "FEATURED COLLECTIONS"}
               </span>
             </div>
             <h2 className="font-serif text-2xl sm:text-3xl font-bold text-[#111111]">
@@ -37,7 +37,7 @@ export default function FeaturedCollectionsSection({ onNavigateCollections }) {
             <p className={`text-xs sm:text-sm text-[#555555] mt-0.5 ${isHindi ? "font-devanagari" : ""}`}>
               {isHindi
                 ? "पुस्तकालय में सर्वाधिक अध्ययन किए जा रहे विशिष्ट वैदिक संग्रह।"
-                : "Most explored and studied curated collections in the library."}
+                : "Popular collections across the library."}
             </p>
           </div>
 

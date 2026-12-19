@@ -53,6 +53,7 @@ export default function ScriptureReaderView({ scripture, initialChapterId = null
   );
   const [viewMode, setViewMode] = useState("reader"); // "reader" | "chapters"
   const [pageSize, setPageSize] = useState(10);
+  const [showAllMobile, setShowAllMobile] = useState(false);
   const [currentPage, setCurrentPage] = useState(1);
   const [jumpTo, setJumpTo] = useState("");
   const [searchText, setSearchText] = useState("");
@@ -91,6 +92,7 @@ export default function ScriptureReaderView({ scripture, initialChapterId = null
 
   useEffect(() => {
     setCurrentPage(1);
+    setShowAllMobile(false);
     setJumpTo("");
     if (typeof window !== "undefined" && window.speechSynthesis) {
       window.speechSynthesis.cancel();
@@ -678,14 +680,16 @@ export default function ScriptureReaderView({ scripture, initialChapterId = null
                 </p>
               </div>
             ) : (
-              visibleItems.map((item) => {
+              visibleItems.map((item, idx) => {
                 const isPlayingThis = playingNumber === item.number;
                 const isCopiedThis = copiedNumber === item.number;
 
                 return (
                   <article
                     key={item.number}
-                    className="group rounded-2xl border border-[#E3D3B3] hover:border-[#D9A441] bg-[#FFF9EF] p-5 sm:p-7 shadow-xs hover:shadow-md transition-all duration-300 relative overflow-hidden"
+                    className={`group rounded-2xl border border-[#E3D3B3] hover:border-[#D9A441] bg-[#FFF9EF] p-5 sm:p-7 shadow-xs hover:shadow-md transition-all duration-300 relative overflow-hidden ${
+                      idx >= 3 && !showAllMobile ? "hidden md:block" : ""
+                    }`}
                   >
                     {/* Top Golden Accent Line */}
                     <div className="absolute top-0 left-0 right-0 h-1 bg-[#D9A441]" />
@@ -709,7 +713,7 @@ export default function ScriptureReaderView({ scripture, initialChapterId = null
                           type="button"
                           onClick={() => handleToggleSpeech(item)}
                           title={isPlayingThis ? (isHindi ? "सस्वर उच्चारण रोकें" : "Stop chanting") : (isHindi ? "सस्वर वैदिक उच्चारण सुनें" : "Listen to Vedic recitation")}
-                          className={`inline-flex items-center gap-1 px-3 py-1.5 rounded-xl text-xs font-bold transition-all duration-200 cursor-pointer shadow-2xs ${
+                          className={`min-h-[44px] md:min-h-0 inline-flex items-center gap-1 px-3 py-1.5 rounded-xl text-xs font-bold transition-all duration-200 cursor-pointer shadow-2xs ${
                             isPlayingThis
                               ? "bg-[#7E0F15] text-white border border-[#D9A441] animate-pulse"
                               : "bg-[#FFF9EF] hover:bg-[#FFF6E0] text-[#2A1A12] border border-[#E3D3B3] hover:border-[#D9A441]"
@@ -841,6 +845,22 @@ export default function ScriptureReaderView({ scripture, initialChapterId = null
             )}
           </div>
 
+          {visibleItems.length > 3 && (
+            <div className="md:hidden flex justify-center mt-5">
+              <button
+                type="button"
+                onClick={() => setShowAllMobile((prev) => !prev)}
+                className="min-h-[44px] px-6 py-2.5 rounded-xl bg-[#7E0F15] hover:bg-[#5A0A0F] text-white text-sm font-bold shadow-xs transition-colors cursor-pointer"
+              >
+                {showAllMobile
+                  ? (isHindi ? "कम दिखाएँ" : "Show less")
+                  : (isHindi
+                      ? `और श्लोक दिखाएँ (${visibleItems.length - 3} शेष)`
+                      : `Show more (${visibleItems.length - 3} more)`)}
+              </button>
+            </div>
+          )}
+
           {/* 6. Bottom Numbered Pagination */}
           {isPaginated && (
             <div className="mt-6 pt-4 border-t border-[#E3D3B3] flex flex-col sm:flex-row items-center justify-between gap-3">
@@ -875,7 +895,7 @@ export default function ScriptureReaderView({ scripture, initialChapterId = null
                         setCurrentPage(pageNo);
                         window.scrollTo({ top: 300, behavior: "smooth" });
                       }}
-                      className={`min-w-[36px] min-h-[36px] rounded-xl text-xs font-bold cursor-pointer transition-all flex items-center justify-center ${
+                      className={`min-w-[44px] min-h-[44px] md:min-w-[36px] md:min-h-[36px] rounded-xl text-xs font-bold cursor-pointer transition-all flex items-center justify-center ${
                         currentPage === pageNo
                           ? "bg-[#7E0F15] text-white shadow-2xs border border-[#D9A441] font-extrabold"
                           : "bg-[#FFF9EF] text-[#5A4634] hover:bg-[#FFF6E0] hover:text-[#2A1A12] hover:border-[#D9A441] border border-[#E3D3B3]"
@@ -894,7 +914,7 @@ export default function ScriptureReaderView({ scripture, initialChapterId = null
                   navigatePage(1);
                   window.scrollTo({ top: 300, behavior: "smooth" });
                 }}
-                className="inline-flex items-center gap-1 rounded-xl border border-[#E3D3B3] hover:border-[#D9A441] bg-[#FFF9EF] px-3 py-2 text-xs font-bold text-[#2A1A12] disabled:opacity-40 hover:bg-[#FFF6E0] cursor-pointer disabled:cursor-not-allowed shadow-2xs transition-all"
+                className="min-h-[44px] md:min-h-0 inline-flex items-center gap-1 rounded-xl border border-[#E3D3B3] hover:border-[#D9A441] bg-[#FFF9EF] px-3 py-2 text-xs font-bold text-[#2A1A12] disabled:opacity-40 hover:bg-[#FFF6E0] cursor-pointer disabled:cursor-not-allowed shadow-2xs transition-all"
               >
                 <span>{isHindi ? "अगला पृष्ठ" : "Next Page"}</span>
                 <ChevronRight className="w-3.5 h-3.5 text-[#D9A441]" />

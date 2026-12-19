@@ -205,24 +205,24 @@ export default function ShodashaSamskaraPage() {
             <div className="p-3 rounded-xl bg-[#FFF9EF] border border-[#E3D3B3]">
               <div className="text-[#7E0F15] font-bold text-lg sm:text-xl font-serif">१६</div>
               <div className="text-[13px] text-[#5A4634] font-medium">
-                {isHindi ? "पावन संस्कार" : "Sacred Sacraments"}
+                {isHindi ? "पावन संस्कार" : "16 Samskaras"}
               </div>
             </div>
-            <div className="p-3 rounded-xl bg-white/5 border border-white/10 backdrop-blur-xs">
-              <div className="text-[#D9A441] font-bold text-lg sm:text-xl font-serif">४</div>
-              <div className="text-[13px] text-stone-300 font-medium">
-                {isHindi ? "जीवन अवस्थाएँ" : "Life Epochs"}
+            <div className="p-3 rounded-xl bg-[#FFF9EF] border border-[#E3D3B3]">
+              <div className="text-[#7E0F15] font-bold text-lg sm:text-xl font-serif">४</div>
+              <div className="text-[13px] text-[#5A4634] font-medium">
+                {isHindi ? "जीवन अवस्थाएँ" : "Life Stages"}
               </div>
             </div>
-            <div className="p-3 rounded-xl bg-white/5 border border-white/10 backdrop-blur-xs">
-              <div className="text-[#D9A441] font-bold text-lg sm:text-xl font-serif">८+</div>
-              <div className="text-[13px] text-stone-300 font-medium">
-                {isHindi ? "शास्त्रीय ग्रन्थ व स्रोत" : "Canonical Treatises"}
+            <div className="p-3 rounded-xl bg-[#FFF9EF] border border-[#E3D3B3]">
+              <div className="text-[#7E0F15] font-bold text-lg sm:text-xl font-serif">८+</div>
+              <div className="text-[13px] text-[#5A4634] font-medium">
+                {isHindi ? "शास्त्रीय ग्रन्थ व स्रोत" : "Source Texts"}
               </div>
             </div>
-            <div className="p-3 rounded-xl bg-white/5 border border-white/10 backdrop-blur-xs">
-              <div className="text-[#D9A441] font-bold text-lg sm:text-xl font-serif">१००%</div>
-              <div className="text-[13px] text-stone-300 font-medium">
+            <div className="p-3 rounded-xl bg-[#FFF9EF] border border-[#E3D3B3]">
+              <div className="text-[#7E0F15] font-bold text-lg sm:text-xl font-serif">१००%</div>
+              <div className="text-[13px] text-[#5A4634] font-medium">
                 {isHindi ? "सस्वर मन्त्र व विधि" : "Accented Mantras"}
               </div>
             </div>
@@ -347,7 +347,7 @@ export default function ShodashaSamskaraPage() {
                         <span className="text-[13px] font-bold px-2 py-0.5 rounded-md bg-[#7E0F15] text-[#D9A441]">
                           {isHindi ? samskara.titleTagHi : samskara.titleTagEn}
                         </span>
-                        <span className="text-[13px] text-[#777777] flex items-center gap-1 font-mono">
+                        <span className="text-[13px] text-[#777777] flex items-center gap-1 font-sans">
                           <Clock className="w-3 h-3 text-[#D9A441]" />
                           <span>{isHindi ? samskara.timingHi : samskara.timingEn}</span>
                         </span>
@@ -445,7 +445,7 @@ export default function ShodashaSamskaraPage() {
                               : "Canonical Vedic Mantra (Accented)"}
                           </span>
                         </div>
-                        <span className="text-[13px] text-[#D9A441] bg-white/10 px-2 py-0.5 rounded font-mono">
+                        <span className="text-[13px] text-[#D9A441] bg-white/10 px-2 py-0.5 rounded font-sans">
                           {samskara.mantra.source}
                         </span>
                       </div>

@@ -8,6 +8,7 @@ import {
   Sparkles,
   Layers,
   ChevronRight,
+  ChevronDown,
   Search,
   X
 } from "lucide-react";
@@ -25,6 +26,10 @@ export default function KnowledgePage({ onNavigateHome }) {
 
   const [selectedBranchId, setSelectedBranchId] = useState("all");
   const [searchQuery, setSearchQuery] = useState(queryParam);
+  const [openMobileBranchId, setOpenMobileBranchId] = useState(
+    () => KNOWLEDGE_BRANCHES[0]?.id || null
+  );
+  const [expandedBranchCards, setExpandedBranchCards] = useState({});
 
   useEffect(() => {
     if (queryParam) {
@@ -316,7 +321,7 @@ export default function KnowledgePage({ onNavigateHome }) {
             <button
               type="button"
               onClick={() => setSelectedBranchId("all")}
-              className={`px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-all cursor-pointer shrink-0 ${
+              className={`min-h-[44px] sm:min-h-0 px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-all cursor-pointer shrink-0 ${
                 selectedBranchId === "all"
                   ? "bg-[#7E0F15] text-white shadow-xs font-bold border border-[#D9A441]"
                   : "bg-[#FFF9EF] text-[#6B5A4A] border border-[#E3D3B3] hover:border-[#D9A441] hover:text-[#2A1A12] hover:bg-[#FFF6E0]"
@@ -332,8 +337,11 @@ export default function KnowledgePage({ onNavigateHome }) {
                 <button
                   key={b.id}
                   type="button"
-                  onClick={() => setSelectedBranchId(b.id)}
-                  className={`px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-all cursor-pointer shrink-0 ${
+                  onClick={() => {
+                    setSelectedBranchId(b.id);
+                    setOpenMobileBranchId(b.id);
+                  }}
+                  className={`min-h-[44px] sm:min-h-0 px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-all cursor-pointer shrink-0 ${
                     isSelected
                       ? "bg-[#7E0F15] text-white shadow-xs font-bold border border-[#D9A441]"
                       : "bg-[#FFF9EF] text-[#6B5A4A] border border-[#E3D3B3] hover:border-[#D9A441] hover:text-[#2A1A12] hover:bg-[#FFF6E0]"
@@ -359,7 +367,7 @@ export default function KnowledgePage({ onNavigateHome }) {
               <button
                 type="button"
                 onClick={() => handleSearchChange("")}
-                className="p-1 text-[#6B5A4A] hover:text-[#2A1A12] absolute right-2 top-1/2 -translate-y-1/2 cursor-pointer"
+                className="min-h-[44px] min-w-[44px] sm:min-h-0 sm:min-w-0 inline-flex items-center justify-center p-1 text-[#6B5A4A] hover:text-[#2A1A12] absolute right-1 sm:right-2 top-1/2 -translate-y-1/2 cursor-pointer"
               >
                 <X className="w-3.5 h-3.5" />
               </button>
@@ -394,6 +402,11 @@ export default function KnowledgePage({ onNavigateHome }) {
             const subItemList = isHindi ? (branch.hindiSubItems || branch.subItems) : branch.subItems;
             const relatedTagList = isHindi ? (branch.hindiRelatedTags || branch.relatedTags) : branch.relatedTags;
             const branchSubtitle = isHindi ? (branch.hindiSubtitle || branch.subtitle) : branch.subtitle;
+            const isMobileOpen =
+              Boolean(searchQuery.trim()) ||
+              selectedBranchId !== "all" ||
+              openMobileBranchId === branch.id;
+            const isCardsExpanded = Boolean(expandedBranchCards[branch.id]);
 
             return (
               <section
@@ -402,27 +415,46 @@ export default function KnowledgePage({ onNavigateHome }) {
                 className="bg-[#FFF9EF] px-2.5 sm:px-6 py-4 sm:py-5 rounded-xl sm:rounded-2xl border border-[#E3D3B3] shadow-xs space-y-4"
               >
                 {/* Branch Header */}
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-3 sm:pb-4 border-b border-[#E3D3B3] gap-2">
-                  <div>
-                    <div className="flex items-center gap-2 mb-1">
-                      <span className="text-xs font-bold uppercase tracking-wider text-[#D9A441] font-devanagari">
+                <div className={`flex flex-col sm:flex-row sm:items-center justify-between gap-2 ${isMobileOpen ? "pb-3 sm:pb-4 border-b border-[#E3D3B3]" : "sm:pb-4 sm:border-b sm:border-[#E3D3B3]"}`}>
+                  <div className="flex items-start justify-between gap-3 w-full sm:w-auto">
+                    <div>
+                      <div className="flex items-center gap-2 mb-1">
+                        <span className="text-xs font-bold uppercase tracking-wider text-[#D9A441] font-devanagari">
+                          {isHindi ? branch.hindiTitle : branch.title}
+                        </span>
+                        <span className="text-stone-300">•</span>
+                        <span className="text-xs text-[#6B5A4A] font-medium">
+                          {branch.subItems?.length || branch.cards.length} {isHindi ? "उप-विभाग" : "Sub-divisions"}
+                        </span>
+                      </div>
+                      <h2 className="font-serif text-2xl sm:text-3xl font-bold text-[#2A1A12]">
                         {isHindi ? branch.hindiTitle : branch.title}
-                      </span>
-                      <span className="text-stone-300">•</span>
-                      <span className="text-xs text-[#6B5A4A] font-medium">
-                        {branch.subItems?.length || branch.cards.length} {isHindi ? "उप-विभाग" : "Sub-divisions"}
-                      </span>
+                      </h2>
+                      <p className="text-xs sm:text-sm text-[#6B5A4A] font-devanagari mt-0.5">
+                        {branchSubtitle}
+                      </p>
                     </div>
-                    <h2 className="font-serif text-2xl sm:text-3xl font-bold text-[#2A1A12]">
-                      {isHindi ? branch.hindiTitle : branch.title}
-                    </h2>
-                    <p className="text-xs sm:text-sm text-[#6B5A4A] font-devanagari mt-0.5">
-                      {branchSubtitle}
-                    </p>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setOpenMobileBranchId((prev) =>
+                          prev === branch.id ? null : branch.id
+                        )
+                      }
+                      aria-expanded={isMobileOpen}
+                      aria-label={isMobileOpen ? (isHindi ? "बंद करें" : "Collapse section") : (isHindi ? "खोलें" : "Expand section")}
+                      className="sm:hidden min-h-[44px] min-w-[44px] inline-flex items-center justify-center rounded-xl bg-[#FFF6E0] border border-[#E3D3B3] text-[#7E0F15] shrink-0 cursor-pointer"
+                    >
+                      <ChevronDown
+                        className={`w-5 h-5 transition-transform duration-200 ${
+                          isMobileOpen ? "rotate-180" : ""
+                        }`}
+                      />
+                    </button>
                   </div>
 
                   {subItemList && subItemList.length > 0 && (
-                    <div className="flex flex-wrap gap-1.5 self-start sm:self-auto">
+                    <div className={`${isMobileOpen ? "flex" : "hidden sm:flex"} flex-wrap gap-1.5 self-start sm:self-auto`}>
                       {subItemList.slice(0, 4).map((sub, idx) => (
                         <span
                           key={idx}
@@ -435,20 +467,23 @@ export default function KnowledgePage({ onNavigateHome }) {
                   )}
                 </div>
 
-                {/* Cards Grid: 1 col on mobile, 2 col on tablet, 3 or 4 col on desktop */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 sm:gap-5">
-                  {branch.cards.map((card) => {
-                    const IconComponent = SACRED_ICON_MAP[card.icon];
-                    const cardTitle = isHindi ? card.hindiTitle : card.title;
-                    const cardDesc = isHindi ? (card.hindiDesc || card.desc) : card.desc;
-                    const cardCount = isHindi ? (card.hindiSectionsCount || card.sectionsCount) : card.sectionsCount;
+                {/* Cards Grid + Related Tags */}
+                <div className={isMobileOpen ? "block space-y-4" : "hidden sm:block sm:space-y-4"}>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 sm:gap-5">
+                    {branch.cards.map((card, cardIdx) => {
+                      const IconComponent = SACRED_ICON_MAP[card.icon];
+                      const cardTitle = isHindi ? card.hindiTitle : card.title;
+                      const cardDesc = isHindi ? (card.hindiDesc || card.desc) : card.desc;
+                      const cardCount = isHindi ? (card.hindiSectionsCount || card.sectionsCount) : card.sectionsCount;
 
-                    return (
-                      <div
-                        key={card.id}
-                        onClick={() => handleCardClick(card.id)}
-                        className="group p-3.5 sm:p-5 rounded-xl sm:rounded-2xl bg-[#FFF9EF] border border-[#E3D3B3] hover:border-[#D9A441] shadow-xs hover:shadow-sm hover:-translate-y-0.5 transition-all duration-300 flex items-start gap-3 sm:gap-3.5 cursor-pointer"
-                      >
+                      return (
+                        <div
+                          key={card.id}
+                          onClick={() => handleCardClick(card.id)}
+                          className={`group p-3.5 sm:p-5 rounded-xl sm:rounded-2xl bg-[#FFF9EF] border border-[#E3D3B3] hover:border-[#D9A441] shadow-xs hover:shadow-sm hover:-translate-y-0.5 transition-all duration-300 ${
+                            cardIdx >= 6 && !isCardsExpanded ? "hidden sm:flex" : "flex"
+                          } items-start gap-3 sm:gap-3.5 cursor-pointer`}
+                        >
                         {/* Pastel Circle Icon Badge */}
                         <div
                           className={`w-12 h-12 sm:w-13 sm:h-13 rounded-full flex items-center justify-center flex-shrink-0 transition-transform duration-300 group-hover:scale-105 ${card.badgeBg}`}
@@ -485,25 +520,48 @@ export default function KnowledgePage({ onNavigateHome }) {
                       </div>
                     );
                   })}
-                </div>
-
-                {/* Related Tags */}
-                {relatedTagList && relatedTagList.length > 0 && (
-                  <div className="pt-2 flex flex-wrap items-center gap-1.5 text-xs text-[#6B5A4A]">
-                    <span className="font-semibold text-[#2A1A12] text-[13px]">
-                      {isHindi ? "संबंधित विषय:" : "Related:"}
-                    </span>
-                    {relatedTagList.map((t) => (
-                      <span
-                        key={t}
-                        onClick={() => handleSearchChange(t)}
-                        className="px-2 py-0.5 rounded-md bg-[#FFF6E0] text-[#6B5A4A] hover:bg-stone-100 hover:text-[#2A1A12] border border-[#E3D3B3] cursor-pointer transition-colors text-[13px]"
-                      >
-                        #{t}
-                      </span>
-                    ))}
                   </div>
-                )}
+
+                  {branch.cards.length > 6 && (
+                    <div className="sm:hidden flex justify-center pt-1">
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setExpandedBranchCards((prev) => ({
+                            ...prev,
+                            [branch.id]: !prev[branch.id],
+                          }))
+                        }
+                        className="min-h-[44px] px-5 py-2 rounded-xl bg-[#7E0F15] hover:bg-[#5A0A0F] text-white text-xs font-bold shadow-xs transition-colors cursor-pointer"
+                      >
+                        {isCardsExpanded
+                          ? (isHindi ? "कम दिखाएँ" : "Show less")
+                          : (isHindi
+                              ? `और दिखाएँ (${branch.cards.length - 6} शेष)`
+                              : `Show more (${branch.cards.length - 6} more)`)}
+                      </button>
+                    </div>
+                  )}
+
+                  {/* Related Tags */}
+                  {relatedTagList && relatedTagList.length > 0 && (
+                    <div className="pt-2 flex flex-wrap items-center gap-1.5 text-xs text-[#6B5A4A]">
+                      <span className="font-semibold text-[#2A1A12] text-[13px]">
+                        {isHindi ? "संबंधित विषय:" : "Related:"}
+                      </span>
+                      {relatedTagList.map((t) => (
+                        <button
+                          key={t}
+                          type="button"
+                          onClick={() => handleSearchChange(t)}
+                          className="min-h-[44px] sm:min-h-0 px-3 sm:px-2 py-1 sm:py-0.5 rounded-md bg-[#FFF6E0] text-[#6B5A4A] hover:bg-stone-100 hover:text-[#2A1A12] border border-[#E3D3B3] cursor-pointer transition-colors text-[13px]"
+                        >
+                          #{t}
+                        </button>
+                      ))}
+                    </div>
+                  )}
+                </div>
               </section>
             );
           })
