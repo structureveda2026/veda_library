@@ -167,7 +167,7 @@ export default function BlogCard({ blog }) {
           <div>
             <Link
               to={`/library/articles/${blog.slug}`}
-              className="group-hover:text-[#D9A441] transition-colors"
+              className="group-hover:text-[#7E0F15] transition-colors"
             >
               <h3 className="font-serif text-base sm:text-lg font-bold text-[#2A1A12] leading-snug line-clamp-2">
                 {displayTitle}

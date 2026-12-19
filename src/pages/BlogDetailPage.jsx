@@ -398,7 +398,7 @@ export default function BlogDetailPage() {
       </div>
 
       {toast && (
-        <div className="fixed top-20 left-1/2 -translate-x-1/2 z-50 print:hidden" role="status">
+        <div className="fixed top-[calc(var(--site-header-height,4rem)+0.75rem)] left-1/2 -translate-x-1/2 z-50 print:hidden" role="status">
           <div className="flex items-center gap-2 px-4 py-2.5 rounded-full bg-[#FFF9EF] border border-[#D9A441] shadow-xl text-[13.5px] font-semibold">
             <Check className="w-4 h-4 text-[#7E0F15]" aria-hidden="true" />
             {toast}

@@ -14,7 +14,7 @@ const buttonVariants = cva(
           "bg-[#7E0F15] text-white text-[#111111] font-semibold shadow-2xs hover:bg-[#D9A441] active:scale-[0.98]",
         // Secondary contrast button
         secondary:
-          "bg-[#7E0F15] text-[#D9A441] font-medium shadow-2xs hover:bg-black hover:text-[#D9A441] active:scale-[0.98]",
+          "bg-[#7E0F15] text-[#D9A441] font-medium shadow-2xs hover:bg-black hover:text-[#7E0F15] active:scale-[0.98]",
         // Spiritual sacred actions
         spiritual:
           "bg-[#C62828] text-[#FFFFFF] font-medium shadow-2xs hover:bg-[#A71D1D] active:scale-[0.98]",
@@ -30,7 +30,7 @@ const buttonVariants = cva(
         destructive:
           "bg-[#C62828] text-white shadow-2xs hover:bg-[#A71D1D] active:scale-[0.98]",
         link:
-          "text-[#111111] underline-offset-4 hover:underline hover:text-[#D9A441]",
+          "text-[#111111] underline-offset-4 hover:underline hover:text-[#7E0F15]",
       },
       size: {
         default: "h-10 px-4 py-2",

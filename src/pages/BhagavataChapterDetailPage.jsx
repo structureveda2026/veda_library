@@ -230,23 +230,23 @@ export default function BhagavataChapterDetailPage() {
         <div className="mx-auto flex max-w-5xl items-center gap-2 text-xs font-medium text-[#6B5A4A] flex-wrap">
           <Link
             to="/"
-            className="inline-flex items-center gap-1 hover:text-[#D9A441] transition-colors"
+            className="inline-flex items-center gap-1 hover:text-[#7E0F15] transition-colors"
           >
             <Home className="h-3.5 w-3.5" /> {labels.home}
           </Link>
           <span>›</span>
-          <Link to="/library/purana" className="hover:text-[#D9A441] transition-colors">
+          <Link to="/library/purana" className="hover:text-[#7E0F15] transition-colors">
             {labels.purana}
           </Link>
           <span>›</span>
           <Link
             to="/library/purana/shrimad-bhagavata"
-            className="hover:text-[#D9A441] transition-colors"
+            className="hover:text-[#7E0F15] transition-colors"
           >
             {labels.book}
           </Link>
           <span>›</span>
-          <Link to={indexPath} className="hover:text-[#D9A441] transition-colors">
+          <Link to={indexPath} className="hover:text-[#7E0F15] transition-colors">
             {isHindi ? "स्कन्ध ११" : "Canto 11"}
           </Link>
           <span>›</span>
@@ -296,7 +296,7 @@ export default function BhagavataChapterDetailPage() {
         <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-[#E3D3B3]">
           <Link
             to={indexPath}
-            className="inline-flex items-center gap-2 text-sm font-semibold text-[#2A1A12] hover:text-[#D9A441] transition-colors"
+            className="inline-flex items-center gap-2 text-sm font-semibold text-[#2A1A12] hover:text-[#7E0F15] transition-colors"
           >
             <ArrowLeft className="h-4 w-4" /> {labels.back}
           </Link>
@@ -533,7 +533,7 @@ export default function BhagavataChapterDetailPage() {
 
           <Link
             to={indexPath}
-            className="text-xs font-bold text-[#2A1A12] hover:text-[#D9A441] transition-colors"
+            className="text-xs font-bold text-[#2A1A12] hover:text-[#7E0F15] transition-colors"
           >
             {isHindi ? "स्कन्ध ११ सूची (31 अध्याय)" : "Canto 11 Index (31 Chapters)"}
           </Link>

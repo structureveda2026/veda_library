@@ -21,7 +21,7 @@ function CitationBox({ label, copyLabel, copiedLabel }) {
   return (
     <div className="rounded-[14px] border border-[#E3D3B3] bg-[#2A1A12] text-[#FDEFD2] p-4 sm:p-5">
       <div className="flex items-center justify-between gap-3">
-        <span className="text-[12px] font-bold uppercase tracking-wide text-[#D9A441]">{label}</span>
+        <span className="text-[12px] font-bold uppercase tracking-wide text-[#8A5A00]">{label}</span>
         <button
           type="button"
           onClick={copy}

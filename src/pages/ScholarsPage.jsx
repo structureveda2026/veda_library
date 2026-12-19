@@ -371,7 +371,7 @@ export default function ScholarsPage() {
           <div className="space-y-8">
             <Link
               to="/scholars"
-              className="inline-flex items-center gap-1.5 text-xs font-bold text-[#2A1A12] hover:text-[#D9A441] cursor-pointer"
+              className="inline-flex items-center gap-1.5 text-xs font-bold text-[#2A1A12] hover:text-[#7E0F15] cursor-pointer"
             >
               <ChevronLeft className="w-4 h-4 text-[#D9A441]" />
               <span>समस्त विद्वान मंडल सूची पर लौटें</span>
@@ -427,7 +427,7 @@ export default function ScholarsPage() {
                   <h2 className="font-serif text-2xl sm:text-3xl font-bold text-[#2A1A12]">
                     {selectedScholar.name}
                   </h2>
-                  <p className="text-sm font-semibold text-[#D9A441] mt-1">
+                  <p className="text-sm font-semibold text-[#8A5A00] mt-1">
                     {selectedScholar.title}
                   </p>
                 </div>
@@ -509,7 +509,7 @@ export default function ScholarsPage() {
                       className="w-16 h-16 rounded-full object-cover ring-2 ring-[#D9A441] ring-offset-2 shrink-0 shadow-xs"
                     />
                     <div>
-                      <h3 className="font-serif text-lg font-bold text-[#2A1A12] group-hover:text-[#D9A441] transition-colors leading-snug">
+                      <h3 className="font-serif text-lg font-bold text-[#2A1A12] group-hover:text-[#7E0F15] transition-colors leading-snug">
                         {s.name}
                       </h3>
                       <span className="text-[13px] font-bold text-[#2A1A12] bg-[#FFF6E0] border border-[#D9A441] px-2.5 py-0.5 rounded-full inline-block mt-1">
@@ -555,7 +555,7 @@ export default function ScholarsPage() {
                   )}
                 </div>
 
-                <div className="mt-5 pt-3 border-t border-[#E3D3B3] flex items-center justify-between text-xs font-bold text-[#2A1A12] group-hover:text-[#D9A441]">
+                <div className="mt-5 pt-3 border-t border-[#E3D3B3] flex items-center justify-between text-xs font-bold text-[#2A1A12] group-hover:text-[#7E0F15]">
                   <span>पूर्ण जीवन वृत्त व ग्रन्थ देखें</span>
                   <ArrowRight className="w-3.5 h-3.5 text-[#D9A441] group-hover:translate-x-1 transition-transform" />
                 </div>

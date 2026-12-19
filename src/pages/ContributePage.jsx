@@ -120,7 +120,7 @@ export default function ContributePage() {
         </div>
 
         <div className="relative z-10 max-w-4xl mx-auto text-center space-y-3">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#1C1C1C] border border-[#D9A441]/50 text-[#D9A441] text-xs font-bold uppercase tracking-wider">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#1C1C1C] border border-[#D9A441]/50 text-[#8A5A00] text-xs font-bold uppercase tracking-wider">
             <HeartHandshake className="w-3.5 h-3.5" />
             <span>{isHindi ? "विद्वान एवं स्वयंसेवक सहयोग" : "Scholarly Contribution & Volunteering"}</span>
           </div>

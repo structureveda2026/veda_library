@@ -163,7 +163,7 @@ export default function AstromantraSidebar({
               <TrendingUp className="w-4 h-4 text-[#D9A441]" />
               <span>{isHindi ? "सर्वाधिक पठित लेख" : "Most Read Articles"}</span>
             </h3>
-            <span className="text-[13px] uppercase font-bold tracking-wider text-[#D9A441]">
+            <span className="text-[13px] uppercase font-bold tracking-wider text-[#8A5A00]">
               {isHindi ? "लोकप्रिय" : "Popular"}
             </span>
           </div>
@@ -181,11 +181,11 @@ export default function AstromantraSidebar({
                 </div>
 
                 <div className="space-y-1 flex-1 min-w-0">
-                  <h4 className="font-serif text-xs font-bold text-[#2A1A12] group-hover:text-[#D9A441] line-clamp-2 leading-snug">
+                  <h4 className="font-serif text-xs font-bold text-[#2A1A12] group-hover:text-[#7E0F15] line-clamp-2 leading-snug">
                     {art.title}
                   </h4>
                   <div className="flex items-center gap-2 text-[13px] text-[#5A4634] font-medium">
-                    <span className="text-[#D9A441] font-semibold">{art.category}</span>
+                    <span className="text-[#8A5A00] font-semibold">{art.category}</span>
                     <span>•</span>
                     <span className="flex items-center gap-0.5">
                       <Clock className="w-3 h-3 text-[#5A4634]" />

@@ -28,7 +28,7 @@ export default function PrinciplesSection() {
               key={prin.num}
               className="p-3.5 sm:p-4 rounded-xl bg-white border border-[#E5E5E5] shadow-2xs hover:shadow-md hover:border-[#D9A441] transition-all"
             >
-              <span className="text-lg sm:text-xl font-serif font-bold text-[#D9A441]">
+              <span className="text-lg sm:text-xl font-serif font-bold text-[#8A5A00]">
                 {prin.num}
               </span>
               <h3 className={`font-serif text-base sm:text-lg font-bold text-[#111111] mt-1 ${isHindi ? "font-devanagari" : ""}`}>

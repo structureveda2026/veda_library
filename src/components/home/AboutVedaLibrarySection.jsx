@@ -65,7 +65,7 @@ export default function AboutVedaLibrarySection({ onNavigateKnowledge }) {
                 >
                   <Icon className="w-4 h-4 sm:w-5 sm:h-5 text-[#D9A441]" />
                 </div>
-                <h3 className="text-sm sm:text-base font-bold text-[#111111] group-hover:text-[#D9A441] transition-colors mb-1">
+                <h3 className="text-sm sm:text-base font-bold text-[#111111] group-hover:text-[#7E0F15] transition-colors mb-1">
                   {isHindi ? item.title : item.enTitle}
                 </h3>
                 <p className={`text-xs text-[#555555] leading-relaxed font-normal ${isHindi ? "font-devanagari" : ""}`}>

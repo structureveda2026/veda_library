@@ -1022,7 +1022,7 @@ export default function MantraStotraHubPage() {
       />
 
       {toastMessage && (
-        <div className="fixed top-20 left-1/2 -translate-x-1/2 z-50" role="status">
+        <div className="fixed top-[calc(var(--site-header-height,4rem)+0.75rem)] left-1/2 -translate-x-1/2 z-50" role="status">
           <div className="flex items-center gap-2 px-4 py-2.5 rounded-full bg-[#FFF9EF] text-[#2A1A12] border border-[#D9A441] shadow-xl text-[13.5px] font-semibold">
             <Sparkles className="w-4 h-4 text-[#D9A441]" aria-hidden="true" />
             <span>{toastMessage}</span>

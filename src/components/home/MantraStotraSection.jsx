@@ -451,7 +451,7 @@ export default function MantraStotraSection({ onNavigateKnowledge }) {
              <button
               type="button"
               onClick={onNavigateKnowledge || (() => navigate("/library/mantra-stotra"))}
-              className="inline-flex items-center gap-1 text-xs sm:text-sm font-bold text-[#111111] hover:text-[#D9A441] px-2.5 py-1.5 transition-colors cursor-pointer group"
+              className="inline-flex items-center gap-1 text-xs sm:text-sm font-bold text-[#111111] hover:text-[#7E0F15] px-2.5 py-1.5 transition-colors cursor-pointer group"
             >
               <span>{isHindi ? "सम्पूर्ण मंत्र संग्रह" : "Full Mantra Archive"}</span>
               <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
@@ -553,7 +553,7 @@ export default function MantraStotraSection({ onNavigateKnowledge }) {
                   </div>
 
                   {/* Title */}
-                  <h3 className={`font-serif text-base sm:text-lg font-bold text-[#111111] group-hover:text-[#D9A441] transition-colors mt-1 mb-2 ${isHindi ? "font-devanagari" : ""}`}>
+                  <h3 className={`font-serif text-base sm:text-lg font-bold text-[#111111] group-hover:text-[#7E0F15] transition-colors mt-1 mb-2 ${isHindi ? "font-devanagari" : ""}`}>
                     {title}
                   </h3>
 
@@ -586,7 +586,7 @@ export default function MantraStotraSection({ onNavigateKnowledge }) {
                     <div className="p-2 sm:p-2.5 rounded-lg bg-stone-50 border border-[#E5E5E5] text-[#555555] text-[11px] sm:text-xs flex items-start gap-1.5 shadow-2xs">
                       <Sparkles className="w-3.5 h-3.5 text-[#D9A441] mt-0.5 shrink-0" />
                       <div className="leading-snug">
-                        <strong className="text-[#D9A441] font-bold">
+                        <strong className="text-[#8A5A00] font-bold">
                           {isHindi ? "आध्यात्मिक मर्म: " : "Spiritual Purport: "}
                         </strong>
                         <span className={isHindi ? "font-devanagari" : ""}>{spiritualPurport}</span>

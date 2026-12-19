@@ -261,7 +261,7 @@ export default function CollectionsPage({ onSelectArticle }) {
                       value={itemSearchQuery}
                       onChange={(e) => setItemSearchQuery(e.target.value)}
                       placeholder={isHindi ? "संग्रह में खोजें..." : "Search in collection..."}
-                      className="w-full pl-8 pr-7 py-1 rounded-lg text-xs bg-[#FFF9EF] border border-[#E3D3B3] focus:border-[#D9A441] focus:outline-none placeholder:text-[#6B5A4A]/60 font-devanagari text-[#2A1A12]"
+                      className="w-full pl-8 pr-7 py-1 rounded-lg text-xs bg-[#FFF9EF] border border-[#E3D3B3] focus:border-[#D9A441] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7E0F15]/60 placeholder:text-[#6B5A4A]/60 font-devanagari text-[#2A1A12]"
                     />
                     {itemSearchQuery && (
                       <button
@@ -315,7 +315,7 @@ export default function CollectionsPage({ onSelectArticle }) {
                           {item.title}
                         </h3>
                         {item.hindiTitle && (
-                          <p className="text-xs font-devanagari text-[#D9A441] font-semibold">
+                          <p className="text-xs font-devanagari text-[#8A5A00] font-semibold">
                             {item.hindiTitle}
                           </p>
                         )}
@@ -333,7 +333,7 @@ export default function CollectionsPage({ onSelectArticle }) {
                     <div className="mt-4 pt-3.5 border-t border-[#E3D3B3] flex items-center justify-between">
                       <Link
                         to={item.route}
-                        className="inline-flex items-center gap-1 text-xs font-bold text-[#2A1A12] group-hover:text-[#D9A441] hover:underline cursor-pointer"
+                        className="inline-flex items-center gap-1 text-xs font-bold text-[#2A1A12] group-hover:text-[#7E0F15] hover:underline cursor-pointer"
                       >
                         <span>{isHindi ? "संपूर्ण पाठ एवं भाष्य पढ़ें" : "Read Full Text & Commentary"}</span>
                         <ChevronRight className="w-4 h-4 transition-transform group-hover:translate-x-1 text-[#D9A441]" />
@@ -487,7 +487,7 @@ export default function CollectionsPage({ onSelectArticle }) {
                   ? "संग्रह में खोजें (जैसे ऋग्वेद, गायत्री, रुद्राभिषेक, संस्कार, गीता)..."
                   : "Search collections (e.g. Rigveda, Gayatri, Rudrabhisheka, Samskara, Gita)..."
               }
-              className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-[#FFF9EF] text-[#2A1A12] placeholder:text-[#6B5A4A] text-xs sm:text-sm font-medium border border-[#E3D3B3] shadow-xs focus:outline-none focus:border-[#D9A441]"
+              className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-[#FFF9EF] text-[#2A1A12] placeholder:text-[#6B5A4A] text-xs sm:text-sm font-medium border border-[#E3D3B3] shadow-xs focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7E0F15]/60 focus:border-[#D9A441]"
             />
           </div>
         </div>
@@ -526,7 +526,7 @@ export default function CollectionsPage({ onSelectArticle }) {
           {searchQuery && (
             <button
               onClick={() => setSearchQuery("")}
-              className="text-xs text-[#2A1A12] hover:text-[#D9A441] underline cursor-pointer"
+              className="text-xs text-[#2A1A12] hover:text-[#7E0F15] underline cursor-pointer"
             >
               {isHindi ? "फ़िल्टर हटाएं" : "Clear filter"}
             </button>
@@ -570,10 +570,10 @@ export default function CollectionsPage({ onSelectArticle }) {
                     </span>
                   </div>
 
-                  <h3 className="font-serif text-xl font-bold text-[#2A1A12] group-hover:text-[#D9A441] transition-colors">
+                  <h3 className="font-serif text-xl font-bold text-[#2A1A12] group-hover:text-[#7E0F15] transition-colors">
                     {col.title}
                   </h3>
-                  <p className="text-xs font-devanagari text-[#D9A441] font-semibold mt-0.5">
+                  <p className="text-xs font-devanagari text-[#8A5A00] font-semibold mt-0.5">
                     {col.hindiTitle}
                   </p>
                   <p className="text-xs text-[#6B5A4A] mt-2 line-clamp-2 font-devanagari leading-relaxed">
@@ -602,7 +602,7 @@ export default function CollectionsPage({ onSelectArticle }) {
 
                 {/* Footer Actions */}
                 <div className="pt-4 mt-4 border-t border-[#E3D3B3] flex items-center justify-between">
-                  <span className="text-xs font-bold text-[#2A1A12] group-hover:text-[#D9A441] flex items-center gap-1 transition-colors">
+                  <span className="text-xs font-bold text-[#2A1A12] group-hover:text-[#7E0F15] flex items-center gap-1 transition-colors">
                     <span>{isHindi ? "संग्रह देखें" : "Explore Collection"}</span>
                     <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1 text-[#D9A441]" />
                   </span>

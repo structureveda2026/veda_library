@@ -361,7 +361,7 @@ export default function KnowledgePage({ onNavigateHome }) {
               value={searchQuery}
               onChange={(e) => handleSearchChange(e.target.value)}
               placeholder={isHindi ? "ज्ञान शाखा या विषय खोजें..." : "Search knowledge branch or topic..."}
-              className="w-full pl-8 pr-7 py-1.5 rounded-xl text-xs bg-[#FFF9EF] border border-[#E3D3B3] focus:border-[#D9A441] focus:outline-none placeholder:text-[#6B5A4A]/60 font-devanagari shadow-xs text-[#2A1A12]"
+              className="w-full pl-8 pr-7 py-1.5 rounded-xl text-xs bg-[#FFF9EF] border border-[#E3D3B3] focus:border-[#D9A441] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7E0F15]/60 placeholder:text-[#6B5A4A]/60 font-devanagari shadow-xs text-[#2A1A12]"
             />
             {searchQuery && (
               <button
@@ -419,7 +419,7 @@ export default function KnowledgePage({ onNavigateHome }) {
                   <div className="flex items-start justify-between gap-3 w-full sm:w-auto">
                     <div>
                       <div className="flex items-center gap-2 mb-1">
-                        <span className="text-xs font-bold uppercase tracking-wider text-[#D9A441] font-devanagari">
+                        <span className="text-xs font-bold uppercase tracking-wider text-[#8A5A00] font-devanagari">
                           {isHindi ? branch.hindiTitle : branch.title}
                         </span>
                         <span className="text-stone-300">•</span>
@@ -499,7 +499,7 @@ export default function KnowledgePage({ onNavigateHome }) {
                         <div className="flex-1 min-w-0 flex flex-col justify-between min-h-[85px]">
                           <div>
                             <div className="flex items-center justify-between gap-1">
-                              <h3 className="font-serif text-base sm:text-lg font-bold text-[#2A1A12] group-hover:text-[#D9A441] transition-colors truncate">
+                              <h3 className="font-serif text-base sm:text-lg font-bold text-[#2A1A12] group-hover:text-[#7E0F15] transition-colors truncate">
                                 {cardTitle}
                               </h3>
                             </div>
@@ -512,7 +512,7 @@ export default function KnowledgePage({ onNavigateHome }) {
                             <span className="text-[13px] font-medium text-[#6B5A4A]">
                               {cardCount}
                             </span>
-                            <span className="text-[#2A1A12] group-hover:text-[#D9A441] font-bold flex items-center gap-1 transition-colors">
+                            <span className="text-[#2A1A12] group-hover:text-[#7E0F15] font-bold flex items-center gap-1 transition-colors">
                               {isHindi ? "अन्वेषण करें →" : "Explore →"}
                             </span>
                           </div>
@@ -573,7 +573,7 @@ export default function KnowledgePage({ onNavigateHome }) {
             <span className="text-[13px] font-bold uppercase tracking-widest text-[#2A1A12] bg-[#7E0F15] text-white border border-[#D9A441] px-3 py-1 rounded-full shadow-xs">
               तैत्तिरीयोपनिषद्
             </span>
-            <p className="font-devanagari text-lg sm:text-xl font-bold text-[#D9A441]">
+            <p className="font-devanagari text-lg sm:text-xl font-bold text-[#8A5A00]">
               “{SACRED_QUOTE.sanskrit}”
             </p>
             <p className="font-serif italic text-xs sm:text-sm text-[#6B5A4A]">

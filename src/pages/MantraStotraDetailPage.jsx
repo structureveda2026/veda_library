@@ -61,7 +61,7 @@ function formatSanskritRichText(seg = "") {
   return seg
     .replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>")
     .replace(/\*(.*?)\*/g, "<em>$1</em>")
-    .replace(/([।॥])/g, '<span class="text-[#D9A441] font-bold px-1 select-none">$1</span>');
+    .replace(/([।॥])/g, '<span class="text-[#8A5A00] font-bold px-1 select-none">$1</span>');
 }
 
 
@@ -553,7 +553,7 @@ export default function MantraStotraDetailPage() {
       <SEO title={seoTitle} description={seoDescription} canonical={canonicalUrl} schema={jsonLdSchema} />
 
       {toastMsg && (
-        <div className="fixed top-20 left-1/2 -translate-x-1/2 z-50" role="status">
+        <div className="fixed top-[calc(var(--site-header-height,4rem)+0.75rem)] left-1/2 -translate-x-1/2 z-50" role="status">
           <div className="px-4 py-2.5 rounded-full bg-[#7E0F15] text-white border border-[#D9A441] shadow-xl text-[14px] font-semibold font-devanagari">
             {toastMsg}
           </div>

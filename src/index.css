@@ -27,6 +27,7 @@
 
 @layer base {
   :root {
+    --site-header-height: 4rem;
     /* Master Brand Identity (15%) - Active Nav, Category Badges, Primary CTAs */
     --color-primary-yellow: #FFD21F;
 
@@ -156,6 +157,13 @@
 .font-devanagari, .font-hindi {
   font-family: "Noto Sans Devanagari", "Inter", system-ui, sans-serif;
   line-height: 1.75;
+}
+
+/* Minimum 14px for Devanagari body text/descriptions using text-xs */
+.font-devanagari.text-xs,
+.font-hindi.text-xs {
+  font-size: 0.875rem;
+  line-height: 1.65;
 }
 
 /* Sanskrit / Shloka / Mantra / Sacred Quotes: Serif Devanagari with strict 1.75 line-height */

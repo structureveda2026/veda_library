@@ -264,7 +264,7 @@ export default function HeroSection() {
                   setIsDropdownOpen(true);
                 }}
                 placeholder={t("home.heroSearchPlaceholder")}
-                className="flex-1 min-w-0 bg-transparent text-[13.5px] sm:text-sm text-[#2D1C11] placeholder:text-[#7A6550] focus:outline-none py-2 min-h-[40px]"
+                className="flex-1 min-w-0 bg-transparent text-[13.5px] sm:text-sm text-[#2D1C11] placeholder:text-[#7A6550] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7E0F15]/60 py-2 min-h-[40px]"
                 aria-label={t("home.heroSearchPlaceholder")}
                 autoComplete="off"
               />

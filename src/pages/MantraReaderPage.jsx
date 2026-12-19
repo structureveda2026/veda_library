@@ -1294,7 +1294,7 @@ ${mantra.hinglishTranslation || ""}
         ].filter(Boolean)}
       />
       {toastMessage && (
-        <div className="fixed left-1/2 top-24 z-50 -translate-x-1/2" role="status">
+        <div className="fixed left-1/2 top-[calc(var(--site-header-height,4rem)+1rem)] z-50 -translate-x-1/2" role="status">
           <div className="flex items-center gap-2 rounded-full border border-[#D9A441] bg-[#7E0F15] px-4 py-2.5 text-sm font-semibold text-white shadow-lg">
             <Check className="h-4 w-4 shrink-0 text-[#F3D28A]" />
             <span>{toastMessage}</span>
@@ -1378,7 +1378,7 @@ ${mantra.hinglishTranslation || ""}
 
         <main className="mt-6 grid grid-cols-1 items-start gap-6 lg:grid-cols-[260px_minmax(0,1fr)]">
           {/* Navigator */}
-          <aside aria-label={isHindi ? "सूक्त नेविगेशन" : "Sukta navigation"} className="min-w-0 rounded-2xl border border-[#E3D3B3] bg-white p-4 lg:sticky lg:top-24">
+          <aside aria-label={isHindi ? "सूक्त नेविगेशन" : "Sukta navigation"} className="min-w-0 rounded-2xl border border-[#E3D3B3] bg-white p-4 lg:sticky lg:top-[calc(var(--site-header-height,4rem)+1rem)]">
             {renderNavigator()}
           </aside>
 

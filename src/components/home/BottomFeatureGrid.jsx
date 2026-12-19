@@ -133,7 +133,7 @@ export default function BottomFeatureGrid() {
                 }}
                 placeholder={t("home.newsletterPlaceholder")}
                 aria-label={t("home.newsletterPlaceholder")}
-                className="flex-1 min-w-0 min-h-[44px] px-4 py-2 rounded-full bg-white border border-[#D9A441] text-[13.5px] text-[#3A2A1E] placeholder:text-[#7A6550] focus:outline-none focus:border-[#7E0F15]"
+                className="flex-1 min-w-0 min-h-[44px] px-4 py-2 rounded-full bg-white border border-[#D9A441] text-[13.5px] text-[#3A2A1E] placeholder:text-[#7A6550] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7E0F15]/60 focus:border-[#7E0F15]"
               />
               <button
                 type="submit"

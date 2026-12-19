@@ -561,7 +561,7 @@ export default function PuranaItihasaPage({ onOpenSearch }) {
               <div>
                 <div className="flex items-center gap-2 mb-1">
                   <span className="w-2 h-2 rounded-full bg-[#D9A441]" />
-                  <span className="text-[13px] font-bold uppercase tracking-wider text-[#D9A441] font-devanagari">
+                  <span className="text-[13px] font-bold uppercase tracking-wider text-[#8A5A00] font-devanagari">
                     {isHindi ? "पद्म पुराण • उत्तरखण्ड वर्गीकरण" : "Padma Purana • Uttara Khanda Classification"}
                   </span>
                 </div>
@@ -705,10 +705,10 @@ export default function PuranaItihasaPage({ onOpenSearch }) {
                       </div>
 
                       {/* Title */}
-                      <h3 className="font-serif text-xl sm:text-2xl font-bold text-[#2A1A12] group-hover:text-[#D9A441] transition-colors">
+                      <h3 className="font-serif text-xl sm:text-2xl font-bold text-[#2A1A12] group-hover:text-[#7E0F15] transition-colors">
                         {p.name}
                       </h3>
-                      <div className="text-xs text-[#D9A441] font-semibold mt-0.5 font-sans">
+                      <div className="text-xs text-[#8A5A00] font-semibold mt-0.5 font-sans">
                         {p.enName} {p.alternateName && `• ${p.alternateName}`}
                       </div>
 

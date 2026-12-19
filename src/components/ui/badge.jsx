@@ -3,7 +3,7 @@ import { cva } from "class-variance-authority";
 import { cn } from "../../lib/utils.js";
 
 const badgeVariants = cva(
-  "inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-xs font-semibold transition-colors focus:outline-none",
+  "inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-xs font-semibold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7E0F15]/60",
   {
     variants: {
       variant: {
@@ -14,7 +14,7 @@ const badgeVariants = cva(
           "border-transparent bg-[#7E0F15] text-white text-[#111111] shadow-2xs hover:bg-[#D9A441]",
         // Secondary Black & Yellow
         secondary:
-          "border-transparent bg-[#7E0F15] text-[#D9A441] shadow-2xs hover:text-[#D9A441]",
+          "border-transparent bg-[#7E0F15] text-[#D9A441] shadow-2xs hover:text-[#7E0F15]",
         // Clean Minimal Outline
         outline:
           "text-[#111111] border-[#E5E5E5] bg-[#FFFFFF] hover:border-[#D9A441]",

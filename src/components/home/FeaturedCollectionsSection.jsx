@@ -44,7 +44,7 @@ export default function FeaturedCollectionsSection({ onNavigateCollections }) {
           <button
             type="button"
             onClick={onNavigateCollections}
-            className="inline-flex items-center gap-1 text-xs sm:text-sm font-semibold text-[#111111] hover:text-[#D9A441] group self-start sm:self-auto cursor-pointer"
+            className="inline-flex items-center gap-1 text-xs sm:text-sm font-semibold text-[#111111] hover:text-[#7E0F15] group self-start sm:self-auto cursor-pointer"
           >
             <span>{isHindi ? "समस्त संग्रह देखें" : "View All Collections"}</span>
             <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
@@ -81,7 +81,7 @@ export default function FeaturedCollectionsSection({ onNavigateCollections }) {
                 {/* Content Box */}
                 <div className="p-3.5 flex-1 flex flex-col justify-between">
                   <div>
-                    <h3 className={`font-serif text-base font-bold text-[#111111] group-hover:text-[#D9A441] transition-colors ${isHindi ? "font-devanagari" : ""}`}>
+                    <h3 className={`font-serif text-base font-bold text-[#111111] group-hover:text-[#7E0F15] transition-colors ${isHindi ? "font-devanagari" : ""}`}>
                       {title}
                     </h3>
                     <p className="text-[11px] text-[#555555] mt-1.5 line-clamp-2 leading-relaxed">
@@ -90,7 +90,7 @@ export default function FeaturedCollectionsSection({ onNavigateCollections }) {
                   </div>
 
                   <div className="pt-2.5 mt-2 border-t border-[#E5E5E5] flex items-center justify-between">
-                    <span className="text-xs font-bold text-[#111111] group-hover:text-[#D9A441] flex items-center gap-1 transition-colors">
+                    <span className="text-xs font-bold text-[#111111] group-hover:text-[#7E0F15] flex items-center gap-1 transition-colors">
                       {isHindi ? "देखें →" : "Explore →"}
                     </span>
                     <span className="text-[10px] text-[#555555] font-medium">

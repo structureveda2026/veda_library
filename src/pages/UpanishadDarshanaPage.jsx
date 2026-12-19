@@ -752,7 +752,7 @@ export default function UpanishadDarshanaPage({ onOpenSearch }) {
               <div>
                 <div className="flex items-center gap-2 mb-1">
                   <span className="w-2 h-2 rounded-full bg-[#D9A441]" />
-                  <span className="text-[13px] font-bold uppercase tracking-wider text-[#D9A441] font-devanagari">
+                  <span className="text-[13px] font-bold uppercase tracking-wider text-[#8A5A00] font-devanagari">
                     {isHindi ? "प्रस्थानत्रयी • वेदान्त ज्ञानकाण्ड" : "Prasthanatrayi • Vedanta Jnana-Kanda"}
                   </span>
                 </div>
@@ -856,10 +856,10 @@ export default function UpanishadDarshanaPage({ onOpenSearch }) {
                       </div>
 
                       {/* Title */}
-                      <h3 className="font-serif text-xl sm:text-2xl font-bold text-[#2A1A12] group-hover:text-[#D9A441] transition-colors">
+                      <h3 className="font-serif text-xl sm:text-2xl font-bold text-[#2A1A12] group-hover:text-[#7E0F15] transition-colors">
                         {u.name}
                       </h3>
-                      <div className="text-xs text-[#D9A441] font-semibold mt-0.5 font-sans">
+                      <div className="text-xs text-[#8A5A00] font-semibold mt-0.5 font-sans">
                         {u.veda} • {u.enName}
                       </div>
 
@@ -871,7 +871,7 @@ export default function UpanishadDarshanaPage({ onOpenSearch }) {
                       {/* Shanti Mantra Snippet with Copy Button */}
                       <div className="mt-3 p-3.5 rounded-xl bg-[#FFF6E0]/80 border border-[#E3D3B3] text-xs font-devanagari text-[#2A1A12] relative group/shanti">
                         <div className="flex items-center justify-between gap-2 mb-1">
-                          <span className="text-[13px] font-bold uppercase tracking-wider text-[#D9A441]">
+                          <span className="text-[13px] font-bold uppercase tracking-wider text-[#8A5A00]">
                             {isHindi ? "शान्ति पाठ:" : "Shanti Patha:"}
                           </span>
                           <button
@@ -1380,10 +1380,10 @@ export default function UpanishadDarshanaPage({ onOpenSearch }) {
                       </div>
 
                       {/* Name */}
-                      <h4 className="font-serif text-lg font-bold text-[#2A1A12] group-hover:text-[#D9A441] transition-colors leading-snug">
+                      <h4 className="font-serif text-lg font-bold text-[#2A1A12] group-hover:text-[#7E0F15] transition-colors leading-snug">
                         {u.name}
                       </h4>
-                      <div className="text-[13px] font-medium text-[#D9A441] mt-0.5 font-sans">
+                      <div className="text-[13px] font-medium text-[#8A5A00] mt-0.5 font-sans">
                         {u.enName} Upanishad • <span className="text-[#6B5A4A]">{u.category.split(" ")[0]}</span>
                       </div>
 
@@ -1414,7 +1414,7 @@ export default function UpanishadDarshanaPage({ onOpenSearch }) {
                           <span>{isHindi ? "मूल पाठ" : "Root Text"}</span>
                         </button>
                       ) : (
-                        <span className="text-[13px] font-semibold text-[#D9A441] group-hover:underline flex items-center gap-0.5">
+                        <span className="text-[13px] font-semibold text-[#8A5A00] group-hover:underline flex items-center gap-0.5">
                           <span>{isHindi ? "संरचना" : "Structure"}</span>
                           <ArrowRight className="w-2.5 h-2.5 group-hover:translate-x-0.5 transition-transform" />
                         </span>

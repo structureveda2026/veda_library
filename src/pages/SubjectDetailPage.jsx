@@ -1841,7 +1841,7 @@ export default function SubjectDetailPage({
                   <button
                     type="button"
                     onClick={() => updateDrillPath([], { replace: true })}
-                    className="text-xs font-bold text-[#2A1A12] hover:text-[#D9A441] underline cursor-pointer"
+                    className="text-xs font-bold text-[#2A1A12] hover:text-[#7E0F15] underline cursor-pointer"
                   >
                     {isHindi ? "मूल प्रकारों पर लौटें" : "Reset to main branches"}
                   </button>
@@ -1871,7 +1871,7 @@ export default function SubjectDetailPage({
                   <button
                     type="button"
                     onClick={() => updateDrillPath([], { replace: true })}
-                    className="font-bold text-[#2A1A12] hover:text-[#D9A441] hover:underline cursor-pointer"
+                    className="font-bold text-[#2A1A12] hover:text-[#7E0F15] hover:underline cursor-pointer"
                   >
                     {isHindi ? `${currentVedaNode.name} (मुख्य प्रकार)` : `${currentVedaNode.enName || currentVedaNode.name} (Main Types)`}
                   </button>
@@ -1959,7 +1959,7 @@ export default function SubjectDetailPage({
                     value={localSearch}
                     onChange={(e) => setLocalSearch(e.target.value)}
                     placeholder={isHindi ? "इस स्तर में खोजें..." : "Search in this level..."}
-                    className="w-full pl-8 pr-7 py-1.5 rounded-xl text-xs bg-[#FFF9EF] border border-[#E3D3B3] focus:border-[#D9A441] focus:outline-none placeholder:text-[#6B5A4A]/60 font-devanagari text-[#2A1A12]"
+                    className="w-full pl-8 pr-7 py-1.5 rounded-xl text-xs bg-[#FFF9EF] border border-[#E3D3B3] focus:border-[#D9A441] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7E0F15]/60 placeholder:text-[#6B5A4A]/60 font-devanagari text-[#2A1A12]"
                   />
                   {localSearch && (
                     <button
@@ -2055,14 +2055,14 @@ export default function SubjectDetailPage({
                           </span>
                         )}
                         {branch.badge ? (
-                          <span className="absolute top-2.5 right-2.5 text-[13px] font-bold text-[#2A1A12] bg-[#7E0F15] text-white border border-[#7E0F15] px-2 py-0.5 rounded-full shadow-xs flex items-center gap-1">
+                          <span className="absolute top-2.5 right-2.5 text-[13px] font-bold bg-[#7E0F15] text-white border border-[#7E0F15] px-2 py-0.5 rounded-full shadow-xs flex items-center gap-1">
                             <span>{displayBadge}</span>
                             {hasChildren && (
                               <span>({branch.children.length})</span>
                             )}
                           </span>
                         ) : hasChildren ? (
-                          <span className="absolute top-2.5 right-2.5 text-[13px] font-bold text-[#2A1A12] bg-[#7E0F15] text-white border border-[#7E0F15] px-2 py-0.5 rounded-full shadow-xs flex items-center gap-1">
+                          <span className="absolute top-2.5 right-2.5 text-[13px] font-bold bg-[#7E0F15] text-white border border-[#7E0F15] px-2 py-0.5 rounded-full shadow-xs flex items-center gap-1">
                             <Layers className="w-3 h-3 text-[#2A1A12]" />
                             <span>
                               {isHindi
@@ -2075,7 +2075,7 @@ export default function SubjectDetailPage({
                       <div className="p-4 flex-1 flex flex-col justify-between">
                         <div>
                           <div className="flex items-start justify-between gap-2">
-                            <h3 className="font-serif text-base sm:text-lg font-bold text-[#2A1A12] group-hover:text-[#D9A441] transition-colors leading-snug">
+                            <h3 className="font-serif text-base sm:text-lg font-bold text-[#2A1A12] group-hover:text-[#7E0F15] transition-colors leading-snug">
                               {displayName}
                             </h3>
                             {branch.enName && isHindi && !branch.name.toLowerCase().includes(branch.enName.toLowerCase()) && (
@@ -2090,13 +2090,13 @@ export default function SubjectDetailPage({
                             </p>
                           )}
                           {displayStats && (
-                            <p className="text-[13px] text-[#D9A441] mt-2 font-medium">
+                            <p className="text-[13px] text-[#8A5A00] mt-2 font-medium">
                               {displayStats}
                             </p>
                           )}
                         </div>
 
-                        <div className={`mt-4 pt-2.5 border-t border-[#E3D3B3] flex items-center justify-between text-xs font-bold text-[#2A1A12] ${isInfoCard ? "" : "group-hover:text-[#D9A441]"}`}>
+                        <div className={`mt-4 pt-2.5 border-t border-[#E3D3B3] flex items-center justify-between text-xs font-bold text-[#2A1A12] ${isInfoCard ? "" : "group-hover:text-[#7E0F15]"}`}>
                           <span>
                             {isInfoCard
                               ? (isHindi ? "केवल जानकारी" : "Information only")
@@ -2136,16 +2136,16 @@ export default function SubjectDetailPage({
                       aria-label={`${isHindi ? st.title : (st.enTitle || st.title)}: ${isHindi ? st.desc : (st.enDesc || st.desc)}`}
                       className="group rounded-2xl border border-[#E3D3B3] bg-[#FFF9EF] p-5 text-center shadow-xs transition-all hover:-translate-y-0.5 hover:border-[#D9A441] hover:shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D9A441] focus-visible:ring-offset-2"
                     >
-                      <span className="mb-1 block font-serif text-3xl font-bold text-[#D9A441]">
+                      <span className="mb-1 block font-serif text-3xl font-bold text-[#8A5A00]">
                         {isHindi ? st.num : (st.enNum || st.num)}
                       </span>
-                      <h3 className="font-serif text-lg font-bold text-[#2A1A12] group-hover:text-[#D9A441]">
+                      <h3 className="font-serif text-lg font-bold text-[#2A1A12] group-hover:text-[#7E0F15]">
                         {isHindi ? st.title : (st.enTitle || st.title)}
                       </h3>
                       <p className="mt-1 font-devanagari text-xs text-[#6B5A4A]">
                         {isHindi ? st.desc : (st.enDesc || st.desc)}
                       </p>
-                      <span className="mt-3 inline-flex items-center gap-1 text-[13px] font-bold text-[#2A1A12] group-hover:text-[#D9A441]">
+                      <span className="mt-3 inline-flex items-center gap-1 text-[13px] font-bold text-[#2A1A12] group-hover:text-[#7E0F15]">
                         {isHindi ? "विवरण देखें" : "View Details"}{" "}
                         <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 text-[#D9A441]" />
                       </span>
@@ -2155,7 +2155,7 @@ export default function SubjectDetailPage({
                       key={idx}
                       className="rounded-2xl border border-[#E3D3B3] bg-[#FFF9EF] p-5 text-center shadow-xs"
                     >
-                      <span className="mb-1 block font-serif text-3xl font-bold text-[#D9A441]">
+                      <span className="mb-1 block font-serif text-3xl font-bold text-[#8A5A00]">
                         {isHindi ? st.num : (st.enNum || st.num)}
                       </span>
                       <h3 className="font-serif text-lg font-bold text-[#2A1A12]">
@@ -2211,7 +2211,7 @@ export default function SubjectDetailPage({
                           : scriptureReader.enSourceTotal || scriptureReader.sourceTotal}
                       </span>{" "}
                       • {isHindi ? "लाइब्रेरी में उपलब्ध: " : "Available in the library: "}
-                      <span className="font-bold text-[#D9A441]">
+                      <span className="font-bold text-[#8A5A00]">
                         {totalVerses} {isHindi ? "प्रामाणिक श्लोक" : "verses"}
                       </span>{" "}
                       {isMultiPage
@@ -2349,7 +2349,7 @@ export default function SubjectDetailPage({
                         </div>
 
                         <div className="p-5 pb-0">
-                          <h3 className="font-serif text-base sm:text-lg font-bold text-[#2A1A12] group-hover:text-[#D9A441] transition-colors leading-snug">
+                          <h3 className="font-serif text-base sm:text-lg font-bold text-[#2A1A12] group-hover:text-[#7E0F15] transition-colors leading-snug">
                             {displayTitle}
                           </h3>
                           {showSecondary && (
@@ -2358,7 +2358,7 @@ export default function SubjectDetailPage({
                             </p>
                           )}
                           {!isVedaHierarchyCategory && item.sourceRef && (
-                            <p className="text-[13px] text-[#D9A441] font-semibold mt-1 truncate">
+                            <p className="text-[13px] text-[#8A5A00] font-semibold mt-1 truncate">
                               {item.sourceRef}
                             </p>
                           )}
@@ -2372,7 +2372,7 @@ export default function SubjectDetailPage({
 
                           {previewMeaning && (
                             <p className="font-devanagari text-xs text-[#6B5A4A] line-clamp-2 leading-relaxed">
-                              <span className="font-bold text-[#D9A441]">
+                              <span className="font-bold text-[#8A5A00]">
                                 {isHindi ? "भावार्थ: " : "Meaning: "}
                               </span>
                               {previewMeaning}
@@ -2390,7 +2390,7 @@ export default function SubjectDetailPage({
                           <BookOpen className="w-3.5 h-3.5" />
                           <span>{isHindi ? "पूर्ण पाठ पढ़ें" : "Read Full Text"}</span>
                         </Link>
-                        <span className="text-xs font-bold text-[#2A1A12] group-hover:text-[#D9A441] flex items-center gap-1">
+                        <span className="text-xs font-bold text-[#2A1A12] group-hover:text-[#7E0F15] flex items-center gap-1">
                           <span>{isHindi ? "विस्तार" : "Details"}</span>
                           <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform text-[#D9A441]" />
                         </span>
@@ -2434,7 +2434,7 @@ export default function SubjectDetailPage({
                       {/* Translation preview (Hindi / English) */}
                       {(isHindi ? m.hindiTranslation : (m.englishTranslation || m.hindiTranslation)) && (
                         <p className="font-devanagari text-xs text-[#6B5A4A] line-clamp-2 mt-2 leading-relaxed">
-                          <span className="font-bold text-[#D9A441]">
+                          <span className="font-bold text-[#8A5A00]">
                             {isHindi ? "भावार्थ: " : "Meaning: "}
                           </span>
                           {isHindi ? m.hindiTranslation : (m.englishTranslation || m.hindiTranslation)}
@@ -2456,7 +2456,7 @@ export default function SubjectDetailPage({
                         <span>{isHindi ? "मंत्र पढ़ें" : "Read Mantra"}</span>
                       </button>
 
-                      <span className="text-xs font-bold text-[#2A1A12] group-hover:text-[#D9A441] flex items-center gap-1">
+                      <span className="text-xs font-bold text-[#2A1A12] group-hover:text-[#7E0F15] flex items-center gap-1">
                         <span>{isHindi ? "विस्तार" : "Details"}</span>
                         <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform text-[#D9A441]" />
                       </span>
@@ -2525,7 +2525,7 @@ export default function SubjectDetailPage({
                     value={textSearch}
                     onChange={(e) => setTextSearch(e.target.value)}
                     placeholder={isHindi ? "सूक्त या पाठ खोजें..." : "Search suktas or texts..."}
-                    className="w-full pl-8 pr-7 py-1.5 rounded-xl text-xs bg-[#FFF9EF] border border-[#E3D3B3] focus:border-[#D9A441] focus:outline-none placeholder:text-[#6B5A4A]/60 font-devanagari shadow-xs text-[#2A1A12]"
+                    className="w-full pl-8 pr-7 py-1.5 rounded-xl text-xs bg-[#FFF9EF] border border-[#E3D3B3] focus:border-[#D9A441] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7E0F15]/60 placeholder:text-[#6B5A4A]/60 font-devanagari shadow-xs text-[#2A1A12]"
                   />
                   {textSearch && (
                     <button
@@ -2548,7 +2548,7 @@ export default function SubjectDetailPage({
                 <button
                   type="button"
                   onClick={() => setTextSearch("")}
-                  className="text-xs text-[#2A1A12] hover:text-[#D9A441] underline font-bold cursor-pointer"
+                  className="text-xs text-[#2A1A12] hover:text-[#7E0F15] underline font-bold cursor-pointer"
                 >
                   {isHindi ? "खोज साफ़ करें" : "Clear Search"}
                 </button>
@@ -2572,7 +2572,7 @@ export default function SubjectDetailPage({
                     className="p-4 rounded-xl bg-[#FFF9EF] border border-[#E3D3B3] hover:border-[#D9A441] shadow-xs hover:shadow-sm transition-all cursor-pointer flex items-center justify-between group"
                   >
                     <div>
-                      <h4 className="font-serif text-base font-bold text-[#2A1A12] group-hover:text-[#D9A441] transition-colors">
+                      <h4 className="font-serif text-base font-bold text-[#2A1A12] group-hover:text-[#7E0F15] transition-colors">
                         {isHindi ? text.title : (text.enTitle || text.title)}
                       </h4>
                       <p className="text-xs text-[#6B5A4A] font-devanagari mt-0.5 leading-relaxed">
@@ -2681,14 +2681,14 @@ export default function SubjectDetailPage({
                   className="p-5 rounded-2xl bg-[#FFF9EF] border border-[#E3D3B3] shadow-xs hover:shadow-sm hover:border-[#D9A441] transition-all cursor-pointer flex flex-col justify-between"
                 >
                   <div>
-                    <h3 className="font-serif text-lg font-bold text-[#2A1A12] group-hover:text-[#D9A441]">
+                    <h3 className="font-serif text-lg font-bold text-[#2A1A12] group-hover:text-[#7E0F15]">
                       {isHindi ? art.title : (art.enTitle || art.title)}
                     </h3>
                     <p className="text-xs text-[#6B5A4A] font-devanagari mt-2 leading-relaxed">
                       {isHindi ? art.desc : (art.enDesc || art.desc)}
                     </p>
                   </div>
-                  <div className="mt-4 pt-2.5 border-t border-[#E3D3B3] text-xs font-bold text-[#2A1A12] group-hover:text-[#D9A441] flex items-center justify-between">
+                  <div className="mt-4 pt-2.5 border-t border-[#E3D3B3] text-xs font-bold text-[#2A1A12] group-hover:text-[#7E0F15] flex items-center justify-between">
                     <span>{isHindi ? "आलेख पढ़ें" : "Read Article"}</span>
                     <ArrowRight className="w-3.5 h-3.5 text-[#D9A441]" />
                   </div>
@@ -2764,7 +2764,7 @@ export default function SubjectDetailPage({
                     value={granthaSearch}
                     onChange={(e) => setGranthaSearch(e.target.value)}
                     placeholder={isHindi ? "ग्रंथ या भाष्य खोजें..." : "Search text or commentary..."}
-                    className="w-full pl-8 pr-7 py-1 rounded-lg text-xs bg-[#FFF9EF] border border-[#E3D3B3] focus:border-[#D9A441] focus:outline-none placeholder:text-[#6B5A4A]/60 font-devanagari text-[#2A1A12]"
+                    className="w-full pl-8 pr-7 py-1 rounded-lg text-xs bg-[#FFF9EF] border border-[#E3D3B3] focus:border-[#D9A441] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7E0F15]/60 placeholder:text-[#6B5A4A]/60 font-devanagari text-[#2A1A12]"
                   />
                   {granthaSearch && (
                     <button
@@ -2790,7 +2790,7 @@ export default function SubjectDetailPage({
                     setGranthaFilterType("all");
                     setGranthaSearch("");
                   }}
-                  className="text-xs text-[#2A1A12] hover:text-[#D9A441] underline font-bold cursor-pointer"
+                  className="text-xs text-[#2A1A12] hover:text-[#7E0F15] underline font-bold cursor-pointer"
                 >
                   {isHindi ? "फ़िल्टर रीसेट करें" : "Reset Filter"}
                 </button>
@@ -2820,7 +2820,7 @@ export default function SubjectDetailPage({
                         </span>
                         <ArrowRight className="w-3.5 h-3.5 text-[#D9A441] group-hover:translate-x-0.5 transition-all" />
                       </div>
-                      <h4 className="font-serif text-base font-bold text-[#2A1A12] group-hover:text-[#D9A441] transition-colors mt-2 leading-snug">
+                      <h4 className="font-serif text-base font-bold text-[#2A1A12] group-hover:text-[#7E0F15] transition-colors mt-2 leading-snug">
                         {isHindi ? g.name : (g.enName || g.name)}
                       </h4>
                       <p className="text-xs text-[#6B5A4A] font-devanagari mt-1">
@@ -2829,7 +2829,7 @@ export default function SubjectDetailPage({
                           : (isHindi ? (g.desc || "वैदिक परंपरा") : (g.enDesc || g.desc || "Vedic tradition"))}
                       </p>
                     </div>
-                    <div className="mt-3.5 pt-2 border-t border-[#E3D3B3] flex items-center justify-between text-xs font-bold text-[#2A1A12] group-hover:text-[#D9A441]">
+                    <div className="mt-3.5 pt-2 border-t border-[#E3D3B3] flex items-center justify-between text-xs font-bold text-[#2A1A12] group-hover:text-[#7E0F15]">
                       <span>{isHindi ? "ग्रंथ का अध्ययन करें" : "Explore Text"}</span>
                       <span>→</span>
                     </div>

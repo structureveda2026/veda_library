@@ -1,6 +1,16 @@
 import React, { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import { ArrowRight, Sparkles } from "lucide-react";
 import { useLanguage } from "../../context/LanguageContext.jsx";
+
+const FEATURED_ITEM_ROUTES = {
+  "purusha-sukta": "/mantra/purusha-sukta",
+  "gayatri-mantra": "/mantra/gayatri",
+  "bhagavad-gita": "/read/bhagavad-gita",
+  "dharma-topic": "/library/knowledge?q=Dharma",
+  "rudra-sukta": "/library/veda/yajurveda",
+  "upanishad-intro": "/upanishads",
+};
 
 const FEATURED_TABS_CONFIG = [
   { id: "All", labelHi: "समस्त सामग्री", labelEn: "All Content" },
@@ -98,6 +108,7 @@ const FEATURED_ITEMS = [
 ];
 
 export default function FeaturedKnowledgeSection({ onNavigateKnowledge }) {
+  const navigate = useNavigate();
   const [activeTab, setActiveTab] = useState("All");
   const { isHindi } = useLanguage();
 
@@ -163,7 +174,11 @@ export default function FeaturedKnowledgeSection({ onNavigateKnowledge }) {
             return (
               <div
                 key={item.id}
-                onClick={onNavigateKnowledge}
+                onClick={() => {
+                  const target = FEATURED_ITEM_ROUTES[item.id];
+                  if (target) navigate(target);
+                  else if (onNavigateKnowledge) onNavigateKnowledge();
+                }}
                 className="group flex flex-col justify-between bg-white rounded-xl border border-[#E5E5E5] shadow-2xs hover:shadow-md hover:border-[#D9A441] hover:-translate-y-0.5 transition-all duration-300 p-3.5 sm:p-4 cursor-pointer"
               >
                 <div>
@@ -179,19 +194,19 @@ export default function FeaturedKnowledgeSection({ onNavigateKnowledge }) {
                   </div>
 
                   {/* High-Contrast Title */}
-                  <h3 className={`font-serif text-sm sm:text-base font-bold text-[#111111] group-hover:text-[#D9A441] transition-colors leading-snug mb-1 ${isHindi ? "font-devanagari" : ""}`}>
+                  <h3 className={`font-serif text-sm sm:text-base font-bold text-[#111111] group-hover:text-[#7E0F15] transition-colors leading-snug mb-1 ${isHindi ? "font-devanagari" : ""}`}>
                     {titleText}
                   </h3>
 
                   {/* High-Contrast Description */}
-                  <p className={`text-xs text-[#555555] leading-relaxed line-clamp-2 ${isHindi ? "font-devanagari" : ""}`}>
+                  <p className={`text-sm text-[#555555] leading-relaxed line-clamp-2 ${isHindi ? "font-devanagari" : ""}`}>
                     {descText}
                   </p>
                 </div>
 
                 {/* Bottom CTA with arrow slide micro-interaction */}
                 <div className="mt-3 pt-2 border-t border-[#E5E5E5] flex items-center justify-between">
-                  <span className="text-xs font-bold text-[#111111] group-hover:text-[#D9A441] flex items-center gap-1.5 transition-colors">
+                  <span className="text-xs font-bold text-[#111111] group-hover:text-[#7E0F15] flex items-center gap-1.5 transition-colors">
                     <span>{ctaText}</span>
                     <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
                   </span>

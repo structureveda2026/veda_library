@@ -967,7 +967,7 @@ export default function ArticleDetailPage({ onNavigateHome, onNavigateKnowledge 
                   {isHindi ? articleData.hindiTitle || articleData.title : articleData.title}
                 </h1>
                 {isHindi && articleData.title !== articleData.hindiTitle && (
-                  <span className="text-lg font-bold text-[#D9A441]">
+                  <span className="text-lg font-bold text-[#8A5A00]">
                     {articleData.title}
                   </span>
                 )}
@@ -1311,7 +1311,7 @@ export default function ArticleDetailPage({ onNavigateHome, onNavigateKnowledge 
                             setSelectedMantraIdx(0);
                           }}
                           placeholder="ऋचा में खोजें (संस्कृत पद, भावार्थ या संख्या)..."
-                          className="w-full pl-8 pr-7 py-1.5 rounded-lg text-xs bg-[#FFF9EF] border border-[#E3D3B3] focus:border-[#D9A441] focus:outline-none placeholder:text-stone-400 font-devanagari text-[#2A1A12]"
+                          className="w-full pl-8 pr-7 py-1.5 rounded-lg text-xs bg-[#FFF9EF] border border-[#E3D3B3] focus:border-[#D9A441] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7E0F15]/60 placeholder:text-stone-400 font-devanagari text-[#2A1A12]"
                         />
                         {verseSearch && (
                           <button
@@ -1469,7 +1469,7 @@ export default function ArticleDetailPage({ onNavigateHome, onNavigateKnowledge 
                               {/* Sayana Bhashya */}
                               {m.sayanaBhashya && (
                                 <div className="text-[13px] sm:text-xs font-devanagari text-[#2A1A12] bg-[#FFF9EF] p-2.5 rounded-lg border border-[#E3D3B3] leading-relaxed">
-                                  <strong className="text-[#D9A441]">
+                                  <strong className="text-[#8A5A00]">
                                     {selectedLanguage === "english" ? "Shastric Commentary: " : "शास्त्रीय भाष्य / सायण रहस्य: "}
                                   </strong>
                                   <span className="break-words">{m.sayanaBhashya}</span>
@@ -1517,7 +1517,7 @@ export default function ArticleDetailPage({ onNavigateHome, onNavigateKnowledge 
                     </p>
                     {articleData.primaryMantra.translation && (
                       <p className="text-xs sm:text-sm text-[#2A1A12] font-devanagari pt-2 border-t border-[#E3D3B3] leading-relaxed break-words">
-                        <strong className="text-[#D9A441]">{isHindi ? "भावार्थ:" : "Meaning:"}</strong> {articleData.primaryMantra.translation}
+                        <strong className="text-[#8A5A00]">{isHindi ? "भावार्थ:" : "Meaning:"}</strong> {articleData.primaryMantra.translation}
                       </p>
                     )}
                   </div>
@@ -1660,7 +1660,7 @@ export default function ArticleDetailPage({ onNavigateHome, onNavigateKnowledge 
                         >
                           <div>
                             <div className="flex items-center justify-between gap-2">
-                              <h3 className="font-serif font-bold text-[#2A1A12] group-hover:text-[#D9A441] transition-colors text-xs sm:text-sm">
+                              <h3 className="font-serif font-bold text-[#2A1A12] group-hover:text-[#7E0F15] transition-colors text-xs sm:text-sm">
                                 {child.name}
                               </h3>
                               {child.stats && (
@@ -1678,7 +1678,7 @@ export default function ArticleDetailPage({ onNavigateHome, onNavigateKnowledge 
                               {child.desc}
                             </p>
                           </div>
-                          <div className="pt-2 border-t border-[#E3D3B3] flex items-center justify-between text-xs font-bold text-[#2A1A12] group-hover:text-[#D9A441]">
+                          <div className="pt-2 border-t border-[#E3D3B3] flex items-center justify-between text-xs font-bold text-[#2A1A12] group-hover:text-[#7E0F15]">
                             <span>{isHindi ? "अध्ययन करें" : "Explore"}</span>
                             <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
                           </div>
@@ -1911,7 +1911,7 @@ export default function ArticleDetailPage({ onNavigateHome, onNavigateKnowledge 
                               value={adhyayaSearch}
                               onChange={(e) => setAdhyayaSearch(e.target.value)}
                               placeholder="अध्याय में खोजें (उदा. रुद्र, अग्निहोत्र, सोम, प्रायश्चित्त, सुब्रह्मण्या)..."
-                              className="w-full pl-8 pr-7 py-1.5 rounded-lg text-xs bg-[#FFF9EF] border border-stone-200 focus:border-amber-400 focus:outline-none placeholder:text-stone-400 font-devanagari"
+                              className="w-full pl-8 pr-7 py-1.5 rounded-lg text-xs bg-[#FFF9EF] border border-stone-200 focus:border-amber-400 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7E0F15]/60 placeholder:text-stone-400 font-devanagari"
                             />
                             {adhyayaSearch && (
                               <button

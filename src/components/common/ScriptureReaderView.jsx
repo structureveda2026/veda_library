@@ -59,6 +59,17 @@ export default function ScriptureReaderView({ scripture, initialChapterId = null
   const [searchText, setSearchText] = useState("");
   const [readerLanguage, setReaderLanguage] = useState(isEnglish ? "english" : "all"); // "all" | "hindi" | "english" | "hinglish"
   const [fontSize, setFontSize] = useState("default"); // "small" | "default" | "large"
+  const [readingTheme, setReadingThemeState] = useState(() => localStorage.getItem("veda_reader_theme") || "cream");
+  const setReadingTheme = (next) => {
+    setReadingThemeState(next);
+    try { localStorage.setItem("veda_reader_theme", next); } catch {}
+  };
+  const READER_THEMES = {
+    cream: { labelEn: "Cream", labelHi: "क्रीम", card: "bg-[#FFF9EF] border-[#E3D3B3]", text: "text-[#2A1A12]", box: "bg-[#FFF6E0]/70 border-[#E3D3B3]", muted: "text-[#5A4634]" },
+    sepia: { labelEn: "Sepia", labelHi: "सेपिया", card: "bg-[#FBF1DD] border-[#D4B98A]", text: "text-[#321A0C]", box: "bg-[#F3E6CE] border-[#D4B98A]", muted: "text-[#5A3D24]" },
+    dark: { labelEn: "Dark", labelHi: "डार्क", card: "bg-[#261C14] border-[#4A3726]", text: "text-[#FFEED4]", box: "bg-[#1A130D] border-[#4A3726]", muted: "text-[#DFCBB0]" },
+  };
+  const activeReaderTheme = READER_THEMES[readingTheme] || READER_THEMES.cream;
 
   useEffect(() => {
     if (isEnglish) {
@@ -558,7 +569,7 @@ export default function ScriptureReaderView({ scripture, initialChapterId = null
                 <span className="hidden md:inline text-[#D9A441]">•</span>
                 <div>
                   <span className="font-bold text-[#2A1A12]">{isHindi ? "अध्याय में उपलब्ध:" : "Available in Chapter:"}</span>{" "}
-                  <span className="font-bold text-[#D9A441]">{availableCount} {isHindi ? "श्लोक/सूत्र" : "verses/sutras"}</span>
+                  <span className="font-bold text-[#8A5A00]">{availableCount} {isHindi ? "श्लोक/सूत्र" : "verses/sutras"}</span>
                 </div>
               </div>
               <div className="flex items-center gap-2">
@@ -598,23 +609,43 @@ export default function ScriptureReaderView({ scripture, initialChapterId = null
               <span>{isHindi ? "व्याख्या एवं भावार्थ भाषा:" : "Translation & Meaning Mode:"}</span>
             </div>
             <div className="flex items-center gap-1 overflow-x-auto text-xs font-bold p-1 rounded-xl bg-[#FFF6E0] border border-[#E3D3B3]">
-              {[
-                { id: "all", label: isHindi ? "त्रिभाषी दृश्य" : "All 3 Languages" },
-                { id: "hindi", label: isHindi ? "हिन्दी भावार्थ" : "Hindi Meaning" },
-                { id: "english", label: isHindi ? "English अनुवाद" : "English Translation" },
-                { id: "hinglish", label: isHindi ? "सरल हिंग्लिश" : "Hinglish Guide" },
-              ].map((lang) => (
+              {["all", "hindi", "english", "hinglish"].map((id) => {
+                const labels = {
+                  all: isHindi ? "त्रिभाषी दृश्य" : "All 3 Languages",
+                  hindi: isHindi ? "हिन्दी भावार्थ" : "Hindi Meaning",
+                  english: isHindi ? "English अनुवाद" : "English Translation",
+                  hinglish: isHindi ? "सरल हिंग्लिश" : "Hinglish Guide",
+                };
+                return (
+                  <button
+                    key={id}
+                    type="button"
+                    onClick={() => setReaderLanguage(id)}
+                    className={`min-h-[44px] sm:min-h-0 px-3 py-1.5 rounded-lg transition-all duration-200 cursor-pointer whitespace-nowrap ${
+                      readerLanguage === id
+                        ? "bg-[#7E0F15] text-white shadow-2xs font-bold border border-[#D9A441]"
+                        : "text-[#5A4634] hover:text-[#2A1A12] hover:bg-[#FFF9EF]"
+                    }`}
+                  >
+                    {labels[id]}
+                  </button>
+                );
+              })}
+            </div>
+            <div className="flex items-center gap-1 p-1 rounded-xl bg-[#FFF6E0] border border-[#E3D3B3]" role="group" aria-label={isHindi ? "पठन थीम" : "Reading theme"}>
+              {Object.entries(READER_THEMES).map(([id, th]) => (
                 <button
-                  key={lang.id}
+                  key={id}
                   type="button"
-                  onClick={() => setReaderLanguage(lang.id)}
-                  className={`px-3 py-1.5 rounded-lg transition-all duration-200 cursor-pointer whitespace-nowrap ${
-                    readerLanguage === lang.id
-                      ? "bg-[#7E0F15] text-white shadow-2xs font-bold border border-[#D9A441]"
+                  aria-pressed={readingTheme === id}
+                  onClick={() => setReadingTheme(id)}
+                  className={`min-h-[44px] sm:min-h-0 px-2.5 py-1.5 rounded-lg text-xs font-bold cursor-pointer transition-colors whitespace-nowrap ${
+                    readingTheme === id
+                      ? "bg-[#7E0F15] text-white border border-[#D9A441]"
                       : "text-[#5A4634] hover:text-[#2A1A12] hover:bg-[#FFF9EF]"
                   }`}
                 >
-                  {lang.label}
+                  {isHindi ? th.labelHi : th.labelEn}
                 </button>
               ))}
             </div>
@@ -687,7 +718,7 @@ export default function ScriptureReaderView({ scripture, initialChapterId = null
                 return (
                   <article
                     key={item.number}
-                    className={`group rounded-2xl border border-[#E3D3B3] hover:border-[#D9A441] bg-[#FFF9EF] p-5 sm:p-7 shadow-xs hover:shadow-md transition-all duration-300 relative overflow-hidden ${
+                    className={`group rounded-2xl border hover:border-[#D9A441] p-5 sm:p-7 shadow-xs hover:shadow-md transition-all duration-300 relative overflow-hidden ${activeReaderTheme.card} ${
                       idx >= 3 && !showAllMobile ? "hidden md:block" : ""
                     }`}
                   >
@@ -765,9 +796,9 @@ export default function ScriptureReaderView({ scripture, initialChapterId = null
                     </div>
 
                     {/* Pure Devanagari Sanskrit Altar Box with Golden Quotation / Danda Ornaments */}
-                    <div className="my-5 rounded-2xl border border-[#E3D3B3] border-l-4 border-l-[#D9A441] bg-[#FFF9EF] p-5 sm:p-8 shadow-xs text-center relative overflow-hidden group/altar">
+                    <div className={`my-5 rounded-2xl border border-l-4 border-l-[#D9A441] p-5 sm:p-8 shadow-xs text-center relative overflow-hidden group/altar ${activeReaderTheme.box}`}>
                       {/* Sacred Top Danda Emblem */}
-                      <div className="flex items-center justify-center gap-2 mb-3 text-[#D9A441]">
+                      <div className={`flex items-center justify-center gap-2 mb-3 ${readingTheme === "dark" ? "text-[#FFE9B0]" : "text-[#8A5A00]"}`}>
                         <span className="h-[1px] w-8 sm:w-16 bg-[#D9A441]/40" />
                         <span className="font-serif text-sm tracking-widest font-bold">॥ ॐ ॥</span>
                         <span className="h-[1px] w-8 sm:w-16 bg-[#D9A441]/40" />
@@ -775,7 +806,7 @@ export default function ScriptureReaderView({ scripture, initialChapterId = null
 
                       {/* Pure Sanskrit Verse (0% Roman Transliteration) in Noto Serif Devanagari */}
                       <p
-                        className={`font-serif font-bold text-[#2A1A12] whitespace-pre-line select-text tracking-wide ${
+                        className={`font-serif font-bold whitespace-pre-line select-text tracking-wide ${activeReaderTheme.text} ${
                           fontSizes[fontSize] || fontSizes.default
                         }`}
                       >
@@ -783,7 +814,7 @@ export default function ScriptureReaderView({ scripture, initialChapterId = null
                       </p>
 
                       {/* Sacred Bottom Danda Closure */}
-                      <div className="flex items-center justify-center gap-2 mt-4 text-[#D9A441]">
+                      <div className={`flex items-center justify-center gap-2 mt-4 ${readingTheme === "dark" ? "text-[#FFE9B0]" : "text-[#8A5A00]"}`}>
                         <span className="h-[1px] w-8 sm:w-16 bg-[#D9A441]/40" />
                         <span className="font-serif text-xs font-bold tracking-wider">॥ इति ॥</span>
                         <span className="h-[1px] w-8 sm:w-16 bg-[#D9A441]/40" />
@@ -791,10 +822,10 @@ export default function ScriptureReaderView({ scripture, initialChapterId = null
                     </div>
 
                     {/* Segmented Trilingual Translations Display */}
-                    <div className="space-y-3">
+                    <div className="space-y-3 text-left">
                       {/* 1. Hindi Translation */}
                       {item.hindi && (readerLanguage === "all" || readerLanguage === "hindi") && (
-                        <div className="p-4 rounded-xl bg-[#FFF6E0]/70 border border-[#E3D3B3] text-xs sm:text-sm text-[#2A1A12] font-devanagari leading-relaxed shadow-2xs">
+                        <div className={`p-4 rounded-xl border text-sm font-devanagari leading-relaxed shadow-2xs ${activeReaderTheme.box} ${activeReaderTheme.text}`}>
                           <div className="flex items-center gap-1.5 mb-1.5">
                             <span className="px-2.5 py-0.5 rounded-full bg-[#7E0F15] text-white font-bold text-[12px] border border-[#D9A441]">
                               {isHindi ? "हिन्दी भावार्थ" : "Hindi Meaning"}
@@ -806,25 +837,25 @@ export default function ScriptureReaderView({ scripture, initialChapterId = null
 
                       {/* 2. English Translation */}
                       {item.english && (readerLanguage === "all" || readerLanguage === "english") && (
-                        <div className="p-4 rounded-xl bg-[#FFF6E0]/70 border border-[#E3D3B3] text-xs sm:text-sm text-[#2A1A12] leading-relaxed shadow-2xs font-serif">
+                        <div className={`p-4 rounded-xl border text-sm leading-relaxed shadow-2xs font-serif ${activeReaderTheme.box} ${activeReaderTheme.text}`}>
                           <div className="flex items-center gap-1.5 mb-1.5">
                             <span className="px-2.5 py-0.5 rounded-full bg-[#7E0F15] text-white font-bold text-[12px] border border-[#D9A441] font-sans">
                               {isHindi ? "English अनुवाद" : "English Translation"}
                             </span>
                           </div>
-                          <p className="italic text-[#2A1A12]">"{item.english}"</p>
+                          <p className="italic">"{item.english}"</p>
                         </div>
                       )}
 
                       {/* 3. Hinglish Explanation */}
                       {(item.hinglish || item.hindi) && (readerLanguage === "all" || readerLanguage === "hinglish") && (
-                        <div className="p-4 rounded-xl bg-[#FFF6E0]/70 border border-[#E3D3B3] text-xs sm:text-sm text-[#2A1A12] leading-relaxed font-sans shadow-2xs">
+                        <div className={`p-4 rounded-xl border text-sm leading-relaxed font-sans shadow-2xs ${activeReaderTheme.box} ${activeReaderTheme.muted}`}>
                           <div className="flex items-center gap-1.5 mb-1.5">
                             <span className="px-2.5 py-0.5 rounded-full bg-[#7E0F15] text-white font-bold text-[12px] border border-[#D9A441]">
                               {isHindi ? "सरल हिंग्लिश व्याख्या" : "Hinglish Guide"}
                             </span>
                           </div>
-                          <p className="text-[#5A4634]">{item.hinglish || item.hindi}</p>
+                          <p>{item.hinglish || item.hindi}</p>
                         </div>
                       )}
 

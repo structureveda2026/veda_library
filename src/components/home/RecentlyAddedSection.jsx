@@ -36,7 +36,7 @@ export default function RecentlyAddedSection({ onSelectArticle }) {
           <button
             type="button"
             onClick={() => onSelectArticle && onSelectArticle("rudrabhisheka")}
-            className="inline-flex items-center gap-1 text-xs sm:text-sm font-semibold text-[#111111] hover:text-[#D9A441] group cursor-pointer transition-colors"
+            className="inline-flex items-center gap-1 text-xs sm:text-sm font-semibold text-[#111111] hover:text-[#7E0F15] group cursor-pointer transition-colors"
           >
             <span>{isHindi ? "समस्त देखें" : "View All"}</span>
             <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
@@ -103,7 +103,7 @@ export default function RecentlyAddedSection({ onSelectArticle }) {
                   </div>
 
                   {/* Title */}
-                  <h3 className={`font-serif text-base font-bold text-[#111111] group-hover:text-[#D9A441] transition-colors leading-snug ${isHindi ? "font-devanagari" : ""}`}>
+                  <h3 className={`font-serif text-base font-bold text-[#111111] group-hover:text-[#7E0F15] transition-colors leading-snug ${isHindi ? "font-devanagari" : ""}`}>
                     {titleText}
                   </h3>
 
@@ -121,7 +121,7 @@ export default function RecentlyAddedSection({ onSelectArticle }) {
 
                   {/* Read More CTA */}
                   <div className="mt-3 pt-2.5 border-t border-[#E5E5E5]">
-                    <span className="text-xs font-bold text-[#111111] group-hover:text-[#D9A441] flex items-center gap-1 transition-colors">
+                    <span className="text-xs font-bold text-[#111111] group-hover:text-[#7E0F15] flex items-center gap-1 transition-colors">
                       {isHindi ? "अधिक पढ़ें" : "Read More"} <ArrowRight className="w-3 h-3" />
                     </span>
                   </div>

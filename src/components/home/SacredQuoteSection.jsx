@@ -139,7 +139,7 @@ export default function SacredQuoteSection() {
             </p>
 
             {/* Compact Attribution Line */}
-            <div className="pt-1 flex items-center justify-center gap-1.5 text-[10px] sm:text-[11px] text-[#D9A441] font-bold">
+            <div className="pt-1 flex items-center justify-center gap-1.5 text-[10px] sm:text-[11px] text-[#8A5A00] font-bold">
               <span className="w-1 h-1 rounded-full bg-[#D9A441]" />
               <span className="tracking-wide">
                 {isHindi

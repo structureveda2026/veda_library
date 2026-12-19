@@ -202,7 +202,7 @@ export default function ExploreKnowledgeSection({ onSelectCategory, onNavigateKn
                   {/* Title */}
                   <div className="relative z-10">
                     <h3
-                      className={`text-base font-bold text-[#111111] group-hover:text-[#D9A441] transition-colors leading-snug ${
+                      className={`text-base font-bold text-[#111111] group-hover:text-[#7E0F15] transition-colors leading-snug ${
                         isHindi ? "font-devanagari" : "font-serif"
                       }`}
                     >
@@ -236,7 +236,7 @@ export default function ExploreKnowledgeSection({ onSelectCategory, onNavigateKn
 
                 {/* Bottom Action Row */}
                 <div className="mt-3 pt-2.5 border-t border-[#E5E5E5] flex items-center justify-between relative z-10">
-                  <span className={`text-xs font-bold text-[#111111] group-hover:text-[#D9A441] transition-colors flex items-center gap-1 ${
+                  <span className={`text-xs font-bold text-[#111111] group-hover:text-[#7E0F15] transition-colors flex items-center gap-1 ${
                     isHindi ? "font-devanagari" : ""
                   }`}>
                     {isHindi ? "अन्वेषण करें" : "Explore Category"}
@@ -294,7 +294,7 @@ export default function ExploreKnowledgeSection({ onSelectCategory, onNavigateKn
                     </div>
 
                     <h4
-                      className={`text-xs sm:text-sm font-bold text-[#111111] group-hover:text-[#D9A441] transition-colors leading-tight truncate w-full ${
+                      className={`text-xs sm:text-sm font-bold text-[#111111] group-hover:text-[#7E0F15] transition-colors leading-tight truncate w-full ${
                         isHindi ? "font-devanagari" : "font-serif"
                       }`}
                     >
@@ -305,7 +305,7 @@ export default function ExploreKnowledgeSection({ onSelectCategory, onNavigateKn
                       {subtitle}
                     </span>
 
-                    <span className="mt-2 text-[10px] font-bold text-[#111111] group-hover:text-[#D9A441] flex items-center gap-0.5 transition-colors">
+                    <span className="mt-2 text-[10px] font-bold text-[#111111] group-hover:text-[#7E0F15] flex items-center gap-0.5 transition-colors">
                       {isHindi ? "देखें" : "View"} <ArrowRight className="w-2.5 h-2.5 group-hover:translate-x-0.5 transition-transform" />
                     </span>
                   </button>

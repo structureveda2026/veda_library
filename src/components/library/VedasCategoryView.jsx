@@ -229,7 +229,7 @@ export default function VedasCategoryView({
                 value={localFilter}
                 onChange={(e) => setLocalFilter(e.target.value)}
                 placeholder="Filter texts..."
-                className="w-full pl-9 pr-3 py-2 rounded-[8px] border border-[#E3D3B3] bg-[#FFF9EF] text-sm text-[#2A1A12] focus:outline-none focus:border-[#B8893A]"
+                className="w-full pl-9 pr-3 py-2 rounded-[8px] border border-[#E3D3B3] bg-[#FFF9EF] text-sm text-[#2A1A12] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7E0F15]/60 focus:border-[#B8893A]"
               />
             </div>
           </div>
@@ -382,7 +382,7 @@ export default function VedasCategoryView({
           {/* Left Maroon VerseBlock Card */}
           <div className="lg:col-span-6 rounded-[12px] border border-[#D9A441]/50 bg-gradient-to-br from-[#6A0E14] to-[#570104] text-[#FBE9D0] p-5 sm:p-6 shadow-[0_1px_2px_rgba(60,30,10,0.06)] flex flex-col justify-between gap-5">
             <div>
-              <span className="text-[13px] font-bold uppercase tracking-widest text-[#D9A441] block">
+              <span className="text-[13px] font-bold uppercase tracking-widest text-[#8A5A00] block">
                 FEATURED MANTRA
               </span>
               <h3 className="font-serif text-[22px] font-bold text-white mt-1">

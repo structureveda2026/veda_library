@@ -288,7 +288,7 @@ export default function ShodashaSamskaraPage() {
                   ? "संस्कार खोजें (जैसे विवाह, उपनयन, मन्त्र, एपिजेनेटिक्स)..."
                   : "Search Samskara, mantra, science..."
               }
-              className="w-full pl-9 pr-3 py-2 rounded-xl bg-[#F9F9F9] border border-[#E3D3B3] text-xs sm:text-sm text-[#2A1A12] placeholder:text-[#888888] focus:outline-none focus:border-[#D9A441]"
+              className="w-full pl-9 pr-3 py-2 rounded-xl bg-[#F9F9F9] border border-[#E3D3B3] text-xs sm:text-sm text-[#2A1A12] placeholder:text-[#888888] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7E0F15]/60 focus:border-[#D9A441]"
             />
           </div>
         </div>
@@ -438,7 +438,7 @@ export default function ShodashaSamskaraPage() {
                     {/* Vedic Mantra Box (Accented, IAST, Padartha, Bhavartha) */}
                     <div className="p-4 sm:p-5 rounded-2xl bg-[#141414] text-white border border-[#D9A441]/40 shadow-inner">
                       <div className="flex flex-wrap items-center justify-between gap-2 mb-2 pb-2 border-b border-white/10">
-                        <div className="flex items-center gap-1.5 text-[#D9A441] text-xs font-bold uppercase tracking-wider">
+                        <div className="flex items-center gap-1.5 text-[#8A5A00] text-xs font-bold uppercase tracking-wider">
                           <Flame className="w-3.5 h-3.5 text-[#D9A441]" />
                           <span>
                             {isHindi
@@ -452,7 +452,7 @@ export default function ShodashaSamskaraPage() {
                       </div>
 
                       {/* Accented Devanagari */}
-                      <div className="font-devanagari text-base sm:text-lg font-bold text-[#D9A441] leading-relaxed whitespace-pre-line py-1 tracking-wide">
+                      <div className="font-devanagari text-base sm:text-lg font-bold text-[#8A5A00] leading-relaxed whitespace-pre-line py-1 tracking-wide">
                         {samskara.mantra.sanskrit}
                       </div>
 
@@ -464,7 +464,7 @@ export default function ShodashaSamskaraPage() {
                       {/* Word-by-Word Padartha Grid */}
                       {samskara.mantra.padarthaHi && (
                         <div className="mt-2 pt-2 border-t border-white/10">
-                          <div className="text-[13px] font-bold text-[#D9A441] uppercase tracking-wider mb-2 flex items-center gap-1">
+                          <div className="text-[13px] font-bold text-[#8A5A00] uppercase tracking-wider mb-2 flex items-center gap-1">
                             <Feather className="w-3 h-3 text-[#D9A441]" />
                             <span>{isHindi ? "पदार्थ (पद-प्रति-पद अर्थ):" : "Word-by-Word Analysis:"}</span>
                           </div>
@@ -474,7 +474,7 @@ export default function ShodashaSamskaraPage() {
                                 key={pidx}
                                 className="flex items-start gap-1.5 text-[13px] bg-white/5 px-2 py-1 rounded border border-white/5"
                               >
-                                <span className="font-bold text-[#D9A441] shrink-0">{pd.word}</span>
+                                <span className="font-bold text-[#8A5A00] shrink-0">{pd.word}</span>
                                 <span className="text-[#888888]">=</span>
                                 <span className="text-stone-300">{pd.meaning}</span>
                               </div>
@@ -686,7 +686,7 @@ export default function ShodashaSamskaraPage() {
                                 <span className="font-bold text-[#2A1A12] block mb-0.5">
                                   {auth.sourceName}
                                 </span>
-                                <span className="text-[13px] text-[#D9A441] block">
+                                <span className="text-[13px] text-[#8A5A00] block">
                                   {auth.treatise}
                                 </span>
                                 <span className="text-[13px] text-[#666666] mt-1 block">
@@ -709,7 +709,7 @@ export default function ShodashaSamskaraPage() {
         <div className="mt-12 p-6 sm:p-8 rounded-2xl bg-[#FEF7E7] text-[#2A1A12] border border-[#D9A441]/40 shadow-xl">
           <div className="max-w-4xl mx-auto text-center sm:text-left flex flex-col sm:flex-row items-center justify-between gap-6">
             <div>
-              <span className="text-[13px] font-bold text-[#D9A441] uppercase tracking-widest block mb-1">
+              <span className="text-[13px] font-bold text-[#8A5A00] uppercase tracking-widest block mb-1">
                 {isHindi ? "वैदिक गृह्यसूत्र व कल्प वेदाङ्ग परम्परा" : "Vedic Grihyasutra & Kalpa Vedanga Canon"}
               </span>
               <h3 className="font-serif text-xl sm:text-2xl font-bold text-white mb-2">

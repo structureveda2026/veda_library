@@ -254,7 +254,7 @@ export default function SearchModal({ isOpen, onClose, initialQuery = "" }) {
                 ? "वेद, शाखा, ग्रंथ, मंत्र संख्या (१.१.१), श्लोक खोजें..."
                 : "Search Veda, Shakha, Grantha, Mantra No. (1.1.1), Shloka..."
             }
-            className="w-full bg-transparent text-[#2A1A12] placeholder:text-[#888888] focus:outline-none text-sm sm:text-base font-medium"
+            className="w-full bg-transparent text-[#2A1A12] placeholder:text-[#888888] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7E0F15]/60 text-sm sm:text-base font-medium"
           />
           {query && (
             <button

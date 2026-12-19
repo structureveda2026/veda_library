@@ -1,6 +1,7 @@
 import React, { useEffect } from "react";
 
 const CANONICAL_BASE = "https://library.vedastructure.com";
+const DEFAULT_OG_IMAGE = `${CANONICAL_BASE}/image.png`;
 
 /**
  * Helper to update or create a <meta> element in document.head
@@ -82,6 +83,8 @@ export function useSEO({
   keywords,
   robots = "index, follow, max-image-preview:large",
 }) {
+  const schemaJson = schema ? JSON.stringify(schema) : "";
+
   useEffect(() => {
     // 1. Title
     if (title) {
@@ -124,14 +127,14 @@ export function useSEO({
       updateMetaTag("keywords", kw);
     }
 
-    // 7. Image
-    if (image) {
-      const fullImage = image.startsWith("http")
+    // 7. Image (with default fallback)
+    const fullImage = image
+      ? image.startsWith("http")
         ? image
-        : `${CANONICAL_BASE}${image.startsWith("/") ? "" : "/"}${image}`;
-      updateMetaTag("og:image", fullImage, "property");
-      updateMetaTag("twitter:image", fullImage);
-    }
+        : `${CANONICAL_BASE}${image.startsWith("/") ? "" : "/"}${image}`
+      : DEFAULT_OG_IMAGE;
+    updateMetaTag("og:image", fullImage, "property");
+    updateMetaTag("twitter:image", fullImage);
 
     // 8. Structured Data (JSON-LD)
     updateJsonLd(schema);
@@ -148,7 +151,7 @@ export function useSEO({
     image,
     keywords,
     robots,
-    JSON.stringify(schema),
+    schemaJson,
   ]);
 }
 

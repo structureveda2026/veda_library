@@ -415,7 +415,7 @@ export default function VedaSubjectView({ subject, isHindi = false }) {
                   value={levelFilter}
                   onChange={(e) => setLevelFilter(e.target.value)}
                   placeholder={L("Filter this level…", "इस स्तर में खोजें…")}
-                  className="w-full min-h-[40px] pl-9 pr-3 rounded-full border border-[#E3D3B3] bg-[#FFFDF7] text-[14px] focus:outline-none focus:border-[#B8893A]"
+                  className="w-full min-h-[40px] pl-9 pr-3 rounded-full border border-[#E3D3B3] bg-[#FFFDF7] text-[14px] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7E0F15]/60 focus:border-[#B8893A]"
                 />
               </label>
             )}

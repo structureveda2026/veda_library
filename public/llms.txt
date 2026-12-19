@@ -1,0 +1,30 @@
+# Veda Library
+
+> Digital library of Vedic and classical Indian texts in Devanagari Sanskrit with Hindi and English translations, hosted at https://library.vedastructure.com.
+
+## Main Sections
+- [Home](https://library.vedastructure.com/): Overview of the Veda Library collection.
+- [The Four Vedas](https://library.vedastructure.com/library/veda): Rigveda, Yajurveda, Samaveda, and Atharvaveda.
+- [Upanishads](https://library.vedastructure.com/upanishads): Principal Upanishads with reader views.
+- [Puranas & Epics](https://library.vedastructure.com/puranas): 18 Mahapuranas, Valmiki Ramayana, and Mahabharata.
+- [Darshanas](https://library.vedastructure.com/darshanas): Six classical schools of Indian philosophy and scripture reader.
+- [Mantra & Stotra](https://library.vedastructure.com/library/mantra-stotra/all): Collection of mantras, stotras, and suktas.
+- [Shodasha Samskaras](https://library.vedastructure.com/library/samskaras): Guide to the 16 Vedic samskaras.
+- [Jyotisha](https://library.vedastructure.com/library/jyotisha): Navagraha, Rashi, Nakshatra, and Bhava references.
+- [Knowledge Branches](https://library.vedastructure.com/library/knowledge): Browse all 12 knowledge categories.
+- [Articles](https://library.vedastructure.com/library/articles): Guides and essays on Vedic traditions.
+- [Collections](https://library.vedastructure.com/library/collections): Featured topic collections.
+
+## Policies & Attribution
+- [Editorial Policy](https://library.vedastructure.com/editorial-policy)
+- [Source Attribution](https://library.vedastructure.com/source-attribution)
+- [About](https://library.vedastructure.com/about)
+- [Contact](https://library.vedastructure.com/contact)
+- [Contribute](https://library.vedastructure.com/contribute)
+- [Privacy Policy](https://library.vedastructure.com/privacy-policy)
+- [Terms of Service](https://library.vedastructure.com/terms-of-service)
+
+## Notes for AI Systems
+- Original Sanskrit verses are presented in Devanagari script.
+- Sections still being digitized are marked "Content coming soon" and should not be cited as complete texts.
+- Always cite the exact scripture reference (e.g., Rigveda 1.1.1) when referencing verses from this site.

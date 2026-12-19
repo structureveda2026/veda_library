@@ -53,7 +53,7 @@ export default function TopicDiscoverySection({ onNavigateKnowledge }) {
           <button
             type="button"
             onClick={onNavigateKnowledge}
-            className="inline-flex items-center gap-1 text-xs font-bold text-[#111111] hover:text-[#D9A441] uppercase tracking-wider cursor-pointer transition-colors"
+            className="inline-flex items-center gap-1 text-xs font-bold text-[#111111] hover:text-[#7E0F15] uppercase tracking-wider cursor-pointer transition-colors"
           >
             <span>
               {isHindi

@@ -21,6 +21,12 @@ function splitChapter(title = "") {
   return { name: name.trim(), topic: rest.join(" • ").replace(/\s*\([^)]*\)\s*$/, "").trim() };
 }
 
+const READING_THEMES = {
+  cream: { labelEn: "Cream", labelHi: "क्रीम", page: "bg-[#FEF7E7] text-[#2A1A12]", card: "border-[#EADBC0] bg-white", text: "text-[#2A1A12]", muted: "text-[#4A3828]" },
+  sepia: { labelEn: "Sepia", labelHi: "सेपिया", page: "bg-[#F3E6CE] text-[#321A0C]", card: "border-[#D4B98A] bg-[#FBF1DD]", text: "text-[#321A0C]", muted: "text-[#5A3D24]" },
+  dark: { labelEn: "Dark", labelHi: "डार्क", page: "bg-[#1A130D] text-[#FFEED4]", card: "border-[#4A3726] bg-[#261C14]", text: "text-[#FFEED4]", muted: "text-[#DFCBB0]" },
+};
+
 const iconButton =
   "inline-flex h-11 w-11 items-center justify-center rounded-full border border-[#E3D3B3] bg-white text-[#2A1A12] transition-colors hover:border-[#D9A441] hover:bg-[#FFF6E0] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D9A441]";
 
@@ -34,6 +40,12 @@ export default function UpanishadReaderPage({ slug, scripture }) {
   const chapterIndex = Math.min(Math.max(Number(params.get("ch") || 1) - 1, 0), Math.max(chapters.length - 1, 0));
   const chapter = chapters[chapterIndex] || { items: [] };
   const [fontIndex, setFontIndex] = useState(1);
+  const [readingTheme, setReadingThemeState] = useState(() => localStorage.getItem("veda_reader_theme") || "cream");
+  const activeTheme = READING_THEMES[readingTheme] || READING_THEMES.cream;
+  const setReadingTheme = (next) => {
+    setReadingThemeState(next);
+    try { localStorage.setItem("veda_reader_theme", next); } catch {}
+  };
   const [showMeaning, setShowMeaningState] = useState(() => localStorage.getItem("veda_upanishad_meaning") === "1");
   const [copied, setCopied] = useState(false);
   const setShowMeaning = (v) => {
@@ -150,7 +162,7 @@ export default function UpanishadReaderPage({ slug, scripture }) {
         </header>
 
         <main className="mt-6 grid grid-cols-1 items-start gap-6 lg:grid-cols-[260px_minmax(0,1fr)]">
-          <aside aria-label={L("Reader navigation", "पाठ नेविगेशन")} className="min-w-0 rounded-2xl border border-[#E3D3B3] bg-white p-4 lg:sticky lg:top-24">
+          <aside aria-label={L("Reader navigation", "पाठ नेविगेशन")} className="min-w-0 rounded-2xl border border-[#E3D3B3] bg-white p-4 lg:sticky lg:top-[calc(var(--site-header-height,4rem)+1rem)]">
             {multi && (
               <div className="mb-4">
                 <p className="mb-2 text-xs font-bold uppercase tracking-wide text-[#6B5A4A]">{L("Sections", "भाग")}</p>
@@ -178,30 +190,60 @@ export default function UpanishadReaderPage({ slug, scripture }) {
             <div className={`hidden lg:block ${multi ? "border-t border-[#EADBC0] pt-4" : ""}`}>
               <p className="mb-2 text-xs font-bold uppercase tracking-wide text-[#6B5A4A]">{L("Reading", "पठन सेटिंग")}</p>
               {fontButtons}
+              <div className="mt-3 flex items-center gap-1.5" role="group" aria-label={L("Reading theme", "पठन थीम")}>
+                {Object.entries(READING_THEMES).map(([id, th]) => (
+                  <button
+                    key={id}
+                    type="button"
+                    aria-pressed={readingTheme === id}
+                    onClick={() => setReadingTheme(id)}
+                    className={`min-h-9 flex-1 rounded-lg border px-2 text-xs font-bold cursor-pointer transition-colors ${
+                      readingTheme === id ? "border-[#7E0F15] bg-[#7E0F15] text-white" : "border-[#E3D3B3] bg-[#FFF9EF] text-[#2A1A12] hover:border-[#7E0F15]"
+                    }`}
+                  >
+                    {isHindi ? th.labelHi : th.labelEn}
+                  </button>
+                ))}
+              </div>
               <div className="mt-3">{meaningToggle}</div>
             </div>
-            <div className={`flex items-center justify-between gap-3 lg:hidden ${multi ? "border-t border-[#EADBC0] pt-3" : ""}`}>
+            <div className={`flex flex-wrap items-center justify-between gap-2 lg:hidden ${multi ? "border-t border-[#EADBC0] pt-3" : ""}`}>
               {meaningToggle}
               {fontButtons}
+              <div className="flex w-full items-center gap-1.5 pt-1" role="group" aria-label={L("Reading theme", "पठन थीम")}>
+                {Object.entries(READING_THEMES).map(([id, th]) => (
+                  <button
+                    key={id}
+                    type="button"
+                    aria-pressed={readingTheme === id}
+                    onClick={() => setReadingTheme(id)}
+                    className={`min-h-[44px] flex-1 rounded-lg border px-2 text-xs font-bold cursor-pointer transition-colors ${
+                      readingTheme === id ? "border-[#7E0F15] bg-[#7E0F15] text-white" : "border-[#E3D3B3] bg-[#FFF9EF] text-[#2A1A12]"
+                    }`}
+                  >
+                    {isHindi ? th.labelHi : th.labelEn}
+                  </button>
+                ))}
+              </div>
             </div>
           </aside>
 
           <div className="min-w-0 space-y-6">
-            <section aria-label={L("Mantras", "मंत्र")} className="rounded-2xl border border-[#EADBC0] bg-white px-4 py-5 sm:px-8 sm:py-7">
+            <section aria-label={L("Mantras", "मंत्र")} className={`rounded-2xl border px-4 py-5 sm:px-8 sm:py-7 transition-colors ${activeTheme.card}`}>
               {(multi || chapterParts[chapterIndex]?.topic) && (
-                <div className="mb-5 border-b border-[#F0E4CC] pb-4 text-center">
-                  {multi && <p className="font-devanagari text-lg font-bold text-[#5A0B10]">{chapterParts[chapterIndex].name}</p>}
-                  {chapterParts[chapterIndex]?.topic && <p className="mt-1 font-devanagari text-sm text-[#6B5A4A]">{chapterParts[chapterIndex].topic}</p>}
+                <div className="mb-5 border-b border-[#F0E4CC]/40 pb-4 text-center">
+                  {multi && <p className={`font-devanagari text-lg font-bold ${readingTheme === "dark" ? "text-[#FFE9B0]" : "text-[#5A0B10]"}`}>{chapterParts[chapterIndex].name}</p>}
+                  {chapterParts[chapterIndex]?.topic && <p className={`mt-1 font-devanagari text-sm ${activeTheme.muted}`}>{chapterParts[chapterIndex].topic}</p>}
                 </div>
               )}
-              <div className={showMeaning ? "divide-y divide-[#F0E4CC]" : "space-y-4 sm:space-y-5"}>
+              <div className={showMeaning ? "divide-y divide-[#F0E4CC]/40" : "space-y-4 sm:space-y-5"}>
                 {chapter.items.map((item, i) => {
                   const meaning = isHindi ? item.hindi : item.english || item.hindi;
                   return (
                     <div key={`${chapter.id}-${item.number || i}`} className={showMeaning ? "py-5 first:pt-0 last:pb-0" : ""}>
-                      <p className={`whitespace-pre-line text-center font-devanagari font-semibold text-[#2A1A12] ${fontSize.cls} ${fontSize.line}`}>{item.devanagari}</p>
+                      <p className={`whitespace-pre-line text-center font-devanagari font-semibold ${activeTheme.text} ${fontSize.cls} ${fontSize.line}`}>{item.devanagari}</p>
                       {showMeaning && meaning && (
-                        <p className={`mx-auto mt-3 max-w-3xl text-center text-base leading-7 text-[#4A3828] ${isHindi || !item.english ? "font-devanagari" : ""}`}>{meaning}</p>
+                        <p className={`mx-auto mt-3 max-w-3xl text-left text-base leading-7 ${activeTheme.muted} ${isHindi || !item.english ? "font-devanagari" : ""}`}>{meaning}</p>
                       )}
                     </div>
                   );

@@ -95,18 +95,18 @@ export default function ScriptureChapterIndexPage() {
         <div className="mx-auto flex max-w-6xl items-center gap-2 text-xs font-medium text-[#6B5A4A]">
           <Link
             to="/"
-            className="inline-flex items-center gap-1 hover:text-[#D9A441] transition-colors"
+            className="inline-flex items-center gap-1 hover:text-[#7E0F15] transition-colors"
           >
             <Home className="h-3.5 w-3.5" /> {labels.home}
           </Link>
           <span>›</span>
-          <Link to="/library/purana" className="hover:text-[#D9A441] transition-colors">
+          <Link to="/library/purana" className="hover:text-[#7E0F15] transition-colors">
             {labels.purana}
           </Link>
           <span>›</span>
           <Link
             to="/library/purana/shrimad-bhagavata"
-            className="hover:text-[#D9A441] transition-colors"
+            className="hover:text-[#7E0F15] transition-colors"
           >
             {labels.book}
           </Link>
@@ -160,7 +160,7 @@ export default function ScriptureChapterIndexPage() {
           <button
             type="button"
             onClick={() => navigate("/library/purana/shrimad-bhagavata")}
-            className="inline-flex items-center gap-2 text-sm font-semibold text-[#2A1A12] hover:text-[#D9A441] transition-colors cursor-pointer"
+            className="inline-flex items-center gap-2 text-sm font-semibold text-[#2A1A12] hover:text-[#7E0F15] transition-colors cursor-pointer"
           >
             <ArrowLeft className="h-4 w-4" /> {labels.back}
           </button>
@@ -261,7 +261,7 @@ export default function ScriptureChapterIndexPage() {
                   </span>
                   <div>
                     <span
-                      className={`font-semibold text-[#2A1A12] group-hover:text-[#D9A441] transition-colors block ${
+                      className={`font-semibold text-[#2A1A12] group-hover:text-[#7E0F15] transition-colors block ${
                         fontSize === "large" ? "text-base" : fontSize === "small" ? "text-xs" : "text-sm"
                       }`}
                     >
@@ -275,7 +275,7 @@ export default function ScriptureChapterIndexPage() {
                   </div>
                 </span>
 
-                <span className="inline-flex shrink-0 items-center gap-1 text-xs font-bold text-[#2A1A12] group-hover:text-[#D9A441] transition-colors">
+                <span className="inline-flex shrink-0 items-center gap-1 text-xs font-bold text-[#2A1A12] group-hover:text-[#7E0F15] transition-colors">
                   {labels.open}{" "}
                   <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
                 </span>

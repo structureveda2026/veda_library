@@ -482,7 +482,7 @@ export default function BlogListPage() {
                 <select
                   value={currentSort}
                   onChange={(e) => updateParams({ sort: e.target.value === "createdAt" ? "" : e.target.value }, { scroll: false })}
-                  className="bg-transparent text-[13.5px] font-semibold text-[#7E0F15] focus:outline-none cursor-pointer"
+                  className="bg-transparent text-[13.5px] font-semibold text-[#7E0F15] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7E0F15]/60 cursor-pointer"
                 >
                   {sortOptions.map((o) => (
                     <option key={o.id} value={o.id}>{o.label}</option>

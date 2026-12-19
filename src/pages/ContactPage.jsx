@@ -365,19 +365,19 @@ export default function ContactPage() {
                   </span>
                   <a
                     href="mailto:support@vedastructure.com"
-                    className="text-sm font-semibold break-all text-[#2A1A12] hover:text-[#D9A441] transition-colors"
+                    className="text-sm font-semibold break-all text-[#2A1A12] hover:text-[#7E0F15] transition-colors"
                   >
                     support@vedastructure.com
                   </a>
                 </div>
 
                 <div className="p-3.5 rounded-xl bg-[#FAF7F2] border border-[#E3D3B3]">
-                  <span className="block text-[13px] font-bold uppercase tracking-wider text-[#D9A441]">
+                  <span className="block text-[13px] font-bold uppercase tracking-wider text-[#8A5A00]">
                     {isHindi ? "संपादकीय मंडल व विद्वत परिषद" : "Editorial Board & Scholars"}
                   </span>
                   <a
                     href="mailto:editor@vedastructure.com"
-                    className="text-sm font-semibold break-all text-[#2A1A12] hover:text-[#D9A441] transition-colors"
+                    className="text-sm font-semibold break-all text-[#2A1A12] hover:text-[#7E0F15] transition-colors"
                   >
                     editor@vedastructure.com
                   </a>
@@ -389,7 +389,7 @@ export default function ContactPage() {
                   </span>
                   <a
                     href="mailto:scholars@vedastructure.com"
-                    className="text-sm font-semibold break-all text-[#2A1A12] hover:text-[#D9A441] transition-colors"
+                    className="text-sm font-semibold break-all text-[#2A1A12] hover:text-[#7E0F15] transition-colors"
                   >
                     scholars@vedastructure.com
                   </a>
@@ -423,19 +423,19 @@ export default function ContactPage() {
 
             {/* Quick Links */}
             <div className="p-5 rounded-2xl bg-[#7E0F15] text-[#FEF7E7] border border-[#333333] space-y-2">
-              <span className="text-[13px] font-bold uppercase tracking-wider text-[#D9A441] block">
+              <span className="text-[13px] font-bold uppercase tracking-wider text-[#8A5A00] block">
                 {isHindi ? "महत्वपूर्ण कड़ियां" : "Related Resources"}
               </span>
               <div className="flex flex-col gap-1.5 text-xs">
-                <Link to="/editorial-policy" className="hover:text-[#D9A441] transition-colors flex items-center gap-1.5">
+                <Link to="/editorial-policy" className="hover:text-[#7E0F15] transition-colors flex items-center gap-1.5">
                   <span className="text-[#D9A441]">›</span>
                   <span>{isHindi ? "संपादकीय नीति (Editorial Policy)" : "Editorial Policy"}</span>
                 </Link>
-                <Link to="/contribute" className="hover:text-[#D9A441] transition-colors flex items-center gap-1.5">
+                <Link to="/contribute" className="hover:text-[#7E0F15] transition-colors flex items-center gap-1.5">
                   <span className="text-[#D9A441]">›</span>
                   <span>{isHindi ? "विद्वान योगदान (Contribute Guidelines)" : "Contribute Guidelines"}</span>
                 </Link>
-                <Link to="/scholars" className="hover:text-[#D9A441] transition-colors flex items-center gap-1.5">
+                <Link to="/scholars" className="hover:text-[#7E0F15] transition-colors flex items-center gap-1.5">
                   <span className="text-[#D9A441]">›</span>
                   <span>{isHindi ? "भाष्यकार व विद्वान (Scholars Directory)" : "Scholars Directory"}</span>
                 </Link>

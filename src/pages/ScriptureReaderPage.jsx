@@ -141,7 +141,7 @@ export default function ScriptureReaderPage({ onOpenSearch }) {
           </h1>
 
           {scriptureData.enTitle && (
-            <p className="font-serif text-base sm:text-xl text-[#D9A441] font-semibold">
+            <p className="font-serif text-base sm:text-xl text-[#8A5A00] font-semibold">
               {scriptureData.enTitle}
             </p>
           )}
@@ -177,7 +177,7 @@ export default function ScriptureReaderPage({ onOpenSearch }) {
             <span className="block text-[13px] font-bold uppercase tracking-wider text-[#6B5A4A] mb-0.5">
               अध्याय संख्या • CHAPTERS
             </span>
-            <span className="font-extrabold text-[#D9A441] block text-sm">
+            <span className="font-extrabold text-[#8A5A00] block text-sm">
               {scriptureData.chapters?.length || 0} अध्याय / सूक्त
             </span>
           </div>

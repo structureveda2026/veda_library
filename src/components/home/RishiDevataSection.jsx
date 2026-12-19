@@ -164,7 +164,7 @@ export default function RishiDevataSection() {
             <Link
               key={item.id}
               to={item.path}
-              className="group shrink-0 snap-start flex flex-col items-center text-center focus:outline-none w-[96px] sm:w-[106px] min-h-[44px]"
+              className="group shrink-0 snap-start flex flex-col items-center text-center focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7E0F15]/60 w-[96px] sm:w-[106px] min-h-[44px]"
             >
               <div className="relative">
                 <div

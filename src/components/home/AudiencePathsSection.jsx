@@ -42,7 +42,7 @@ export default function AudiencePathsSection({ onNavigateKnowledge }) {
                   <div className="w-9 h-9 rounded-lg bg-[#FFD21F]/15 text-[#D9A441] flex items-center justify-center mb-2.5 group-hover:bg-[#FFD21F] group-hover:text-[#111111] transition-colors">
                     <Icon className="w-5 h-5" />
                   </div>
-                  <h3 className={`text-lg sm:text-xl font-bold text-[#111111] group-hover:text-[#D9A441] transition-colors ${isHindi ? "font-devanagari" : "font-serif"}`}>
+                  <h3 className={`text-lg sm:text-xl font-bold text-[#111111] group-hover:text-[#7E0F15] transition-colors ${isHindi ? "font-devanagari" : "font-serif"}`}>
                     {title}
                   </h3>
                   <p className={`text-xs text-[#555555] mt-1.5 leading-relaxed ${isHindi ? "font-devanagari" : ""}`}>
@@ -50,7 +50,7 @@ export default function AudiencePathsSection({ onNavigateKnowledge }) {
                   </p>
                 </div>
 
-                <div className="mt-3 pt-2.5 border-t border-[#E5E5E5] text-xs font-bold text-[#111111] group-hover:text-[#D9A441] flex items-center gap-1 transition-colors">
+                <div className="mt-3 pt-2.5 border-t border-[#E5E5E5] text-xs font-bold text-[#111111] group-hover:text-[#7E0F15] flex items-center gap-1 transition-colors">
                   <span>{ctaText}</span>
                   <ArrowRight className="w-3.5 h-3.5" />
                 </div>

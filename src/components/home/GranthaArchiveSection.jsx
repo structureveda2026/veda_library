@@ -87,7 +87,7 @@ export default function GranthaArchiveSection({ onNavigateCollections }) {
             <button
               type="button"
               onClick={onNavigateCollections}
-              className="inline-flex items-center gap-1 text-xs sm:text-sm font-bold text-[#111111] hover:text-[#D9A441] px-2 py-1 transition-colors cursor-pointer group"
+              className="inline-flex items-center gap-1 text-xs sm:text-sm font-bold text-[#111111] hover:text-[#7E0F15] px-2 py-1 transition-colors cursor-pointer group"
             >
               <span>{isHindi ? "समस्त ग्रंथ सूची" : "View Archive"}</span>
               <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1.5 transition-transform" />
@@ -129,7 +129,7 @@ export default function GranthaArchiveSection({ onNavigateCollections }) {
                   {/* Card Content with High-Contrast Typography */}
                   <div className="p-3 sm:p-3.5">
                     <h3
-                      className={`font-serif text-base font-bold text-[#111111] group-hover:text-[#D9A441] transition-colors leading-tight ${
+                      className={`font-serif text-base font-bold text-[#111111] group-hover:text-[#7E0F15] transition-colors leading-tight ${
                         isHindi ? "font-devanagari" : ""
                       }`}
                     >
@@ -149,7 +149,7 @@ export default function GranthaArchiveSection({ onNavigateCollections }) {
 
                 {/* Bottom CTA Bar with arrow slide micro-interaction */}
                 <div className="p-3 sm:p-3.5 pt-0">
-                  <div className="pt-2 border-t border-[#E5E5E5] text-xs font-bold text-[#111111] group-hover:text-[#D9A441] flex items-center justify-between transition-colors">
+                  <div className="pt-2 border-t border-[#E5E5E5] text-xs font-bold text-[#111111] group-hover:text-[#7E0F15] flex items-center justify-between transition-colors">
                     <span>{isHindi ? "ग्रंथ का अध्ययन करें" : "Read Scripture"}</span>
                     <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
                   </div>
@@ -173,7 +173,7 @@ export default function GranthaArchiveSection({ onNavigateCollections }) {
             <button
               type="button"
               onClick={onNavigateCollections}
-              className="text-[#111111] hover:text-[#D9A441] font-bold text-xs flex items-center gap-1.5 cursor-pointer shrink-0"
+              className="text-[#111111] hover:text-[#7E0F15] font-bold text-xs flex items-center gap-1.5 cursor-pointer shrink-0"
             >
               <span>{isHindi ? "समस्त ग्रंथ आर्काइव में खोजें" : "Explore Archive"}</span>
               <ArrowRight className="w-3.5 h-3.5" />

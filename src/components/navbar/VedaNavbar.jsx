@@ -135,7 +135,7 @@ export default function VedaNavbar({ onOpenSearch }) {
           <Link
             to="/"
             onClick={(e) => handleNavClick("/", e)}
-            className="flex items-center group focus:outline-none shrink-0 cursor-pointer select-none"
+            className="flex items-center group focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7E0F15]/60 shrink-0 cursor-pointer select-none"
           >
             <img
               src="/veda-structure-logo.avif"
