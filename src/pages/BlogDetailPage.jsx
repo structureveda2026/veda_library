@@ -310,7 +310,7 @@ export default function BlogDetailPage() {
       onClick={onClick}
       aria-label={label}
       title={label}
-      className={`inline-flex items-center justify-center gap-1.5 min-h-[40px] px-3.5 rounded-full border text-[13.5px] font-semibold transition-colors cursor-pointer ${
+      className={`${className.includes("hidden") ? "" : "inline-flex"} items-center justify-center gap-1.5 min-h-[40px] px-3.5 rounded-full border text-[13.5px] font-semibold transition-colors cursor-pointer ${
         active ? "bg-[#7E0F15] border-[#7E0F15] text-white" : "bg-[#FFF9EF] border-[#E3D3B3] text-[#7E0F15] hover:border-[#D9A441]"
       } ${className}`}
     >

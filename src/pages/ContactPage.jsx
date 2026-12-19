@@ -36,6 +36,15 @@ export default function ContactPage() {
   const handleSubmit = (e) => {
     e.preventDefault();
     if (!formData.name || !formData.email || !formData.message) return;
+    const to =
+      formData.inquiryType === "correction"
+        ? "editor@vedastructure.com"
+        : formData.inquiryType === "scholar" || formData.inquiryType === "manuscript"
+        ? "scholars@vedastructure.com"
+        : "support@vedastructure.com";
+    const subject = formData.subject || (isHindi ? "वेद पुस्तकालय पूछताछ" : "Veda Library inquiry");
+    const body = `${formData.message}\n\n— ${formData.name}\n${formData.email}`;
+    window.location.href = `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     setSubmitted(true);
   };
 
@@ -145,8 +154,9 @@ export default function ContactPage() {
           <img
             src={bannerKashiGhat}
             alt="Kashi Ghat Background"
-            className="w-full h-full object-cover object-right brightness-105 contrast-105"
+            className="w-full h-full object-cover object-right"
           />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#2A0A08]/85 via-[#3A0E0B]/60 to-[#3A0E0B]/20 max-sm:bg-[#2A0A08]/65" />
         </div>
 
         <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center sm:text-left">
@@ -168,7 +178,7 @@ export default function ContactPage() {
       </section>
 
       {/* Main Grid: Form + Contact Cards */}
-      <main className="max-w-6xl mx-auto px-[0.3rem] sm:px-6 lg:px-8 py-5 sm:py-8">
+      <main className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10">
 
           {/* Left Column: Interactive Contact Form (lg:col-span-7) */}
@@ -186,15 +196,15 @@ export default function ContactPage() {
               {submitted ? (
                 <div className="p-8 rounded-xl bg-[#FAF7F2] border border-[#D9A441] text-center space-y-3 shadow-xs">
                   <div className="w-12 h-12 rounded-full bg-[#7E0F15] text-white flex items-center justify-center mx-auto shadow-xs">
-                    <CheckCircle2 className="w-6 h-6 text-[#2A1A12]" />
+                    <CheckCircle2 className="w-6 h-6 text-white" />
                   </div>
                   <h3 className="font-serif font-bold text-lg text-[#2A1A12]">
-                    {isHindi ? "संदेश सफलतापूर्वक प्राप्त हुआ!" : "Message Received Successfully!"}
+                    {isHindi ? "आपका ईमेल ऐप खुल गया है" : "Your email app is ready"}
                   </h3>
                   <p className="text-xs text-[#6B5A4A] max-w-md mx-auto">
                     {isHindi
-                      ? "आपके बहुमूल्य सुझाव/पूछताछ के लिए धन्यवाद। संपादकीय मंडल शीघ्र ही आपसे ईमेल द्वारा संपर्क करेगा।"
-                      : "Thank you for reaching out. Our editorial team will review your message and reply via email shortly."}
+                      ? "हमने आपका संदेश ईमेल में भर दिया है। कृपया उसे वहाँ से भेजें — हम सामान्यतः 24–48 घंटे में उत्तर देते हैं। ऐप न खुले तो ऊपर दिए पते पर सीधे लिखें।"
+                      : "We filled your message into a new email. Please send it from there — we usually reply within 24–48 hours. If nothing opened, write to the address on the right."}
                   </p>
                   <button
                     type="button"
@@ -293,7 +303,7 @@ export default function ContactPage() {
                     className="w-full sm:w-auto min-h-[44px] px-7 py-3 rounded-xl bg-[#7E0F15] hover:bg-[#5A0A0F] text-white font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 cursor-pointer shadow-xs transition-all active:scale-98"
                   >
                     <Send className="w-4 h-4 text-[#2A1A12]" />
-                    <span>{isHindi ? "संदेश प्रेषित करें" : "Transmit Message"}</span>
+                    <span>{isHindi ? "ईमेल से भेजें" : "Send via email"}</span>
                   </button>
                 </form>
               )}
@@ -317,7 +327,7 @@ export default function ContactPage() {
                   </span>
                   <a
                     href="mailto:support@vedastructure.com"
-                    className="font-mono text-sm font-semibold text-[#2A1A12] hover:text-[#D9A441] transition-colors"
+                    className="text-sm font-semibold break-all text-[#2A1A12] hover:text-[#D9A441] transition-colors"
                   >
                     support@vedastructure.com
                   </a>
@@ -329,7 +339,7 @@ export default function ContactPage() {
                   </span>
                   <a
                     href="mailto:editor@vedastructure.com"
-                    className="font-mono text-sm font-semibold text-[#2A1A12] hover:text-[#D9A441] transition-colors"
+                    className="text-sm font-semibold break-all text-[#2A1A12] hover:text-[#D9A441] transition-colors"
                   >
                     editor@vedastructure.com
                   </a>
@@ -341,7 +351,7 @@ export default function ContactPage() {
                   </span>
                   <a
                     href="mailto:scholars@vedastructure.com"
-                    className="font-mono text-sm font-semibold text-[#2A1A12] hover:text-[#D9A441] transition-colors"
+                    className="text-sm font-semibold break-all text-[#2A1A12] hover:text-[#D9A441] transition-colors"
                   >
                     scholars@vedastructure.com
                   </a>

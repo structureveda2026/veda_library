@@ -335,8 +335,9 @@ export default function ScholarsPage() {
           <img
             src={bannerSanctum}
             alt="Scholars"
-            className="w-full h-full object-cover object-right brightness-105 contrast-105"
+            className="w-full h-full object-cover object-right"
           />
+          <div className="absolute inset-0 bg-[#2A0A08]/70" />
         </div>
 
         <div className="relative z-10 max-w-4xl mx-auto text-center space-y-3">
@@ -345,7 +346,7 @@ export default function ScholarsPage() {
             <span>{isHindi ? "विद्वान, भाष्यकार एवं शोध मंडल" : "Scholars, Commentators & Academic Board"}</span>
           </div>
 
-          <h1 className="font-serif text-3xl sm:text-4xl font-bold tracking-tight text-[#7E0F15]">
+          <h1 className="font-serif text-3xl sm:text-4xl font-bold tracking-tight text-[#FEF7E7] drop-shadow-md">
             {selectedScholar
               ? selectedScholar.name
               : isHindi
