@@ -266,7 +266,7 @@ export default function TabbedLibraryExplorer() {
         {/* Section Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6 sm:mb-7">
           <div>
-            <span className="inline-block text-[11px] font-bold uppercase tracking-widest text-[#6D1B18] bg-[#F7E5B7] px-3 py-1 rounded-full border border-[#DFC48C]">
+            <span className="inline-block text-[12px] font-bold uppercase tracking-widest text-[#6D1B18] bg-[#F7E5B7] px-3 py-1 rounded-full border border-[#DFC48C]">
               {isHindi ? "शास्त्र अन्वेषण केंद्र" : "CURATED LIBRARY EXPLORER"}
             </span>
             <h2
@@ -338,7 +338,7 @@ export default function TabbedLibraryExplorer() {
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#2D110F]/80 via-black/15 to-transparent" />
-                  <span className="absolute bottom-2.5 left-3 right-3 text-[11px] font-semibold text-[#F9DE96] font-devanagari leading-relaxed truncate">
+                  <span className="absolute bottom-2.5 left-3 right-3 text-[12px] font-semibold text-[#F9DE96] font-devanagari leading-relaxed truncate">
                     {isHindi ? card.countHi : card.countEn}
                   </span>
                 </div>

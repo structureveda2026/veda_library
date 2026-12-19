@@ -13,7 +13,7 @@ export default function ResearchSection({ onNavigateKnowledge }) {
         {/* Header */}
         <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-4 sm:mb-5 gap-2">
           <div>
-            <span className="text-[11px] font-bold uppercase tracking-widest text-[#8A5A00]">
+            <span className="text-[12px] font-bold uppercase tracking-widest text-[#8A5A00]">
               {isHindi ? "शास्त्रीय शोध एवं संदर्भ" : "SCHOLARLY INQUIRY"}
             </span>
             <h2 className="font-serif text-2xl sm:text-3xl font-bold text-[#111111] mt-0.5">
@@ -39,7 +39,7 @@ export default function ResearchSection({ onNavigateKnowledge }) {
         {/* 6 Research Modules Compact Grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-4">
           {RESEARCH_MODULES.map((mod, idx) => (
-            <div
+            <div role="button" tabIndex={0} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); e.currentTarget.click(); } }}
               key={idx}
               onClick={onNavigateKnowledge}
               className="p-3.5 sm:p-4 rounded-xl bg-white border border-[#E5E5E5] shadow-2xs hover:shadow-md hover:border-[#D9A441] transition-all flex items-start gap-3 group cursor-pointer"
@@ -51,10 +51,10 @@ export default function ResearchSection({ onNavigateKnowledge }) {
                 <h3 className={`font-serif text-sm sm:text-base font-bold text-[#111111] group-hover:text-[#7E0F15] transition-colors ${isHindi ? "font-devanagari" : ""}`}>
                   {isHindi ? (mod.titleHi || mod.title) : (mod.titleEn || mod.title)}
                 </h3>
-                <p className={`text-[11px] text-[#555555] mt-0.5 leading-relaxed ${isHindi ? "font-devanagari" : ""}`}>
+                <p className={`text-[12px] text-[#555555] mt-0.5 leading-relaxed ${isHindi ? "font-devanagari" : ""}`}>
                   {isHindi ? (mod.descHi || mod.desc) : (mod.descEn || mod.desc)}
                 </p>
-                <span className="inline-block mt-1.5 text-[10px] sm:text-[11px] font-semibold text-[#111111] group-hover:text-[#7E0F15] transition-colors">
+                <span className="inline-block mt-1.5 text-[12px] sm:text-[12px] font-semibold text-[#111111] group-hover:text-[#7E0F15] transition-colors">
                   {isHindi ? "संग्रह देखें →" : "Browse Archive →"}
                 </span>
               </div>

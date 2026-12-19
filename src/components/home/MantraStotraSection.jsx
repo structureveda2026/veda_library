@@ -431,7 +431,7 @@ export default function MantraStotraSection({ onNavigateKnowledge }) {
           <div>
             <div className="flex items-center gap-2 mb-1.5">
               <span className="w-2 h-2 rounded-full bg-[#FFD21F]" />
-              <span className="text-[11px] sm:text-xs font-bold uppercase tracking-widest text-[#555555]">
+              <span className="text-[12px] sm:text-xs font-bold uppercase tracking-widest text-[#555555]">
                 {isHindi ? "दिव्य ध्वनि • नित्य स्वाध्याय एवं साधना" : "DIVINE VIBRATIONS • DAILY SADHANA"}
               </span>
             </div>
@@ -481,7 +481,7 @@ export default function MantraStotraSection({ onNavigateKnowledge }) {
                 }`}
               >
                 <span>{tab.label}</span>
-                <span className={`text-[10px] px-1.5 py-0.2 rounded-full ${
+                <span className={`text-[12px] px-1.5 py-0.2 rounded-full ${
                   isActive ? "bg-[#111111] text-[#FFD21F]" : "bg-white text-[#555555] border border-[#E5E5E5]"
                 }`}>
                   {tab.count}
@@ -506,7 +506,7 @@ export default function MantraStotraSection({ onNavigateKnowledge }) {
             const spiritualPurport = isHindi ? mantra.spiritualPurport : (mantra.spiritualPurportEn || mantra.spiritualPurport);
 
             return (
-              <div
+              <div role="button" tabIndex={0} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); e.currentTarget.click(); } }}
                 key={mantra.id}
                 onClick={() => handleOpenMantraReader(mantra.id)}
                 className="group flex flex-col justify-between rounded-xl sm:rounded-2xl bg-white border border-[#E5E5E5] hover:border-[#D9A441] shadow-2xs hover:shadow-md transition-all duration-300 relative overflow-hidden p-3.5 sm:p-4.5 cursor-pointer"
@@ -518,11 +518,11 @@ export default function MantraStotraSection({ onNavigateKnowledge }) {
                   {/* Card Header: Category Badge + Source + Quick Copy */}
                   <div className="flex items-start justify-between gap-2 pb-2.5 border-b border-[#E5E5E5]">
                     <div className="flex flex-wrap items-center gap-1.5">
-                      <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-[#FFD21F] text-[#111111] text-[10px] sm:text-[11px] font-bold border border-[#FFD21F]">
+                      <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-[#FFD21F] text-[#111111] text-[12px] sm:text-[12px] font-bold border border-[#FFD21F]">
                         <Flame className="w-2.5 h-2.5 text-[#C62828]" />
                         {featuredTag}
                       </span>
-                      <span className={`text-[10px] sm:text-[11px] font-semibold text-[#555555] ${isHindi ? "font-devanagari" : ""}`}>
+                      <span className={`text-[12px] sm:text-[12px] font-semibold text-[#555555] ${isHindi ? "font-devanagari" : ""}`}>
                         {sourceBadge}
                       </span>
                     </div>
@@ -544,7 +544,7 @@ export default function MantraStotraSection({ onNavigateKnowledge }) {
                   </div>
 
                   {/* Shastra Meta Tags: Rishi, Devata, Chhanda */}
-                  <div className="flex flex-wrap items-center gap-1 sm:gap-2 mt-2 mb-1.5 text-[10px] sm:text-[11px] text-[#666666]">
+                  <div className="flex flex-wrap items-center gap-1 sm:gap-2 mt-2 mb-1.5 text-[12px] sm:text-[12px] text-[#666666]">
                     <span>{isHindi ? "ऋषि: " : "Seer: "}<strong className="text-[#111111] font-semibold">{rishi}</strong></span>
                     <span>•</span>
                     <span>{isHindi ? "देवता: " : "Deity: "}<strong className="text-[#111111] font-semibold">{devata}</strong></span>
@@ -583,7 +583,7 @@ export default function MantraStotraSection({ onNavigateKnowledge }) {
                     )}
 
                     {/* Highlighted Spiritual Purport */}
-                    <div className="p-2 sm:p-2.5 rounded-lg bg-stone-50 border border-[#E5E5E5] text-[#555555] text-[11px] sm:text-xs flex items-start gap-1.5 shadow-2xs">
+                    <div className="p-2 sm:p-2.5 rounded-lg bg-stone-50 border border-[#E5E5E5] text-[#555555] text-[12px] sm:text-xs flex items-start gap-1.5 shadow-2xs">
                       <Sparkles className="w-3.5 h-3.5 text-[#D9A441] mt-0.5 shrink-0" />
                       <div className="leading-snug">
                         <strong className="text-[#8A5A00] font-bold">

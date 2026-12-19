@@ -477,7 +477,7 @@ export default function KnowledgePage({ onNavigateHome }) {
                       const cardCount = isHindi ? (card.hindiSectionsCount || card.sectionsCount) : card.sectionsCount;
 
                       return (
-                        <div
+                        <div role="button" tabIndex={0} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); e.currentTarget.click(); } }}
                           key={card.id}
                           onClick={() => handleCardClick(card.id)}
                           className={`group p-3.5 sm:p-5 rounded-xl sm:rounded-2xl bg-[#FFF9EF] border border-[#E3D3B3] hover:border-[#D9A441] shadow-xs hover:shadow-sm hover:-translate-y-0.5 transition-all duration-300 ${

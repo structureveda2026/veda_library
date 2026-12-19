@@ -109,7 +109,7 @@ export default function DarshanaTaxonomyView({ onSelectReaderText }) {
             const isActive = activeSubTab === tab.id;
             return (
               <button
-                key={tab.id}
+                type="button" key={tab.id}
                 onClick={() => setActiveSubTab(tab.id)}
                 className={`px-3.5 py-2 rounded-xl text-xs font-bold flex items-center gap-2 transition-all cursor-pointer ${
                   isActive
@@ -650,7 +650,7 @@ export default function DarshanaTaxonomyView({ onSelectReaderText }) {
               </h4>
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
                 {vedantaSchools.map((vs) => (
-                  <div
+                  <div role="button" tabIndex={0} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); e.currentTarget.click(); } }}
                     key={vs.id}
                     onClick={() => setSelectedVedantaSchool(vs.id)}
                     className={`p-3.5 rounded-xl border transition-all cursor-pointer ${

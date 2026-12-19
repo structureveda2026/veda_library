@@ -201,7 +201,7 @@ export default function PuranaItihasaTaxonomyView({ onSelectReaderText }) {
             const isActive = activeSubTab === tab.id;
             return (
               <button
-                key={tab.id}
+                type="button" key={tab.id}
                 onClick={() => setActiveSubTab(tab.id)}
                 className={`px-3.5 py-2 rounded-xl text-xs font-bold flex items-center gap-2 transition-all cursor-pointer ${
                   isActive
@@ -230,7 +230,7 @@ export default function PuranaItihasaTaxonomyView({ onSelectReaderText }) {
               </span>
               {gunas.map((g) => (
                 <button
-                  key={g.id}
+                  type="button" key={g.id}
                   onClick={() => setSelectedGunaFilter(g.id)}
                   className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
                     selectedGunaFilter === g.id

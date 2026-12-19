@@ -186,7 +186,7 @@ export default function ExploreKnowledgeSection({ onSelectCategory, onNavigateKn
             const tags = isHindi ? card.keyTags : card.enKeyTags;
 
             return (
-              <div
+              <div role="button" tabIndex={0} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); e.currentTarget.click(); } }}
                 key={card.id}
                 onClick={() => handleCardClick(card)}
                 className={`group relative flex flex-col justify-between p-3.5 sm:p-4.5 rounded-xl sm:rounded-2xl bg-white border border-[#E5E5E5] hover:border-[#D9A441] shadow-2xs hover:shadow-md transition-all duration-300 hover:-translate-y-0.5 cursor-pointer overflow-hidden border-t-3 ${card.topBorder}`}
@@ -223,7 +223,7 @@ export default function ExploreKnowledgeSection({ onSelectCategory, onNavigateKn
                       {tags.map((tag, idx) => (
                         <span
                           key={idx}
-                          className={`text-[9px] sm:text-[10px] font-medium px-1.5 sm:px-2 py-0.5 rounded-md bg-stone-50 text-[#555555] border border-[#E5E5E5] group-hover:border-[#D9A441] group-hover:text-[#111111] transition-colors ${
+                          className={`text-[9px] sm:text-[12px] font-medium px-1.5 sm:px-2 py-0.5 rounded-md bg-stone-50 text-[#555555] border border-[#E5E5E5] group-hover:border-[#D9A441] group-hover:text-[#111111] transition-colors ${
                             isHindi ? "font-devanagari" : ""
                           }`}
                         >
@@ -256,7 +256,7 @@ export default function ExploreKnowledgeSection({ onSelectCategory, onNavigateKn
           <div className="mt-10 sm:mt-12 pt-8 sm:pt-10 border-t border-[#E5E5E5] animate-fadeIn">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between mb-6 gap-2">
               <div>
-                <span className="text-[11px] font-bold uppercase tracking-widest text-[#555555]">
+                <span className="text-[12px] font-bold uppercase tracking-widest text-[#555555]">
                   {isHindi ? "सम्पूर्ण ज्ञान वितान • १८ श्रेणियाँ" : "COMPLETE MASTER TAXONOMY"}
                 </span>
                 <h3 className="font-serif text-xl sm:text-2xl font-bold text-[#111111] mt-0.5">
@@ -301,11 +301,11 @@ export default function ExploreKnowledgeSection({ onSelectCategory, onNavigateKn
                       {title}
                     </h4>
 
-                    <span className="text-[10px] text-[#555555] font-medium mt-0.5 leading-snug truncate w-full">
+                    <span className="text-[12px] text-[#555555] font-medium mt-0.5 leading-snug truncate w-full">
                       {subtitle}
                     </span>
 
-                    <span className="mt-2 text-[10px] font-bold text-[#111111] group-hover:text-[#7E0F15] flex items-center gap-0.5 transition-colors">
+                    <span className="mt-2 text-[12px] font-bold text-[#111111] group-hover:text-[#7E0F15] flex items-center gap-0.5 transition-colors">
                       {isHindi ? "देखें" : "View"} <ArrowRight className="w-2.5 h-2.5 group-hover:translate-x-0.5 transition-transform" />
                     </span>
                   </button>

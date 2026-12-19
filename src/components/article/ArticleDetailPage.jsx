@@ -712,7 +712,7 @@ export default function ArticleDetailPage({ onNavigateHome, onNavigateKnowledge 
             <a
               href={sourceUrl}
               target="_blank"
-              rel="noreferrer"
+              rel="noopener noreferrer"
               className="mt-6 inline-flex min-h-11 items-center gap-2 rounded-lg bg-[#7E0F15] text-white px-4 py-2 text-sm font-bold hover:bg-[#5A0A0F] transition-colors"
             >
               {isHindi ? "Vedic Heritage का आधिकारिक स्रोत देखें" : "View the official Vedic Heritage source"}
@@ -1023,7 +1023,7 @@ export default function ArticleDetailPage({ onNavigateHome, onNavigateKnowledge 
           <div className="flex items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0 scrollbar-none">
             {hasAllMantras && (
               <button
-                onClick={() => setViewMode("hymns")}
+                type="button" onClick={() => setViewMode("hymns")}
                 className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition-all cursor-pointer ${
                   viewMode === "hymns"
                     ? "bg-[#7E0F15] text-white border border-[#D9A441] shadow-xs"
@@ -1036,7 +1036,7 @@ export default function ArticleDetailPage({ onNavigateHome, onNavigateKnowledge 
             )}
 
             <button
-              onClick={() => setViewMode("analysis")}
+              type="button" onClick={() => setViewMode("analysis")}
               className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition-all cursor-pointer ${
                 viewMode === "analysis"
                   ? "bg-[#7E0F15] text-white border border-[#D9A441] shadow-xs"
@@ -1048,7 +1048,7 @@ export default function ArticleDetailPage({ onNavigateHome, onNavigateKnowledge 
             </button>
 
             <button
-              onClick={() => setViewMode("classic")}
+              type="button" onClick={() => setViewMode("classic")}
               className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition-all cursor-pointer ${
                 viewMode === "classic"
                   ? "bg-[#7E0F15] text-white border border-[#D9A441] shadow-xs"
@@ -1140,7 +1140,7 @@ export default function ArticleDetailPage({ onNavigateHome, onNavigateKnowledge 
             {/* Font Size Adjuster */}
             <div className="flex items-center gap-1 bg-[#FFF6E0] p-0.5 rounded-lg border border-[#E3D3B3] text-[13px] font-bold text-[#6B5A4A]">
               <button
-                onClick={() => setFontSize("sm")}
+                type="button" onClick={() => setFontSize("sm")}
                 className={`px-2 py-0.5 rounded-md transition-colors cursor-pointer ${
                   fontSize === "sm" ? "bg-[#7E0F15] text-white shadow-xs font-extrabold" : "hover:text-[#2A1A12]"
                 }`}
@@ -1149,7 +1149,7 @@ export default function ArticleDetailPage({ onNavigateHome, onNavigateKnowledge 
                 A-
               </button>
               <button
-                onClick={() => setFontSize("md")}
+                type="button" onClick={() => setFontSize("md")}
                 className={`px-2 py-0.5 rounded-md transition-colors cursor-pointer ${
                   fontSize === "md" ? "bg-[#7E0F15] text-white shadow-xs font-extrabold" : "hover:text-[#2A1A12]"
                 }`}
@@ -1158,7 +1158,7 @@ export default function ArticleDetailPage({ onNavigateHome, onNavigateKnowledge 
                 A
               </button>
               <button
-                onClick={() => setFontSize("lg")}
+                type="button" onClick={() => setFontSize("lg")}
                 className={`px-2 py-0.5 rounded-md transition-colors cursor-pointer ${
                   fontSize === "lg" ? "bg-[#7E0F15] text-white shadow-xs font-extrabold" : "hover:text-[#2A1A12]"
                 }`}
@@ -1180,7 +1180,7 @@ export default function ArticleDetailPage({ onNavigateHome, onNavigateKnowledge 
               </span>
               {contentsList.map((item) => (
                 <button
-                  key={item.id}
+                  type="button" key={item.id}
                   onClick={() => scrollToSection(item.id)}
                   className={`px-2.5 py-1 rounded-lg text-[13px] font-bold whitespace-nowrap transition-all cursor-pointer font-devanagari flex items-center gap-1 ${
                     activeTab === item.id
@@ -1254,14 +1254,14 @@ export default function ArticleDetailPage({ onNavigateHome, onNavigateKnowledge 
                 </div>
                 <div className="flex items-center gap-2 shrink-0">
                   <button
-                    onClick={() => setViewMode("hymns")}
+                    type="button" onClick={() => setViewMode("hymns")}
                     className="flex-1 sm:flex-none px-3.5 py-1.5 rounded-lg bg-[#7E0F15] text-white hover:bg-[#5A0A0F] font-bold text-xs shadow-2xs transition-colors flex items-center justify-center gap-1.5 cursor-pointer border border-[#D9A441]"
                   >
                     <span>{isHindi ? "📜 ऋचाएँ पढ़ें" : "📜 Read verses"}</span>
                     <ArrowRight className="w-3.5 h-3.5" />
                   </button>
                   <button
-                    onClick={() => scrollToSection("content-5")}
+                    type="button" onClick={() => scrollToSection("content-5")}
                     className="px-3 py-1.5 rounded-lg bg-[#FFF9EF] hover:bg-stone-100 text-[#2A1A12] border border-[#E3D3B3] hover:border-[#D9A441] font-semibold text-xs transition-colors cursor-pointer"
                   >
                     अनुभाग ५ देखें ↓
@@ -1287,7 +1287,7 @@ export default function ArticleDetailPage({ onNavigateHome, onNavigateKnowledge 
                   {hasAllMantras && (
                     <div className="flex items-center gap-2">
                       <button
-                        onClick={() => setShowAllMantrasView(!showAllMantrasView)}
+                        type="button" onClick={() => setShowAllMantrasView(!showAllMantrasView)}
                         className="text-xs font-semibold px-3 py-1.5 rounded-lg bg-[#FFF9EF] text-[#2A1A12] border border-[#E3D3B3] hover:border-[#D9A441] transition-colors cursor-pointer"
                       >
                         {showAllMantrasView ? "एकल ऋचा वाचन" : "समग्र पाठ (Show All)"}
@@ -1354,7 +1354,7 @@ export default function ArticleDetailPage({ onNavigateHome, onNavigateKnowledge 
                           <div className="flex items-center gap-1.5 overflow-x-auto pb-2 scrollbar-thin">
                             {filteredAllMantras.map((m, idx) => (
                               <button
-                                key={idx}
+                                type="button" key={idx}
                                 onClick={() => setSelectedMantraIdx(idx)}
                                 className={`px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition-all shrink-0 cursor-pointer ${
                                   selectedMantraIdx === idx
@@ -1383,7 +1383,7 @@ export default function ArticleDetailPage({ onNavigateHome, onNavigateKnowledge 
                                 </span>
                                 <div className="flex items-center gap-2">
                                   <button
-                                    onClick={() => handleCopyMantraText(m.sanskrit, actualIdx)}
+                                    type="button" onClick={() => handleCopyMantraText(m.sanskrit, actualIdx)}
                                     className="inline-flex items-center gap-1 text-[13px] font-semibold text-[#2A1A12] bg-[#FFF9EF] hover:bg-[#FFF6E0] px-2.5 py-1 rounded border border-[#E3D3B3] hover:border-[#D9A441] transition-colors cursor-pointer"
                                     title={isHindi ? "मंत्र कॉपी करें" : "Copy mantra"}
                                   >
@@ -1483,7 +1483,7 @@ export default function ArticleDetailPage({ onNavigateHome, onNavigateKnowledge 
                         {!showAllMantrasView && filteredAllMantras.length > 1 && (
                           <div className="flex items-center justify-between pt-2 border-t border-[#E3D3B3]">
                             <button
-                              disabled={selectedMantraIdx === 0}
+                              type="button" disabled={selectedMantraIdx === 0}
                               onClick={() => setSelectedMantraIdx(Math.max(0, selectedMantraIdx - 1))}
                               className="px-3 py-1.5 rounded-lg text-xs font-bold bg-[#FFF9EF] text-[#6B5A4A] border border-[#E3D3B3] hover:border-[#D9A441] hover:text-[#2A1A12] disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
                             >
@@ -1493,7 +1493,7 @@ export default function ArticleDetailPage({ onNavigateHome, onNavigateKnowledge 
                               {isHindi ? "ऋचा" : "Verse"} {selectedMantraIdx + 1} / {filteredAllMantras.length}
                             </span>
                             <button
-                              disabled={selectedMantraIdx >= filteredAllMantras.length - 1}
+                              type="button" disabled={selectedMantraIdx >= filteredAllMantras.length - 1}
                               onClick={() => setSelectedMantraIdx(Math.min(filteredAllMantras.length - 1, selectedMantraIdx + 1))}
                               className="px-3 py-1.5 rounded-lg text-xs font-bold bg-[#7E0F15] text-white hover:bg-[#5A0A0F] border border-[#D9A441] disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer transition-colors"
                             >
@@ -1653,7 +1653,7 @@ export default function ArticleDetailPage({ onNavigateHome, onNavigateKnowledge 
                     </div>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
                       {foundNode.children.map((child, cIdx) => (
-                        <div
+                        <div role="button" tabIndex={0} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); e.currentTarget.click(); } }}
                           key={child.id || cIdx}
                           onClick={() => navigate(`/library/${category}/${subject}/${child.slug || child.id}`)}
                           className="group p-3.5 sm:p-4 rounded-2xl bg-[#FFF9EF] border border-[#E3D3B3] hover:border-[#D9A441] hover:shadow-md transition-all duration-300 cursor-pointer flex flex-col justify-between space-y-2.5"
@@ -2001,7 +2001,7 @@ export default function ArticleDetailPage({ onNavigateHome, onNavigateKnowledge 
                             const isExpanded =
                               expandedAdhyayaNum === "all" || expandedAdhyayaNum === adh.num;
                             return (
-                              <div
+                              <div role="button" tabIndex={0} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); e.currentTarget.click(); } }}
                                 key={adh.num}
                                 onClick={() =>
                                   setExpandedAdhyayaNum(
@@ -2255,7 +2255,7 @@ export default function ArticleDetailPage({ onNavigateHome, onNavigateKnowledge 
                 <nav className="space-y-1 font-devanagari text-xs">
                   {contentsList.slice(0, 6).map((item) => (
                     <button
-                      key={item.id}
+                      type="button" key={item.id}
                       onClick={() => scrollToSection(item.id)}
                       className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition-all cursor-pointer flex items-center justify-between ${
                         activeTab === item.id
@@ -2273,7 +2273,7 @@ export default function ArticleDetailPage({ onNavigateHome, onNavigateKnowledge 
                   ))}
                   {contentsList.length > 6 && (
                     <button
-                      onClick={() => setIsTocDrawerOpen(true)}
+                      type="button" onClick={() => setIsTocDrawerOpen(true)}
                       className="w-full text-center py-1 text-[13px] font-semibold text-amber-800 hover:text-amber-950 cursor-pointer pt-1"
                     >
                       {isHindi ? `+ अन्य ${contentsList.length - 6} अनुभाग देखें →` : `+ View ${contentsList.length - 6} more sections →`}
@@ -2289,7 +2289,7 @@ export default function ArticleDetailPage({ onNavigateHome, onNavigateKnowledge 
                 </h3>
                 <div className="space-y-2.5">
                   {articleData.relatedArticles?.map((art, idx) => (
-                    <div
+                    <div role="button" tabIndex={0} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); e.currentTarget.click(); } }}
                       key={idx}
                       onClick={() => {
                         if (art.slug) {
@@ -2330,7 +2330,7 @@ export default function ArticleDetailPage({ onNavigateHome, onNavigateKnowledge 
                   </p>
                   <div className="pt-2 border-t border-amber-200/50">
                     <button
-                      onClick={() => navigate(`/library/${category}/${subject}`)}
+                      type="button" onClick={() => navigate(`/library/${category}/${subject}`)}
                       className="text-xs font-bold text-amber-900 hover:text-amber-950 flex items-center gap-1 cursor-pointer"
                     >
                       <span>{isHindi ? "समग्र शाखा ग्रंथ देखें" : "Browse the full recension library"}</span>
@@ -2367,7 +2367,7 @@ export default function ArticleDetailPage({ onNavigateHome, onNavigateKnowledge 
       <div className="fixed bottom-0 left-0 right-0 bg-white/95 backdrop-blur-md border-t border-amber-200/90 shadow-[0_-4px_16px_rgba(0,0,0,0.08)] z-40 lg:hidden px-3 pt-2 pb-[calc(0.5rem+env(safe-area-inset-bottom))] flex items-center justify-around gap-1">
         {hasAllMantras && (
           <button
-            onClick={() => setViewMode("hymns")}
+            type="button" onClick={() => setViewMode("hymns")}
             className={`min-h-[44px] flex flex-col items-center justify-center gap-0.5 px-3 py-1 rounded-xl text-xs font-bold transition-colors cursor-pointer ${
               viewMode === "hymns" ? "text-amber-900 bg-amber-100" : "text-stone-600 hover:text-amber-900"
             }`}
@@ -2378,7 +2378,7 @@ export default function ArticleDetailPage({ onNavigateHome, onNavigateKnowledge 
         )}
 
         <button
-          onClick={() => {
+          type="button" onClick={() => {
             setViewMode("analysis");
             scrollToSection("content-1");
           }}
@@ -2391,7 +2391,7 @@ export default function ArticleDetailPage({ onNavigateHome, onNavigateKnowledge 
         </button>
 
         <button
-          onClick={() => setIsTocDrawerOpen(true)}
+          type="button" onClick={() => setIsTocDrawerOpen(true)}
           className="min-h-[44px] flex flex-col items-center justify-center gap-0.5 px-3 py-1 rounded-xl text-xs font-bold text-stone-600 hover:text-amber-900 transition-colors cursor-pointer"
         >
           <Menu className="w-4 h-4" />
@@ -2400,7 +2400,7 @@ export default function ArticleDetailPage({ onNavigateHome, onNavigateKnowledge 
 
         {showScrollTop && (
           <button
-            onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+            type="button" onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
             className="min-h-[44px] flex flex-col items-center justify-center gap-0.5 px-3 py-1 rounded-xl text-xs font-bold text-amber-800 hover:text-amber-950 transition-colors cursor-pointer"
           >
             <ArrowUp className="w-4 h-4" />
@@ -2411,11 +2411,11 @@ export default function ArticleDetailPage({ onNavigateHome, onNavigateKnowledge 
 
       {/* Universal Table of Contents Slide-Out / Modal Drawer (Desktop & Mobile) */}
       {isTocDrawerOpen && (
-        <div
+        <div role="button" tabIndex={0} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); e.currentTarget.click(); } }}
           className="fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4"
           onClick={() => setIsTocDrawerOpen(false)}
         >
-          <div
+          <div role="button" tabIndex={0} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); e.currentTarget.click(); } }}
             className="bg-[#FFF9EF] w-full max-w-lg rounded-t-3xl sm:rounded-3xl border border-amber-200 shadow-2xl p-5 space-y-4 max-h-[85vh] overflow-y-auto animate-in slide-in-from-bottom duration-200"
             onClick={(e) => e.stopPropagation()}
           >
@@ -2432,7 +2432,7 @@ export default function ArticleDetailPage({ onNavigateHome, onNavigateKnowledge 
                 </div>
               </div>
               <button
-                onClick={() => setIsTocDrawerOpen(false)}
+                type="button" onClick={() => setIsTocDrawerOpen(false)}
                 className="p-1.5 rounded-full hover:bg-stone-100 text-stone-500 hover:text-stone-800 cursor-pointer"
                 title="बंद करें"
               >
@@ -2443,7 +2443,7 @@ export default function ArticleDetailPage({ onNavigateHome, onNavigateKnowledge 
             <nav className="space-y-1.5 font-devanagari">
               {contentsList.map((item) => (
                 <button
-                  key={item.id}
+                  type="button" key={item.id}
                   onClick={() => scrollToSection(item.id)}
                   className={`w-full text-left px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-medium transition-all cursor-pointer flex items-center justify-between ${
                     activeTab === item.id
@@ -2467,7 +2467,7 @@ export default function ArticleDetailPage({ onNavigateHome, onNavigateKnowledge 
             {hasAllMantras && (
               <div className="pt-2 border-t border-amber-100">
                 <button
-                  onClick={() => {
+                  type="button" onClick={() => {
                     setViewMode("hymns");
                     setIsTocDrawerOpen(false);
                   }}

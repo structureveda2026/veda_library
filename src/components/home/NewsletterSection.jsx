@@ -21,7 +21,7 @@ export default function NewsletterSection() {
   return (
     <section id="newsletter" className="py-6 sm:py-8 bg-white border-t border-[#E5E5E5]">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-        <span className="text-[11px] font-bold uppercase tracking-widest text-[#111111] bg-[#FFD21F] px-2.5 py-0.5 rounded-full border border-[#FFD21F]">
+        <span className="text-[12px] font-bold uppercase tracking-widest text-[#111111] bg-[#FFD21F] px-2.5 py-0.5 rounded-full border border-[#FFD21F]">
           {isHindi ? "ज्ञान सूचना" : "KNOWLEDGE UPDATES"}
         </span>
         <h2 className={`font-serif text-2xl sm:text-3xl font-bold text-[#111111] mt-2 ${isHindi ? "font-devanagari" : ""}`}>

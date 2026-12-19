@@ -62,7 +62,7 @@ export default function ResearchArchivesSection() {
     >
       <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-2xl mx-auto mb-7 sm:mb-9">
-          <span className="inline-block text-[11px] font-bold uppercase tracking-widest text-[#6D1B18] bg-[#F7E5B7] px-3 py-1 rounded-full border border-[#DFC48C]">
+          <span className="inline-block text-[12px] font-bold uppercase tracking-widest text-[#6D1B18] bg-[#F7E5B7] px-3 py-1 rounded-full border border-[#DFC48C]">
             {isHindi ? "शोध एवं अभिलेखागार" : "RESEARCH & SCHOLARLY ARCHIVES"}
           </span>
           <h2
@@ -99,7 +99,7 @@ export default function ResearchArchivesSection() {
                     <div className="w-11 h-11 rounded-xl bg-[#FAF0D6] text-[#6D1B18] border border-[#DFC48C] group-hover:bg-[#6D1B18] group-hover:text-white flex items-center justify-center transition-colors shrink-0">
                       <Icon className="w-5 h-5" />
                     </div>
-                    <span className="text-[10px] font-bold uppercase tracking-wider text-[#9A6700] bg-[#FAF0D6] px-2.5 py-1 rounded-full border border-[#E2C894]">
+                    <span className="text-[12px] font-bold uppercase tracking-wider text-[#9A6700] bg-[#FAF0D6] px-2.5 py-1 rounded-full border border-[#E2C894]">
                       {isHindi ? item.badgeHi : item.badgeEn}
                     </span>
                   </div>

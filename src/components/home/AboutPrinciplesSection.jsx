@@ -15,7 +15,7 @@ export default function AboutPrinciplesSection() {
     >
       <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-2xl mx-auto mb-7 sm:mb-9">
-          <span className="inline-block text-[11px] font-bold uppercase tracking-widest text-[#6D1B18] bg-[#F7E5B7] px-3 py-1 rounded-full border border-[#DFC48C]">
+          <span className="inline-block text-[12px] font-bold uppercase tracking-widest text-[#6D1B18] bg-[#F7E5B7] px-3 py-1 rounded-full border border-[#DFC48C]">
             {isHindi ? "परिचय एवं कार्यप्रणाली" : "ABOUT & PRINCIPLES"}
           </span>
           <h2
@@ -141,7 +141,7 @@ export default function AboutPrinciplesSection() {
                     >
                       <div className="flex items-center gap-2.5">
                         <span
-                          className={`text-[10px] font-bold px-2.5 py-0.5 rounded-full ${
+                          className={`text-[12px] font-bold px-2.5 py-0.5 rounded-full ${
                             isActive
                               ? "bg-[#6D1B18] text-white"
                               : "bg-[#F2E4C2] text-[#5C4433]"
@@ -161,7 +161,7 @@ export default function AboutPrinciplesSection() {
                       </div>
                       <div className="flex items-center gap-2 shrink-0">
                         <span
-                          className={`text-[10px] font-bold uppercase ${
+                          className={`text-[12px] font-bold uppercase ${
                             isActive ? "text-[#9A6700]" : "text-[#7A634E]"
                           }`}
                         >

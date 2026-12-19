@@ -12,7 +12,7 @@ export default function TopicDiscoverySection({ onNavigateKnowledge }) {
     <section id="topics" className="py-6 sm:py-7 bg-white border-b border-[#E5E5E5]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
         {/* Header */}
-        <span className="inline-block text-[11px] font-bold uppercase tracking-widest text-[#555555] bg-white px-2.5 py-0.5 rounded-full border border-[#E5E5E5] shadow-xs mb-1.5">
+        <span className="inline-block text-[12px] font-bold uppercase tracking-widest text-[#555555] bg-white px-2.5 py-0.5 rounded-full border border-[#E5E5E5] shadow-xs mb-1.5">
           {isHindi ? "सहज विषय अन्वेषण" : "INTUITIVE DISCOVERY"}
         </span>
         <h2 className="font-serif text-2xl sm:text-3xl font-bold text-[#111111] mt-1">
@@ -42,7 +42,7 @@ export default function TopicDiscoverySection({ onNavigateKnowledge }) {
               <span className={`text-xs font-semibold text-[#111111] group-hover:text-[#111111] transition-colors ${isHindi ? "font-devanagari" : ""}`}>
                 {isHindi ? topic.name : (topic.enName || topic.name)}
               </span>
-              <span className="text-[10px] font-medium px-1.5 py-0.2 rounded-full bg-white text-[#555555] border border-[#E5E5E5] group-hover:border-[#D9A441] transition-colors">
+              <span className="text-[12px] font-medium px-1.5 py-0.2 rounded-full bg-white text-[#555555] border border-[#E5E5E5] group-hover:border-[#D9A441] transition-colors">
                 {topic.count}
               </span>
             </button>

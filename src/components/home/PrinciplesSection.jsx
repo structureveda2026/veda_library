@@ -9,7 +9,7 @@ export default function PrinciplesSection() {
     <section id="principles" className="py-6 sm:py-7 bg-white border-y border-[#E5E5E5]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-2xl mx-auto mb-4 sm:mb-5">
-          <span className="text-[11px] font-bold uppercase tracking-widest text-[#111111] bg-[#FFD21F] px-2.5 py-0.5 rounded-full border border-[#FFD21F]">
+          <span className="text-[12px] font-bold uppercase tracking-widest text-[#111111] bg-[#FFD21F] px-2.5 py-0.5 rounded-full border border-[#FFD21F]">
             {isHindi ? "शास्त्रीय प्रामाणिकता" : "SCHOLARLY INTEGRITY"}
           </span>
           <h2 className={`font-serif text-2xl sm:text-3xl font-bold text-[#111111] mt-2 ${isHindi ? "font-devanagari" : ""}`}>

@@ -172,7 +172,7 @@ export default function FeaturedKnowledgeSection({ onNavigateKnowledge }) {
             const ctaText = isHindi ? item.ctaHi : item.ctaEn;
 
             return (
-              <div
+              <div role="button" tabIndex={0} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); e.currentTarget.click(); } }}
                 key={item.id}
                 onClick={() => {
                   const target = FEATURED_ITEM_ROUTES[item.id];
@@ -184,11 +184,11 @@ export default function FeaturedKnowledgeSection({ onNavigateKnowledge }) {
                 <div>
                   {/* Refined Card Badge in Brand Yellow #FFD21F with Deep Black #111111 text */}
                   <div className="flex items-center justify-between gap-2 mb-2">
-                    <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold tracking-wider uppercase bg-[#FFD21F] text-[#111111] border border-[#FFD21F] shadow-2xs">
+                    <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[12px] font-bold tracking-wider uppercase bg-[#FFD21F] text-[#111111] border border-[#FFD21F] shadow-2xs">
                       <span className="w-1.5 h-1.5 rounded-full bg-[#111111]" />
                       <span>{badgeText}</span>
                     </span>
-                    <span className={`text-[10px] sm:text-[11px] font-semibold text-[#555555] truncate max-w-[50%] text-right ${isHindi ? "font-devanagari" : ""}`}>
+                    <span className={`text-[12px] sm:text-[12px] font-semibold text-[#555555] truncate max-w-[50%] text-right ${isHindi ? "font-devanagari" : ""}`}>
                       {sourceText}
                     </span>
                   </div>
@@ -210,7 +210,7 @@ export default function FeaturedKnowledgeSection({ onNavigateKnowledge }) {
                     <span>{ctaText}</span>
                     <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
                   </span>
-                  <span className={`text-[10px] font-semibold text-[#555555] uppercase tracking-wider ${isHindi ? "font-devanagari" : ""}`}>
+                  <span className={`text-[12px] font-semibold text-[#555555] uppercase tracking-wider ${isHindi ? "font-devanagari" : ""}`}>
                     {isHindi ? "ऑनलाइन अध्ययन" : "Read Online"}
                   </span>
                 </div>

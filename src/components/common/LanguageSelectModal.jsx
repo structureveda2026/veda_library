@@ -104,7 +104,7 @@ export default function LanguageSelectModal() {
               शुद्ध मूल पाठ, स्वर-चिह्न, विस्तृत हिन्दी अनुवाद एवं शास्त्रीय भाष्य।
             </p>
 
-            <div className="mt-3 flex items-center gap-1.5 text-[11px] text-[#7E0F15] font-semibold">
+            <div className="mt-3 flex items-center gap-1.5 text-[12px] text-[#7E0F15] font-semibold">
               <span className="px-2 py-0.5 rounded-md bg-[#FFF6E0] border border-[#F1DDBB]">
                 प्रामाणिक देवनागरी
               </span>
@@ -156,7 +156,7 @@ export default function LanguageSelectModal() {
               Original Sanskrit verses with Roman transliteration & scholarly English translations.
             </p>
 
-            <div className="mt-3 flex items-center gap-1.5 text-[11px] text-[#7E0F15] font-semibold">
+            <div className="mt-3 flex items-center gap-1.5 text-[12px] text-[#7E0F15] font-semibold">
               <span className="px-2 py-0.5 rounded-md bg-[#FFF6E0] border border-[#F1DDBB]">
                 IAST Accents
               </span>

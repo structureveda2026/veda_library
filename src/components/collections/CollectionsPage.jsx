@@ -501,7 +501,7 @@ export default function CollectionsPage({ onSelectArticle }) {
             const isActive = activeTab === tab.id;
             return (
               <button
-                key={tab.id}
+                type="button" key={tab.id}
                 onClick={() => setActiveTab(tab.id)}
                 className={`flex-shrink-0 px-4 py-2 rounded-xl text-xs font-semibold transition-all cursor-pointer border ${
                   isActive
@@ -525,7 +525,7 @@ export default function CollectionsPage({ onSelectArticle }) {
           </p>
           {searchQuery && (
             <button
-              onClick={() => setSearchQuery("")}
+              type="button" onClick={() => setSearchQuery("")}
               className="text-xs text-[#2A1A12] hover:text-[#7E0F15] underline cursor-pointer"
             >
               {isHindi ? "फ़िल्टर हटाएं" : "Clear filter"}
@@ -536,7 +536,7 @@ export default function CollectionsPage({ onSelectArticle }) {
         {/* Collections Cards Grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7">
           {filteredCollections.map((col) => (
-            <div
+            <div role="button" tabIndex={0} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); e.currentTarget.click(); } }}
               key={col.id}
               onClick={() => navigate(`/library/collections/${col.slug}`)}
               className="group flex flex-col bg-[#FFF9EF] rounded-2xl border border-[#E3D3B3] shadow-xs hover:shadow-sm hover:border-[#D9A441] hover:-translate-y-0.5 transition-all duration-300 overflow-hidden cursor-pointer"

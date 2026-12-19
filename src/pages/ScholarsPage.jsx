@@ -495,7 +495,7 @@ export default function ScholarsPage() {
           /* Scholars Directory Grid (Bento Dossier Cards) */
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {SCHOLARS_DIRECTORY.map((s) => (
-              <div
+              <div role="button" tabIndex={0} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); e.currentTarget.click(); } }}
                 key={s.slug}
                 onClick={() => navigate(`/scholars/${s.slug}`)}
                 className="group p-6 rounded-2xl bg-[#FFF9EF] border border-[#E3D3B3] hover:border-[#D9A441] shadow-2xs hover:shadow-lg hover:-translate-y-1 transition-all cursor-pointer flex flex-col justify-between"

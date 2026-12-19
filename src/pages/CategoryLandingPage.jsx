@@ -1280,7 +1280,7 @@ export default function CategoryLandingPage({ onOpenSearch }) {
                     String(sub.enName || sub.name || "").match(/\d+/)?.[0] || "";
 
                   return (
-                    <div
+                    <div role="button" tabIndex={0} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); e.currentTarget.click(); } }}
                       key={sub.id || idx}
                       onClick={sub.nodeType === "INFO" ? undefined : () => handleCardClick(sub)}
                       aria-disabled={sub.nodeType === "INFO" || undefined}
@@ -1630,7 +1630,7 @@ export default function CategoryLandingPage({ onOpenSearch }) {
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {catData.featuredKnowledge.map((feat) => (
-              <div
+              <div role="button" tabIndex={0} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); e.currentTarget.click(); } }}
                 key={feat.id}
                 onClick={() =>
                   navigate(

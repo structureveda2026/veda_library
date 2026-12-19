@@ -8,7 +8,7 @@ export default function FinalCtaSection({ onOpenSearch, onNavigateKnowledge }) {
   return (
     <section className="py-7 sm:py-9 bg-white border-t border-[#E5E5E5] text-center">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-white border border-[#E5E5E5] text-[#555555] text-[11px] font-bold tracking-widest uppercase mb-2 sm:mb-2.5 shadow-2xs">
+        <div className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-white border border-[#E5E5E5] text-[#555555] text-[12px] font-bold tracking-widest uppercase mb-2 sm:mb-2.5 shadow-2xs">
           <Sparkles className="w-3.5 h-3.5 text-[#D9A441]" />
           <span className="text-[#111111]">VAIDIKA JNANA PARAMPARA</span>
         </div>

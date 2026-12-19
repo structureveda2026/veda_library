@@ -51,7 +51,7 @@ export default function TrustStrip() {
                   <Icon className="w-4 h-4 sm:w-5 sm:h-5 text-[#D9A441]" />
                 </div>
                 <div className="min-w-0 flex-1">
-                  <div className="text-[9px] sm:text-[10px] font-bold text-[#8A5A00] uppercase tracking-wider mb-0.5 truncate">
+                  <div className="text-[9px] sm:text-[12px] font-bold text-[#8A5A00] uppercase tracking-wider mb-0.5 truncate">
                     {isHindi ? item.statHi : item.statEn}
                   </div>
                   <h4 className="text-xs sm:text-sm font-bold text-[#111111] leading-tight truncate">

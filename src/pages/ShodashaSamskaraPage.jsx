@@ -330,7 +330,7 @@ export default function ShodashaSamskaraPage() {
                 }`}
               >
                 {/* Header Row (Always Visible) */}
-                <div
+                <div role="button" tabIndex={0} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); e.currentTarget.click(); } }}
                   onClick={() => toggleExpand(samskara.id, samskara.slug)}
                   className="p-4 sm:p-5 flex items-start sm:items-center justify-between gap-3 cursor-pointer select-none"
                 >

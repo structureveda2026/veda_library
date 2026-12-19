@@ -9,7 +9,7 @@ export default function RoadmapSection() {
     <section id="roadmap" className="py-6 sm:py-7 bg-white border-b border-[#E5E5E5]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-2xl mx-auto mb-4 sm:mb-5">
-          <span className="text-[11px] font-bold uppercase tracking-widest text-[#111111] bg-[#FFD21F] px-2.5 py-0.5 rounded-full border border-[#FFD21F]">
+          <span className="text-[12px] font-bold uppercase tracking-widest text-[#111111] bg-[#FFD21F] px-2.5 py-0.5 rounded-full border border-[#FFD21F]">
             {isHindi ? "विकास योजना" : "FUTURE HORIZON"}
           </span>
           <h2 className={`font-serif text-2xl sm:text-3xl font-bold text-[#111111] mt-2 ${isHindi ? "font-devanagari" : ""}`}>
@@ -37,7 +37,7 @@ export default function RoadmapSection() {
               >
                 <div>
                   <span
-                    className={`inline-block text-[10px] font-bold px-2 py-0.5 rounded-full mb-1.5 ${
+                    className={`inline-block text-[12px] font-bold px-2 py-0.5 rounded-full mb-1.5 ${
                       isActive
                         ? "bg-[#FFD21F] text-[#111111]"
                         : "bg-white text-[#555555] border border-[#E5E5E5]"
@@ -48,7 +48,7 @@ export default function RoadmapSection() {
                   <h3 className={`font-serif text-sm sm:text-base font-bold text-[#111111] ${isHindi ? "font-devanagari" : ""}`}>
                     {isHindi ? (item.titleHi || item.title) : (item.titleEn || item.title)}
                   </h3>
-                  <p className={`text-[10px] text-[#555555] mt-1 leading-snug ${isHindi ? "font-devanagari" : ""}`}>
+                  <p className={`text-[12px] text-[#555555] mt-1 leading-snug ${isHindi ? "font-devanagari" : ""}`}>
                     {isHindi ? (item.descHi || item.desc) : (item.descEn || item.desc)}
                   </p>
                 </div>

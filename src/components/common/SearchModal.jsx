@@ -237,7 +237,7 @@ export default function SearchModal({ isOpen, onClose, initialQuery = "" }) {
       className="fixed inset-0 z-[200] flex items-stretch sm:items-center justify-center p-0 sm:p-6 bg-black/60 backdrop-blur-sm animate-fadeIn"
     >
       {/* Click outside backdrop */}
-      <div className="fixed inset-0" onClick={onClose} />
+      <div role="button" tabIndex={0} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); e.currentTarget.click(); } }} className="fixed inset-0" onClick={onClose} />
 
       {/* Modal Card: Full screen on mobile, centered card on sm+ */}
       <div className="relative w-full sm:max-w-2xl bg-[#FFF9EF] rounded-none sm:rounded-2xl shadow-2xl border-0 sm:border sm:border-[#E3D3B3] overflow-hidden z-10 flex flex-col h-full sm:h-auto sm:max-h-[85vh]">
@@ -293,7 +293,7 @@ export default function SearchModal({ isOpen, onClose, initialQuery = "" }) {
                 key={flt.id}
                 type="button"
                 onClick={() => setSelectedFilter(flt.id)}
-                className={`min-h-[44px] sm:min-h-0 px-3 py-1 rounded-full text-xs sm:text-[11px] transition-colors cursor-pointer whitespace-nowrap ${
+                className={`min-h-[44px] sm:min-h-0 px-3 py-1 rounded-full text-xs sm:text-[12px] transition-colors cursor-pointer whitespace-nowrap ${
                   isActive
                     ? "bg-[#7E0F15] text-white font-bold border border-[#D9A441] shadow-xs"
                     : "bg-[#FFF9EF] text-[#5A4634] hover:text-[#2A1A12] border border-[#E3D3B3] hover:border-[#D9A441]"
@@ -390,7 +390,7 @@ export default function SearchModal({ isOpen, onClose, initialQuery = "" }) {
                     const recName = isHindi ? rec.name.hi : rec.name.en;
                     return (
                       <button
-                        key={rec.name.en}
+                        type="button" key={rec.name.en}
                         onClick={() => handleSelectResult(rec.path)}
                         className="px-3 py-1.5 rounded-full text-xs font-medium bg-[#FFF9EF] text-[#2A1A12] border border-[#E3D3B3] hover:border-[#D9A441] hover:bg-[#FFF6E0] transition-all cursor-pointer"
                       >
@@ -412,13 +412,13 @@ export default function SearchModal({ isOpen, onClose, initialQuery = "" }) {
                         <Flame className="w-3.5 h-3.5 text-[#7E0F15]" />
                         <span>{isHindi ? "प्रामाणिक वेदमंत्र" : "Authentic Vedic Mantras"}</span>
                       </span>
-                      <span className="text-[11px] bg-[#7E0F15] text-white font-bold px-2 py-0.5 rounded-full">
+                      <span className="text-[12px] bg-[#7E0F15] text-white font-bold px-2 py-0.5 rounded-full">
                         {matchedMantras.length} {isHindi ? "मिले" : "found"}
                       </span>
                     </h4>
                     <div className="space-y-2">
                       {matchedMantras.map((m, idx) => (
-                        <div
+                        <div role="button" tabIndex={0} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); e.currentTarget.click(); } }}
                           key={m.id}
                           onClick={() => handleSelectResult(`/library/veda/${m.vedaId}/${m.nodeId || m.id}`, `${m.textName} ${m.mantraNumber}`)}
                           className={`p-3.5 rounded-xl bg-[#FFF9EF] border hover:border-[#7E0F15] hover:bg-[#FFF6E0]/50 transition-all cursor-pointer group shadow-xs ${
@@ -429,7 +429,7 @@ export default function SearchModal({ isOpen, onClose, initialQuery = "" }) {
                             <span className="text-xs font-bold text-[#2A1A12] bg-[#F9F9F9] px-2 py-0.5 rounded border border-[#E3D3B3]">
                               {highlightMatch(m.textName, query)} • {isHindi ? `मंत्र ${m.mantraNumber}` : `Mantra ${m.mantraNumber}`}
                             </span>
-                            <span className="text-[11px] text-[#5A4634]">
+                            <span className="text-[12px] text-[#5A4634]">
                               {m.shakha} • {m.rishi}
                             </span>
                           </div>
@@ -457,7 +457,7 @@ export default function SearchModal({ isOpen, onClose, initialQuery = "" }) {
                       {matchedVedas.map((v, idx) => {
                         const navIdx = visibleMantras.length + idx;
                         return (
-                        <div
+                        <div role="button" tabIndex={0} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); e.currentTarget.click(); } }}
                           key={v.id}
                           onClick={() => handleSelectResult(
                             v.isRoot
@@ -496,7 +496,7 @@ export default function SearchModal({ isOpen, onClose, initialQuery = "" }) {
                       {matchedGranthas.map((g, idx) => {
                         const navIdx = visibleMantras.length + visibleVedas.length + idx;
                         return (
-                        <div
+                        <div role="button" tabIndex={0} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); e.currentTarget.click(); } }}
                           key={g.name}
                           onClick={() => handleSelectResult(g.route || "/library/collections", isHindi ? g.name : (g.enName || g.name))}
                           className={`p-3 rounded-xl bg-[#FFF9EF] border hover:border-[#7E0F15] hover:bg-[#FFF6E0]/50 transition-all flex items-start gap-2.5 cursor-pointer group shadow-xs ${
@@ -530,7 +530,7 @@ export default function SearchModal({ isOpen, onClose, initialQuery = "" }) {
                       {matchedCategories.map((c, idx) => {
                         const navIdx = visibleMantras.length + visibleVedas.length + visibleGranthas.length + idx;
                         return (
-                        <div
+                        <div role="button" tabIndex={0} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); e.currentTarget.click(); } }}
                           key={c.id}
                           onClick={() => handleSelectResult(c.route || "/library/knowledge", isHindi ? c.title : c.enTitle)}
                           className={`p-3 rounded-xl bg-[#FFF9EF] border hover:border-[#7E0F15] hover:bg-[#FFF6E0]/50 transition-all flex items-start gap-2.5 cursor-pointer group shadow-xs ${
@@ -556,13 +556,13 @@ export default function SearchModal({ isOpen, onClose, initialQuery = "" }) {
         </div>
 
         {/* Footer Quick Info */}
-        <div className="p-3 bg-[#FFF9EF] border-t border-[#E3D3B3] text-center text-[11px] text-[#5A4634] flex items-center justify-between px-4">
+        <div className="p-3 bg-[#FFF9EF] border-t border-[#E3D3B3] text-center text-[12px] text-[#5A4634] flex items-center justify-between px-4">
           <span>
             {isHindi
               ? "वेदों के मूल मंत्रों, शाखाओं और ग्रंथों को खोजने के लिए कीवर्ड टाइप करें"
               : "Type keywords to search root Vedic mantras, shakhas, and scriptures"}
           </span>
-          <span className="font-mono text-[10px] text-[#888888] bg-stone-100 px-2 py-0.5 rounded border border-[#E3D3B3]">Ctrl+K / ⌘K</span>
+          <span className="font-mono text-[12px] text-[#888888] bg-stone-100 px-2 py-0.5 rounded border border-[#E3D3B3]">Ctrl+K / ⌘K</span>
         </div>
       </div>
     </div>

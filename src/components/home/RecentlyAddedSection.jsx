@@ -55,7 +55,7 @@ export default function RecentlyAddedSection({ onSelectArticle }) {
             const descText = isHindi ? item.desc : (item.enDesc || item.desc);
 
             return (
-              <div
+              <div role="button" tabIndex={0} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); e.currentTarget.click(); } }}
                 key={item.id}
                 onClick={() => onSelectArticle && onSelectArticle(item.id)}
                 className="group flex flex-col bg-white rounded-xl border border-[#E5E5E5] hover:border-[#D9A441] shadow-2xs hover:shadow-md transition-all cursor-pointer overflow-hidden"
@@ -69,7 +69,7 @@ export default function RecentlyAddedSection({ onSelectArticle }) {
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent" />
                   {/* Category badge on image */}
-                  <span className={`absolute bottom-2 left-2.5 text-[10px] font-bold text-[#111111] bg-[#FFD21F] px-2 py-0.5 rounded shadow-2xs ${isHindi ? "font-devanagari" : ""}`}>
+                  <span className={`absolute bottom-2 left-2.5 text-[12px] font-bold text-[#111111] bg-[#FFD21F] px-2 py-0.5 rounded shadow-2xs ${isHindi ? "font-devanagari" : ""}`}>
                     {categoryText}
                   </span>
                 </div>
@@ -79,24 +79,24 @@ export default function RecentlyAddedSection({ onSelectArticle }) {
                   {/* Status + Time row */}
                   <div className="flex items-center gap-1.5 mb-1.5 flex-wrap">
                     {item.statusType === "verified" && (
-                      <span className="inline-flex items-center gap-1 text-[10px] font-semibold px-2 py-0.5 rounded-full bg-[#FFD21F]/15 text-[#111111] border border-[#FFD21F]/40">
+                      <span className="inline-flex items-center gap-1 text-[12px] font-semibold px-2 py-0.5 rounded-full bg-[#FFD21F]/15 text-[#111111] border border-[#FFD21F]/40">
                         <CheckCircle2 className="w-2.5 h-2.5 text-[#D9A441]" />
                         {statusBadgeText}
                       </span>
                     )}
                     {item.statusType === "approved" && (
-                      <span className="inline-flex items-center gap-1 text-[10px] font-semibold px-2 py-0.5 rounded-full bg-[#FFD21F]/15 text-[#111111] border border-[#FFD21F]/40">
+                      <span className="inline-flex items-center gap-1 text-[12px] font-semibold px-2 py-0.5 rounded-full bg-[#FFD21F]/15 text-[#111111] border border-[#FFD21F]/40">
                         <CheckCircle2 className="w-2.5 h-2.5 text-[#D9A441]" />
                         {statusBadgeText}
                       </span>
                     )}
                     {item.statusType === "review" && (
-                      <span className="inline-flex items-center gap-1 text-[11px] font-semibold px-2 py-0.5 rounded-full bg-[#FFD21F]/20 text-[#111111] border border-[#FFD21F]">
+                      <span className="inline-flex items-center gap-1 text-[12px] font-semibold px-2 py-0.5 rounded-full bg-[#FFD21F]/20 text-[#111111] border border-[#FFD21F]">
                         <AlertCircle className="w-3 h-3 text-[#D9A441]" />
                         {statusBadgeText}
                       </span>
                     )}
-                    <span className="flex items-center gap-1 text-[10px] text-[#555555] font-medium ml-auto">
+                    <span className="flex items-center gap-1 text-[12px] text-[#555555] font-medium ml-auto">
                       <Clock className="w-3 h-3" />
                       {timeAgoText}
                     </span>
@@ -108,7 +108,7 @@ export default function RecentlyAddedSection({ onSelectArticle }) {
                   </h3>
 
                   {/* Author & Publication Date */}
-                  <div className="flex items-center gap-2 text-[11px] text-[#555555] mt-1 font-medium">
+                  <div className="flex items-center gap-2 text-[12px] text-[#555555] mt-1 font-medium">
                     <span className={isHindi ? "font-devanagari" : ""}>{authorText}</span>
                     <span>•</span>
                     <span>{item.publishedDate}</span>

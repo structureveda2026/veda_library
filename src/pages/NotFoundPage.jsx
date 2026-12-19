@@ -60,7 +60,7 @@ export default function NotFoundPage({ onOpenSearch }) {
 
           {onOpenSearch && (
             <button
-              onClick={() => onOpenSearch("")}
+              type="button" onClick={() => onOpenSearch("")}
               className="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-[#FFF9EF] border border-[#E3D3B3] text-[#2A1A12] font-medium text-sm hover:border-[#7E0F15] transition-all shadow-xs"
             >
               <Search className="w-4 h-4 text-[#6B5A4A]" />

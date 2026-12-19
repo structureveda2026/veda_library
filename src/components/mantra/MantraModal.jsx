@@ -240,7 +240,7 @@ export default function MantraModal({
       aria-modal="true"
     >
       {/* 1. Backdrop Blur with smooth fade */}
-      <div
+      <div role="button" tabIndex={0} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); e.currentTarget.click(); } }}
         className="fixed inset-0 bg-stone-950/75 backdrop-blur-md transition-opacity duration-300 animate-in fade-in"
         onClick={handleClose}
       />
@@ -253,12 +253,12 @@ export default function MantraModal({
           {/* Left: Source Meta */}
           <div className="min-w-0 flex-1">
             <div className="flex items-center gap-2 flex-wrap">
-              <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-600 text-white shadow-2xs">
+              <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[12px] font-bold bg-amber-600 text-white shadow-2xs">
                 <Flame className="w-3 h-3 text-amber-200" />
                 <span>{sourceTitle}</span>
               </span>
               {currentMantra.devata && (
-                <span className="text-[11px] font-semibold text-amber-900 bg-amber-100/90 px-2 py-0.5 rounded-full border border-amber-200 hidden sm:inline-block">
+                <span className="text-[12px] font-semibold text-amber-900 bg-amber-100/90 px-2 py-0.5 rounded-full border border-amber-200 hidden sm:inline-block">
                   देवता: {currentMantra.devata}
                 </span>
               )}
@@ -404,25 +404,25 @@ export default function MantraModal({
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-xs font-devanagari">
               {currentMantra.rishi && (
                 <div className="p-2.5 rounded-xl bg-amber-50/70 border border-amber-200/70 text-center">
-                  <span className="block text-[10px] uppercase font-bold text-amber-800 tracking-wider">ऋषि (Sage)</span>
+                  <span className="block text-[12px] uppercase font-bold text-amber-800 tracking-wider">ऋषि (Sage)</span>
                   <span className="font-serif font-bold text-stone-900 text-xs truncate block">{currentMantra.rishi}</span>
                 </div>
               )}
               {currentMantra.devata && (
                 <div className="p-2.5 rounded-xl bg-amber-50/70 border border-amber-200/70 text-center">
-                  <span className="block text-[10px] uppercase font-bold text-amber-800 tracking-wider">देवता (Deity)</span>
+                  <span className="block text-[12px] uppercase font-bold text-amber-800 tracking-wider">देवता (Deity)</span>
                   <span className="font-serif font-bold text-stone-900 text-xs truncate block">{currentMantra.devata}</span>
                 </div>
               )}
               {currentMantra.chhanda && (
                 <div className="p-2.5 rounded-xl bg-amber-50/70 border border-amber-200/70 text-center">
-                  <span className="block text-[10px] uppercase font-bold text-amber-800 tracking-wider">छन्द (Meter)</span>
+                  <span className="block text-[12px] uppercase font-bold text-amber-800 tracking-wider">छन्द (Meter)</span>
                   <span className="font-serif font-bold text-stone-900 text-xs truncate block">{currentMantra.chhanda}</span>
                 </div>
               )}
               {currentMantra.svara && (
                 <div className="p-2.5 rounded-xl bg-amber-50/70 border border-amber-200/70 text-center">
-                  <span className="block text-[10px] uppercase font-bold text-amber-800 tracking-wider">स्वर / पाठ</span>
+                  <span className="block text-[12px] uppercase font-bold text-amber-800 tracking-wider">स्वर / पाठ</span>
                   <span className="font-serif font-bold text-stone-900 text-xs truncate block">{currentMantra.svara}</span>
                 </div>
               )}
@@ -481,7 +481,7 @@ export default function MantraModal({
             {/* Hindi Translation Card */}
             {(langTab === "all" || langTab === "both" || langTab === "hindi") && currentMantra.hindiTranslation && (
               <div className="p-4 rounded-xl bg-[#fffcf7] border-l-4 border-amber-500 border border-amber-100 select-text">
-                <span className="inline-block text-[10px] font-bold uppercase tracking-wider text-amber-900 bg-amber-100 px-2 py-0.5 rounded mb-2">
+                <span className="inline-block text-[12px] font-bold uppercase tracking-wider text-amber-900 bg-amber-100 px-2 py-0.5 rounded mb-2">
                   सरल हिंदी भावार्थ
                 </span>
                 <p className="font-devanagari text-sm sm:text-base text-stone-800 leading-relaxed font-normal">
@@ -493,7 +493,7 @@ export default function MantraModal({
             {/* English Translation Card */}
             {(langTab === "all" || langTab === "both" || langTab === "english") && currentMantra.englishTranslation && (
               <div className="p-4 rounded-xl bg-[#fafafa] border-l-4 border-stone-400 border border-stone-200 select-text">
-                <span className="inline-block text-[10px] font-bold uppercase tracking-wider text-stone-700 bg-stone-100 px-2 py-0.5 rounded mb-2">
+                <span className="inline-block text-[12px] font-bold uppercase tracking-wider text-stone-700 bg-stone-100 px-2 py-0.5 rounded mb-2">
                   English Meaning
                 </span>
                 <p className="font-serif text-sm sm:text-base text-stone-700 leading-relaxed italic">
@@ -505,7 +505,7 @@ export default function MantraModal({
             {/* Hinglish Translation Card */}
             {(langTab === "all" || langTab === "both" || langTab === "hinglish") && (currentMantra.hinglishTranslation || currentMantra.hindiTranslation) && (
               <div className="p-4 rounded-xl bg-[#f8f9ff] border-l-4 border-indigo-400 border border-indigo-100 select-text">
-                <span className="inline-block text-[10px] font-bold uppercase tracking-wider text-indigo-900 bg-indigo-100 px-2 py-0.5 rounded mb-2">
+                <span className="inline-block text-[12px] font-bold uppercase tracking-wider text-indigo-900 bg-indigo-100 px-2 py-0.5 rounded mb-2">
                   सरल हिंग्लिश व्याख्या (Hinglish Guide)
                 </span>
                 <p className="font-sans text-sm sm:text-base text-stone-800 leading-relaxed font-normal">
@@ -520,7 +520,7 @@ export default function MantraModal({
                 {currentMantra.viniyoga && (
                   <div className="p-3 rounded-xl bg-amber-500/10 border border-amber-400/40 text-amber-950">
                     <strong className="text-amber-900 font-bold block mb-0.5">॥ प्रामाणिक वैदिक विनियोग ॥</strong>
-                    <p className="font-mono text-[11px] sm:text-xs text-amber-950">{currentMantra.viniyoga}</p>
+                    <p className="font-mono text-[12px] sm:text-xs text-amber-950">{currentMantra.viniyoga}</p>
                   </div>
                 )}
                 {currentMantra.shastricContext && (
@@ -547,7 +547,7 @@ export default function MantraModal({
                   <BookOpen className="w-4 h-4 text-amber-600" />
                   <span>पदच्छेद एवं प्रत्येक पद का अर्थ (Word-by-Word Padapatha)</span>
                 </h3>
-                <span className="text-[11px] font-semibold text-stone-500">
+                <span className="text-[12px] font-semibold text-stone-500">
                   {currentMantra.padapatha.length} पद
                 </span>
               </div>

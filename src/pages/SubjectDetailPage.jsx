@@ -2031,7 +2031,7 @@ export default function SubjectDetailPage({
                     : (branch.enStats || localFallback?.enStats || branch.stats);
 
                   return (
-                    <div
+                    <div role="button" tabIndex={0} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); e.currentTarget.click(); } }}
                       key={branch.id || idx}
                       onClick={isInfoCard ? undefined : () => handleBranchCardClick(branch)}
                       aria-disabled={isInfoCard || undefined}
@@ -2316,7 +2316,7 @@ export default function SubjectDetailPage({
                       item.keyVerse?.meaningHi;
 
                   return (
-                    <div
+                    <div role="button" tabIndex={0} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); e.currentTarget.click(); } }}
                       key={item.id || item.slug || idx}
                       onClick={() => navigate(`/library/mantra-stotra/item/${item.slug}`)}
                       className="rounded-2xl bg-[#FFF9EF] border border-[#E3D3B3] hover:border-[#D9A441] shadow-xs hover:shadow-sm transition-all duration-300 flex flex-col justify-between group cursor-pointer overflow-hidden"
@@ -2405,7 +2405,7 @@ export default function SubjectDetailPage({
             {associatedMantras.length > 0 && (
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
                 {associatedMantras.map((m, mIdx) => (
-                  <div
+                  <div role="button" tabIndex={0} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); e.currentTarget.click(); } }}
                     key={m.id || mIdx}
                     onClick={() => navigate(`/library/mantra/${m.id}`)}
                     className="p-5 rounded-2xl bg-[#FFF9EF] border border-[#E3D3B3] hover:border-[#D9A441] shadow-xs hover:shadow-sm transition-all duration-300 flex flex-col justify-between group cursor-pointer"
@@ -2556,7 +2556,7 @@ export default function SubjectDetailPage({
             ) : (
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                 {displayAvailableTexts.map((text, idx) => (
-                  <div
+                  <div role="button" tabIndex={0} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); e.currentTarget.click(); } }}
                     key={idx}
                     onClick={() => {
                       if (text.mantraId) {
@@ -2673,7 +2673,7 @@ export default function SubjectDetailPage({
             </h2>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
               {subjectData.articles.map((art) => (
-                <div
+                <div role="button" tabIndex={0} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); e.currentTarget.click(); } }}
                   key={art.id}
                   onClick={() =>
                     navigate(`/library/${category}/${subject}/${art.slug}`)
@@ -2798,7 +2798,7 @@ export default function SubjectDetailPage({
             ) : (
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                 {displayRelatedGranthas.map((g, idx) => (
-                  <div
+                  <div role="button" tabIndex={0} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); e.currentTarget.click(); } }}
                     key={idx}
                     onClick={() => {
                       if (g.mantraId) {

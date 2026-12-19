@@ -241,7 +241,7 @@ export default function PuranaItihasaPage({ onOpenSearch }) {
                   </span>
                   <div className="flex items-center gap-1.5">
                     <button
-                      onClick={(e) => handleToggleSound("hero-itihasa-quote", e)}
+                      type="button" onClick={(e) => handleToggleSound("hero-itihasa-quote", e)}
                       title={isHindi ? "सस्वर पाठ" : "Recitation"}
                       className={`min-h-[44px] md:min-h-0 px-2.5 py-1 rounded-lg text-xs font-semibold flex items-center gap-1 transition-all cursor-pointer ${
                         playingId === "hero-itihasa-quote"
@@ -262,7 +262,7 @@ export default function PuranaItihasaPage({ onOpenSearch }) {
                       )}
                     </button>
                     <button
-                      onClick={(e) =>
+                      type="button" onClick={(e) =>
                         handleCopyVerse(
                           "hero-itihasa-quote",
                           `${ITIHASA_EPISTEMOLOGY.pramanaQuote}\n— ${ITIHASA_EPISTEMOLOGY.pramanaSource}: ${ITIHASA_EPISTEMOLOGY.pramanaMeaning}`,
@@ -410,7 +410,7 @@ export default function PuranaItihasaPage({ onOpenSearch }) {
               const isActive = activeTab === t.id;
               return (
                   <button
-                  key={t.id}
+                  type="button" key={t.id}
                   onClick={() => handleTabChange(t.id)}
                   className={`min-h-[44px] md:min-h-0 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold flex items-center gap-2 whitespace-nowrap transition-all duration-200 cursor-pointer border ${
                     isActive
@@ -428,7 +428,7 @@ export default function PuranaItihasaPage({ onOpenSearch }) {
           </div>
 
           <button
-            onClick={() => onOpenSearch && onOpenSearch("")}
+            type="button" onClick={() => onOpenSearch && onOpenSearch("")}
             className="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-xl border border-amber-200/80 text-stone-600 hover:text-[#1E293B] text-xs bg-[#FFF9EF] hover:bg-amber-50/60 transition-all cursor-pointer shadow-2xs"
           >
             <Search className="w-3.5 h-3.5 text-amber-700" />
@@ -584,7 +584,7 @@ export default function PuranaItihasaPage({ onOpenSearch }) {
                     { id: "tamasa", label: isHindi ? "तामस (६)" : "Tamasa (6)" },
                   ].map((gf) => (
                     <button
-                      key={gf.id}
+                      type="button" key={gf.id}
                       onClick={() => {
                         setGunaFilter(gf.id);
                         setShowAllPuranas(false);
@@ -612,7 +612,7 @@ export default function PuranaItihasaPage({ onOpenSearch }) {
                   />
                   {searchQuery && (
                     <button
-                      onClick={() => setSearchQuery("")}
+                      type="button" onClick={() => setSearchQuery("")}
                       className="p-1 text-[#6B5A4A] hover:text-[#2A1A12] absolute right-2 top-1/2 -translate-y-1/2 cursor-pointer"
                     >
                       <X className="w-3.5 h-3.5" />
@@ -673,7 +673,7 @@ export default function PuranaItihasaPage({ onOpenSearch }) {
                   : "bg-[#7E0F15]/10 text-[#7E0F15] border-[#7E0F15]/30";
 
                 return (
-                  <div
+                  <div role="button" tabIndex={0} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); e.currentTarget.click(); } }}
                     key={p.id}
                     onClick={() => navigate(`/library/purana/${p.slug}`)}
                     className={`bg-[#FFF9EF] rounded-2xl border border-[#E3D3B3] hover:border-[#D9A441] shadow-2xs hover:shadow-lg hover:-translate-y-1 transition-all duration-300 p-5 sm:p-6 ${
@@ -858,7 +858,7 @@ export default function PuranaItihasaPage({ onOpenSearch }) {
                       {isHindi ? "गायत्री रामायण का पावन रहस्य:" : "Sacred Mystery of Gayatri Ramayana:"}
                     </strong>
                     <button
-                      onClick={(e) =>
+                      type="button" onClick={(e) =>
                         handleCopyVerse(
                           "gayatri-ramayana",
                           RAMAYANA_DATA.gayatriConnection,
@@ -1075,7 +1075,7 @@ export default function PuranaItihasaPage({ onOpenSearch }) {
 
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
                 {MAHABHARATA_DATA.philosophicalJewels.map((j) => (
-                  <div
+                  <div role="button" tabIndex={0} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); e.currentTarget.click(); } }}
                     key={j.id}
                     onClick={() => navigate(`/texts/${j.slug || j.id}`)}
                     className="bg-[#FFF9EF] rounded-2xl border border-amber-200/70 hover:border-amber-400 p-5 shadow-xs hover:shadow-lg hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between cursor-pointer group"
@@ -1217,7 +1217,7 @@ export default function PuranaItihasaPage({ onOpenSearch }) {
               <div className="p-4 rounded-xl bg-[#FBF9F5] border border-amber-300/80 text-[#78350F] font-serif text-base sm:text-lg mb-4 flex items-center justify-between gap-3 flex-wrap">
                 <span className="font-bold">"{PANCHA_LAKSHANA.sanskritVerse}"</span>
                 <button
-                  onClick={(e) =>
+                  type="button" onClick={(e) =>
                     handleCopyVerse("pancha-lakshana-verse", PANCHA_LAKSHANA.sanskritVerse, e)
                   }
                   title={isHindi ? "श्लोक कॉपी करें" : "Copy Verse"}

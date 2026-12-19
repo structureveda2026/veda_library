@@ -897,7 +897,7 @@ ${mantra.hinglishTranslation || ""}
             });
 
             return (
-              <span
+              <span role="button" tabIndex={0} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); e.currentTarget.click(); } }}
                 key={tokIdx}
                 onClick={() => {
                   setActiveWordMatch((prev) => (prev === trimmed ? null : trimmed));

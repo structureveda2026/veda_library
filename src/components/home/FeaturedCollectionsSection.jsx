@@ -27,7 +27,7 @@ export default function FeaturedCollectionsSection({ onNavigateCollections }) {
           <div>
             <div className="flex items-center gap-1.5 mb-1">
               <Sparkles className="w-3.5 h-3.5 text-[#D9A441]" />
-              <span className="text-[11px] font-bold uppercase tracking-widest text-[#555555]">
+              <span className="text-[12px] font-bold uppercase tracking-widest text-[#555555]">
                 {isHindi ? "विशिष्ट संग्रह" : "FEATURED COLLECTIONS"}
               </span>
             </div>
@@ -60,7 +60,7 @@ export default function FeaturedCollectionsSection({ onNavigateCollections }) {
             const desc = isHindi ? col.description : (col.enDescription || col.description);
 
             return (
-              <div
+              <div role="button" tabIndex={0} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); e.currentTarget.click(); } }}
                 key={col.id}
                 onClick={onNavigateCollections}
                 className="group flex flex-col bg-white rounded-xl border border-[#E5E5E5] shadow-xs hover:shadow-md hover:border-[#D9A441] transition-all duration-300 overflow-hidden cursor-pointer"
@@ -73,7 +73,7 @@ export default function FeaturedCollectionsSection({ onNavigateCollections }) {
                     className="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-103"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent" />
-                  <span className="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#FFD21F] text-[#111111] border border-[#FFD21F] shadow-xs">
+                  <span className="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-full text-[12px] font-bold bg-[#FFD21F] text-[#111111] border border-[#FFD21F] shadow-xs">
                     {count}
                   </span>
                 </div>
@@ -84,7 +84,7 @@ export default function FeaturedCollectionsSection({ onNavigateCollections }) {
                     <h3 className={`font-serif text-base font-bold text-[#111111] group-hover:text-[#7E0F15] transition-colors ${isHindi ? "font-devanagari" : ""}`}>
                       {title}
                     </h3>
-                    <p className="text-[11px] text-[#555555] mt-1.5 line-clamp-2 leading-relaxed">
+                    <p className="text-[12px] text-[#555555] mt-1.5 line-clamp-2 leading-relaxed">
                       {desc}
                     </p>
                   </div>
@@ -93,7 +93,7 @@ export default function FeaturedCollectionsSection({ onNavigateCollections }) {
                     <span className="text-xs font-bold text-[#111111] group-hover:text-[#7E0F15] flex items-center gap-1 transition-colors">
                       {isHindi ? "देखें →" : "Explore →"}
                     </span>
-                    <span className="text-[10px] text-[#555555] font-medium">
+                    <span className="text-[12px] text-[#555555] font-medium">
                       {isHindi ? "प्रामाणिक स्रोत" : "Verified Source"}
                     </span>
                   </div>

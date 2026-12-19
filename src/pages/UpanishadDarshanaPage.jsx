@@ -417,7 +417,7 @@ export default function UpanishadDarshanaPage({ onOpenSearch }) {
                   </span>
                   <div className="flex items-center gap-1.5">
                     <button
-                      onClick={(e) =>
+                      type="button" onClick={(e) =>
                         handleToggleSound("hero-shanti", e)
                       }
                       title={isHindi ? "ध्वनि श्रवण" : "Listen Audio"}
@@ -440,7 +440,7 @@ export default function UpanishadDarshanaPage({ onOpenSearch }) {
                       )}
                     </button>
                     <button
-                      onClick={(e) =>
+                      type="button" onClick={(e) =>
                         handleCopyVerse(
                           "hero-shanti",
                           "ॐ पूर्णमदः पूर्णमिदं पूर्णात्पूर्णमुदच्यते। पूर्णस्य पूर्णमादाय पूर्णमेवावशिष्यते॥ ॐ शान्तिः शान्तिः शान्तिः॥",
@@ -590,7 +590,7 @@ export default function UpanishadDarshanaPage({ onOpenSearch }) {
               const isActive = activeTab === t.id;
               return (
                 <button
-                  key={t.id}
+                  type="button" key={t.id}
                   onClick={() => handleTabChange(t.id)}
                   className={`min-h-[44px] md:min-h-0 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold flex items-center gap-2 whitespace-nowrap transition-all duration-200 cursor-pointer border ${
                     isActive
@@ -608,7 +608,7 @@ export default function UpanishadDarshanaPage({ onOpenSearch }) {
           </div>
 
           <button
-            onClick={() => onOpenSearch && onOpenSearch("")}
+            type="button" onClick={() => onOpenSearch && onOpenSearch("")}
             className="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-xl border border-amber-200/80 text-stone-600 hover:text-[#1E293B] text-xs bg-[#FFF9EF] hover:bg-amber-50/60 transition-all cursor-pointer shadow-2xs"
           >
             <Search className="w-3.5 h-3.5 text-amber-700" />
@@ -778,7 +778,7 @@ export default function UpanishadDarshanaPage({ onOpenSearch }) {
                 />
                 {searchQuery && (
                   <button
-                    onClick={() => setSearchQuery("")}
+                    type="button" onClick={() => setSearchQuery("")}
                     className="p-1 text-[#6B5A4A] hover:text-[#2A1A12] absolute right-2 top-1/2 -translate-y-1/2 cursor-pointer"
                   >
                     <X className="w-3.5 h-3.5" />
@@ -830,7 +830,7 @@ export default function UpanishadDarshanaPage({ onOpenSearch }) {
                 const isFeatured = u.slug === "mandukya-upanishad" || u.slug === "isha-upanishad" || u.slug === "brihadaranyaka-upanishad";
 
                 return (
-                  <div
+                  <div role="button" tabIndex={0} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); e.currentTarget.click(); } }}
                     key={u.id}
                     onClick={() => navigate(`/library/upanishad/${u.slug}`)}
                     className={`bg-[#FFF9EF] rounded-2xl border border-[#E3D3B3] hover:border-[#D9A441] shadow-2xs hover:shadow-lg hover:-translate-y-1 transition-all duration-300 p-5 sm:p-6 ${
@@ -875,7 +875,7 @@ export default function UpanishadDarshanaPage({ onOpenSearch }) {
                             {isHindi ? "शान्ति पाठ:" : "Shanti Patha:"}
                           </span>
                           <button
-                            onClick={(e) => handleCopyVerse(u.id, u.shantiMantra, e)}
+                            type="button" onClick={(e) => handleCopyVerse(u.id, u.shantiMantra, e)}
                             title={isHindi ? "शान्ति पाठ कॉपी करें" : "Copy Shanti Patha"}
                             className="p-1 rounded bg-[#FFF9EF] hover:bg-stone-100 text-[#2A1A12] border border-[#E3D3B3] transition-colors cursor-pointer"
                           >
@@ -995,7 +995,7 @@ export default function UpanishadDarshanaPage({ onOpenSearch }) {
                       </h3>
                       <div className="flex items-center gap-1.5 shrink-0">
                         <button
-                          onClick={(e) => handleToggleSound(mv.id, e)}
+                          type="button" onClick={(e) => handleToggleSound(mv.id, e)}
                           title={isHindi ? "महावाक्य श्रवण" : "Listen Mahavakya"}
                           className={`p-1.5 rounded-lg border text-xs transition-colors cursor-pointer ${
                             playingId === mv.id
@@ -1010,7 +1010,7 @@ export default function UpanishadDarshanaPage({ onOpenSearch }) {
                           )}
                         </button>
                         <button
-                          onClick={(e) => handleCopyVerse(mv.id, `${mv.text} — ${mv.meaning} (${mv.upanishad})`, e)}
+                          type="button" onClick={(e) => handleCopyVerse(mv.id, `${mv.text} — ${mv.meaning} (${mv.upanishad})`, e)}
                           title={isHindi ? "महावाक्य कॉपी करें" : "Copy Mahavakya"}
                           className="p-1.5 rounded-lg bg-amber-50 text-[#78350F] border border-amber-200/80 hover:bg-amber-100 transition-colors cursor-pointer"
                         >
@@ -1083,7 +1083,7 @@ export default function UpanishadDarshanaPage({ onOpenSearch }) {
             {/* 6 Darshanas Cards */}
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               {filteredDarshanas.map((d) => (
-                <div
+                <div role="button" tabIndex={0} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); e.currentTarget.click(); } }}
                   key={d.id}
                   onClick={() => navigate(`/library/darshana/${d.id}`)}
                   className="bg-[#FFF9EF] rounded-2xl border border-amber-200/70 hover:border-amber-400 p-5 shadow-xs hover:shadow-lg hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between group cursor-pointer"
@@ -1278,7 +1278,7 @@ export default function UpanishadDarshanaPage({ onOpenSearch }) {
                   />
                   {muktikaSearch && (
                     <button
-                      onClick={() => setMuktikaSearch("")}
+                      type="button" onClick={() => setMuktikaSearch("")}
                       className="p-1 text-[#6B5A4A] hover:text-[#2A1A12] absolute right-2 top-1/2 -translate-y-1/2 cursor-pointer"
                     >
                       <X className="w-3.5 h-3.5" />
@@ -1359,7 +1359,7 @@ export default function UpanishadDarshanaPage({ onOpenSearch }) {
                 );
 
                 return (
-                  <div
+                  <div role="button" tabIndex={0} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); e.currentTarget.click(); } }}
                     key={u.order}
                     onClick={() => navigate(`/library/upanishad/${uSlug}`)}
                     className={`p-4 sm:p-5 rounded-2xl bg-[#FFF9EF] border border-[#E3D3B3] hover:border-[#D9A441] shadow-2xs hover:shadow-md hover:-translate-y-0.5 transition-all ${

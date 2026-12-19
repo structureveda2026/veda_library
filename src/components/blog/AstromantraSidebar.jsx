@@ -105,7 +105,7 @@ export default function AstromantraSidebar({
 
         <div className="space-y-1.5">
           <button
-            onClick={() => handleCategoryClick("All")}
+            type="button" onClick={() => handleCategoryClick("All")}
             className={`w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-semibold transition-all cursor-pointer border ${
               currentCategory === "All"
                 ? "bg-[#7E0F15] text-white border-[#D9A441] shadow-xs font-bold"
@@ -128,7 +128,7 @@ export default function AstromantraSidebar({
 
             return (
               <button
-                key={idx}
+                type="button" key={idx}
                 onClick={() => handleCategoryClick(catName)}
                 className={`w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-semibold transition-all cursor-pointer border ${
                   isActive
@@ -214,7 +214,7 @@ export default function AstromantraSidebar({
             const displayTag = isHindi ? (TAG_MAP[tag] || tag) : tag;
             return (
               <button
-                key={tag}
+                type="button" key={tag}
                 onClick={() => handleTagClick(tag)}
                 className={`text-[13px] font-semibold px-2.5 py-1 rounded-lg transition-all cursor-pointer border ${
                   isActive

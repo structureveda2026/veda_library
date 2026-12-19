@@ -12,7 +12,7 @@ export default function AudiencePathsSection({ onNavigateKnowledge }) {
     <section className="py-6 sm:py-8 bg-white border-b border-[#E5E5E5]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-2xl mx-auto mb-4 sm:mb-5">
-          <span className="text-[11px] font-bold uppercase tracking-widest text-[#111111] bg-[#FFD21F] px-2.5 py-0.5 rounded-full border border-[#FFD21F]">
+          <span className="text-[12px] font-bold uppercase tracking-widest text-[#111111] bg-[#FFD21F] px-2.5 py-0.5 rounded-full border border-[#FFD21F]">
             {isHindi ? "अध्ययन मार्ग" : "AUDIENCE-DRIVEN NAVIGATION"}
           </span>
           <h2 className="font-serif text-2xl sm:text-3xl font-bold text-[#111111] mt-2">
@@ -33,7 +33,7 @@ export default function AudiencePathsSection({ onNavigateKnowledge }) {
             const ctaText = isHindi ? (path.ctaHi || path.cta) : path.cta;
 
             return (
-              <div
+              <div role="button" tabIndex={0} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); e.currentTarget.click(); } }}
                 key={idx}
                 onClick={onNavigateKnowledge}
                 className="p-3.5 sm:p-4 rounded-xl bg-white border border-[#E5E5E5] shadow-2xs hover:shadow-md hover:border-[#D9A441] transition-all flex flex-col justify-between group cursor-pointer"

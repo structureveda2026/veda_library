@@ -42,7 +42,7 @@ export default function GranthaArchiveSection({ onNavigateCollections }) {
           <div>
             <div className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-white border border-[#FFD21F]/40 mb-1.5 shadow-2xs">
               <span className="w-1.5 h-1.5 rounded-full bg-[#FFD21F]" />
-              <span className="text-[11px] font-bold uppercase tracking-widest text-[#111111]">
+              <span className="text-[12px] font-bold uppercase tracking-widest text-[#111111]">
                 {isHindi ? "शास्त्रीय ग्रंथ संग्रह" : "CLASSICAL CORPUS"}
               </span>
             </div>
@@ -105,7 +105,7 @@ export default function GranthaArchiveSection({ onNavigateCollections }) {
             const summaryText = isHindi ? grantha.summary : (grantha.enSummary || grantha.summary);
 
             return (
-              <div
+              <div role="button" tabIndex={0} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); e.currentTarget.click(); } }}
                 key={idx}
                 onClick={onNavigateCollections}
                 className="group flex flex-col justify-between bg-white rounded-xl border border-[#E5E5E5] shadow-2xs hover:shadow-md hover:border-[#D9A441] hover:-translate-y-0.5 transition-all duration-300 overflow-hidden cursor-pointer"
@@ -121,7 +121,7 @@ export default function GranthaArchiveSection({ onNavigateCollections }) {
                     <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
                     
                     {/* Refined Category Badge in Brand Yellow #FFD21F with Deep Black #111111 text */}
-                    <span className={`absolute top-2 right-2 px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-[#FFD21F] text-[#111111] border border-[#FFD21F] shadow-2xs ${isHindi ? "font-devanagari" : ""}`}>
+                    <span className={`absolute top-2 right-2 px-2 py-0.5 rounded-full text-[12px] font-bold uppercase tracking-wider bg-[#FFD21F] text-[#111111] border border-[#FFD21F] shadow-2xs ${isHindi ? "font-devanagari" : ""}`}>
                       {categoryText}
                     </span>
                   </div>
@@ -135,7 +135,7 @@ export default function GranthaArchiveSection({ onNavigateCollections }) {
                     >
                       {title}
                     </h3>
-                    <p className={`text-[10px] sm:text-[11px] text-[#555555] mt-1 ${isHindi ? "font-devanagari" : ""}`}>
+                    <p className={`text-[12px] sm:text-[12px] text-[#555555] mt-1 ${isHindi ? "font-devanagari" : ""}`}>
                       {isHindi ? "रचयिता:" : "Author:"}{" "}
                       <strong className="text-[#111111] font-semibold">
                         {authorText}
