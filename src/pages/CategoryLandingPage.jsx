@@ -1583,30 +1583,14 @@ export default function CategoryLandingPage({ onOpenSearch }) {
           <div className="flex flex-wrap items-center justify-center gap-2.5 max-w-3xl mx-auto">
             {catData.topics.map((t, idx) => {
               const topicLabel = isHindi ? t : (catData.enTopics?.[idx] || t);
-              const topicEmojis = {
-                "Agni": "🔥", "अग्नि": "🔥",
-                "Surya": "☀️", "सूर्य": "☀️",
-                "Indra": "⚡", "इन्द्र": "⚡",
-                "Soma": "🌙", "सोम": "🌙",
-                "Usha": "🌅", "उषा": "🌅",
-                "Rudra": "🌀", "रुद्र": "🌀",
-                "Vishnu": "🕉️", "विष्णु": "🕉️",
-                "Prayer": "🙏", "प्रार्थना": "🙏",
-                "Peace": "☮️", "शान्ति": "☮️",
-                "Yagya": "🪔", "यज्ञ": "🪔",
-                "Nature": "🌿", "प्रकृति": "🌿",
-                "Life": "🌱", "जीवन": "🌱",
-                "Wisdom": "📖", "ज्ञान": "📖",
-                "Worship & Devotion": "🙏", "उपासना": "🙏",
-              };
-              const emoji = topicEmojis[topicLabel] || topicEmojis[t] || "📜";
               const entityType =
                 getVedicEntityType(topicLabel) || getVedicEntityType(t);
               return (
-                <span
+                <button
                   key={t}
+                  type="button"
                   onClick={() => setSearchQuery(topicLabel)}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#FFF9EF] border border-[#E3D3B3] text-xs font-semibold text-[#2A1A12] hover:border-[#D9A441] hover:bg-[#FFF6E0] hover:text-[#2A1A12] cursor-pointer transition-all shadow-xs hover:-translate-y-0.5"
+                  className="min-h-[44px] sm:min-h-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#FFF9EF] border border-[#E3D3B3] text-xs font-semibold text-[#2A1A12] hover:border-[#7E0F15] hover:bg-[#FFF6E0] hover:text-[#7E0F15] cursor-pointer transition-all shadow-xs hover:-translate-y-0.5"
                 >
                   {entityType ? (
                     <VedicEntityImage
@@ -1615,12 +1599,12 @@ export default function CategoryLandingPage({ onOpenSearch }) {
                       className="h-6 w-6 rounded-full"
                     />
                   ) : (
-                    <span className="w-5 h-5 rounded-full bg-[#FFF6E0] flex items-center justify-center text-sm flex-shrink-0">
-                      {emoji}
+                    <span className="w-5 h-5 rounded-full bg-[#FFF6E0] flex items-center justify-center flex-shrink-0">
+                      <BookOpen className="w-3.5 h-3.5 text-[#7E0F15]" aria-hidden="true" />
                     </span>
                   )}
                   #{topicLabel}
-                </span>
+                </button>
               );
             })}
           </div>

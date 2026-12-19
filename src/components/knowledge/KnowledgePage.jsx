@@ -377,7 +377,7 @@ export default function KnowledgePage({ onNavigateHome }) {
       </div>
 
       {/* 3. Main Content: Flowing Knowledge Sections */}
-      <div className="max-w-7xl mx-auto px-[0.3rem] sm:px-6 lg:px-8 py-4 sm:py-8 space-y-4 sm:space-y-6">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-8 space-y-4 sm:space-y-6">
         {filteredBranches.length === 0 ? (
           <div className="p-6 sm:p-8 text-center bg-[#FFF9EF] rounded-xl sm:rounded-2xl border border-[#E3D3B3] shadow-xs space-y-3">
             <p className="font-serif text-lg font-bold text-[#2A1A12]">
@@ -392,7 +392,7 @@ export default function KnowledgePage({ onNavigateHome }) {
                 setSelectedBranchId("all");
                 setSearchQuery("");
               }}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#7E0F15] text-white text-xs font-bold shadow-xs hover:bg-[#ffe052] cursor-pointer"
+              className="min-h-[44px] sm:min-h-0 inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#7E0F15] text-white text-xs font-bold shadow-xs hover:bg-[#5A0A0F] transition-colors cursor-pointer"
             >
               {isHindi ? "फ़िल्टर रीसेट करें" : "Reset Filter"}
             </button>

@@ -18,6 +18,25 @@ import { TOPIC_CHIPS, GRANTHA_ARCHIVE } from "../../data/libraryHomeData.js";
 import VedicLibraryService from "../../services/vedicLibraryService.js";
 import { useLanguage } from "../../context/LanguageContext.jsx";
 
+const RECENT_SEARCHES_KEY = "veda_recent_searches";
+
+function highlightMatch(text, q) {
+  const str = String(text || "");
+  const needle = String(q || "").trim();
+  if (!needle || !str) return str;
+  const idx = str.toLowerCase().indexOf(needle.toLowerCase());
+  if (idx === -1) return str;
+  return (
+    <>
+      {str.slice(0, idx)}
+      <mark className="bg-[#FFE9B0] text-[#7E0F15] rounded px-0.5 font-semibold">
+        {str.slice(idx, idx + needle.length)}
+      </mark>
+      {str.slice(idx + needle.length)}
+    </>
+  );
+}
+
 export default function SearchModal({ isOpen, onClose, initialQuery = "" }) {
   const { isHindi, isEnglish } = useLanguage();
   const [query, setQuery] = useState(initialQuery);
@@ -25,8 +44,21 @@ export default function SearchModal({ isOpen, onClose, initialQuery = "" }) {
   const [matchedMantras, setMatchedMantras] = useState([]);
   const [vedaNodes, setVedaNodes] = useState([]);
   const [popularMantras, setPopularMantras] = useState([]);
+  const [activeIndex, setActiveIndex] = useState(-1);
+  const [recentSearches, setRecentSearches] = useState(() => {
+    try {
+      const saved = localStorage.getItem(RECENT_SEARCHES_KEY);
+      return saved ? JSON.parse(saved) : [];
+    } catch {
+      return [];
+    }
+  });
   const inputRef = useRef(null);
   const navigate = useNavigate();
+
+  useEffect(() => {
+    setActiveIndex(-1);
+  }, [query, selectedFilter, isOpen]);
 
   useEffect(() => {
     if (isOpen) {
@@ -138,18 +170,77 @@ export default function SearchModal({ isOpen, onClose, initialQuery = "" }) {
     matchedTopics.length > 0 ||
     matchedGranthas.length > 0;
 
-  const handleSelectResult = (path) => {
+  const saveRecentSearch = (term) => {
+    const clean = String(term || "").trim();
+    if (!clean) return;
+    setRecentSearches((prev) => {
+      const next = [clean, ...prev.filter((item) => item.toLowerCase() !== clean.toLowerCase())].slice(0, 5);
+      try {
+        localStorage.setItem(RECENT_SEARCHES_KEY, JSON.stringify(next));
+      } catch {}
+      return next;
+    });
+  };
+
+  const handleSelectResult = (path, label) => {
+    if (query.trim()) saveRecentSearch(query.trim());
+    else if (label) saveRecentSearch(label);
     onClose();
     if (path) navigate(path);
   };
 
+  const visibleMantras = (selectedFilter === "all" || selectedFilter === "mantras") ? matchedMantras : [];
+  const visibleVedas = (selectedFilter === "all" || selectedFilter === "vedas") ? matchedVedas : [];
+  const visibleGranthas = (selectedFilter === "all" || selectedFilter === "granthas") ? matchedGranthas : [];
+  const visibleCategories = (selectedFilter === "all" || selectedFilter === "categories") ? matchedCategories : [];
+
+  const flatNavigable = normalized
+    ? [
+        ...visibleMantras.map((m) => ({
+          path: `/library/veda/${m.vedaId}/${m.nodeId || m.id}`,
+          label: `${m.textName} ${m.mantraNumber}`,
+        })),
+        ...visibleVedas.map((v) => ({
+          path: v.isRoot ? `/library/veda/${v.rootSlug}` : `/library/veda/${v.rootSlug}/${v.slug || v.id}`,
+          label: isHindi ? v.name : (v.enName || v.name),
+        })),
+        ...visibleGranthas.map((g) => ({
+          path: g.route || "/library/collections",
+          label: isHindi ? g.name : (g.enName || g.name),
+        })),
+        ...visibleCategories.map((c) => ({
+          path: c.route || "/library/knowledge",
+          label: isHindi ? c.title : c.enTitle,
+        })),
+      ]
+    : [];
+
+  const handleModalKeyDown = (e) => {
+    if (e.key === "ArrowDown") {
+      if (flatNavigable.length === 0) return;
+      e.preventDefault();
+      setActiveIndex((prev) => (prev + 1) % flatNavigable.length);
+    } else if (e.key === "ArrowUp") {
+      if (flatNavigable.length === 0) return;
+      e.preventDefault();
+      setActiveIndex((prev) => (prev <= 0 ? flatNavigable.length - 1 : prev - 1));
+    } else if (e.key === "Enter" && flatNavigable.length > 0) {
+      e.preventDefault();
+      const target = activeIndex >= 0 ? flatNavigable[activeIndex] : flatNavigable[0];
+      if (target) handleSelectResult(target.path, target.label);
+    }
+  };
+
   return (
-    <div className="fixed inset-0 z-[200] flex items-center justify-center p-4 sm:p-6 bg-black/60 backdrop-blur-sm animate-fadeIn">
+    <div
+      onKeyDown={handleModalKeyDown}
+      className="fixed inset-0 z-[200] flex items-stretch sm:items-center justify-center p-0 sm:p-6 bg-black/60 backdrop-blur-sm animate-fadeIn"
+    >
       {/* Click outside backdrop */}
       <div className="fixed inset-0" onClick={onClose} />
 
-      {/* Modal Card: Pure White #FEF7E7, Clean 1px border #E3D3B3 */}
-      <div className="relative w-full max-w-2xl bg-[#FFF9EF] rounded-2xl shadow-2xl border border-[#E3D3B3] overflow-hidden z-10 flex flex-col max-h-[85vh]">
+      {/* Modal Card: Full screen on mobile, centered card on sm+ */}
+      <div className="relative w-full sm:max-w-2xl bg-[#FFF9EF] rounded-none sm:rounded-2xl shadow-2xl border-0 sm:border sm:border-[#E3D3B3] overflow-hidden z-10 flex flex-col h-full sm:h-auto sm:max-h-[85vh]">
         {/* Search Input Bar */}
         <div className="flex items-center px-4 py-3.5 border-b border-[#E3D3B3] bg-[#FFF9EF]">
           <Search className="w-5 h-5 text-[#5A4634] mr-3 flex-shrink-0" />
@@ -167,15 +258,18 @@ export default function SearchModal({ isOpen, onClose, initialQuery = "" }) {
           />
           {query && (
             <button
+              type="button"
               onClick={() => setQuery("")}
-              className="p-1 text-[#888888] hover:text-[#2A1A12] rounded-full mr-2 cursor-pointer"
+              aria-label={isHindi ? "खोज साफ़ करें" : "Clear search"}
+              className="min-h-[44px] min-w-[44px] sm:min-h-0 sm:min-w-0 inline-flex items-center justify-center p-1 text-[#5A4634] hover:text-[#2A1A12] rounded-full mr-1 cursor-pointer"
             >
               <X className="w-4 h-4" />
             </button>
           )}
           <button
+            type="button"
             onClick={onClose}
-            className="px-2.5 py-1 text-xs font-semibold text-[#5A4634] hover:text-[#2A1A12] bg-stone-100 hover:bg-stone-200 rounded-md transition-colors cursor-pointer"
+            className="min-h-[44px] sm:min-h-0 px-3 sm:px-2.5 py-1 text-xs font-semibold text-[#5A4634] hover:text-[#2A1A12] bg-stone-100 hover:bg-stone-200 rounded-md transition-colors cursor-pointer"
           >
             ESC
           </button>
@@ -199,7 +293,7 @@ export default function SearchModal({ isOpen, onClose, initialQuery = "" }) {
                 key={flt.id}
                 type="button"
                 onClick={() => setSelectedFilter(flt.id)}
-                className={`px-3 py-1 rounded-full text-[11px] transition-colors cursor-pointer whitespace-nowrap ${
+                className={`min-h-[44px] sm:min-h-0 px-3 py-1 rounded-full text-xs sm:text-[11px] transition-colors cursor-pointer whitespace-nowrap ${
                   isActive
                     ? "bg-[#7E0F15] text-white font-bold border border-[#D9A441] shadow-xs"
                     : "bg-[#FFF9EF] text-[#5A4634] hover:text-[#2A1A12] border border-[#E3D3B3] hover:border-[#D9A441]"
@@ -214,24 +308,60 @@ export default function SearchModal({ isOpen, onClose, initialQuery = "" }) {
         {/* Results Container */}
         <div className="p-4 overflow-y-auto space-y-4 text-left">
           {!query ? (
-            <div>
-              <p className="text-xs font-bold uppercase tracking-wider text-[#5A4634] mb-2.5 flex items-center gap-1.5">
-                <Sparkles className="w-3.5 h-3.5 text-[#D9A441]" />
-                <span>{isHindi ? "लोकप्रिय खोज सुझाव" : "Popular Search Suggestions"}</span>
-              </p>
-              <div className="flex flex-wrap gap-2">
-                {popularSuggestions.map((sug) => {
-                  const sugName = isHindi ? sug.name.hi : sug.name.en;
-                  return (
+            <div className="space-y-4">
+              {recentSearches.length > 0 && (
+                <div>
+                  <div className="flex items-center justify-between mb-2">
+                    <p className="text-xs font-bold uppercase tracking-wider text-[#5A4634] flex items-center gap-1.5">
+                      <Search className="w-3.5 h-3.5 text-[#7E0F15]" />
+                      <span>{isHindi ? "हाल की खोज" : "Recent Searches"}</span>
+                    </p>
                     <button
-                      key={sug.name.en}
-                      onClick={() => handleSelectResult(sug.path)}
-                      className="px-3 py-1.5 rounded-full text-xs font-medium bg-[#FFF9EF] text-[#2A1A12] border border-[#E3D3B3] hover:border-[#D9A441] hover:bg-[#FFF6E0] transition-all cursor-pointer shadow-xs"
+                      type="button"
+                      onClick={() => {
+                        setRecentSearches([]);
+                        try { localStorage.removeItem(RECENT_SEARCHES_KEY); } catch {}
+                      }}
+                      className="text-xs font-semibold text-[#7E0F15] hover:underline cursor-pointer"
                     >
-                      {sugName}
+                      {isHindi ? "साफ़ करें" : "Clear"}
                     </button>
-                  );
-                })}
+                  </div>
+                  <div className="flex flex-wrap gap-2">
+                    {recentSearches.map((term) => (
+                      <button
+                        key={term}
+                        type="button"
+                        onClick={() => setQuery(term)}
+                        className="min-h-[44px] sm:min-h-0 px-3 py-1.5 rounded-full text-xs font-medium bg-[#FFF6E0] text-[#2A1A12] border border-[#E3D3B3] hover:border-[#7E0F15] transition-all cursor-pointer"
+                      >
+                        {term}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              <div>
+                <p className="text-xs font-bold uppercase tracking-wider text-[#5A4634] mb-2.5 flex items-center gap-1.5">
+                  <Sparkles className="w-3.5 h-3.5 text-[#8A5A00]" />
+                  <span>{isHindi ? "त्वरित सुझाव" : "Quick Suggestions"}</span>
+                </p>
+                <div className="flex flex-wrap gap-2">
+                  {popularSuggestions.map((sug) => {
+                    const sugName = isHindi ? sug.name.hi : sug.name.en;
+                    return (
+                      <button
+                        key={sug.name.en}
+                        type="button"
+                        onClick={() => handleSelectResult(sug.path, sugName)}
+                        className="min-h-[44px] sm:min-h-0 px-3 py-1.5 rounded-full text-xs font-medium bg-[#FFF9EF] text-[#2A1A12] border border-[#E3D3B3] hover:border-[#7E0F15] hover:bg-[#FFF6E0] transition-all cursor-pointer shadow-xs"
+                      >
+                        {sugName}
+                      </button>
+                    );
+                  })}
+                </div>
               </div>
             </div>
           ) : !hasResults ? (
@@ -282,30 +412,32 @@ export default function SearchModal({ isOpen, onClose, initialQuery = "" }) {
                         <Flame className="w-3.5 h-3.5 text-[#7E0F15]" />
                         <span>{isHindi ? "प्रामाणिक वेदमंत्र" : "Authentic Vedic Mantras"}</span>
                       </span>
-                      <span className="text-[10px] text-[#2A1A12] bg-[#7E0F15] text-white font-bold px-2 py-0.5 rounded-full">
+                      <span className="text-[11px] bg-[#7E0F15] text-white font-bold px-2 py-0.5 rounded-full">
                         {matchedMantras.length} {isHindi ? "मिले" : "found"}
                       </span>
                     </h4>
                     <div className="space-y-2">
-                      {matchedMantras.map((m) => (
+                      {matchedMantras.map((m, idx) => (
                         <div
                           key={m.id}
-                          onClick={() => handleSelectResult(`/library/veda/${m.vedaId}/${m.nodeId || m.id}`)}
-                          className="p-3.5 rounded-xl bg-[#FFF9EF] border border-[#E3D3B3] hover:border-[#D9A441] hover:bg-[#FFF6E0]/50 transition-all cursor-pointer group shadow-xs"
+                          onClick={() => handleSelectResult(`/library/veda/${m.vedaId}/${m.nodeId || m.id}`, `${m.textName} ${m.mantraNumber}`)}
+                          className={`p-3.5 rounded-xl bg-[#FFF9EF] border hover:border-[#7E0F15] hover:bg-[#FFF6E0]/50 transition-all cursor-pointer group shadow-xs ${
+                            activeIndex === idx ? "border-[#7E0F15] ring-2 ring-[#7E0F15]/40 bg-[#FFF1D6]" : "border-[#E3D3B3]"
+                          }`}
                         >
                           <div className="flex items-center justify-between gap-2 mb-1.5">
                             <span className="text-xs font-bold text-[#2A1A12] bg-[#F9F9F9] px-2 py-0.5 rounded border border-[#E3D3B3]">
-                              {m.textName} • {isHindi ? `मंत्र ${m.mantraNumber}` : `Mantra ${m.mantraNumber}`}
+                              {highlightMatch(m.textName, query)} • {isHindi ? `मंत्र ${m.mantraNumber}` : `Mantra ${m.mantraNumber}`}
                             </span>
-                            <span className="text-[10px] text-[#5A4634]">
+                            <span className="text-[11px] text-[#5A4634]">
                               {m.shakha} • {m.rishi}
                             </span>
                           </div>
-                          <p className="font-devanagari text-xs sm:text-sm font-bold text-[#2A1A12] group-hover:text-[#D9A441] line-clamp-1">
-                            {m.sanskrit}
+                          <p className="font-devanagari text-sm font-bold text-[#2A1A12] group-hover:text-[#7E0F15] line-clamp-1">
+                            {highlightMatch(m.sanskrit, query)}
                           </p>
                           <p className="text-xs text-[#5A4634] font-devanagari mt-1 line-clamp-1">
-                            {isHindi ? m.hindiTranslation : (m.englishTranslation || m.hindiTranslation)}
+                            {highlightMatch(isHindi ? m.hindiTranslation : (m.englishTranslation || m.hindiTranslation), query)}
                           </p>
                         </div>
                       ))}
@@ -322,27 +454,32 @@ export default function SearchModal({ isOpen, onClose, initialQuery = "" }) {
                       <span>{isHindi ? "वेद एवं शाखाएँ" : "The Vedas & Shakhas"}</span>
                     </h4>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                      {matchedVedas.map((v) => (
+                      {matchedVedas.map((v, idx) => {
+                        const navIdx = visibleMantras.length + idx;
+                        return (
                         <div
                           key={v.id}
                           onClick={() => handleSelectResult(
                             v.isRoot
                               ? `/library/veda/${v.rootSlug}`
-                              : `/library/veda/${v.rootSlug}/${v.slug || v.id}`
+                              : `/library/veda/${v.rootSlug}/${v.slug || v.id}`,
+                            isHindi ? v.name : (v.enName || v.name)
                           )}
-                          className="p-3 rounded-xl bg-[#FFF9EF] border border-[#E3D3B3] hover:border-[#D9A441] hover:bg-[#FFF6E0]/50 transition-all flex items-start gap-2.5 cursor-pointer group shadow-xs"
+                          className={`p-3 rounded-xl bg-[#FFF9EF] border hover:border-[#7E0F15] hover:bg-[#FFF6E0]/50 transition-all flex items-start gap-2.5 cursor-pointer group shadow-xs ${
+                            activeIndex === navIdx ? "border-[#7E0F15] ring-2 ring-[#7E0F15]/40 bg-[#FFF1D6]" : "border-[#E3D3B3]"
+                          }`}
                         >
-                          <BookOpen className="w-4 h-4 text-[#D9A441] mt-0.5 flex-shrink-0" />
+                          <BookOpen className="w-4 h-4 text-[#8A5A00] mt-0.5 flex-shrink-0" />
                           <div>
-                            <p className="text-sm font-bold text-[#2A1A12] group-hover:text-[#D9A441]">
-                              {isHindi ? v.name : (v.enName || v.name)}
+                            <p className="text-sm font-bold text-[#2A1A12] group-hover:text-[#7E0F15]">
+                              {highlightMatch(isHindi ? v.name : (v.enName || v.name), query)}
                             </p>
                             <p className="text-xs text-[#5A4634] line-clamp-1">
-                              {isHindi ? v.desc : (v.enDesc || v.desc)}
+                              {highlightMatch(isHindi ? v.desc : (v.enDesc || v.desc), query)}
                             </p>
                           </div>
                         </div>
-                      ))}
+                      ); })}
                     </div>
                   </div>
                 )}
@@ -356,23 +493,27 @@ export default function SearchModal({ isOpen, onClose, initialQuery = "" }) {
                       <span>{isHindi ? "ग्रंथ संग्रह" : "Grantha Archive"}</span>
                     </h4>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                      {matchedGranthas.map((g) => (
+                      {matchedGranthas.map((g, idx) => {
+                        const navIdx = visibleMantras.length + visibleVedas.length + idx;
+                        return (
                         <div
                           key={g.name}
-                          onClick={() => handleSelectResult("/library/collections")}
-                          className="p-3 rounded-xl bg-[#FFF9EF] border border-[#E3D3B3] hover:border-[#D9A441] hover:bg-[#FFF6E0]/50 transition-all flex items-start gap-2.5 cursor-pointer group shadow-xs"
+                          onClick={() => handleSelectResult(g.route || "/library/collections", isHindi ? g.name : (g.enName || g.name))}
+                          className={`p-3 rounded-xl bg-[#FFF9EF] border hover:border-[#7E0F15] hover:bg-[#FFF6E0]/50 transition-all flex items-start gap-2.5 cursor-pointer group shadow-xs ${
+                            activeIndex === navIdx ? "border-[#7E0F15] ring-2 ring-[#7E0F15]/40 bg-[#FFF1D6]" : "border-[#E3D3B3]"
+                          }`}
                         >
-                          <BookOpen className="w-4 h-4 text-[#D9A441] mt-0.5 flex-shrink-0" />
+                          <BookOpen className="w-4 h-4 text-[#8A5A00] mt-0.5 flex-shrink-0" />
                           <div>
-                            <p className="text-sm font-bold text-[#2A1A12] group-hover:text-[#D9A441]">
-                              {isHindi ? g.name : (g.enName || g.name)}
+                            <p className="text-sm font-bold text-[#2A1A12] group-hover:text-[#7E0F15]">
+                              {highlightMatch(isHindi ? g.name : (g.enName || g.name), query)}
                             </p>
                             <p className="text-xs text-[#5A4634] line-clamp-1">
-                              {isHindi ? `${g.author} • ${g.summary}` : `${g.enAuthor || g.author} • ${g.enSummary || g.summary}`}
+                              {highlightMatch(isHindi ? `${g.author} • ${g.summary}` : `${g.enAuthor || g.author} • ${g.enSummary || g.summary}`, query)}
                             </p>
                           </div>
                         </div>
-                      ))}
+                      ); })}
                     </div>
                   </div>
                 )}
@@ -386,23 +527,27 @@ export default function SearchModal({ isOpen, onClose, initialQuery = "" }) {
                       <span>{isHindi ? "ज्ञान श्रेणियाँ" : "Knowledge Taxonomy"}</span>
                     </h4>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                      {matchedCategories.map((c) => (
+                      {matchedCategories.map((c, idx) => {
+                        const navIdx = visibleMantras.length + visibleVedas.length + visibleGranthas.length + idx;
+                        return (
                         <div
                           key={c.id}
-                          onClick={() => handleSelectResult(c.route || "/library/knowledge")}
-                          className="p-3 rounded-xl bg-[#FFF9EF] border border-[#E3D3B3] hover:border-[#D9A441] hover:bg-[#FFF6E0]/50 transition-all flex items-start gap-2.5 cursor-pointer group shadow-xs"
+                          onClick={() => handleSelectResult(c.route || "/library/knowledge", isHindi ? c.title : c.enTitle)}
+                          className={`p-3 rounded-xl bg-[#FFF9EF] border hover:border-[#7E0F15] hover:bg-[#FFF6E0]/50 transition-all flex items-start gap-2.5 cursor-pointer group shadow-xs ${
+                            activeIndex === navIdx ? "border-[#7E0F15] ring-2 ring-[#7E0F15]/40 bg-[#FFF1D6]" : "border-[#E3D3B3]"
+                          }`}
                         >
-                          <Layers className="w-4 h-4 text-[#D9A441] mt-0.5 flex-shrink-0" />
+                          <Layers className="w-4 h-4 text-[#8A5A00] mt-0.5 flex-shrink-0" />
                           <div>
-                            <p className="text-sm font-bold text-[#2A1A12] group-hover:text-[#D9A441]">
-                              {isHindi ? c.title : c.enTitle}
+                            <p className="text-sm font-bold text-[#2A1A12] group-hover:text-[#7E0F15]">
+                              {highlightMatch(isHindi ? c.title : c.enTitle, query)}
                             </p>
                             <p className="text-xs text-[#5A4634] line-clamp-1">
-                              {isHindi ? c.tagline : (c.enTagline || c.tagline)}
+                              {highlightMatch(isHindi ? c.tagline : (c.enTagline || c.tagline), query)}
                             </p>
                           </div>
                         </div>
-                      ))}
+                      ); })}
                     </div>
                   </div>
                 )}

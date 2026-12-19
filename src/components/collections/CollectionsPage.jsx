@@ -146,7 +146,7 @@ export default function CollectionsPage({ onSelectArticle }) {
                 {isHindi ? "विशिष्ट संग्रह" : "Collections"}
               </Link>
               <span className="text-[#D9A441]">›</span>
-              <span className="text-[#D9A441] font-semibold">
+              <span className="text-[#8A5A00] font-semibold">
                 {isHindi ? (currentCollection.hindiTitle || currentCollection.title) : currentCollection.title}
               </span>
             </div>
@@ -155,7 +155,7 @@ export default function CollectionsPage({ onSelectArticle }) {
             <div className="mb-4">
               <Link
                 to="/library/collections"
-                className="inline-flex items-center gap-2 text-xs font-semibold text-[#2A1A12] bg-[#7E0F15] text-white hover:bg-[#ffe052] transition-colors cursor-pointer px-3.5 py-1.5 rounded-full border border-[#D9A441] shadow-xs"
+                className="inline-flex items-center gap-2 text-xs font-semibold bg-[#7E0F15] text-white hover:bg-[#5A0A0F] transition-colors cursor-pointer px-3.5 py-1.5 rounded-full border border-[#D9A441] shadow-xs"
               >
                 <ArrowLeft className="w-3.5 h-3.5" />
                 <span>{isHindi ? "← सभी विशिष्ट संग्रह" : "← All Collections"}</span>
@@ -163,7 +163,7 @@ export default function CollectionsPage({ onSelectArticle }) {
             </div>
 
             {/* Title & Eyebrow */}
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#7E0F15] text-white border border-[#D9A441] text-[#2A1A12] text-[13px] font-bold tracking-widest uppercase mb-3 shadow-xs">
+            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#7E0F15] text-white border border-[#D9A441] text-[13px] font-bold tracking-widest uppercase mb-3 shadow-xs">
               <Sparkles className="w-3.5 h-3.5 text-[#2A1A12]" />
               <span>{currentCollection.tag} • {currentCollection.articlesCount}</span>
             </div>
@@ -171,7 +171,7 @@ export default function CollectionsPage({ onSelectArticle }) {
             <h1 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-white mb-2 leading-tight">
               {currentCollection.title}
             </h1>
-            <p className="font-devanagari text-xl sm:text-2xl text-[#D9A441] font-semibold mb-3">
+            <p className="font-devanagari text-xl sm:text-2xl text-[#8A5A00] font-semibold mb-3">
               {currentCollection.hindiTitle}
             </p>
             <p className="text-sm sm:text-base text-white/90 font-devanagari max-w-3xl leading-relaxed mb-6">
@@ -201,7 +201,7 @@ export default function CollectionsPage({ onSelectArticle }) {
         </div>
 
         {/* Deep Dive Content Body */}
-        <div className="max-w-7xl mx-auto px-[0.3rem] sm:px-6 lg:px-8 py-6 sm:py-8">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
             {/* Left Column: Articles & Featured Items */}
             <div className="lg:col-span-2 space-y-6">
@@ -286,7 +286,7 @@ export default function CollectionsPage({ onSelectArticle }) {
                       setItemTypeFilter("all");
                       setItemSearchQuery("");
                     }}
-                    className="text-xs text-[#2A1A12] hover:text-[#D9A441] underline font-bold cursor-pointer"
+                    className="text-xs text-[#2A1A12] hover:text-[#7E0F15] underline font-bold cursor-pointer"
                   >
                     {isHindi ? "फ़िल्टर रीसेट करें" : "Reset filter"}
                   </button>
@@ -311,7 +311,7 @@ export default function CollectionsPage({ onSelectArticle }) {
                           )}
                         </div>
 
-                        <h3 className="font-serif text-lg font-bold text-[#2A1A12] group-hover:text-[#D9A441] transition-colors">
+                        <h3 className="font-serif text-lg font-bold text-[#2A1A12] group-hover:text-[#7E0F15] transition-colors">
                           {item.title}
                         </h3>
                         {item.hindiTitle && (
@@ -494,7 +494,7 @@ export default function CollectionsPage({ onSelectArticle }) {
       </div>
 
       {/* Main Content Container */}
-      <div className="max-w-7xl mx-auto px-[0.3rem] sm:px-6 lg:px-8 py-8 sm:py-10">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
         {/* Category Tabs Strip */}
         <div className="flex items-center gap-2 overflow-x-auto pb-4 mb-6 no-scrollbar scroll-smooth">
           {CATEGORY_TABS.map((tab) => {

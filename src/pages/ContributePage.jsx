@@ -20,6 +20,7 @@ import bannerFireRitual from "../assets/images/library/banners/banner-fire-ritua
 export default function ContributePage() {
   const { isHindi } = useLanguage();
   const [submitted, setSubmitted] = useState(false);
+  const [errors, setErrors] = useState({});
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -67,11 +68,24 @@ export default function ContributePage() {
 
   const handleSubmit = (e) => {
     e.preventDefault();
+    const nextErrors = {};
+    if (!formData.name.trim()) nextErrors.name = isHindi ? "कृपया अपना नाम लिखें।" : "Please enter your name.";
+    if (!formData.email.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email.trim())) {
+      nextErrors.email = isHindi ? "कृपया मान्य ईमेल पता लिखें।" : "Please enter a valid email address.";
+    }
+    if (!formData.scripture.trim()) nextErrors.scripture = isHindi ? "कृपया ग्रंथ का नाम लिखें।" : "Please enter the scripture name.";
+    if (!formData.reference.trim()) nextErrors.reference = isHindi ? "कृपया संदर्भ लिखें।" : "Please enter the source reference.";
+    if (!formData.content.trim()) nextErrors.content = isHindi ? "कृपया योगदान सामग्री लिखें।" : "Please enter the contribution content.";
+    if (Object.keys(nextErrors).length > 0) {
+      setErrors(nextErrors);
+      return;
+    }
+    setErrors({});
     setSubmitted(true);
   };
 
   return (
-    <div className="bg-[#FEF7E7] min-h-screen text-[#2A1A12] selection:bg-[#7E0F15] text-white selection:text-[#2A1A12]">
+    <div className="bg-[#FEF7E7] min-h-screen text-[#2A1A12] selection:bg-[#7E0F15] selection:text-white">
       <SEO
         title="Contribution Guidelines — वेद लाइब्रेरी में योगदान एवं पांडुलिपि सहयोग"
         description="वेद लाइब्रेरी में वैदिक विद्वानों, अनुवादकों और शोधार्थियों हेतु योगदान दिशानिर्देश: शुद्ध देवनागरी पाठ, सायण भाष्य संदर्भ, और संपादकीय समीक्षा प्रक्रिया।"
@@ -124,7 +138,7 @@ export default function ContributePage() {
       </section>
 
       {/* Main Container */}
-      <div className="max-w-5xl mx-auto px-[0.3rem] sm:px-6 lg:px-8 py-5 sm:py-8 space-y-6 sm:space-y-8">
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-8 space-y-6 sm:space-y-8">
         {/* Guidelines Grid */}
         <section className="grid grid-cols-1 md:grid-cols-3 gap-6">
           <div className="p-6 rounded-2xl bg-[#FFF9EF] border border-[#E3D3B3] shadow-xs space-y-2">
@@ -191,16 +205,34 @@ export default function ContributePage() {
                   ? "हमारे वरिष्ठ शास्त्रीय संपादक आपके द्वारा प्रस्तुत संदर्भों की जांच कर आपसे शीघ्र ईमेल द्वारा संपर्क करेंगे।"
                   : "Our senior Vedic editors will verify the submitted citations and get in touch via email shortly."}
               </p>
-              <button
-                type="button"
-                onClick={() => setSubmitted(false)}
-                className="mt-3 px-5 py-2.5 rounded-lg bg-[#7E0F15] text-white text-xs font-bold cursor-pointer hover:bg-[#D9A441] transition-colors"
-              >
-                {isHindi ? "अन्य सामग्री सबमिट करें" : "Submit Another Contribution"}
-              </button>
+              <div className="mt-3 flex flex-wrap items-center justify-center gap-3">
+                <a
+                  href={`mailto:scholars@vedastructure.com?subject=${encodeURIComponent(`Contribution: ${formData.scripture}`)}&body=${encodeURIComponent(`${formData.content}\n\nReference: ${formData.reference}\n— ${formData.name} (${formData.email})`)}`}
+                  className="min-h-[44px] inline-flex items-center px-4 py-2.5 rounded-lg bg-[#FFF6E0] text-[#7E0F15] border border-[#E3D3B3] hover:border-[#7E0F15] text-xs font-bold transition-colors"
+                >
+                  {isHindi ? "ईमेल ऐप में भेजें" : "Send via Email App"}
+                </a>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setSubmitted(false);
+                    setErrors({});
+                  }}
+                  className="min-h-[44px] px-5 py-2.5 rounded-lg bg-[#7E0F15] text-white text-xs font-bold cursor-pointer hover:bg-[#5A0A0F] transition-colors"
+                >
+                  {isHindi ? "अन्य सामग्री सबमिट करें" : "Submit Another Contribution"}
+                </button>
+              </div>
             </div>
           ) : (
-            <form onSubmit={handleSubmit} className="space-y-4">
+            <form onSubmit={handleSubmit} noValidate className="space-y-4">
+              {Object.keys(errors).length > 0 && (
+                <div role="alert" className="p-3 rounded-xl bg-red-50 border border-red-200 text-xs text-[#7E0F15] font-medium space-y-1">
+                  {Object.values(errors).map((err, i) => (
+                    <p key={i}>• {err}</p>
+                  ))}
+                </div>
+              )}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                   <label className="block text-xs font-bold text-[#2A1A12] mb-1">

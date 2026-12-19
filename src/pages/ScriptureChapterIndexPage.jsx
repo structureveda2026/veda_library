@@ -154,7 +154,7 @@ export default function ScriptureChapterIndexPage() {
       </section>
 
       {/* 3. Main Chapter Navigation Area */}
-      <main className="mx-auto max-w-6xl px-[0.3rem] py-6 sm:px-6 sm:py-10 lg:px-8 space-y-6 sm:space-y-8">
+      <main className="mx-auto max-w-6xl px-4 py-6 sm:px-6 sm:py-10 lg:px-8 space-y-6 sm:space-y-8">
         {/* Controls Toolbar: Back + Font Scaler + 3 Language Switcher */}
         <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-[#E3D3B3]">
           <button
@@ -298,7 +298,7 @@ export default function ScriptureChapterIndexPage() {
             </span>
           </div>
 
-          <div className="border border-[#E3D3B3] rounded-xl overflow-hidden shadow-2xs bg-[#FFF9EF]">
+          <div className="border border-[#E3D3B3] rounded-xl overflow-x-auto shadow-2xs bg-[#FFF9EF]">
             <table className="w-full text-xs font-devanagari divide-y divide-[#E3D3B3]">
               <tbody className="divide-y divide-[#E3D3B3]">
                 <tr className="bg-[#F9F9F9]">

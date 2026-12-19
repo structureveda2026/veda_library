@@ -24,6 +24,7 @@ import bannerKashiGhat from "../assets/images/library/banners/banner-kashi-ghat.
 export default function ContactPage() {
   const { isHindi } = useLanguage();
   const [submitted, setSubmitted] = useState(false);
+  const [errors, setErrors] = useState({});
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -33,9 +34,7 @@ export default function ContactPage() {
   });
   const [openFaq, setOpenFaq] = useState(null);
 
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    if (!formData.name || !formData.email || !formData.message) return;
+  const getMailtoHref = () => {
     const to =
       formData.inquiryType === "correction"
         ? "editor@vedastructure.com"
@@ -44,7 +43,26 @@ export default function ContactPage() {
         : "support@vedastructure.com";
     const subject = formData.subject || (isHindi ? "वेद पुस्तकालय पूछताछ" : "Veda Library inquiry");
     const body = `${formData.message}\n\n— ${formData.name}\n${formData.email}`;
-    window.location.href = `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    return `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  };
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    const nextErrors = {};
+    if (!formData.name.trim()) {
+      nextErrors.name = isHindi ? "कृपया अपना नाम लिखें।" : "Please enter your name.";
+    }
+    if (!formData.email.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email.trim())) {
+      nextErrors.email = isHindi ? "कृपया मान्य ईमेल पता लिखें।" : "Please enter a valid email address.";
+    }
+    if (!formData.message.trim()) {
+      nextErrors.message = isHindi ? "कृपया अपना संदेश लिखें।" : "Please enter your message.";
+    }
+    if (Object.keys(nextErrors).length > 0) {
+      setErrors(nextErrors);
+      return;
+    }
+    setErrors({});
     setSubmitted(true);
   };
 
@@ -206,19 +224,36 @@ export default function ContactPage() {
                       ? "हमने आपका संदेश ईमेल में भर दिया है। कृपया उसे वहाँ से भेजें — हम सामान्यतः 24–48 घंटे में उत्तर देते हैं। ऐप न खुले तो ऊपर दिए पते पर सीधे लिखें।"
                       : "We filled your message into a new email. Please send it from there — we usually reply within 24–48 hours. If nothing opened, write to the address on the right."}
                   </p>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setSubmitted(false);
-                      setFormData({ name: "", email: "", inquiryType: "general", subject: "", message: "" });
-                    }}
-                    className="mt-3 inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#7E0F15] text-white text-xs font-bold hover:bg-[#D9A441] transition-colors cursor-pointer"
-                  >
-                    <span>{isHindi ? "दूसरा संदेश भेजें" : "Send Another Message"}</span>
-                  </button>
+                  <div className="mt-3 flex flex-wrap items-center justify-center gap-3">
+                    <a
+                      href={getMailtoHref()}
+                      className="min-h-[44px] inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#FFF6E0] text-[#7E0F15] border border-[#E3D3B3] hover:border-[#7E0F15] text-xs font-bold transition-colors"
+                    >
+                      <Mail className="w-3.5 h-3.5" />
+                      <span>{isHindi ? "ईमेल ऐप में खोलें" : "Open in Email App"}</span>
+                    </a>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setSubmitted(false);
+                        setErrors({});
+                        setFormData({ name: "", email: "", inquiryType: "general", subject: "", message: "" });
+                      }}
+                      className="min-h-[44px] inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#7E0F15] text-white text-xs font-bold hover:bg-[#5A0A0F] transition-colors cursor-pointer"
+                    >
+                      <span>{isHindi ? "दूसरा संदेश भेजें" : "Send Another Message"}</span>
+                    </button>
+                  </div>
                 </div>
               ) : (
-                <form onSubmit={handleSubmit} className="space-y-4">
+                <form onSubmit={handleSubmit} noValidate className="space-y-4">
+                  {Object.keys(errors).length > 0 && (
+                    <div role="alert" className="p-3 rounded-xl bg-red-50 border border-red-200 text-xs text-[#7E0F15] font-medium space-y-1">
+                      {Object.values(errors).map((err, i) => (
+                        <p key={i}>• {err}</p>
+                      ))}
+                    </div>
+                  )}
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
                       <label className="block text-xs font-semibold text-[#333333] mb-1">
@@ -228,9 +263,12 @@ export default function ContactPage() {
                         type="text"
                         required
                         value={formData.name}
-                        onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                        onChange={(e) => {
+                          setFormData({ ...formData, name: e.target.value });
+                          if (errors.name) setErrors({ ...errors, name: undefined });
+                        }}
                         placeholder={isHindi ? "उदा. आचार्य रमेश शर्मा" : "e.g. Dr. Ramesh Sharma"}
-                        className="w-full px-3.5 py-2.5 rounded-xl border border-[#E3D3B3] focus:border-[#D9A441] focus:ring-1 focus:ring-[#D9A441] text-sm outline-none transition-all"
+                        className={`w-full px-3.5 py-2.5 rounded-xl border ${errors.name ? "border-red-500" : "border-[#E3D3B3]"} focus:border-[#7E0F15] focus:ring-1 focus:ring-[#7E0F15] text-sm outline-none transition-all`}
                       />
                     </div>
                     <div>

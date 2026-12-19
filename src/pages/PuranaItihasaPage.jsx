@@ -438,7 +438,7 @@ export default function PuranaItihasaPage({ onOpenSearch }) {
       </div>
 
       {/* 3. Main Content Container */}
-      <div className="max-w-7xl mx-auto px-[0.3rem] sm:px-6 lg:px-8 pt-6 sm:pt-8">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-8">
         {/* ========================================================================= */}
         {/* TAB: SCRIPTURE READER VIEW */}
         {/* ========================================================================= */}

@@ -713,7 +713,7 @@ export default function ArticleDetailPage({ onNavigateHome, onNavigateKnowledge 
               href={sourceUrl}
               target="_blank"
               rel="noreferrer"
-              className="mt-6 inline-flex min-h-11 items-center gap-2 rounded-lg bg-[#7E0F15] text-white px-4 py-2 text-sm font-bold text-[#2A1A12] hover:bg-[#ffe052]"
+              className="mt-6 inline-flex min-h-11 items-center gap-2 rounded-lg bg-[#7E0F15] text-white px-4 py-2 text-sm font-bold hover:bg-[#5A0A0F] transition-colors"
             >
               {isHindi ? "Vedic Heritage का आधिकारिक स्रोत देखें" : "View the official Vedic Heritage source"}
               <ExternalLink className="h-4 w-4" />
@@ -743,7 +743,7 @@ export default function ArticleDetailPage({ onNavigateHome, onNavigateKnowledge 
                   : "This text was not found in the library API. Choose another text from the available Veda structure."}
               </p>
             )}
-            <Link to={`/library/veda/${subject}`} className="mt-5 inline-flex rounded-lg bg-[#7E0F15] text-white px-4 py-2 text-sm font-bold hover:bg-[#ffe052]">
+            <Link to={`/library/veda/${subject}`} className="mt-5 inline-flex rounded-lg bg-[#7E0F15] text-white px-4 py-2 text-sm font-bold hover:bg-[#5A0A0F] transition-colors">
               {isHindi ? "वेद संरचना पर लौटें" : "Back to Veda structure"}
             </Link>
           </section>
@@ -1206,7 +1206,7 @@ export default function ArticleDetailPage({ onNavigateHome, onNavigateKnowledge 
       </div>
 
       {/* Main Spacious Content Layout (Spacious Central Canvas + Right Contextual Rail) */}
-      <div className="max-w-7xl mx-auto px-[0.3rem] sm:px-6 lg:px-8 py-6 pb-24 lg:pb-10">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 pb-24 lg:pb-10">
         <div
           className={`grid grid-cols-1 ${
             isWideReadingMode || viewMode === "hymns" ? "lg:grid-cols-1" : "lg:grid-cols-12"
@@ -1255,7 +1255,7 @@ export default function ArticleDetailPage({ onNavigateHome, onNavigateKnowledge 
                 <div className="flex items-center gap-2 shrink-0">
                   <button
                     onClick={() => setViewMode("hymns")}
-                    className="flex-1 sm:flex-none px-3.5 py-1.5 rounded-lg bg-[#7E0F15] text-white hover:bg-[#7E0F15] text-white/90 text-[#2A1A12] font-bold text-xs shadow-2xs transition-colors flex items-center justify-center gap-1.5 cursor-pointer border border-[#D9A441] hover:border-[#D9A441]"
+                    className="flex-1 sm:flex-none px-3.5 py-1.5 rounded-lg bg-[#7E0F15] text-white hover:bg-[#5A0A0F] font-bold text-xs shadow-2xs transition-colors flex items-center justify-center gap-1.5 cursor-pointer border border-[#D9A441]"
                   >
                     <span>{isHindi ? "📜 ऋचाएँ पढ़ें" : "📜 Read verses"}</span>
                     <ArrowRight className="w-3.5 h-3.5" />
@@ -1495,7 +1495,7 @@ export default function ArticleDetailPage({ onNavigateHome, onNavigateKnowledge 
                             <button
                               disabled={selectedMantraIdx >= filteredAllMantras.length - 1}
                               onClick={() => setSelectedMantraIdx(Math.min(filteredAllMantras.length - 1, selectedMantraIdx + 1))}
-                              className="px-3 py-1.5 rounded-lg text-xs font-bold bg-[#7E0F15] text-white hover:bg-[#7E0F15] text-white/90 text-[#2A1A12] border border-[#D9A441] hover:border-[#D9A441] disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
+                              className="px-3 py-1.5 rounded-lg text-xs font-bold bg-[#7E0F15] text-white hover:bg-[#5A0A0F] border border-[#D9A441] disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer transition-colors"
                             >
                               {isHindi ? "अगली ऋचा →" : "Next verse →"}
                             </button>
@@ -2364,7 +2364,7 @@ export default function ArticleDetailPage({ onNavigateHome, onNavigateKnowledge 
       </div>
 
       {/* Floating Bottom Quick Bar on Mobile (lg:hidden) */}
-      <div className="fixed bottom-0 left-0 right-0 bg-white/95 backdrop-blur-md border-t border-amber-200/90 shadow-[0_-4px_16px_rgba(0,0,0,0.08)] z-40 lg:hidden px-3 py-2 flex items-center justify-around gap-1">
+      <div className="fixed bottom-0 left-0 right-0 bg-white/95 backdrop-blur-md border-t border-amber-200/90 shadow-[0_-4px_16px_rgba(0,0,0,0.08)] z-40 lg:hidden px-3 pt-2 pb-[calc(0.5rem+env(safe-area-inset-bottom))] flex items-center justify-around gap-1">
         {hasAllMantras && (
           <button
             onClick={() => setViewMode("hymns")}

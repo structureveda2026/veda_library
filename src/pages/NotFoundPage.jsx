@@ -30,7 +30,7 @@ export default function NotFoundPage({ onOpenSearch }) {
         </div>
 
         {/* 404 & Sanskrit Shloka */}
-        <p className="text-xs font-bold uppercase tracking-widest text-[#D9A441] bg-[#FFF9E6] px-3 py-1 rounded-full border border-[#D9A441]/40 inline-block mb-3">
+        <p className="text-xs font-bold uppercase tracking-widest text-[#7E0F15] bg-[#FFF9E6] px-3 py-1 rounded-full border border-[#D9A441]/40 inline-block mb-3">
           त्रुटि ४०४ • मार्गभ्रंशः
         </p>
 
@@ -38,7 +38,7 @@ export default function NotFoundPage({ onOpenSearch }) {
           {isHindi ? "यह पृष्ठ अप्राप्य है" : "Page Not Found"}
         </h1>
 
-        <p className="font-devanagari text-lg text-[#D9A441] font-semibold mt-3">
+        <p className="font-devanagari text-lg text-[#8A5A00] font-semibold mt-3">
           "अन्वेषणे मार्गभ्रंशः — ज्ञानमार्गः सर्वदा उद्घाटितः"
         </p>
 

@@ -661,7 +661,7 @@ export default function ScriptureReaderView({ scripture, initialChapterId = null
                 <button
                   type="button"
                   onClick={handleJump}
-                  className="rounded-xl bg-[#7E0F15] text-white hover:bg-[#ffe052] px-3 py-1.5 text-xs font-bold text-[#2A1A12] cursor-pointer shadow-2xs border border-[#D9A441] transition-colors"
+                  className="rounded-xl bg-[#7E0F15] text-white hover:bg-[#5A0A0F] px-3 py-1.5 text-xs font-bold cursor-pointer shadow-2xs border border-[#D9A441] transition-colors"
                 >
                   {isHindi ? "जाएँ" : "Go"}
                 </button>
