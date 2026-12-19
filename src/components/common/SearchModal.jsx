@@ -242,7 +242,7 @@ export default function SearchModal({ isOpen, onClose, initialQuery = "" }) {
       {/* Modal Card: Full screen on mobile, centered card on sm+ */}
       <div className="relative w-full sm:max-w-2xl bg-[#FFF9EF] rounded-none sm:rounded-2xl shadow-2xl border-0 sm:border sm:border-[#E3D3B3] overflow-hidden z-10 flex flex-col h-full sm:h-auto sm:max-h-[85vh]">
         {/* Search Input Bar */}
-        <div className="flex items-center px-4 py-3.5 border-b border-[#E3D3B3] bg-[#FFF9EF]">
+        <div className="flex items-center px-4 py-3.5 border-b border-[#E3D3B3] bg-[#FFF9EF] focus-within:border-[#7E0F15] transition-colors">
           <Search className="w-5 h-5 text-[#5A4634] mr-3 flex-shrink-0" />
           <input
             ref={inputRef}
@@ -254,7 +254,7 @@ export default function SearchModal({ isOpen, onClose, initialQuery = "" }) {
                 ? "वेद, शाखा, ग्रंथ, मंत्र संख्या (१.१.१), श्लोक खोजें..."
                 : "Search Veda, Shakha, Grantha, Mantra No. (1.1.1), Shloka..."
             }
-            className="w-full bg-transparent text-[#2A1A12] placeholder:text-[#888888] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7E0F15]/60 text-sm sm:text-base font-medium"
+            className="w-full bg-transparent text-[#2A1A12] placeholder:text-[#888888] focus:outline-none text-sm sm:text-base font-medium"
           />
           {query && (
             <button

@@ -414,7 +414,7 @@ export default function UpanishadsCategoryView({ isHindi = false }) {
                 onChange={(e) => updateUrlParams({ q: e.target.value, page: 1 })}
                 placeholder={isHindi ? "उपनिषद खोजें..." : "Search Upanishads..."}
                 aria-label={isHindi ? "उपनिषद खोजें" : "Search Upanishads"}
-                className="w-full h-[36px] pl-9 pr-3 rounded-[8px] border border-[#E3D3B3] bg-[#FFFAF0] text-[13.5px] text-[#2A1A12] placeholder:text-[#8C7A68] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7E0F15]/60 focus:border-[#B8893A]"
+                className="w-full h-[36px] pl-9 pr-3 rounded-[8px] border border-[#E3D3B3] bg-[#FFFAF0] text-[13.5px] text-[#2A1A12] placeholder:text-[#8C7A68] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7E0F15]/25 focus:border-[#B8893A]"
               />
             </div>
           </div>

@@ -361,7 +361,7 @@ export default function KnowledgePage({ onNavigateHome }) {
               value={searchQuery}
               onChange={(e) => handleSearchChange(e.target.value)}
               placeholder={isHindi ? "ज्ञान शाखा या विषय खोजें..." : "Search knowledge branch or topic..."}
-              className="w-full pl-8 pr-7 py-1.5 rounded-xl text-xs bg-[#FFF9EF] border border-[#E3D3B3] focus:border-[#D9A441] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7E0F15]/60 placeholder:text-[#6B5A4A]/60 font-devanagari shadow-xs text-[#2A1A12]"
+              className="w-full pl-8 pr-7 py-1.5 rounded-xl text-xs bg-[#FFF9EF] border border-[#E3D3B3] focus:border-[#D9A441] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7E0F15]/25 placeholder:text-[#6B5A4A]/60 font-devanagari shadow-xs text-[#2A1A12]"
             />
             {searchQuery && (
               <button

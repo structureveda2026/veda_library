@@ -251,7 +251,7 @@ export default function HeroSection() {
           <div ref={containerRef} className="relative mt-3 w-full max-w-[460px] text-left">
             <form
               onSubmit={handleSearchSubmit}
-              className="flex items-center bg-white rounded-full border border-[#D9A441]/80 shadow-[0_2px_8px_rgba(120,60,10,0.08)] p-1 pl-3.5 gap-2 focus-within:border-[#7E0F15] transition-colors"
+              className="flex items-center bg-white rounded-full border border-[#D9A441]/80 shadow-[0_2px_8px_rgba(120,60,10,0.08)] p-1 pl-3.5 gap-2 focus-within:border-[#7E0F15] focus-within:ring-2 focus-within:ring-[#7E0F15]/20 transition-all"
             >
               <Search className="w-4 h-4 text-[#7A634C] shrink-0" aria-hidden="true" />
               <input
@@ -264,7 +264,7 @@ export default function HeroSection() {
                   setIsDropdownOpen(true);
                 }}
                 placeholder={t("home.heroSearchPlaceholder")}
-                className="flex-1 min-w-0 bg-transparent text-[13.5px] sm:text-sm text-[#2D1C11] placeholder:text-[#7A6550] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7E0F15]/60 py-2 min-h-[40px]"
+                className="flex-1 min-w-0 bg-transparent text-[13.5px] sm:text-sm text-[#2D1C11] placeholder:text-[#7A6550] focus:outline-none py-2 min-h-[40px]"
                 aria-label={t("home.heroSearchPlaceholder")}
                 autoComplete="off"
               />

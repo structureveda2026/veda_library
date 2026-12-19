@@ -1311,7 +1311,7 @@ export default function ArticleDetailPage({ onNavigateHome, onNavigateKnowledge 
                             setSelectedMantraIdx(0);
                           }}
                           placeholder="ऋचा में खोजें (संस्कृत पद, भावार्थ या संख्या)..."
-                          className="w-full pl-8 pr-7 py-1.5 rounded-lg text-xs bg-[#FFF9EF] border border-[#E3D3B3] focus:border-[#D9A441] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7E0F15]/60 placeholder:text-stone-400 font-devanagari text-[#2A1A12]"
+                          className="w-full pl-8 pr-7 py-1.5 rounded-lg text-xs bg-[#FFF9EF] border border-[#E3D3B3] focus:border-[#D9A441] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7E0F15]/25 placeholder:text-stone-400 font-devanagari text-[#2A1A12]"
                         />
                         {verseSearch && (
                           <button
@@ -1911,7 +1911,7 @@ export default function ArticleDetailPage({ onNavigateHome, onNavigateKnowledge 
                               value={adhyayaSearch}
                               onChange={(e) => setAdhyayaSearch(e.target.value)}
                               placeholder="अध्याय में खोजें (उदा. रुद्र, अग्निहोत्र, सोम, प्रायश्चित्त, सुब्रह्मण्या)..."
-                              className="w-full pl-8 pr-7 py-1.5 rounded-lg text-xs bg-[#FFF9EF] border border-stone-200 focus:border-amber-400 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7E0F15]/60 placeholder:text-stone-400 font-devanagari"
+                              className="w-full pl-8 pr-7 py-1.5 rounded-lg text-xs bg-[#FFF9EF] border border-stone-200 focus:border-amber-400 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7E0F15]/25 placeholder:text-stone-400 font-devanagari"
                             />
                             {adhyayaSearch && (
                               <button

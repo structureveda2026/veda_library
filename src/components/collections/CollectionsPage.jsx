@@ -261,7 +261,7 @@ export default function CollectionsPage({ onSelectArticle }) {
                       value={itemSearchQuery}
                       onChange={(e) => setItemSearchQuery(e.target.value)}
                       placeholder={isHindi ? "संग्रह में खोजें..." : "Search in collection..."}
-                      className="w-full pl-8 pr-7 py-1 rounded-lg text-xs bg-[#FFF9EF] border border-[#E3D3B3] focus:border-[#D9A441] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7E0F15]/60 placeholder:text-[#6B5A4A]/60 font-devanagari text-[#2A1A12]"
+                      className="w-full pl-8 pr-7 py-1 rounded-lg text-xs bg-[#FFF9EF] border border-[#E3D3B3] focus:border-[#D9A441] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7E0F15]/25 placeholder:text-[#6B5A4A]/60 font-devanagari text-[#2A1A12]"
                     />
                     {itemSearchQuery && (
                       <button
@@ -487,7 +487,7 @@ export default function CollectionsPage({ onSelectArticle }) {
                   ? "संग्रह में खोजें (जैसे ऋग्वेद, गायत्री, रुद्राभिषेक, संस्कार, गीता)..."
                   : "Search collections (e.g. Rigveda, Gayatri, Rudrabhisheka, Samskara, Gita)..."
               }
-              className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-[#FFF9EF] text-[#2A1A12] placeholder:text-[#6B5A4A] text-xs sm:text-sm font-medium border border-[#E3D3B3] shadow-xs focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7E0F15]/60 focus:border-[#D9A441]"
+              className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-[#FFF9EF] text-[#2A1A12] placeholder:text-[#6B5A4A] text-xs sm:text-sm font-medium border border-[#E3D3B3] shadow-xs focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7E0F15]/25 focus:border-[#D9A441]"
             />
           </div>
         </div>

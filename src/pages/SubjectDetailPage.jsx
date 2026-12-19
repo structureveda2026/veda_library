@@ -1959,7 +1959,7 @@ export default function SubjectDetailPage({
                     value={localSearch}
                     onChange={(e) => setLocalSearch(e.target.value)}
                     placeholder={isHindi ? "इस स्तर में खोजें..." : "Search in this level..."}
-                    className="w-full pl-8 pr-7 py-1.5 rounded-xl text-xs bg-[#FFF9EF] border border-[#E3D3B3] focus:border-[#D9A441] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7E0F15]/60 placeholder:text-[#6B5A4A]/60 font-devanagari text-[#2A1A12]"
+                    className="w-full pl-8 pr-7 py-1.5 rounded-xl text-xs bg-[#FFF9EF] border border-[#E3D3B3] focus:border-[#D9A441] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7E0F15]/25 placeholder:text-[#6B5A4A]/60 font-devanagari text-[#2A1A12]"
                   />
                   {localSearch && (
                     <button
@@ -2525,7 +2525,7 @@ export default function SubjectDetailPage({
                     value={textSearch}
                     onChange={(e) => setTextSearch(e.target.value)}
                     placeholder={isHindi ? "सूक्त या पाठ खोजें..." : "Search suktas or texts..."}
-                    className="w-full pl-8 pr-7 py-1.5 rounded-xl text-xs bg-[#FFF9EF] border border-[#E3D3B3] focus:border-[#D9A441] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7E0F15]/60 placeholder:text-[#6B5A4A]/60 font-devanagari shadow-xs text-[#2A1A12]"
+                    className="w-full pl-8 pr-7 py-1.5 rounded-xl text-xs bg-[#FFF9EF] border border-[#E3D3B3] focus:border-[#D9A441] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7E0F15]/25 placeholder:text-[#6B5A4A]/60 font-devanagari shadow-xs text-[#2A1A12]"
                   />
                   {textSearch && (
                     <button
@@ -2764,7 +2764,7 @@ export default function SubjectDetailPage({
                     value={granthaSearch}
                     onChange={(e) => setGranthaSearch(e.target.value)}
                     placeholder={isHindi ? "ग्रंथ या भाष्य खोजें..." : "Search text or commentary..."}
-                    className="w-full pl-8 pr-7 py-1 rounded-lg text-xs bg-[#FFF9EF] border border-[#E3D3B3] focus:border-[#D9A441] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7E0F15]/60 placeholder:text-[#6B5A4A]/60 font-devanagari text-[#2A1A12]"
+                    className="w-full pl-8 pr-7 py-1 rounded-lg text-xs bg-[#FFF9EF] border border-[#E3D3B3] focus:border-[#D9A441] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7E0F15]/25 placeholder:text-[#6B5A4A]/60 font-devanagari text-[#2A1A12]"
                   />
                   {granthaSearch && (
                     <button

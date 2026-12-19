@@ -288,7 +288,7 @@ export default function ShodashaSamskaraPage() {
                   ? "संस्कार खोजें (जैसे विवाह, उपनयन, मन्त्र, एपिजेनेटिक्स)..."
                   : "Search Samskara, mantra, science..."
               }
-              className="w-full pl-9 pr-3 py-2 rounded-xl bg-[#F9F9F9] border border-[#E3D3B3] text-xs sm:text-sm text-[#2A1A12] placeholder:text-[#888888] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7E0F15]/60 focus:border-[#D9A441]"
+              className="w-full pl-9 pr-3 py-2 rounded-xl bg-[#F9F9F9] border border-[#E3D3B3] text-xs sm:text-sm text-[#2A1A12] placeholder:text-[#888888] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7E0F15]/25 focus:border-[#D9A441]"
             />
           </div>
         </div>

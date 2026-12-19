@@ -229,7 +229,7 @@ export default function VedasCategoryView({
                 value={localFilter}
                 onChange={(e) => setLocalFilter(e.target.value)}
                 placeholder="Filter texts..."
-                className="w-full pl-9 pr-3 py-2 rounded-[8px] border border-[#E3D3B3] bg-[#FFF9EF] text-sm text-[#2A1A12] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7E0F15]/60 focus:border-[#B8893A]"
+                className="w-full pl-9 pr-3 py-2 rounded-[8px] border border-[#E3D3B3] bg-[#FFF9EF] text-sm text-[#2A1A12] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7E0F15]/25 focus:border-[#B8893A]"
               />
             </div>
           </div>

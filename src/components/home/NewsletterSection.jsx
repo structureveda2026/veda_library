@@ -45,7 +45,7 @@ export default function NewsletterSection() {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder={isHindi ? "आपका ईमेल पता" : "Your Email Address"}
-              className="w-full min-h-[44px] pl-9 pr-3.5 py-2.5 rounded-xl bg-white border border-[#E5E5E5] focus:border-[#D9A441] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7E0F15]/60 text-xs sm:text-sm text-[#111111] shadow-2xs font-medium"
+              className="w-full min-h-[44px] pl-9 pr-3.5 py-2.5 rounded-xl bg-white border border-[#E5E5E5] focus:border-[#D9A441] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7E0F15]/25 text-xs sm:text-sm text-[#111111] shadow-2xs font-medium"
             />
           </div>
           <button

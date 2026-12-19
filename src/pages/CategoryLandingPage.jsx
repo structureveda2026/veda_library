@@ -1146,7 +1146,7 @@ export default function CategoryLandingPage({ onOpenSearch }) {
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
                     placeholder={isHindi ? "शाखा, ग्रंथ या विषय खोजें..." : "Search shakhas, texts or topics..."}
-                    className="w-full pl-9 pr-8 py-2 rounded-xl text-xs bg-[#FFF9EF] border border-[#E3D3B3] focus:border-[#D9A441] focus:bg-[#FFF9EF] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7E0F15]/60 placeholder:text-[#5A4634]/60 font-devanagari text-[#2A1A12] shadow-2xs transition-all"
+                    className="w-full pl-9 pr-8 py-2 rounded-xl text-xs bg-[#FFF9EF] border border-[#E3D3B3] focus:border-[#D9A441] focus:bg-[#FFF9EF] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7E0F15]/25 placeholder:text-[#5A4634]/60 font-devanagari text-[#2A1A12] shadow-2xs transition-all"
                   />
                   {searchQuery && (
                     <button

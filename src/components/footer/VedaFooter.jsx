@@ -105,7 +105,7 @@ export default function VedaFooter({ onOpenSearch }) {
             <Link
               to="/library"
               onClick={(e) => handleLinkClick("/library", e)}
-              className="inline-flex items-center group focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7E0F15]/60 cursor-pointer"
+              className="inline-flex items-center group focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7E0F15]/25 cursor-pointer"
             >
               <img
                 src="/veda-structure-logo-footer.webp"
