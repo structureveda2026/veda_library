@@ -314,6 +314,8 @@ export default function MantraReaderPage({ onOpenSearch }) {
   // Focus & Fullscreen
   const [focusMode, setFocusMode] = useState(false);
   const [isFullscreen, setIsFullscreen] = useState(false);
+  const [unavailableMantraIds, setUnavailableMantraIds] = useState(() => new Set());
+  const [checkingSectionId, setCheckingSectionId] = useState(null);
   const [isSimpleReading, setIsSimpleReading] = useState(true);
   const [showMeaning, setShowMeaningState] = useState(() => localStorage.getItem("veda_reader_show_meaning") === "1");
   const [openMeanings, setOpenMeanings] = useState(() => new Set());
@@ -1054,27 +1056,35 @@ ${mantra.hinglishTranslation || ""}
 
   if (isVedaMantraRoute && (!liveMantra || !liveReferenceMatches)) {
     return (
-      <main className="grid min-h-[60vh] place-items-center bg-white px-4 py-12 text-[#2A1A12]">
-        <section className="max-w-lg text-center" role={mantraLoading ? "status" : "alert"}>
-          <h1 className="font-serif text-2xl font-bold">
-            {mantraLoading
-              ? (isHindi ? "वेद पाठ लोड हो रहा है…" : "Loading Veda text…")
-              : (isHindi ? "वेद पाठ उपलब्ध नहीं है" : "Veda text not found")}
+      <main className="grid min-h-[65vh] place-items-center bg-[#FEF7E7] px-4 py-12 text-[#2A1A12]">
+        <section className="max-w-lg rounded-2xl border border-[#E3D3B3] bg-[#FFF9EF] p-8 text-center shadow-xs space-y-4" role="alert">
+          <div className="w-12 h-12 rounded-full bg-[#FEF7E7] border border-[#E3D3B3] text-[#7E0F15] flex items-center justify-center mx-auto">
+            <BookOpen className="w-6 h-6" aria-hidden="true" />
+          </div>
+          <h1 className="font-serif text-2xl font-bold text-[#7E0F15]">
+            {isHindi ? "सामग्री शीघ्र आ रही है" : "Content coming soon"}
           </h1>
-          {!mantraLoading && (
-            <p className="mt-2 text-sm leading-6 text-[#6B5A4A]">
-              {isHindi
-                ? "यह पाठ लाइब्रेरी API में नहीं मिला। उपलब्ध वेद संरचना से दूसरा पाठ चुनें।"
-                : "This text was not found in the library API. Choose another text from the available Veda structure."}
-            </p>
-          )}
-          <button
-            type="button"
-            onClick={() => navigate(`/library/veda/${liveMantra?.vedaId || subject || ""}`)}
-            className="mt-5 inline-flex rounded-lg bg-[#7E0F15] text-white px-4 py-2 text-sm font-bold hover:bg-[#ffe052]"
-          >
-            {isHindi ? "वेद संरचना पर लौटें" : "Back to Veda structure"}
-          </button>
+          <p className="text-sm leading-6 text-[#6B5A4A]">
+            {isHindi
+              ? "यह खंड अभी तैयार किया जा रहा है। कृपया उपलब्ध वेद संरचना से दूसरा पाठ चुनें।"
+              : "This section is being prepared and is not available yet. Choose another section from the Veda structure."}
+          </p>
+          <div className="pt-1 flex flex-wrap items-center justify-center gap-3">
+            <button
+              type="button"
+              onClick={() => navigate(-1)}
+              className="min-h-[44px] inline-flex items-center justify-center rounded-xl border border-[#E3D3B3] bg-[#FFF6E0] hover:border-[#7E0F15] text-[#2A1A12] px-4 py-2 text-sm font-bold transition-colors cursor-pointer"
+            >
+              {isHindi ? "पिछले पृष्ठ पर लौटें" : "Go back"}
+            </button>
+            <button
+              type="button"
+              onClick={() => navigate(`/library/veda/${liveMantra?.vedaId || subject || ""}`)}
+              className="min-h-[44px] inline-flex items-center justify-center rounded-xl bg-[#7E0F15] hover:bg-[#5A0A0F] text-white px-4 py-2 text-sm font-bold transition-colors cursor-pointer"
+            >
+              {isHindi ? "वेद संरचना पर लौटें" : "Back to Veda structure"}
+            </button>
+          </div>
         </section>
       </main>
     );
@@ -1103,16 +1113,42 @@ ${mantra.hinglishTranslation || ""}
   ].filter(Boolean).join(" · ");
   const sectionIndex = sectionNode ? sectionOptions.findIndex((node) => node.id === sectionNode.id) : -1;
   const previousSection = sectionIndex > 0
-    ? [...sectionOptions.slice(0, sectionIndex)].reverse().find((node) => findFirstMantraId(node)) || null
+    ? [...sectionOptions.slice(0, sectionIndex)].reverse().find((node) => {
+        const id = findFirstMantraId(node);
+        return id && !unavailableMantraIds.has(id);
+      }) || null
     : null;
   const nextSection = sectionIndex >= 0
-    ? sectionOptions.slice(sectionIndex + 1).find((node) => findFirstMantraId(node)) || null
+    ? sectionOptions.slice(sectionIndex + 1).find((node) => {
+        const id = findFirstMantraId(node);
+        return id && !unavailableMantraIds.has(id);
+      }) || null
     : null;
-  const goToSection = (node) => {
+  const goToSection = async (node) => {
     const firstMantraId = node && findFirstMantraId(node);
-    if (!firstMantraId) {
+    if (!firstMantraId || unavailableMantraIds.has(firstMantraId)) {
       triggerToast(isHindi ? "इस खंड में अभी कोई मंत्र उपलब्ध नहीं है।" : "No mantras are available in this section yet.");
       return;
+    }
+    if (isVedaMantraRoute) {
+      setCheckingSectionId(node.id);
+      try {
+        const check = await VedicLibraryService.getMantraById(firstMantraId, { apiOnly: true });
+        if (!check?.isLive || !check?.mantra) {
+          setUnavailableMantraIds((prev) => {
+            const next = new Set(prev);
+            next.add(firstMantraId);
+            return next;
+          });
+          triggerToast(isHindi ? "यह खंड अभी उपलब्ध नहीं है।" : "This section is not available yet.");
+          return;
+        }
+      } catch {
+        triggerToast(isHindi ? "यह खंड अभी उपलब्ध नहीं है।" : "This section is not available yet.");
+        return;
+      } finally {
+        setCheckingSectionId(null);
+      }
     }
     navigate(`/library/veda/${subject}/mantra/${firstMantraId}`);
   };
@@ -1151,23 +1187,25 @@ ${mantra.hinglishTranslation || ""}
               <div role="tablist" aria-label={isHindi ? "मण्डल" : "Mandala"} className="flex gap-2 overflow-x-auto pb-1 lg:grid lg:grid-cols-5 lg:overflow-visible">
                 {sectionContextOptions.filter((node) => node.nodeType === sectionParentNode.nodeType && (node.nodeType !== "MANDALA" || /^\d+$/.test(String(getVedaNavigationLabel(node))))).map((node) => {
                   const active = node.id === sectionParentNode.id;
-                  const available = Boolean(findFirstMantraId(node));
+                  const firstId = findFirstMantraId(node);
+                  const available = Boolean(firstId) && !unavailableMantraIds.has(firstId);
+                  const isChecking = checkingSectionId === node.id;
                   return (
                     <button
                       key={node.id}
                       type="button"
                       role="tab"
                       aria-selected={active}
-                      disabled={!available}
+                      disabled={!available || isChecking}
                       title={available ? undefined : (isHindi ? "अभी उपलब्ध नहीं" : "Not available yet")}
                       onClick={() => !active && goToSection(node)}
-                      className={`h-10 min-w-10 shrink-0 rounded-lg border text-sm font-bold transition-colors ${
+                      className={`h-11 min-w-11 shrink-0 rounded-lg border text-sm font-bold transition-colors ${
                         active
                           ? "border-[#7E0F15] bg-[#7E0F15] text-white shadow-sm"
                           : available
                             ? "border-[#E3D3B3] bg-[#FFFBF3] text-[#2A1A12] hover:border-[#D9A441] hover:bg-[#FFF6E0]"
                             : "cursor-not-allowed border-dashed border-[#E3D3B3] bg-transparent text-[#B9A88E]"
-                      }`}
+                      } ${isChecking ? "opacity-60" : ""}`}
                     >
                       {getVedaNavigationLabel(node)}
                     </button>
@@ -1193,13 +1231,14 @@ ${mantra.hinglishTranslation || ""}
                   const active = node.id === sectionNode.id;
                   const name = stripLeadingNumber(getMantraDisplaySectionName(isHindi ? node.name : node.enName || node.name));
                   const number = getVedaNavigationLabel(node);
-                  const available = active || Boolean(findFirstMantraId(node));
+                  const firstId = findFirstMantraId(node);
+                  const available = active || (Boolean(firstId) && !unavailableMantraIds.has(firstId));
                   return (
                     <li key={node.id} className="shrink-0">
                       <button
                         type="button"
                         aria-current={active ? "page" : undefined}
-                        disabled={!available}
+                        disabled={!available || checkingSectionId === node.id}
                         title={available ? undefined : (isHindi ? "अभी उपलब्ध नहीं" : "Not available yet")}
                         onClick={() => !active && goToSection(node)}
                         className={`flex min-h-10 w-full items-center gap-2.5 rounded-lg border px-2.5 py-1.5 text-left text-sm transition-colors ${
