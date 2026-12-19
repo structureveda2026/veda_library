@@ -343,7 +343,7 @@ export default function ScholarsPage() {
         <div className="relative z-10 max-w-4xl mx-auto text-center space-y-3">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FFE9B0] border border-[#D9A441] text-[#7E0F15] text-[13px] font-bold uppercase tracking-wider">
             <Award className="w-3.5 h-3.5" />
-            <span>{isHindi ? "विद्वान, भाष्यकार एवं शोध मंडल" : "Scholars, Commentators & Academic Board"}</span>
+            <span>{isHindi ? "विद्वान, भाष्यकार एवं शोध मंडल" : "Scholars"}</span>
           </div>
 
           <h1 className="font-serif text-3xl sm:text-4xl font-bold tracking-tight text-[#FEF7E7] drop-shadow-md">
@@ -351,7 +351,7 @@ export default function ScholarsPage() {
               ? selectedScholar.name
               : isHindi
               ? "वैदिक विद्वान, टीकाकार एवं संपादक मंडल"
-              : "Vedic Scholars, Commentators & Editorial Authority"}
+              : "Scholars and commentators"}
           </h1>
 
           <p className="max-w-2xl mx-auto font-devanagari text-[14px] sm:text-base text-[#FEF7E7]/95">
@@ -359,7 +359,7 @@ export default function ScholarsPage() {
               ? selectedScholar.title
               : isHindi
               ? "सायणाचार्य से शंकराचार्य तक, सनातन ज्ञान परंपरा के आधिकारिक संरक्षकों और भाष्यकारों की प्रामाणिक जीवनी व ग्रंथ-सम्पदा।"
-              : "Biographical profiles and accredited commentaries of prime commentators and contemporary Vedic research authorities."}
+              : "The rishis, acharyas and commentators whose work this library draws on — who they were and what they wrote."}
           </p>
         </div>
       </section>

@@ -710,7 +710,7 @@ export default function UpanishadsCategoryView({ isHindi = false }) {
             {isHindi ? "ईशावास्योपनिषद्" : "Isha Upanishad"}
           </Link>
           <span aria-hidden="true">·</span>
-          <Link to="/library/gita" className="text-[#7E0F15] hover:underline">
+          <Link to="/library/purana-itihasa?tab=mahabharata" className="text-[#7E0F15] hover:underline">
             {isHindi ? "श्रीमद्भगवद्गीता" : "Bhagavad Gita"}
           </Link>
           <span aria-hidden="true">·</span>

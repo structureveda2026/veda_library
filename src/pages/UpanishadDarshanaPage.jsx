@@ -366,6 +366,7 @@ export default function UpanishadDarshanaPage({ onOpenSearch }) {
                 "linear-gradient(90deg, rgba(254,247,231,0.86) 0%, rgba(254,247,231,0.6) 30%, rgba(254,247,231,0.16) 52%, rgba(254,247,231,0) 68%)",
             }}
           />
+          <div className="absolute inset-0 bg-[#FEF7E7]/80 sm:hidden" />
         </div>
 
         <div className="relative z-10 max-w-[1200px] mx-auto">
@@ -395,14 +396,14 @@ export default function UpanishadDarshanaPage({ onOpenSearch }) {
               <h1 className="font-serif text-[32px] sm:text-[42px] font-bold tracking-tight text-[#7E0F15] leading-[1.15]">
                 {isHindi ? "उपनिषद् एवं दर्शन" : "Upanishad & Darshana"}
                 <span className="block text-[18px] sm:text-[22px] font-bold text-[#2A1A12] mt-1 font-serif">
-                  The Pinnacle of Vedic Non-Dual Realization & The Six Astika Systems
+                  Vedanta and the six schools of philosophy
                 </span>
               </h1>
 
               <p className="text-[#3A2A1E] text-[14px] sm:text-[15px] font-devanagari leading-relaxed max-w-2xl line-clamp-2">
                 {isHindi
                   ? "वेदों का ज्ञानकाण्ड (वेदान्त) और भारतीय मेधा के ६ सर्वोच्च दार्शनिक तंत्र — आत्मा, परमात्मा, संसार और मुक्ति के परम सत्य का वैज्ञानिक, तार्किक एवं अपरोक्षानुभूतिपरक निरूपण।"
-                  : "The pinnacle of Vedic wisdom (Vedanta) and the 6 classical Astika systems — scientific, logical, and direct experiential inquiry into the Self, Supreme Reality, and Liberation."}
+                  : "Vedanta and the six classical schools of Indian philosophy — how each one thinks about the self, the world and liberation."}
               </p>
 
               {/* Shanti Invocation Royal Banner with Audio & Copy */}
@@ -708,7 +709,7 @@ export default function UpanishadDarshanaPage({ onOpenSearch }) {
                       </span>
                       {item.isComplete && (
                         <span
-                          className={`text-[9px] px-1.5 py-0.5 rounded font-mono ${
+                          className={`text-[12px] px-1.5 py-0.5 rounded font-mono ${
                             isSelected ? "bg-emerald-700 text-white" : "bg-emerald-100 text-emerald-800"
                           }`}
                         >

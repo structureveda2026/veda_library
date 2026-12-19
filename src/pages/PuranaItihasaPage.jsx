@@ -189,8 +189,9 @@ export default function PuranaItihasaPage({ onOpenSearch }) {
           <img
             src={TAB_BANNERS[activeTab] || bannerTempleGhat}
             alt="Vedic Temple Heritage"
-            className="w-full h-full object-cover object-right brightness-105 contrast-105"
+            className="w-full h-full object-cover object-right"
           />
+          <div className="absolute inset-0 bg-[#2A0A08]/65 sm:bg-[#2A0A08]/50" />
         </div>
 
         <div className="relative z-10 max-w-7xl mx-auto">
@@ -217,17 +218,17 @@ export default function PuranaItihasaPage({ onOpenSearch }) {
                 <span>{isHindi ? "पुराण एवं इतिहास सागर" : "Purana & Itihasa Archive"}</span>
               </span>
 
-              <h1 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-[#7E0F15]">
+              <h1 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-[#FEF7E7] drop-shadow-md">
                 {isHindi ? "पुराण एवं इतिहास" : "Purana & Itihasa"}
                 <span className="block text-xl sm:text-2xl font-bold text-[#FFE9B0] mt-1 font-serif">
-                  {isHindi ? "The Sacred Chronologies, Epics & Cosmic Histories" : "पुराण, रामायण एवं महाभारत"}
+                  {isHindi ? "Epics, Puranas and the stories behind them" : "पुराण, रामायण एवं महाभारत"}
                 </span>
               </h1>
 
               <p className="text-[#FEF7E7]/95 text-[14px] sm:text-[15px] font-devanagari leading-relaxed max-w-3xl">
                 {isHindi
                   ? "१८ महापुराण, वाल्मीकि रामायण, महाभारत एवं श्रीमद्भगवद्गीता — वेदों के अमूर्त ज्ञान को प्रत्यक्ष जीवन, आख्यान, अवतार लीला और धर्म की कसौटी पर कसने वाली भारत की सनातन ज्ञान परंपरा।"
-                  : "18 Mahapuranas, Valmiki Ramayana, Mahabharata & Bhagavad Gita — the eternal Sanatana traditions embodying Vedic wisdom into living narratives, divine epics, and righteousness."}
+                  : "The 18 Mahapuranas, the Valmiki Ramayana, the Mahabharata and the Bhagavad Gita — where Vedic ideas are told as stories of gods, kings and ordinary people."}
               </p>
 
               {/* Classical Sanskrit Aphorism Banner with Audio & Copy */}
@@ -875,7 +876,7 @@ export default function PuranaItihasaPage({ onOpenSearch }) {
                   </div>
                 </div>
                 <Link
-                  to="/library/itihasa/valmiki-ramayana"
+                  to="/library/purana-itihasa?tab=ramayana"
                   className="flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-2xl bg-gradient-to-r from-amber-700 to-amber-800 text-white text-xs font-bold hover:from-amber-800 hover:to-amber-900 transition-colors shadow-2xs"
                 >
                   <span>{isHindi ? "विस्तृत रामायण संरचना" : "Detailed Ramayana Structure"}</span>
@@ -952,7 +953,7 @@ export default function PuranaItihasaPage({ onOpenSearch }) {
                         <span>{isHindi ? "काण्ड श्लोक वाचन" : "Read Kanda Verses"}</span>
                       </button>
                       <Link
-                        to="/library/itihasa/valmiki-ramayana"
+                        to="/library/purana-itihasa?tab=ramayana"
                         className="text-xs font-bold text-[#78350F] hover:text-amber-950 flex items-center gap-1"
                       >
                         <span>{isHindi ? "संपूर्ण काण्ड विवरण" : "Complete Kanda Details"}</span>
@@ -1027,7 +1028,7 @@ export default function PuranaItihasaPage({ onOpenSearch }) {
                     <span>{isHindi ? "महाभारत मूल श्लोक वाचन" : "Mahabharata Root Verses Reader"}</span>
                   </button>
                   <Link
-                    to="/library/itihasa/mahabharata"
+                    to="/library/purana-itihasa?tab=mahabharata"
                     className="flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl bg-stone-100 text-stone-700 text-xs font-bold hover:bg-stone-200 transition-colors"
                   >
                     <span>{isHindi ? "महाभारत १८ पर्व संरचना" : "Mahabharata 18 Parvas Structure"}</span>

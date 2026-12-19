@@ -435,8 +435,9 @@ export default function CollectionsPage({ onSelectArticle }) {
           <img
             src={kashiAartiImg}
             alt="Sacred Kashi Traditions and Collections"
-            className="w-full h-full object-cover object-right brightness-105 contrast-105"
+            className="w-full h-full object-cover object-right"
           />
+          <div className="absolute inset-0 bg-[#2A0A08]/65 sm:bg-[#2A0A08]/50" />
         </div>
 
         <div className="relative z-10 max-w-7xl mx-auto">

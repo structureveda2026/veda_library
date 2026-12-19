@@ -88,13 +88,13 @@ export default function KnowledgePage({ onNavigateHome }) {
         navigate("/library/purana");
         break;
       case "ramayana":
-        navigate("/library/itihasa/valmiki-ramayana");
+        navigate("/library/purana-itihasa?tab=ramayana");
         break;
       case "mahabharata":
-        navigate("/library/itihasa/mahabharata");
+        navigate("/library/purana-itihasa?tab=mahabharata");
         break;
       case "gita":
-        navigate("/library/itihasa/bhagavad-gita");
+        navigate("/library/purana-itihasa?tab=mahabharata");
         break;
 
       // 4. Dharma & Jeevan (धर्मशास्त्र, नीति, पुरुषार्थ)
@@ -267,8 +267,9 @@ export default function KnowledgePage({ onNavigateHome }) {
           <img
             src={bannerTempleGhat}
             alt="Temple Ghats"
-            className="w-full h-full object-cover object-right brightness-105 contrast-105"
+            className="w-full h-full object-cover object-right"
           />
+          <div className="absolute inset-0 bg-[#2A0A08]/65 sm:bg-[#2A0A08]/50" />
         </div>
         <div className="relative z-10 max-w-7xl mx-auto">
           {/* Breadcrumb */}
@@ -294,7 +295,7 @@ export default function KnowledgePage({ onNavigateHome }) {
           </div>
 
           <span className="inline-block text-[13px] font-bold uppercase tracking-wider bg-[#FFE9B0] text-[#7E0F15] border border-[#D9A441] px-3 py-0.5 rounded-full mb-2">
-            {isHindi ? "१२ ज्ञान शाखाएँ • वैदिक वर्गीकरण" : "12 KNOWLEDGE BRANCHES • VEDIC TAXONOMY"}
+            {isHindi ? "१२ ज्ञान शाखाएँ • वैदिक वर्गीकरण" : "12 branches of knowledge"}
           </span>
           <h1 className="font-serif text-3xl sm:text-4xl font-bold tracking-tight text-white mb-1.5 drop-shadow-md">
             {isHindi ? "ज्ञान शाखाओं का अन्वेषण" : "Explore Knowledge Branches"}
@@ -302,7 +303,7 @@ export default function KnowledgePage({ onNavigateHome }) {
           <p className="text-[14px] sm:text-[15px] text-[#FEF7E7]/95 font-devanagari max-w-2xl leading-relaxed">
             {isHindi
               ? "वेद, वेदाङ्ग, उपनिषद, दर्शन, धर्म, मंत्र, पूजा, ज्योतिष, आयुर्वेद एवं पारंपरिक ज्ञान का संपूर्ण संरचित संग्रह।"
-              : "Comprehensive structured archive of Vedas, Vedangas, Upanishads, Darshanas, Mantras and classical Vedic knowledge."}
+              : "Every part of the library in one place — Vedas, Vedangas, Upanishads, Darshanas, mantras and more. Pick a branch to start."}
           </p>
         </div>
       </div>

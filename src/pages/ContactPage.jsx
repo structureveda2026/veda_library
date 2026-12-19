@@ -162,7 +162,7 @@ export default function ContactPage() {
         <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center sm:text-left">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#FFE9B0] border border-[#D9A441] text-[#7E0F15] text-[13px] font-semibold uppercase tracking-wider mb-4">
             <MessageSquare className="w-4 h-4 text-[#7E0F15]" />
-            <span>{isHindi ? "विद्वत संवाद एवं सहायता" : "Scholarly Dialogue & Support"}</span>
+            <span>{isHindi ? "विद्वत संवाद एवं सहायता" : "Get in touch"}</span>
           </div>
 
           <h1 className="text-3xl sm:text-4xl md:text-5xl font-serif font-bold text-white tracking-tight drop-shadow-md leading-tight">
@@ -172,7 +172,7 @@ export default function ContactPage() {
           <p className="mt-3 text-[14px] sm:text-base text-[#FEF7E7]/95 max-w-2xl leading-relaxed">
             {isHindi
               ? "पाठ शुद्धि, पांडुलिपि संदर्भ, शोध साझेदारी अथवा सामान्य पूछताछ हेतु हमारी संपादकीय टीम और विद्वत परिषद से जुड़ें।"
-              : "Connect with our editorial council, Sanskrit researchers, and technical archiving team for corrections, research inquiries, or partnerships."}
+              : "Found a mistake in a verse, have a research question, or want to work with us? Write to us and we will get back to you."}
           </p>
         </div>
       </section>

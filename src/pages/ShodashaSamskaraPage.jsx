@@ -158,8 +158,9 @@ export default function ShodashaSamskaraPage() {
           <img
             src={bannerAltar}
             alt="Sacred Vedic Samskaras Altar"
-            className="w-full h-full object-cover object-right brightness-105 contrast-105"
+            className="w-full h-full object-cover object-right"
           />
+          <div className="absolute inset-0 bg-[#2A0A08]/65 sm:bg-[#2A0A08]/50" />
         </div>
 
         <div className="relative z-10 max-w-7xl mx-auto">
@@ -185,7 +186,7 @@ export default function ShodashaSamskaraPage() {
             <span>
               {isHindi
                 ? "षोडश (१६) वैदिक संस्कार • गृह्यसूत्र परम्परा"
-                : "16 VEDIC SAMSKARAS • GRIHYASUTRA CANON"}
+                : "16 Samskaras • Grihya Sutras"}
             </span>
           </div>
 
@@ -196,7 +197,7 @@ export default function ShodashaSamskaraPage() {
           <p className="text-[14px] sm:text-base text-[#FEF7E7]/95 max-w-3xl leading-relaxed mb-6 font-devanagari">
             {isHindi
               ? "जन्म से पूर्व गर्भाधान से लेकर जीवन के अंतिम पड़ाव अन्त्येष्टि तक — मानव देह, मन और आत्मा को परिष्कृत कर देवत्व की ओर अग्रसर करने वाली १६ पावन वैदिक विधियाँ, सस्वर मन्त्र (उदात्त, अनुदात्त, स्वरित) एवं उनका आयुर्वेद सम्मत वैज्ञानिक आधार।"
-              : "From sacred conception to final offering in Agni — the 16 Vedic sacraments designed to refine consciousness, build neurological vitality, and harmonize cosmic law with accented mantras and Ayurvedic science."}
+              : "From conception to the final rites — the 16 samskaras that mark each stage of life, with their mantras, timing and the Grihya Sutras they come from."}
           </p>
 
           {/* Ribbon Stats */}
@@ -684,7 +685,7 @@ export default function ShodashaSamskaraPage() {
                                 <span className="font-bold text-[#2A1A12] block mb-0.5">
                                   {auth.sourceName}
                                 </span>
-                                <span className="text-[13px] text-[#D9A441] font-mono block">
+                                <span className="text-[13px] text-[#D9A441] block">
                                   {auth.treatise}
                                 </span>
                                 <span className="text-[13px] text-[#666666] mt-1 block">
