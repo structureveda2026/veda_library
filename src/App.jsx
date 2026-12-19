@@ -39,6 +39,13 @@ const PrivacyPolicyPage = lazy(() => import("./pages/PrivacyPolicyPage.jsx"));
 const TermsOfServicePage = lazy(() => import("./pages/TermsOfServicePage.jsx"));
 const ContactPage = lazy(() => import("./pages/ContactPage.jsx"));
 const SourceAttributionPage = lazy(() => import("./pages/SourceAttributionPage.jsx"));
+const JyotishaHubPage = lazy(() => import("./pages/jyotisha/JyotishaPages.jsx"));
+const JyotishaTopicRoute = lazy(() =>
+  import("./pages/jyotisha/JyotishaPages.jsx").then((m) => ({ default: m.JyotishaTopicRoute })),
+);
+const JyotishaGrahaRoute = lazy(() =>
+  import("./pages/jyotisha/JyotishaPages.jsx").then((m) => ({ default: m.JyotishaGrahaRoute })),
+);
 const NotFoundPage = lazy(() => import("./pages/NotFoundPage.jsx"));
 const VedaSuktaDeepLinkRoute = lazy(() =>
   import("./pages/DeepLinkResolverRoutes.jsx").then((m) => ({ default: m.VedaSuktaDeepLinkRoute }))
@@ -346,6 +353,36 @@ function MainLayout() {
           <Route path="/library/sukti" element={<MantraStotraHubPage />} />
           <Route path="/library/suktis" element={<MantraStotraHubPage />} />
           <Route path="/library/stotram" element={<MantraStotraHubPage />} />
+
+          {/* Jyotisha (redesigned hub, topics and graha profiles; other slugs still use the generic subject/article pages) */}
+          <Route path="/library/jyotisha" element={<JyotishaHubPage />} />
+          <Route path="/library/jyotish" element={<JyotishaHubPage />} />
+          <Route path="/category/jyotisha" element={<JyotishaHubPage />} />
+          <Route path="/category/jyotish" element={<JyotishaHubPage />} />
+          <Route path="/library/jyotisha/graha" element={<JyotishaTopicRoute topic="graha" />} />
+          <Route path="/library/jyotisha/grahas" element={<JyotishaTopicRoute topic="graha" />} />
+          <Route path="/library/jyotisha/navagraha" element={<JyotishaTopicRoute topic="graha" />} />
+          <Route path="/library/jyotisha/rashi" element={<JyotishaTopicRoute topic="rashi" />} />
+          <Route path="/library/jyotisha/rashis" element={<JyotishaTopicRoute topic="rashi" />} />
+          <Route path="/library/jyotisha/nakshatra" element={<JyotishaTopicRoute topic="nakshatra" />} />
+          <Route path="/library/jyotisha/nakshatras" element={<JyotishaTopicRoute topic="nakshatra" />} />
+          <Route path="/library/jyotisha/bhava" element={<JyotishaTopicRoute topic="bhava" />} />
+          <Route path="/library/jyotisha/bhavas" element={<JyotishaTopicRoute topic="bhava" />} />
+          <Route path="/library/jyotisha/graha/:article" element={<JyotishaGrahaRoute />} />
+          <Route path="/library/jyotisha/grahas/:article" element={<JyotishaGrahaRoute />} />
+          <Route path="/library/jyotisha/navagraha/:article" element={<JyotishaGrahaRoute />} />
+          <Route path="/library/jyotish/graha" element={<JyotishaTopicRoute topic="graha" />} />
+          <Route path="/library/jyotish/grahas" element={<JyotishaTopicRoute topic="graha" />} />
+          <Route path="/library/jyotish/navagraha" element={<JyotishaTopicRoute topic="graha" />} />
+          <Route path="/library/jyotish/rashi" element={<JyotishaTopicRoute topic="rashi" />} />
+          <Route path="/library/jyotish/rashis" element={<JyotishaTopicRoute topic="rashi" />} />
+          <Route path="/library/jyotish/nakshatra" element={<JyotishaTopicRoute topic="nakshatra" />} />
+          <Route path="/library/jyotish/nakshatras" element={<JyotishaTopicRoute topic="nakshatra" />} />
+          <Route path="/library/jyotish/bhava" element={<JyotishaTopicRoute topic="bhava" />} />
+          <Route path="/library/jyotish/bhavas" element={<JyotishaTopicRoute topic="bhava" />} />
+          <Route path="/library/jyotish/graha/:article" element={<JyotishaGrahaRoute />} />
+          <Route path="/library/jyotish/grahas/:article" element={<JyotishaGrahaRoute />} />
+          <Route path="/library/jyotish/navagraha/:article" element={<JyotishaGrahaRoute />} />
 
           {/* Deep Scripture, Mantra and Article Readers */}
           <Route path="/library/purana/shrimad-bhagavata/skandha-11/:chapter" element={<BhagavataChapterDetailPage />} />
