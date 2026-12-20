@@ -1,6 +1,6 @@
-import React from "react";
+import React, { useState } from "react";
 import { Link } from "react-router-dom";
-import { ArrowRight, BookOpen, CheckCircle2, HeartHandshake, Scale, ShieldCheck, Users } from "lucide-react";
+import { ArrowRight, BookOpen, ChevronDown, CheckCircle2, HeartHandshake, Scale, ShieldCheck, Users } from "lucide-react";
 import SEO from "../components/common/SEO.jsx";
 import { useLanguage } from "../context/LanguageContext.jsx";
 import { PageHero, RelatedPolicies } from "../components/legal/PolicyLayout.jsx";
@@ -133,6 +133,7 @@ function Section({ id, alt, children }) {
 export default function AboutPage() {
   const { isHindi } = useLanguage();
   const t = (hi, en) => (isHindi ? hi : en);
+  const [openVidya, setOpenVidya] = useState(null);
 
   const aboutSchema = [
     {
@@ -239,14 +240,23 @@ export default function AboutPage() {
         />
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           {VIDYA.map((g) => (
-            <Card key={g.en} className="p-5">
-              <div className="flex items-center gap-3">
+            <Card key={g.en} className="p-4 sm:p-5">
+              <button
+                type="button"
+                onClick={() => setOpenVidya((cur) => (cur === g.en ? null : g.en))}
+                aria-expanded={openVidya === g.en}
+                className="sm:pointer-events-none w-full min-h-[44px] flex items-center gap-3 text-left"
+              >
                 <span className="w-10 h-10 rounded-full bg-[#7E0F15] text-white font-bold inline-flex items-center justify-center" aria-hidden="true">
                   {isHindi ? g.n : g.nEn}
                 </span>
-                <h3 className="font-serif text-[18px] font-bold text-[#7E0F15]">{isHindi ? g.hi : g.en}</h3>
-              </div>
-              <ul className="mt-4 space-y-2">
+                <h3 className="flex-1 font-serif text-[18px] font-bold text-[#7E0F15]">{isHindi ? g.hi : g.en}</h3>
+                <ChevronDown
+                  className={`sm:hidden w-5 h-5 text-[#7E0F15] transition-transform ${openVidya === g.en ? "rotate-180" : ""}`}
+                  aria-hidden="true"
+                />
+              </button>
+              <ul className={`mt-4 space-y-2 ${openVidya === g.en ? "block" : "hidden"} sm:block`}>
                 {g.items.map(([nHi, dHi, nEn, dEn]) => (
                   <li key={nEn} className="text-[14px] leading-snug">
                     <span className="font-semibold text-[#2A1A12]">{isHindi ? nHi : nEn}</span>
@@ -268,10 +278,10 @@ export default function AboutPage() {
             "Each Veda has four layers — Samhita, Brahmana, Aranyaka and Upanishad — each with its own role.",
           )}
         />
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
           {VEDAS.map((v) => (
-            <Card key={v.en} to={v.to} className="p-5 group">
-              <h3 className="font-serif text-[22px] font-bold text-[#7E0F15]">{isHindi ? v.hi : v.en}</h3>
+            <Card key={v.en} to={v.to} className="p-4 sm:p-5 group">
+              <h3 className="font-serif text-[19px] sm:text-[22px] font-bold text-[#7E0F15]">{isHindi ? v.hi : v.en}</h3>
               <p className="mt-1 text-[14px] text-[#5A4636]">{isHindi ? v.sHi : v.sEn}</p>
               <p className="mt-3 text-[13px] text-[#6B5A4A]">
                 {t("ऋत्विक", "Priest")}: <span className="font-semibold text-[#2A1A12]">{v.priest}</span>
@@ -282,12 +292,12 @@ export default function AboutPage() {
             </Card>
           ))}
         </div>
-        <ol className="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+        <ol className="mt-6 grid grid-cols-2 lg:grid-cols-4 gap-3">
           {STRATA.map((s) => (
             <li key={s.en} className="rounded-[14px] border border-dashed border-[#D9A441] bg-[#FEF7E7] p-4">
               <span className="text-[12px] font-bold text-[#B8893A]">{s.num}</span>
               <h3 className="font-semibold text-[#7E0F15] text-[16px]">{isHindi ? s.hi : s.en}</h3>
-              <p className="mt-1 text-[13.5px] text-[#4A3A2C] leading-relaxed">{isHindi ? s.dHi : s.dEn}</p>
+              <p className="mt-1 text-[13.5px] text-[#4A3A2C] leading-relaxed line-clamp-3 sm:line-clamp-none">{isHindi ? s.dHi : s.dEn}</p>
             </li>
           ))}
         </ol>
@@ -312,7 +322,7 @@ export default function AboutPage() {
                   {isHindi ? d.rishi : d.rEn}
                 </span>
               </div>
-              <p className="mt-2 text-[14px] text-[#4A3A2C] leading-relaxed">{isHindi ? d.dHi : d.dEn}</p>
+              <p className="mt-2 text-[14px] text-[#4A3A2C] leading-relaxed line-clamp-2 sm:line-clamp-none">{isHindi ? d.dHi : d.dEn}</p>
             </Card>
           ))}
         </div>
@@ -328,12 +338,12 @@ export default function AboutPage() {
           )}
           action={<SecondaryButton to="/source-attribution">{t("स्रोत नीति पढ़ें", "Read the source policy")}</SecondaryButton>}
         />
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
           {SOURCES.map((s) => (
             <Card key={s.en} className="p-4">
               <span className="block text-[12px] font-bold text-[#B8893A]">{isHindi ? s.tHi : s.tEn}</span>
               <h3 className="mt-0.5 font-semibold text-[#7E0F15] text-[15.5px] leading-snug">{isHindi ? s.hi : s.en}</h3>
-              <p className="mt-1 text-[13.5px] text-[#4A3A2C] leading-relaxed">{isHindi ? s.dHi : s.dEn}</p>
+              <p className="mt-1 text-[13px] sm:text-[13.5px] text-[#4A3A2C] leading-relaxed line-clamp-3 sm:line-clamp-none">{isHindi ? s.dHi : s.dEn}</p>
             </Card>
           ))}
         </div>

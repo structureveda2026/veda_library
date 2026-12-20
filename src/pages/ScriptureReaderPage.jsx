@@ -26,6 +26,28 @@ import { DARSHANA_SCRIPTURE_DATA } from "../data/scriptures/darshanaScriptureDat
 import { VEDAS_SCRIPTURE_DATA } from "../data/scriptures/vedasScriptureData.js";
 import bannerVedaHero from "../assets/images/library/banners/banner-veda-hero-clean.jpg";
 
+const DEVANAGARI_DIGITS = "०१२३४५६७८९";
+const UNIT_EN = {
+  "अध्याय": "chapters", "श्लोक": "verses", "सूत्र": "sutras", "पाद": "padas", "खण्ड": "khandas",
+  "भाग": "parts", "स्कन्ध": "skandhas", "अंश": "amshas", "पर्व": "parvas", "संहिताएँ": "samhitas",
+  "मन्त्र": "mantras", "मंत्र": "mantras", "सूक्त": "suktas", "मण्डल": "mandalas", "काण्ड": "kandas",
+  "ऋचाएँ": "verses", "आह्निक": "ahnikas", "वल्लियाँ": "vallis", "अनुवाक": "anuvakas", "प्रश्न": "prashnas",
+  "मुण्डक": "mundakas", "प्रपाठक": "prapathakas", "ब्राह्मण": "brahmanas", "उपचार": "upacharas",
+};
+const toLatinDigits = (str = "") => String(str).replace(/[०-९]/g, (d) => DEVANAGARI_DIGITS.indexOf(d));
+const hasDevanagari = (str = "") => /[\u0900-\u097F]/.test(str);
+function englishTotal(total = "") {
+  const parts = String(total)
+    .split("•")
+    .map((seg) => {
+      const m = seg.trim().match(/^([०-९0-9,~]+)\s+(\S+)/);
+      if (!m || !UNIT_EN[m[2]]) return null;
+      return `${toLatinDigits(m[1])} ${UNIT_EN[m[2]]}`;
+    })
+    .filter(Boolean);
+  return parts.join(" · ");
+}
+
 export default function ScriptureReaderPage({ onOpenSearch }) {
   const { slug } = useParams();
   const navigate = useNavigate();
@@ -116,17 +138,21 @@ export default function ScriptureReaderPage({ onOpenSearch }) {
   const verseCount = (scriptureData.chapters || []).reduce((n, c) => n + (c.items?.length || 0), 0);
 
   const seoTitle = `${enTitle} (${hiTitle}) — Sanskrit text with meaning | Veda Library`;
-  const seoDescription = `Read ${enTitle} (${hiTitle}) in Devanagari Sanskrit with Hindi, English and Hinglish meaning on Veda Library.${scriptureData.sourceTotal ? " " + scriptureData.sourceTotal + "." : ""}`;
+  const seoDescription = `Read ${enTitle} (${hiTitle}) in Devanagari Sanskrit with Hindi, English and Hinglish meaning on Veda Library.${englishTotal(scriptureData.sourceTotal) ? " Full text: " + englishTotal(scriptureData.sourceTotal) + "." : ""}`;
 
   const facts = [
     { en: "Language", hi: "भाषा", value: isHindi ? "संस्कृत (देवनागरी)" : "Sanskrit (Devanagari)" },
-    { en: "Full text", hi: "पूर्ण ग्रंथ", value: scriptureData.sourceTotal || (isHindi ? "—" : "—") },
+    ...(scriptureData.sourceTotal && (isHindi || englishTotal(scriptureData.sourceTotal))
+      ? [{ en: "Full text", hi: "पूर्ण ग्रंथ", value: isHindi ? scriptureData.sourceTotal : englishTotal(scriptureData.sourceTotal) }]
+      : []),
     {
       en: "On this site",
       hi: "यहाँ उपलब्ध",
       value: isHindi ? `${chapterCount} अध्याय · ${verseCount} श्लोक` : `${chapterCount} chapters · ${verseCount} verses`,
     },
-    ...(scriptureData.editionNote ? [{ en: "Edition", hi: "संस्करण", value: scriptureData.editionNote }] : []),
+    ...(scriptureData.editionNote && (isHindi || !hasDevanagari(scriptureData.editionNote))
+      ? [{ en: "Edition", hi: "संस्करण", value: scriptureData.editionNote }]
+      : []),
   ];
 
   return (
@@ -186,7 +212,7 @@ export default function ScriptureReaderPage({ onOpenSearch }) {
 
       {/* 3. Key facts */}
       <div className="bg-[#FEF7E7] border-b border-[#E3D3B3] py-4 px-4 sm:px-6 lg:px-8">
-        <dl className={`max-w-7xl mx-auto grid grid-cols-2 ${facts.length > 3 ? "lg:grid-cols-4" : "lg:grid-cols-3"} gap-3`}>
+        <dl className={`max-w-7xl mx-auto grid grid-cols-2 ${facts.length > 3 ? "lg:grid-cols-4" : facts.length === 3 ? "lg:grid-cols-3" : "lg:grid-cols-2"} gap-3`}>
           {facts.map((f) => (
             <div key={f.en} className="p-3.5 rounded-xl bg-[#FFF9EF] border border-[#E3D3B3]">
               <dt className="text-[12px] font-semibold uppercase tracking-wider text-[#8A5A00]">

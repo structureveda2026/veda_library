@@ -58,6 +58,7 @@ const VEDA_META = {
       "ऋग्वेद चारों वेदों में प्राचीनतम है। शाकल शाखा में यह १० मण्डल एवं १०२८ सूक्तों में सुरक्षित है। इसके सूक्तों का पाठ होतृ ऋत्विज करते हैं और ये वैदिक यज्ञ, काव्य एवं दर्शन का आधार हैं — प्रथम अग्नि सूक्त से लेकर सृष्टि-विषयक नासदीय सूक्त तक।",
     statsEn: "10 Mandalas · 1,028 Suktas · 10,552 Mantras",
     priestEn: "Hotri",
+    factsEn: { type: "Veda (Shruti)", language: "Vedic Sanskrit", mandalCount: "10 Mandalas", suktaCount: "1,028 Suktas", chiefPriest: "Hotri", chiefRishis: "Madhuchhanda, Vishvamitra, Vamadeva, Atri, Bharadvaja, Vasishtha" },
   },
   yajurveda: {
     hi: "यजुर्वेद",
@@ -72,6 +73,7 @@ const VEDA_META = {
       "यजुर्वेद में यज्ञ सम्पादन हेतु अध्वर्यु द्वारा प्रयुक्त गद्य-पद्यात्मक यजुष् मंत्र हैं। इसकी दो धाराएँ हैं — शुक्ल यजुर्वेद (४० अध्यायों वाली वाजसनेयि संहिता) तथा कृष्ण यजुर्वेद (तैत्तिरीय आदि संहिताएँ)। रुद्राध्याय एवं ईशावास्योपनिषद इसी वेद के अंग हैं।",
     statsEn: "40 Adhyayas · 1,975 Mantras · Shukla & Krishna",
     priestEn: "Adhvaryu",
+    factsEn: { type: "Veda (Shruti)", language: "Vedic Sanskrit", mandalCount: "Shukla & Krishna", suktaCount: "40 Adhyayas · 1,975 Mantras", chiefPriest: "Adhvaryu", chiefRishis: "Yajnavalkya, Tittiri, Vaishampayana, Katha" },
   },
   samaveda: {
     hi: "सामवेद",
@@ -86,6 +88,7 @@ const VEDA_META = {
       "सामवेद में अधिकांशतः ऋग्वेद की ऋचाएँ उद्गाता द्वारा गान हेतु स्वरबद्ध हैं। इसके दो भाग हैं — पूर्वार्चिक एवं उत्तरार्चिक। यह भारतीय शास्त्रीय संगीत का मूल है। केनोपनिषद एवं छान्दोग्योपनिषद इसी वेद से सम्बद्ध हैं।",
     statsEn: "1,875 Mantras · 2 Archikas",
     priestEn: "Udgatri",
+    factsEn: { type: "Veda (Shruti)", language: "Vedic Sanskrit", mandalCount: "2 Archikas (Purva & Uttara)", suktaCount: "1,875 Mantras", chiefPriest: "Udgatri", chiefRishis: "Maharshi Jaimini, Sukarma, Kauthuma, Ranayana" },
   },
   atharvaveda: {
     hi: "अथर्ववेद",
@@ -100,6 +103,7 @@ const VEDA_META = {
       "शौनक एवं पैप्पलाद शाखाओं में सुरक्षित अथर्ववेद में २० काण्ड एवं लगभग ७३० सूक्त हैं। दर्शन के साथ-साथ इसमें आरोग्य, गृह्य कर्म, राजधर्म एवं प्रसिद्ध पृथ्वी सूक्त हैं। मुण्डक, माण्डूक्य एवं प्रश्न उपनिषद इसी वेद के हैं।",
     statsEn: "20 Kandas · ~730 Suktas · 2 Shakhas",
     priestEn: "Brahman",
+    factsEn: { type: "Veda (Shruti)", language: "Vedic Sanskrit", mandalCount: "20 Kandas", suktaCount: "~730 Suktas", chiefPriest: "Brahman", chiefRishis: "Atharva, Angiras, Bhrigu, Pippalada, Shaunaka" },
   },
 };
 
@@ -319,7 +323,8 @@ export default function VedaSubjectView({ subject, isHindi = false }) {
         <div className="max-w-[1200px] mx-auto px-4 sm:px-6 -mt-6 relative z-10">
           <dl className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3">
             {Object.entries(QUICK_INFO_LABELS).map(([key, cfg]) => {
-              const value = quickInfo[key];
+              const enKey = `en${key.charAt(0).toUpperCase()}${key.slice(1)}`;
+              const value = isHindi ? quickInfo[key] : quickInfo[enKey] || meta.factsEn?.[key] || quickInfo[key];
               if (!value) return null;
               const Icon = cfg.icon;
               return (
