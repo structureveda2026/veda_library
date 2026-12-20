@@ -1993,7 +1993,7 @@ export default function SubjectDetailPage({
                     setFilterType("all");
                     setLocalSearch("");
                   }}
-                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#7E0F15] text-white text-xs font-bold shadow-xs hover:bg-[#ffe052] cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#7E0F15] text-white text-xs font-bold shadow-xs hover:bg-[#5A0A0F] transition-colors cursor-pointer"
                 >
                   {isHindi ? "फ़िल्टर रीसेट करें" : "Reset Filter"}
                 </button>

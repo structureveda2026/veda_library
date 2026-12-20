@@ -164,8 +164,13 @@ export default function CollectionsPage({ onSelectArticle }) {
 
             {/* Title & Eyebrow */}
             <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#7E0F15] text-white border border-[#D9A441] text-[13px] font-bold tracking-widest uppercase mb-3 shadow-xs">
-              <Sparkles className="w-3.5 h-3.5 text-[#2A1A12]" />
-              <span>{currentCollection.tag} • {currentCollection.articlesCount}</span>
+              <Sparkles className="w-3.5 h-3.5 text-[#FFE9B0]" />
+              <span>
+                {currentCollection.tag}
+                {currentCollection.items?.length
+                  ? ` • ${currentCollection.items.length} ${isHindi ? "प्रमुख ग्रंथ" : "Curated Texts"}`
+                  : ""}
+              </span>
             </div>
 
             <h1 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-white mb-2 leading-tight">
@@ -550,10 +555,12 @@ export default function CollectionsPage({ onSelectArticle }) {
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
 
-                {/* Article Count Badge */}
-                <span className="absolute top-3 left-3 px-2.5 py-1 rounded-full text-[13px] font-bold bg-black/75 backdrop-blur-xs text-[#D9A441] border border-white/20 shadow-xs">
-                  {col.articlesCount}
-                </span>
+                {/* Curated Texts Count Badge */}
+                {col.items?.length > 0 && (
+                  <span className="absolute top-3 left-3 px-2.5 py-1 rounded-full text-[13px] font-bold bg-black/75 backdrop-blur-xs text-[#D9A441] border border-white/20 shadow-xs">
+                    {col.items.length} {isHindi ? "प्रमुख ग्रंथ" : "Curated Texts"}
+                  </span>
+                )}
 
                 {/* Tradition Tag */}
                 <span className="absolute bottom-3 right-3 px-2.5 py-0.5 rounded-md text-[13px] font-semibold bg-black/75 text-white backdrop-blur-xs font-devanagari border border-white/20">

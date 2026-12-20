@@ -27,7 +27,8 @@ const SCHOLARS_DIRECTORY = [
     title: "समस्त चतुर्वेद प्रधान भाष्यकार (Prime Vedic Commentator)",
     period: "१४वीं शताब्दी (विजयनगर साम्राज्य)",
     tradition: "माधवीय वेदार्थप्रकाश",
-    avatar: "https://images.unsplash.com/photo-1544717305-2782549b5136?w=200&auto=format&fit=crop&q=80",
+    monogram: "सा",
+    avatar: null,
     bio: "विजयनगर साम्राज्य के प्रधान अमात्य एवं वेदविद् जिन्होंने चारों वेदों—ऋग्वेद, यजुर्वेद, सामवेद एवं अथर्ववेद—की संहिताओं तथा ब्राह्मणों पर सांगोपांग प्रामाणिक भाष्य 'वेदार्थप्रकाश' रचा। आधुनिक वैदिक शोध का यह सर्वप्रमुख आधार स्तंभ है।",
     disciplines: ["चतुर्वेद संहिता भाष्य", "ब्राह्मण-आरण्यक मीमांसा", "माधवीय वेदार्थप्रकाश", "वैदिक स्वर प्रक्रिया"],
     works: [
@@ -53,7 +54,8 @@ const SCHOLARS_DIRECTORY = [
     title: "अद्वैत वेदान्त प्रस्थानत्रयी भाष्यकार",
     period: "८वीं शताब्दी (७८८–८२० ई.)",
     tradition: "अद्वैत वेदान्त संन्यास परंपरा",
-    avatar: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=200&auto=format&fit=crop&q=80",
+    monogram: "शं",
+    avatar: null,
     bio: "प्रस्थानत्रयी (दश मुख्य उपनिषद, ब्रह्मसूत्र, और श्रीमद्भगवद्गीता) के अप्रतिम भाष्यकार। उन्होंने वैदिक अद्वैत दर्शन को पुनर्स्थापित किया और चारों दिशाओं में आम्नाय पीठों की स्थापना की।",
     disciplines: ["प्रस्थानत्रयी भाष्य", "शुद्ध अद्वैत दर्शन", "दशनामी संन्यास", "आम्नाय पीठ संस्थापन"],
     works: [
@@ -78,7 +80,8 @@ const SCHOLARS_DIRECTORY = [
     title: "वेदों के संकलनकर्ता एवं अष्टादश पुराण रचयिता",
     period: "द्वापर युग (वैदिक काल)",
     tradition: "वैदिक संकलन व पुराण परंपरा",
-    avatar: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=200&auto=format&fit=crop&q=80",
+    monogram: "व्या",
+    avatar: null,
     bio: "जिन्होंने एक ही वेद के चार विभाग—ऋक्, यजुष्, साम, अथर्व—किए तथा अपने शिष्यों पैल, वैशम्पायन, जैमिनि एवं सुमन्तु को इनकी शिक्षा दी। महाभारत एवं १८ महापुराणों के प्रणेता।",
     disciplines: ["चतुर्वेद विभाजन", "अष्टादश महापुराण", "ब्रह्मसूत्र", "महाभारत इतिहास"],
     works: [
@@ -102,7 +105,8 @@ const SCHOLARS_DIRECTORY = [
     title: "ऋग्वेद एवं अथर्ववेद अनुक्रमणी प्रणेता",
     period: "वैदिक उत्तर काल",
     tradition: "शौनक शाखा एवं सर्वानुक्रमणी",
-    avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200&auto=format&fit=crop&q=80",
+    monogram: "शौ",
+    avatar: null,
     bio: "ऋग्वेद की ऋगविधा एवं अनुक्रमणियों (ऋषि, देवता, छंद सूचकांक) के महान संकलनकर्ता तथा अथर्ववेद की शौनक शाखा के प्रमुख आचार्य। नैमिषारण्य के द्वादशवर्षीय सत्र के कुलपति।",
     disciplines: ["ऋग्वेद प्रातिशाख्य", "सर्वानुक्रमणी विज्ञान", "बृहद्देवता", "शौनक शाखा"],
     works: [
@@ -125,7 +129,8 @@ const SCHOLARS_DIRECTORY = [
     title: "निरुक्त एवं वैदिक शब्दार्थ विज्ञान प्रणेता",
     period: "ई.पू. ७वीं शताब्दी",
     tradition: "वेदांग निरुक्त",
-    avatar: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=200&auto=format&fit=crop&q=80",
+    monogram: "या",
+    avatar: null,
     bio: "वेदों के अर्थ-बोध के लिए अनिवार्य वेदांग 'निरुक्त' के रचयिता। इन्होंने वैदिक शब्दों की व्युत्पत्ति, देवता-विभाजन और ऋचाओं के दार्शनिक अर्थों की वैज्ञानिक मीमांसा प्रस्तुत की।",
     disciplines: ["वेदांग निरुक्त", "निघण्टु व्याख्या", "धातुज-सिद्धांत", "दैवत मीमांसा"],
     works: [
@@ -146,7 +151,8 @@ const SCHOLARS_DIRECTORY = [
     title: "वरिष्ठ वैदिक शोधकर्ता एवं मुख्य संपादक",
     period: "समकालीन (Modern Fellow)",
     tradition: "शुक्ल यजुर्वेद माध्यन्दिन शाखा",
-    avatar: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=200&auto=format&fit=crop&q=80",
+    monogram: "वि",
+    avatar: null,
     bio: "संपूर्णानंद संस्कृत विश्वविद्यालय एवं काशी हिन्दू विश्वविद्यालय के पूर्व शोधार्थी। Veda Library के संपादन बोर्ड के अध्यक्ष तथा श्रीरुद्रम् व यजुर्वेद संहिताओं के भाष्यकार।",
     disciplines: ["शुक्ल यजुर्वेद संहिता", "रुद्राष्टाध्यायी", "वैदिक स्वर विज्ञान", "डिजिटल पांडुलिपि शोध"],
     works: [
@@ -381,12 +387,15 @@ export default function ScholarsPage() {
               {/* Scholar Side Column */}
               <div className="space-y-5">
                 <div className="relative">
-                  <img
-                    src={selectedScholar.avatar}
-                    alt={selectedScholar.name}
-                    className="w-full aspect-square rounded-2xl object-cover border border-[#E3D3B3] shadow-sm ring-2 ring-[#D9A441]"
-                  />
-                  <span className="absolute bottom-2 right-2 text-xs font-bold text-[#2A1A12] bg-[#7E0F15] text-white px-3 py-1 rounded-full shadow-2xs border border-[#D9A441]">
+                  <div className="w-full aspect-square rounded-2xl border border-[#E3D3B3] shadow-sm ring-2 ring-[#D9A441] bg-gradient-to-br from-[#7E0F15] via-[#5A0A0F] to-[#2A0A08] flex flex-col items-center justify-center p-6 text-center select-none">
+                    <span className="font-devanagari text-6xl sm:text-7xl font-bold text-[#FFE9B0] drop-shadow-sm leading-none">
+                      {selectedScholar.monogram || selectedScholar.name.charAt(0)}
+                    </span>
+                    <span className="mt-3 text-xs font-devanagari text-[#FEF7E7]/85 max-w-[14rem] leading-snug">
+                      {selectedScholar.tradition}
+                    </span>
+                  </div>
+                  <span className="absolute bottom-2 right-2 text-xs font-bold bg-[#7E0F15] text-white px-3 py-1 rounded-full shadow-2xs border border-[#D9A441]">
                     {selectedScholar.badge}
                   </span>
                 </div>
@@ -501,13 +510,14 @@ export default function ScholarsPage() {
                 className="group p-6 rounded-2xl bg-[#FFF9EF] border border-[#E3D3B3] hover:border-[#D9A441] shadow-2xs hover:shadow-lg hover:-translate-y-1 transition-all cursor-pointer flex flex-col justify-between"
               >
                 <div className="space-y-4">
-                  {/* Header Avatar & Name */}
+                  {/* Header Monogram & Name */}
                   <div className="flex items-center gap-3.5">
-                    <img
-                      src={s.avatar}
-                      alt={s.name}
-                      className="w-16 h-16 rounded-full object-cover ring-2 ring-[#D9A441] ring-offset-2 shrink-0 shadow-xs"
-                    />
+                    <div
+                      aria-hidden="true"
+                      className="w-16 h-16 rounded-full bg-gradient-to-br from-[#7E0F15] to-[#4A080C] text-[#FFE9B0] font-devanagari text-2xl font-bold flex items-center justify-center ring-2 ring-[#D9A441] ring-offset-2 shrink-0 shadow-xs select-none"
+                    >
+                      {s.monogram || s.name.charAt(0)}
+                    </div>
                     <div>
                       <h3 className="font-serif text-lg font-bold text-[#2A1A12] group-hover:text-[#7E0F15] transition-colors leading-snug">
                         {s.name}
