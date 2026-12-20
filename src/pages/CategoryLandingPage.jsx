@@ -1179,8 +1179,8 @@ export default function CategoryLandingPage({ onOpenSearch }) {
                       role="radio"
                       aria-checked={sortBy === "curated"}
                     >
-                      <span className="sm:hidden">{isHindi ? "प्रामाणिक" : "Curated"}</span>
-                      <span className="hidden sm:inline">{isHindi ? "प्रामाणिक क्रम" : "Curated Order"}</span>
+                      <span className="sm:hidden">{isHindi ? "पारंपरिक" : "Traditional"}</span>
+                      <span className="hidden sm:inline">{isHindi ? "पारंपरिक क्रम" : "Traditional order"}</span>
                     </button>
                     <button
                       type="button"

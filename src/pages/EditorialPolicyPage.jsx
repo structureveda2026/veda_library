@@ -35,7 +35,7 @@ const STAGES = [
     roleEn: "Authorized Editor / Admin",
     roleHi: "अधिकृत संपादक / एडमिन",
     descHi: "अंतिम स्रोत मेटाडेटा, SEO टैग्स व कैनोनिकल यूआरएल के साथ डिजिटल लाइब्रेरी में लाइव।",
-    descEn: "Goes live in the library with final source metadata, SEO tags and a canonical URL.",
+    descEn: "Goes live in the library with final source metadata, SEO tags and a permanent URL.",
   },
   {
     step: "Archived",
@@ -48,7 +48,7 @@ const STAGES = [
 ];
 
 const FIELDS = [
-  { hi: "मूल ग्रंथ का नाम", en: "Canonical scripture title", ex: "ऋग्वेद शाकल संहिता" },
+  { hi: "मूल ग्रंथ का नाम", en: "Original scripture title", ex: "ऋग्वेद शाकल संहिता" },
   { hi: "शाखा व सम्प्रदाय", en: "Shakha & tradition", ex: "माध्यन्दिन / तैत्तिरीय / शौनक" },
   { hi: "विभाजन संदर्भ", en: "Division reference", ex: "Mandala / Kanda / Sukta / Adhyaya / Verse" },
   { hi: "ऋषि, देवता एवं छंद", en: "Rishi, Devata & Chandas", ex: "Seer, presiding deity, metre" },
@@ -217,7 +217,7 @@ export default function EditorialPolicyPage() {
           title: t("संपादकीय नीति", "Editorial Policy"),
           subtitle: t(
             "सनातन ज्ञान परंपरा की शुचिता, प्रामाणिकता और विशुद्धता को अक्षुण्ण रखने हेतु Veda Library द्वारा निर्धारित आचार संहिता।",
-            "The standards Veda Library follows to keep every text canonically accurate, faithfully sourced and academically rigorous.",
+            "How Veda Library checks every text: correct wording, clear sources and careful review.",
           ),
           meta: [t("५-चरणीय समीक्षा", "5-stage review"), t("स्रोत-सत्यापित प्रकाशन", "Source-verified publishing")],
         }}

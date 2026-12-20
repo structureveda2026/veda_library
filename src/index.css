@@ -294,3 +294,9 @@ input[type="search"]::-webkit-search-results-decoration {
     min-width: max(44px, min-content);
   }
 }
+
+/* Section & card titles used by category templates (Vedas, Upanishads, Kalpa) */
+.font-serif-title {
+  font-family: "Noto Serif", "Noto Serif Devanagari", "Cormorant Garamond", Georgia, serif;
+  line-height: 1.25;
+}

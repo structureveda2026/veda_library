@@ -42,7 +42,7 @@ export const TRANSLATIONS = {
     },
     quickSearch: { en: "Quick Search Library", hi: "पुस्तकालय खोजें", hinglish: "Library Khojen" },
     verifiedCorpus: { en: "100% Source-Verified Sanskrit Corpus", hi: "१००% प्रामाणिक संस्कृत एवं वैदिक मूल स्रोत", hinglish: "Source-Verified Sanskrit Corpus" },
-    canonicalStructure: { en: "Text-First Canonical Structure & Pada-Patha", hi: "पद-पाठ एवं शास्त्रीय संरचना आधारित", hinglish: "Text-First Canonical Structure" },
+    canonicalStructure: { en: "Original text first, with pada-patha", hi: "पद-पाठ एवं शास्त्रीय संरचना आधारित", hinglish: "Original text pehle, pada-patha ke saath" },
     digitalHeritage: { en: "Open Digital Heritage for Practitioners & Scholars", hi: "साधकों व शोधार्थियों हेतु मुक्त डिजिटल धरोहर", hinglish: "Open Digital Heritage" }
   },
   home: {

@@ -89,10 +89,10 @@ export default function TermsOfServicePage() {
           items={[
             {
               kicker: t("क. मूल संस्कृत", "A. Original Sanskrit"),
-              title: t("मूल संस्कृत श्लोक एवं मंत्र — सार्वजनिक धरोहर", "Canonical Sanskrit corpus — public domain"),
+              title: t("मूल संस्कृत श्लोक एवं मंत्र — सार्वजनिक धरोहर", "Original Sanskrit texts — public domain"),
               text: t(
                 "समस्त प्राचीन वैदिक एवं शास्त्रीय संस्कृत मूल पाठ सार्वभौमिक मानव धरोहर (Public Domain) हैं। इन पर किसी भी व्यक्ति या संस्था का अनन्य कॉपीराइट नहीं है।",
-                "The ancient Sanskrit root verses, mantras, and canonical scriptures are universal human heritage in the public domain, free from exclusive proprietary ownership.",
+                "The original Sanskrit verses, mantras and scriptures belong to everyone. They are in the public domain and no one owns them.",
               ),
             },
             {

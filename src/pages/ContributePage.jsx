@@ -132,7 +132,7 @@ export default function ContributePage() {
           <p className="max-w-2xl mx-auto font-devanagari text-sm sm:text-base text-stone-300">
             {isHindi
               ? "यदि आप वैदिक पंडित, संस्कृत शोधार्थी, अनुवादक या डिजिटलीकरण स्वयंसेवक हैं, तो ज्ञान की इस अविरल धारा में सहभागी बनें।"
-              : "Collaborate with Veda Library as a verified scholar, translator, or digitization volunteer to preserve rare manuscripts and canonical scriptures."}
+              : "Join as a scholar, translator or volunteer and help us digitise rare manuscripts and scriptures."}
           </p>
         </div>
       </section>

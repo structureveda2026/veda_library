@@ -12,9 +12,9 @@ const PRINCIPLES = [
   {
     icon: BookOpen,
     hi: "मूल पाठ प्राथमिकता (Text-First)",
-    en: "Canonical text first",
+    en: "Original text first",
     dHi: "प्रत्येक श्लोक, मंत्र व सूक्त को शुद्ध देवनागरी लिपि में पदच्छेद (पद-पाठ), अन्वय और स्वर-चिह्नों के साथ संकलित किया जाता है। किसी भी प्रकार की विकृति से रहित मूल पाठ ही सर्वोच्च है।",
-    dEn: "Every verse and mantra is curated in pure Devanagari script with word divisions (pada-patha), prose order (anvaya), and exact svara accents.",
+    dEn: "Every verse and mantra is set in clean Devanagari with word divisions (pada-patha), prose order (anvaya), and exact svara accents.",
   },
   {
     icon: Scale,
@@ -28,7 +28,7 @@ const PRINCIPLES = [
     hi: "शत-प्रतिशत शास्त्रीय प्रमाण",
     en: "Every claim cited",
     dHi: "सायण भाष्य, महीधर भाष्य, आदि शंकराचार्य भाष्य एवं प्रामाणिक संहिताओं के मण्डल, काण्ड, सूक्त, अध्याय व श्लोक संख्या का प्रत्यक्ष उद्धरण दिया जाता है।",
-    dEn: "Exact book, chapter and verse references matching canonical recensions and commentaries (Sayana, Mahidhara, Shankaracharya).",
+    dEn: "Exact book, chapter and verse references matching the standard editions and commentaries (Sayana, Mahidhara, Shankaracharya).",
   },
 ];
 
@@ -172,7 +172,7 @@ export default function AboutPage() {
         title={t("About Veda Structure — मिशन, शास्त्रीय दृष्टिकोण एवं अष्टादश विद्या परंपरा", "About Veda Structure — Mission, Scholarly Lineage & Indic Knowledge Systems")}
         description={t(
           "वेद संरचना का ध्येय: चार वेद, उपनिषद, पुराण, षड् दर्शन, षोडश संस्कार एवं वैदिक मंत्रों का शुद्ध सस्वर देवनागरी पाठ, प्रामाणिक संदर्भ और शोध-आधारित डिजिटल संरक्षण।",
-          "Veda Structure Mission: Digital preservation of the 4 Vedas, Upanishads, Puranas, 6 Classical Darshanas, 16 Samskaras, and Vedic liturgies with rigorous canonical citations.",
+          "Veda Structure Mission: Digital preservation of the 4 Vedas, Upanishads, Puranas, 6 Classical Darshanas, 16 Samskaras, and Vedic liturgies with clear source references.",
         )}
         canonical="/about"
         schema={aboutSchema}

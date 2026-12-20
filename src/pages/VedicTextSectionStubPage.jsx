@@ -95,7 +95,7 @@ export default function VedicTextSectionStubPage({ sectionKey }) {
         <div className="rounded-[12px] border border-[#D9A441]/70 bg-[#FFF9EF] p-6 sm:p-8 shadow-[0_4px_16px_rgba(120,60,10,0.08)]">
           <div className="flex items-center gap-2 text-[#8A5A00] text-[13px] font-bold uppercase tracking-wider mb-2">
             {isDevata ? <Flame className="w-4 h-4" /> : <Scroll className="w-4 h-4" />}
-            <span>{isDevata ? (isHindi ? "वैदिक देवता संकलन" : "Vedic Devata Collection") : (isHindi ? "शास्त्रीय संदर्भ" : "Canonical Archive")}</span>
+            <span>{isDevata ? (isHindi ? "वैदिक देवता संकलन" : "Vedic Devata Collection") : (isHindi ? "शास्त्रीय संदर्भ" : "Source texts")}</span>
           </div>
 
           <h1 className="font-serif text-2xl sm:text-3xl font-bold text-[#7E0F15]">

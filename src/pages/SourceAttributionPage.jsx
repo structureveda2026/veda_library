@@ -37,7 +37,7 @@ export default function SourceAttributionPage() {
       field: t("ग्रंथ / स्रोत शीर्षक", "Source title"),
       desc: t(
         "मूल ग्रंथ का पूर्ण शास्त्रीय नाम (जैसे: 'ऋग्वेद संहिता सायण-भाष्योपेत', 'तैत्तिरीय आरण्यक', 'श्रीमद्भागवत महापुराण')।",
-        "Complete canonical text name, including specific recension and commentary corpus.",
+        "Full name of the text, with the edition (recension) and commentary used.",
       ),
     },
     {

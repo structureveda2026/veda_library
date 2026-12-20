@@ -47,6 +47,7 @@ const JyotishaGrahaRoute = lazy(() =>
   import("./pages/jyotisha/JyotishaPages.jsx").then((m) => ({ default: m.JyotishaGrahaRoute })),
 );
 const NotFoundPage = lazy(() => import("./pages/NotFoundPage.jsx"));
+const SearchResultsPage = lazy(() => import("./pages/SearchResultsPage.jsx"));
 const VedaSuktaDeepLinkRoute = lazy(() =>
   import("./pages/DeepLinkResolverRoutes.jsx").then((m) => ({ default: m.VedaSuktaDeepLinkRoute }))
 );
@@ -239,7 +240,7 @@ function MainLayout() {
           <Route path="/mantra-stotra" element={<MantraStotraHubPage />} />
 
           {/* 8. Search Results: Route: /search?q={query} */}
-          <Route path="/search" element={<KnowledgePage />} />
+          <Route path="/search" element={<SearchResultsPage />} />
 
           {/* 9. Author / Scholar Profile: Route: /scholars/{scholar-slug} */}
           <Route path="/scholars" element={<ScholarsPage />} />

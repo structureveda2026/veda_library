@@ -180,7 +180,7 @@ export default function PuranaItihasaPage({ onOpenSearch }) {
   return (
     <div className="bg-[#FEF7E7] min-h-screen text-[#2A1A12] pb-24">
       <SEO
-        title={isHindi ? "पुराण एवं इतिहास" : "Purana & Itihasa"}
+        title={isHindi ? "पुराण एवं इतिहास | Veda Library" : "Puranas, Ramayana & Mahabharata | Veda Library"}
         description={isHindi ? "पुराण, रामायण, महाभारत और भारतीय ऐतिहासिक ग्रंथों का प्रामाणिक संग्रह।" : "Authentic collection of Puranas, Ramayana, Mahabharata, and Indian historical texts."}
         canonical="/library/purana-itihasa"
       />

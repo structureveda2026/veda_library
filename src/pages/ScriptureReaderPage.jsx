@@ -20,6 +20,10 @@ import {
 } from "../data/scriptures/index.js";
 import UpanishadReaderPage from "./UpanishadReaderPage.jsx";
 import { UPANISHADS_SCRIPTURE_DATA } from "../data/scriptures/upanishadsScriptureData.js";
+import { ITIHASA_SCRIPTURE_DATA } from "../data/scriptures/itihasaScriptureData.js";
+import { PURANAS_SCRIPTURE_DATA } from "../data/scriptures/puranasScriptureData.js";
+import { DARSHANA_SCRIPTURE_DATA } from "../data/scriptures/darshanaScriptureData.js";
+import { VEDAS_SCRIPTURE_DATA } from "../data/scriptures/vedasScriptureData.js";
 import bannerVedaHero from "../assets/images/library/banners/banner-veda-hero-clean.jpg";
 
 export default function ScriptureReaderPage({ onOpenSearch }) {
@@ -86,8 +90,44 @@ export default function ScriptureReaderPage({ onOpenSearch }) {
     );
   }
 
-  const seoTitle = `${scriptureData.title} (${scriptureData.enTitle || ""}) — शुद्ध देवनागरी मूल पाठ एवं त्रिभाषी अर्थ | Veda Library`;
-  const seoDescription = `${scriptureData.title} का प्रामाणिक डिजिटल वाचन संग्रह। शुद्ध देवनागरी संस्कृत श्लोक, हिन्दी भावार्थ, English Translation एवं सरल हिंग्लिश व्याख्या।`;
+  const rawLabel = scriptureData.title || scriptureData.label || "";
+  const labelMatch = rawLabel.match(/^(.*?)\s*\((.*)\)\s*$/);
+  const hiTitle = (labelMatch ? labelMatch[1] : rawLabel).trim() || rawLabel;
+  const hiSubtitle = labelMatch ? labelMatch[2].trim() : "";
+  const slugKey = (slug || "bhagavad-gita").split("/").pop();
+  const enTitle =
+    scriptureData.enTitle ||
+    slugKey
+      .split("-")
+      .filter(Boolean)
+      .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
+      .join(" ");
+
+  const sectionInfo = (() => {
+    if (ITIHASA_SCRIPTURE_DATA[slugKey]) return { en: "Itihasa", hi: "इतिहास", to: "/puranas" };
+    if (PURANAS_SCRIPTURE_DATA[slugKey]) return { en: "Puranas", hi: "पुराण", to: "/puranas" };
+    if (DARSHANA_SCRIPTURE_DATA[slugKey]) return { en: "Darshanas", hi: "दर्शन", to: "/darshanas" };
+    if (VEDAS_SCRIPTURE_DATA[slugKey]) return { en: "Vedas", hi: "वेद", to: "/library/veda" };
+    return { en: "Knowledge", hi: "ज्ञान", to: "/library/knowledge" };
+  })();
+
+  const displayTitle = isHindi ? hiTitle : enTitle;
+  const chapterCount = scriptureData.chapters?.length || 0;
+  const verseCount = (scriptureData.chapters || []).reduce((n, c) => n + (c.items?.length || 0), 0);
+
+  const seoTitle = `${enTitle} (${hiTitle}) — Sanskrit text with meaning | Veda Library`;
+  const seoDescription = `Read ${enTitle} (${hiTitle}) in Devanagari Sanskrit with Hindi, English and Hinglish meaning on Veda Library.${scriptureData.sourceTotal ? " " + scriptureData.sourceTotal + "." : ""}`;
+
+  const facts = [
+    { en: "Language", hi: "भाषा", value: isHindi ? "संस्कृत (देवनागरी)" : "Sanskrit (Devanagari)" },
+    { en: "Full text", hi: "पूर्ण ग्रंथ", value: scriptureData.sourceTotal || (isHindi ? "—" : "—") },
+    {
+      en: "On this site",
+      hi: "यहाँ उपलब्ध",
+      value: isHindi ? `${chapterCount} अध्याय · ${verseCount} श्लोक` : `${chapterCount} chapters · ${verseCount} verses`,
+    },
+    ...(scriptureData.editionNote ? [{ en: "Edition", hi: "संस्करण", value: scriptureData.editionNote }] : []),
+  ];
 
   return (
     <div className="min-h-screen bg-[#FEF7E7] pb-24 text-[#2A1A12]">
@@ -95,111 +135,67 @@ export default function ScriptureReaderPage({ onOpenSearch }) {
         title={seoTitle}
         description={seoDescription}
         canonical={`/read/${slug}`}
-        keywords={[scriptureData.title, scriptureData.enTitle, "Veda Library", "Scripture Reader"].filter(Boolean)}
+        keywords={[hiTitle, enTitle, "Veda Library", "Sanskrit text"].filter(Boolean)}
       />
 
-      {/* 1. Breadcrumbs Ribbon */}
-      <div className="bg-[#FFF9EF] border-b border-[#E3D3B3] py-3.5 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-7xl mx-auto flex items-center gap-2 text-xs font-medium text-[#6B5A4A] flex-wrap">
-          <Link
-            to="/library"
-            className="hover:text-[#2A1A12] transition-colors flex items-center gap-1"
-          >
+      {/* 1. Breadcrumbs */}
+      <nav aria-label="Breadcrumb" className="bg-[#FFF9EF] border-b border-[#E3D3B3] py-3 px-4 sm:px-6 lg:px-8">
+        <div className="max-w-7xl mx-auto flex items-center gap-2 text-[13px] font-medium text-[#6B5A4A] flex-wrap">
+          <Link to="/" className="hover:text-[#7E0F15] transition-colors flex items-center gap-1 min-h-[32px]">
             <Home className="w-3.5 h-3.5 text-[#D9A441]" />
-            <span>Library</span>
+            <span>{isHindi ? "होम" : "Home"}</span>
           </Link>
           <span className="text-[#D9A441]">›</span>
-          <Link to="/library/knowledge" className="hover:text-[#2A1A12] transition-colors">
-            {isHindi ? "ज्ञान अन्वेषण" : "Knowledge"}
+          <Link to={sectionInfo.to} className="hover:text-[#7E0F15] transition-colors min-h-[32px] inline-flex items-center">
+            {isHindi ? sectionInfo.hi : sectionInfo.en}
           </Link>
           <span className="text-[#D9A441]">›</span>
-          <span className="text-[#2A1A12] font-bold">
-            {scriptureData.title}
-          </span>
+          <span className="text-[#7E0F15] font-semibold">{displayTitle}</span>
         </div>
-      </div>
+      </nav>
 
-      {/* 2. Hero Section with banner-veda-hero-clean.jpg */}
-      <section className="relative overflow-hidden bg-[#FEF7E7] text-[#2A1A12] py-5 sm:py-8 px-3.5 sm:px-6 lg:px-8 border-b border-[#E3D3B3]">
+      {/* 2. Hero */}
+      <section className="relative overflow-hidden text-white py-10 sm:py-14 px-4 sm:px-6 lg:px-8">
         <div className="absolute inset-0 z-0">
-          <img
-            src={bannerVedaHero}
-            alt={scriptureData.title}
-            className="w-full h-full object-cover object-center opacity-90"
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#5A0A0F]/85 via-[#2A1A12]/55 to-[#2A1A12]/20" />
+          <img src={bannerVedaHero} alt="" aria-hidden="true" className="w-full h-full object-cover object-center" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#4A080C]/95 via-[#3A1A10]/75 to-[#2A1A12]/55" />
         </div>
 
-        <div className="relative z-10 max-w-5xl mx-auto text-center space-y-3">
-          <span className="inline-flex items-center gap-1.5 text-[12px] font-bold uppercase tracking-widest bg-[#7E0F15] text-white border border-[#D9A441] px-3.5 py-1 rounded-full shadow-xs">
-            <Sparkles className="w-3.5 h-3.5 text-[#D9A441]" />
-            <span>{scriptureData.category || "शास्त्रीय ग्रंथ वाचन"}</span>
+        <div className="relative z-10 max-w-4xl mx-auto text-center">
+          <span className="inline-flex items-center gap-1.5 text-[12px] font-semibold uppercase tracking-[0.14em] bg-[#D9A441] text-[#4A080C] px-3.5 py-1 rounded-full">
+            <BookOpen className="w-3.5 h-3.5" />
+            <span>{isHindi ? sectionInfo.hi : sectionInfo.en}</span>
           </span>
 
-          <h1 className="font-serif text-3xl sm:text-4xl md:text-5xl font-extrabold text-white tracking-tight drop-shadow-md">
-            {scriptureData.title}
+          <h1 className="mt-4 font-serif text-4xl sm:text-5xl font-bold tracking-tight text-white">
+            {displayTitle}
           </h1>
-
-          {scriptureData.enTitle && (
-            <p className="font-serif text-base sm:text-xl text-[#8A5A00] font-semibold">
-              {scriptureData.enTitle}
-            </p>
+          <p className="mt-2 font-devanagari text-lg sm:text-xl text-[#F3D58A]">
+            {isHindi ? enTitle : hiTitle}
+          </p>
+          {hiSubtitle && (
+            <p className="mt-1 font-devanagari text-sm text-white/80">{hiSubtitle}</p>
           )}
-
-          <p className="text-xs sm:text-sm text-[#E0E0E0] font-devanagari max-w-2xl mx-auto leading-relaxed drop-shadow-xs">
-            {scriptureData.description || "शुद्ध देवनागरी संस्कृत मूल पाठ, पदच्छेद, सस्वर उच्चारण एवं त्रिभाषी भावार्थ (हिन्दी, English, हिंग्लिश)।"}
+          <p className="mt-4 text-sm sm:text-base text-white/85 max-w-2xl mx-auto leading-relaxed">
+            {isHindi
+              ? "देवनागरी मूल पाठ, साथ में हिन्दी, English और Hinglish अर्थ। नीचे अध्याय चुनें और पढ़ना शुरू करें।"
+              : "The Sanskrit text in Devanagari with Hindi, English and Hinglish meaning. Pick a chapter below to start reading."}
           </p>
         </div>
       </section>
 
-      {/* 3. 5-Pillar Canonical Metadata Strip */}
-      <div className="bg-[#FEF7E7] border-b border-[#E3D3B3] py-3.5 px-3.5 sm:px-6 lg:px-8 shadow-xs">
-        <div className="max-w-7xl mx-auto grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3.5 text-xs">
-          <div className="p-3 rounded-xl bg-[#FFF9EF] border border-[#E3D3B3] shadow-2xs">
-            <span className="block text-[13px] font-bold uppercase tracking-wider text-[#6B5A4A] mb-0.5">
-              ग्रंथ वर्ग • CANON
-            </span>
-            <span className="font-bold text-[#2A1A12] truncate block text-sm">
-              {scriptureData.category || "वेदाङ्ग / शास्त्र"}
-            </span>
-          </div>
-
-          <div className="p-3 rounded-xl bg-[#FFF9EF] border border-[#E3D3B3] shadow-2xs">
-            <span className="block text-[13px] font-bold uppercase tracking-wider text-[#6B5A4A] mb-0.5">
-              भाषा एवं लिपि • SCRIPT
-            </span>
-            <span className="font-bold text-[#2A1A12] block text-sm">
-              संस्कृत (शुद्ध देवनागरी)
-            </span>
-          </div>
-
-          <div className="p-3 rounded-xl bg-[#FFF9EF] border border-[#E3D3B3] shadow-2xs">
-            <span className="block text-[13px] font-bold uppercase tracking-wider text-[#6B5A4A] mb-0.5">
-              अध्याय संख्या • CHAPTERS
-            </span>
-            <span className="font-extrabold text-[#8A5A00] block text-sm">
-              {scriptureData.chapters?.length || 0} अध्याय / सूक्त
-            </span>
-          </div>
-
-          <div className="p-3 rounded-xl bg-[#FFF9EF] border border-[#E3D3B3] shadow-2xs">
-            <span className="block text-[13px] font-bold uppercase tracking-wider text-[#6B5A4A] mb-0.5">
-              ऋषि / दृष्टा • SAGE
-            </span>
-            <span className="font-bold text-[#2A1A12] truncate block text-sm">
-              {scriptureData.rishi || scriptureData.author || "परंपरागत महर्षि"}
-            </span>
-          </div>
-
-          <div className="p-3 rounded-xl bg-[#FFF9EF] border border-[#E3D3B3] shadow-2xs">
-            <span className="block text-[13px] font-bold uppercase tracking-wider text-[#6B5A4A] mb-0.5">
-              कुल परिमाण • VERSES
-            </span>
-            <span className="font-bold text-[#2A1A12] truncate block text-sm">
-              {scriptureData.sourceTotal || "संपूर्ण प्रामाणिक पाठ"}
-            </span>
-          </div>
-        </div>
+      {/* 3. Key facts */}
+      <div className="bg-[#FEF7E7] border-b border-[#E3D3B3] py-4 px-4 sm:px-6 lg:px-8">
+        <dl className={`max-w-7xl mx-auto grid grid-cols-2 ${facts.length > 3 ? "lg:grid-cols-4" : "lg:grid-cols-3"} gap-3`}>
+          {facts.map((f) => (
+            <div key={f.en} className="p-3.5 rounded-xl bg-[#FFF9EF] border border-[#E3D3B3]">
+              <dt className="text-[12px] font-semibold uppercase tracking-wider text-[#8A5A00]">
+                {isHindi ? f.hi : f.en}
+              </dt>
+              <dd className="mt-1 font-semibold text-[#2A1A12] text-sm leading-snug font-devanagari">{f.value}</dd>
+            </div>
+          ))}
+        </dl>
       </div>
 
       {/* 4. Main Scripture Reader Area */}

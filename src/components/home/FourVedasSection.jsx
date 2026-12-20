@@ -78,7 +78,7 @@ export default function FourVedasSection() {
               <p className="font-serif text-[13px] sm:text-[15px] font-semibold text-[#5C1412] mt-0.5 leading-snug">
                 {isHindi ? veda.english : veda.hindi}
               </p>
-              <p className="text-[13px] font-medium text-[#5A4634] mt-0.5 line-clamp-1">
+              <p className="text-[12.5px] sm:text-[13px] font-medium text-[#5A4634] mt-0.5 leading-snug line-clamp-2">
                 {isHindi ? veda.subtitleHi : veda.subtitleEn}
               </p>
               <span className="mt-2 inline-flex items-center justify-center gap-1 min-h-[36px] px-3.5 py-1 rounded-full bg-[#7E0F15] group-hover:bg-[#5A0A0F] text-white text-[13px] font-semibold shadow-xs transition-colors">

@@ -270,7 +270,7 @@ export default function VedaSubjectView({ subject, isHindi = false }) {
             className="w-full h-full object-cover object-right"
           />
           <div className="hidden md:block absolute inset-0 bg-[linear-gradient(90deg,rgba(254,247,231,0.86)_0%,rgba(254,247,231,0.6)_30%,rgba(254,247,231,0.16)_52%,rgba(254,247,231,0)_68%)]" />
-          <div className="md:hidden absolute inset-0 bg-gradient-to-b from-[#FEF7E7]/75 via-[#FEF7E7]/55 to-[#FEF7E7]/35" />
+          <div className="md:hidden absolute inset-0 bg-gradient-to-b from-[#FEF7E7]/95 via-[#FEF7E7]/88 to-[#FEF7E7]/70" />
         </div>
         <div className="relative max-w-[1200px] mx-auto px-4 sm:px-6 pt-5 pb-10 sm:pb-14">
           <Breadcrumb

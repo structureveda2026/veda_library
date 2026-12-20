@@ -437,11 +437,19 @@ export default function UpanishadsCategoryView({ isHindi = false }) {
             </button>
           </div>
         ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+          <div className="grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-5">
             {paginatedUpanishads.map((item) => (
               <article
                 key={item.id}
                 onClick={() => navigate(`/library/upanishads/${item.slug}`)}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    navigate(`/library/upanishads/${item.slug}`);
+                  }
+                }}
+                role="link"
+                tabIndex={0}
                 className="group rounded-[12px] border border-[#E3D3B3] hover:border-[#B8893A] bg-[#FFFAF0] shadow-[0_1px_2px_rgba(60,30,10,0.06)] overflow-hidden flex flex-col justify-between transition-colors cursor-pointer"
               >
                 <div>
@@ -453,8 +461,8 @@ export default function UpanishadsCategoryView({ isHindi = false }) {
                       className="w-full h-full object-cover object-top group-hover:scale-[1.02] transition-transform duration-300"
                     />
                   </div>
-                  <div className="p-4 pb-2">
-                    <h3 className="font-serif-title text-[17px] font-bold text-[#2A1A12] group-hover:text-[#7E0F15] leading-snug">
+                  <div className="p-3 sm:p-4 pb-2">
+                    <h3 className="font-serif-title text-[15px] sm:text-[17px] font-bold text-[#2A1A12] group-hover:text-[#7E0F15] leading-snug">
                       {isHindi ? item.name : item.enName}
                     </h3>
                     <p className="font-devanagari text-[14.5px] font-semibold text-[#7E0F15] mt-0.5">
@@ -463,12 +471,12 @@ export default function UpanishadsCategoryView({ isHindi = false }) {
                     <span className="inline-block mt-2 px-2.5 py-0.5 rounded-[6px] bg-[#F5E6C4] text-[#6B4A14] text-[12px] font-semibold">
                       {item.vedaTag}
                     </span>
-                    <p className="mt-2 text-[13.5px] text-[#5C4938] leading-snug line-clamp-2">
+                    <p className="hidden sm:block mt-2 text-[13.5px] text-[#5C4938] leading-snug line-clamp-2">
                       {isHindi ? item.hiDesc : item.enDesc}
                     </p>
                   </div>
                 </div>
-                <div className="px-4 pb-4 pt-2">
+                <div className="px-3 sm:px-4 pb-3 sm:pb-4 pt-1 sm:pt-2">
                   <span className="text-[13.5px] font-semibold text-[#7E0F15] group-hover:underline">
                     {isHindi ? "पढ़ें →" : "Read →"}
                   </span>
@@ -489,7 +497,7 @@ export default function UpanishadsCategoryView({ isHindi = false }) {
                   key={p}
                   type="button"
                   onClick={() => updateUrlParams({ page: p })}
-                  className={`w-8 h-8 rounded-[6px] text-[13.5px] font-semibold cursor-pointer border transition-colors ${
+                  className={`w-10 h-10 rounded-[8px] text-[13.5px] font-semibold cursor-pointer border transition-colors ${
                     p === safePage
                       ? "bg-[#7E0F15] text-white border-[#7E0F15]"
                       : "bg-[#FFFAF0] text-[#3A2A1E] border-[#E3D3B3] hover:border-[#B8893A]"
@@ -502,7 +510,7 @@ export default function UpanishadsCategoryView({ isHindi = false }) {
                 <button
                   type="button"
                   onClick={() => updateUrlParams({ page: safePage + 1 })}
-                  className="px-3 h-8 rounded-[6px] bg-[#FFFAF0] text-[#3A2A1E] border border-[#E3D3B3] hover:border-[#B8893A] text-[13.5px] font-medium cursor-pointer"
+                  className="px-3 h-10 rounded-[8px] bg-[#FFFAF0] text-[#3A2A1E] border border-[#E3D3B3] hover:border-[#B8893A] text-[13.5px] font-medium cursor-pointer"
                 >
                   {isHindi ? "अगला →" : "Next →"}
                 </button>

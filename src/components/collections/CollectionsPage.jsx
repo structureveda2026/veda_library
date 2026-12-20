@@ -168,7 +168,7 @@ export default function CollectionsPage({ onSelectArticle }) {
               <span>
                 {currentCollection.tag}
                 {currentCollection.items?.length
-                  ? ` • ${currentCollection.items.length} ${isHindi ? "प्रमुख ग्रंथ" : "Curated Texts"}`
+                  ? ` • ${currentCollection.items.length} ${isHindi ? "प्रमुख ग्रंथ" : "texts"}`
                   : ""}
               </span>
             </div>
@@ -558,7 +558,7 @@ export default function CollectionsPage({ onSelectArticle }) {
                 {/* Curated Texts Count Badge */}
                 {col.items?.length > 0 && (
                   <span className="absolute top-3 left-3 px-2.5 py-1 rounded-full text-[13px] font-bold bg-black/75 backdrop-blur-xs text-[#D9A441] border border-white/20 shadow-xs">
-                    {col.items.length} {isHindi ? "प्रमुख ग्रंथ" : "Curated Texts"}
+                    {col.items.length} {isHindi ? "प्रमुख ग्रंथ" : "texts"}
                   </span>
                 )}
 

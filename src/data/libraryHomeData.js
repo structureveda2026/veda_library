@@ -29,7 +29,7 @@ export const TRUST_STRIP_ITEMS = [
     title: "Text-First Archive",
     hindiTitle: "मूल पाठ संग्रह",
     subtitle: "मूल पाठ एवं प्रामाणिक व्याख्या",
-    enSubtitle: "Canonical text & authentic commentary",
+    enSubtitle: "Original text with trusted commentary",
     accent: "#FFD21F"
   },
   {
@@ -935,7 +935,7 @@ export const ROADMAP_STAGES = [
     statusHi: "सक्रिय",
     statusEn: "Active",
     descHi: "विशुद्ध देवनागरी पाठ संकलन",
-    descEn: "Canonical Devanagari root text compilation"
+    descEn: "Root texts in Devanagari"
   },
   {
     step: "02",

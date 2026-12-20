@@ -2476,7 +2476,7 @@ export default function SubjectDetailPage({
                   <h3 className="font-serif text-lg font-bold text-[#2A1A12]">
                     {isHindi
                       ? "इस शाखा में अभी पाठ संकलित किए जा रहे हैं"
-                      : "Texts for this branch are being curated"}
+                      : "Texts for this branch are being added"}
                   </h3>
                   <p className="text-xs text-[#6B5A4A] max-w-md mx-auto">
                     {isHindi

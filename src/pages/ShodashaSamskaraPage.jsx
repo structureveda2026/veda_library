@@ -132,7 +132,7 @@ export default function ShodashaSamskaraPage() {
       "@type": "WebPage",
       name: isHindi
         ? "षोडश (१६) संस्कार — वैदिक विधि, सस्वर मन्त्र एवं वैज्ञानिक रहस्य"
-        : "16 Vedic Samskaras — Canonical Rituals, Accented Mantras & Scientific Significance",
+        : "16 Vedic Samskaras — Rituals, Mantras & Meaning | Veda Library",
       description:
         "गर्भाधान से अन्त्येष्टि तक १६ सनातन वैदिक संस्कारों का संपूर्ण प्रमाणिक संग्रह। पारस्कर एवं आश्वलायन गृह्यसूत्र आधारित विधि, सस्वर मन्त्र एवं आयुर्वेद सम्मत महत्व।",
       url: "https://library.vedastructure.com/library/samskaras"
@@ -145,7 +145,7 @@ export default function ShodashaSamskaraPage() {
         title={
           isHindi
             ? "षोडश (१६) संस्कार — वैदिक विधि, सस्वर मन्त्र एवं वैज्ञानिक महत्व"
-            : "16 Vedic Samskaras — Canonical Rituals, Accented Mantras & Significance"
+            : "16 Vedic Samskaras — Rituals, Mantras & Meaning"
         }
         description="गर्भाधान, पुंसवन, सीमन्तोन्नयन, जातकर्म, नामकरण, उपनयन, विवाह एवं अन्त्येष्टि सहित समस्त १६ वैदिक संस्कारों का प्रामाणिक विवरण, सस्वर मन्त्र व आयुर्वेद सम्मत विज्ञान।"
         canonical="/library/samskaras"
@@ -201,29 +201,23 @@ export default function ShodashaSamskaraPage() {
           </p>
 
           {/* Ribbon Stats */}
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3 max-w-3xl pt-2">
+          <div className="grid grid-cols-3 gap-2.5 sm:gap-3 max-w-2xl pt-2">
             <div className="p-3 rounded-xl bg-[#FFF9EF] border border-[#E3D3B3]">
-              <div className="text-[#7E0F15] font-bold text-lg sm:text-xl font-serif">१६</div>
+              <div className="text-[#7E0F15] font-bold text-lg sm:text-xl font-serif">{isHindi ? "१६" : "16"}</div>
               <div className="text-[13px] text-[#5A4634] font-medium">
-                {isHindi ? "पावन संस्कार" : "16 Samskaras"}
+                {isHindi ? "पावन संस्कार" : "Samskaras"}
               </div>
             </div>
             <div className="p-3 rounded-xl bg-[#FFF9EF] border border-[#E3D3B3]">
-              <div className="text-[#7E0F15] font-bold text-lg sm:text-xl font-serif">४</div>
+              <div className="text-[#7E0F15] font-bold text-lg sm:text-xl font-serif">{isHindi ? "४" : "4"}</div>
               <div className="text-[13px] text-[#5A4634] font-medium">
                 {isHindi ? "जीवन अवस्थाएँ" : "Life Stages"}
               </div>
             </div>
             <div className="p-3 rounded-xl bg-[#FFF9EF] border border-[#E3D3B3]">
-              <div className="text-[#7E0F15] font-bold text-lg sm:text-xl font-serif">८+</div>
+              <div className="text-[#7E0F15] font-bold text-lg sm:text-xl font-serif">{isHindi ? "८+" : "8+"}</div>
               <div className="text-[13px] text-[#5A4634] font-medium">
                 {isHindi ? "शास्त्रीय ग्रन्थ व स्रोत" : "Source Texts"}
-              </div>
-            </div>
-            <div className="p-3 rounded-xl bg-[#FFF9EF] border border-[#E3D3B3]">
-              <div className="text-[#7E0F15] font-bold text-lg sm:text-xl font-serif">१००%</div>
-              <div className="text-[13px] text-[#5A4634] font-medium">
-                {isHindi ? "सस्वर मन्त्र व विधि" : "Accented Mantras"}
               </div>
             </div>
           </div>
@@ -242,13 +236,13 @@ export default function ShodashaSamskaraPage() {
               key={item.id}
               type="button"
               onClick={() => handleQuickJump(item)}
-              className={`px-2.5 py-1 rounded-lg shrink-0 transition-all font-medium whitespace-nowrap cursor-pointer ${
+              className={`px-3 min-h-[36px] text-[13px] rounded-lg shrink-0 transition-all font-medium whitespace-nowrap cursor-pointer ${
                 expandedId === item.id
                   ? "bg-[#7E0F15] text-[#D9A441] font-bold shadow-xs"
                   : "bg-[#FFF9EF] text-[#6B5A4A] hover:text-[#2A1A12] hover:bg-[#F0EBE0] border border-[#E5E0D5]"
               }`}
             >
-              {item.id}. {isHindi ? item.nameHi.replace(" संस्कार", "") : item.slug}
+              {item.id}. {isHindi ? item.nameHi.replace(" संस्कार", "") : item.nameEn.replace(/ Samskara$/, "")}
             </button>
           ))}
         </div>

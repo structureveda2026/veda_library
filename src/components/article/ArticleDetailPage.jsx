@@ -1583,7 +1583,7 @@ export default function ArticleDetailPage({ onNavigateHome, onNavigateKnowledge 
                 <div id="content-4" className="space-y-3">
                   <h2 className="font-serif text-lg sm:text-xl font-bold text-[#2A1A12] border-b border-[#E3D3B3] pb-2 flex items-center justify-between">
                     <span>{isHindi ? "४. मूल स्रोत एवं संदर्भ" : "4. Sources & References"}</span>
-                    <span className="text-[13px] font-normal text-[#888888]">Canonical Sources</span>
+                    <span className="text-[13px] font-normal text-[#888888]">Original sources</span>
                   </h2>
                   <div className="border border-[#E3D3B3] rounded-xl overflow-x-auto shadow-xs bg-[#FFF9EF]">
                     <table className="w-full text-xs font-devanagari divide-y divide-[#E3D3B3] min-w-[280px]">
