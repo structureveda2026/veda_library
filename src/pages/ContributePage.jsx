@@ -1,5 +1,6 @@
 ﻿import React, { useState } from "react";
 import { Link } from "react-router-dom";
+import { PageHero } from "../components/legal/PolicyLayout.jsx";
 import SEO from "../components/common/SEO.jsx";
 import { useLanguage } from "../context/LanguageContext.jsx";
 import {
@@ -93,49 +94,22 @@ export default function ContributePage() {
         schema={contributeSchema}
       />
 
-      {/* Standardized Breadcrumbs Bar */}
-      <div className="bg-[#FFF9EF] border-b border-[#E3D3B3] py-3.5 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-7xl mx-auto flex items-center gap-2 text-xs text-[#6B5A4A]">
-          <Link to="/library" className="hover:text-[#2A1A12] flex items-center gap-1 font-medium transition-colors">
-            <Home className="w-3.5 h-3.5 text-[#D9A441]" />
-            <span>{isHindi ? "पुस्तकालय" : "Library"}</span>
-          </Link>
-          <span className="text-[#D9A441]">›</span>
-          <span className="text-[#2A1A12] font-bold">
-            {isHindi ? "योगदान निर्देशिका" : "Contribute Guidelines"}
-          </span>
-        </div>
-      </div>
-
-      {/* Hero */}
-      <section className="relative bg-[#FEF7E7] text-[#2A1A12] py-5 sm:py-8 px-3.5 sm:px-6 lg:px-8 border-b-2 border-[#D9A441] overflow-hidden">
-        <div className="absolute inset-0 z-0">
-          <img
-            src={bannerFireRitual}
-            alt="Contribute"
-            className="w-full h-full object-cover object-center opacity-85 scale-102 transition-transform duration-1000"
-          />
-          <div className="absolute inset-0 bg-gradient-to-b from-black/45 via-black/30 to-black/60" />
-          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-transparent via-black/20 to-black/40" />
-        </div>
-
-        <div className="relative z-10 max-w-4xl mx-auto text-center space-y-3">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#1C1C1C] border border-[#D9A441]/50 text-[#8A5A00] text-xs font-bold uppercase tracking-wider">
-            <HeartHandshake className="w-3.5 h-3.5" />
-            <span>{isHindi ? "विद्वान एवं स्वयंसेवक सहयोग" : "Scholarly Contribution & Volunteering"}</span>
-          </div>
-
-          <h1 className="font-serif text-3xl sm:text-4xl font-bold tracking-tight text-white">
-            {isHindi ? "सनातन ज्ञान परंपरा के संरक्षण में अपना योगदान दें" : "Contribute to Preserving the Sacred Vedic Knowledge Archive"}
-          </h1>
-
-          <p className="max-w-2xl mx-auto font-devanagari text-sm sm:text-base text-stone-300">
-            {isHindi
-              ? "यदि आप वैदिक पंडित, संस्कृत शोधार्थी, अनुवादक या डिजिटलीकरण स्वयंसेवक हैं, तो ज्ञान की इस अविरल धारा में सहभागी बनें।"
-              : "Join as a scholar, translator or volunteer and help us digitise rare manuscripts and scriptures."}
-          </p>
-        </div>
-      </section>
+      <PageHero
+        image={bannerFireRitual}
+        imagePosition="center"
+        crumbs={[
+          { label: isHindi ? "होम" : "Home", path: "/" },
+          { label: isHindi ? "परिचय" : "About", path: "/about" },
+          { label: isHindi ? "योगदान निर्देशिका" : "Contribution Guidelines" },
+        ]}
+        title={isHindi ? "योगदान निर्देशिका" : "Contribution Guidelines"}
+        tagline={isHindi ? "अपना ज्ञान वेद पुस्तकालय के साथ साझा करें" : "Share your knowledge with Veda Library"}
+        subtitle={
+          isHindi
+            ? "वैदिक पंडित, संस्कृत शोधार्थी, अनुवादक और स्वयंसेवक — आलेख, अनुवाद और दुर्लभ पांडुलिपियाँ जोड़ने में हमारी मदद करें।"
+            : "Scholars, translators and volunteers are welcome to contribute articles, translations and rare manuscripts."
+        }
+      />
 
       {/* Main Container */}
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-8 space-y-6 sm:space-y-8">

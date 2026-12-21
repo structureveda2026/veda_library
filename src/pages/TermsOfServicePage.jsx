@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { AlertTriangle, Award, BookOpen, Check, Copy, FileText, Scale, ShieldAlert, GraduationCap, Quote } from "lucide-react";
+import bannerAltarImg from "../assets/images/library/banners/banner-altar.jpg";
 import SEO from "../components/common/SEO.jsx";
 import { useLanguage } from "../context/LanguageContext.jsx";
 import PolicyLayout, { Bullets, Callout, InfoGrid, P } from "../components/legal/PolicyLayout.jsx";
@@ -180,7 +181,10 @@ export default function TermsOfServicePage() {
         current="terms"
         hero={{
           crumbs: [{ label: t("होम", "Home"), path: "/" }, { label: t("नियम एवं शर्तें", "Terms of Service") }],
-          eyebrow: t("सेवा नियम एवं उद्धरण संहिता", "Terms & citation code"),
+          tagline: t("वेद पुस्तकालय का उपयोग करते हुए आप इन नियमों से सहमत होते हैं", "By using Veda Library, you agree to these terms"),
+          shloka: "सत्यं वद धर्मं चर",
+          image: bannerAltarImg,
+          imagePosition: "right center",
           title: t("नियम एवं शर्तें", "Terms of Service"),
           subtitle: t(
             "सनातन वैदिक ज्ञान की प्रामाणिकता, निष्पक्षता एवं मर्यादा की रक्षा हेतु निर्धारित उपयोग नियम। कृपया पुस्तकालय का उपयोग करने से पूर्व इन्हें ध्यानपूर्वक पढ़ें।",

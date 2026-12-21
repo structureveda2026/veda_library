@@ -1,5 +1,6 @@
 import React from "react";
 import { BookOpen, CheckCircle2, Database, GitBranch, ShieldCheck, Library, BadgeCheck } from "lucide-react";
+import bannerSacredImg from "../assets/images/library/banners/banner-sacred-details.jpg";
 import SEO from "../components/common/SEO.jsx";
 import { useLanguage } from "../context/LanguageContext.jsx";
 import PolicyLayout, { Callout, InfoGrid, P } from "../components/legal/PolicyLayout.jsx";
@@ -171,7 +172,10 @@ export default function SourceAttributionPage() {
             { label: t("संपादकीय नीति", "Editorial"), path: "/editorial-policy" },
             { label: t("स्रोत एवं उद्धरण नीति", "Source & Attribution") },
           ],
-          eyebrow: t("शास्त्र प्रमाण एवं शोध मर्यादा", "Bibliographic integrity"),
+          tagline: t("हर पाठ का स्पष्ट स्रोत", "Every text, traced to its source"),
+          shloka: "प्रमाणं शास्त्रम्",
+          image: bannerSacredImg,
+          imagePosition: "right center",
           title: t("स्रोत एवं उद्धरण नीति", "Source & Attribution Policy"),
           subtitle: t(
             "प्रत्येक श्लोक, मंत्र व आलेख के पीछे प्रामाणिक ग्रंथ, मुद्रित संस्करण और पाण्डुलिपि का स्पष्ट संदर्भ। वेद पुस्तकालय में अप्रमाणित अथवा बनावटी सामग्री पूर्णतः वर्जित है।",

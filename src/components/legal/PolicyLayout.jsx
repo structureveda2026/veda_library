@@ -20,30 +20,42 @@ import bannerSanctum from "../../assets/images/library/banners/banner-sanctum.jp
 /* Shared building blocks for About / policy pages                     */
 /* ------------------------------------------------------------------ */
 
-export function PageHero({ crumbs, eyebrow, title, subtitle, meta = [], image = bannerSanctum, children }) {
+export function PageHero({ crumbs, eyebrow, tagline, shloka, title, subtitle, meta = [], image = bannerSanctum, imagePosition = "center", children }) {
+  const lead = tagline || eyebrow;
   return (
-    <section className="relative overflow-hidden border-b border-[#E3D3B3]">
-      <div className="absolute inset-0" aria-hidden="true">
-        <img src={image} alt="" className="w-full h-full object-cover object-right" />
-        <div className="hidden md:block absolute inset-0 bg-[linear-gradient(90deg,rgba(254,247,231,0.96)_0%,rgba(254,247,231,0.86)_40%,rgba(254,247,231,0.35)_62%,rgba(254,247,231,0)_80%)]" />
-        <div className="md:hidden absolute inset-0 bg-gradient-to-b from-[#FEF7E7]/92 via-[#FEF7E7]/82 to-[#FEF7E7]/70" />
+    <section className="relative overflow-hidden bg-[#FBEFD5] border-b border-[#E8D4A8]">
+      {/* Illustration sits on the right and melts into the parchment, like the reference mockups */}
+      <div className="absolute inset-y-0 right-0 w-full md:w-[62%]" aria-hidden="true">
+        <img
+          src={image}
+          alt=""
+          className="w-full h-full object-cover"
+          style={{ objectPosition: imagePosition }}
+        />
+        <div className="hidden md:block absolute inset-0 bg-[linear-gradient(90deg,#FBEFD5_0%,rgba(251,239,213,0.88)_18%,rgba(251,239,213,0.35)_45%,rgba(251,239,213,0)_70%)]" />
+        <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(251,239,213,0.25)_0%,rgba(251,239,213,0)_30%,rgba(251,239,213,0)_75%,rgba(251,239,213,0.6)_100%)]" />
+        <div className="md:hidden absolute inset-0 bg-[linear-gradient(180deg,rgba(251,239,213,0.9)_0%,rgba(251,239,213,0.82)_55%,rgba(251,239,213,0.7)_100%)]" />
       </div>
-      <div className="relative max-w-[1200px] mx-auto px-4 sm:px-6 pt-5 pb-10 sm:pb-14">
-        <Breadcrumb items={crumbs} />
-        <div className="mt-6 max-w-[660px]">
-          {eyebrow && (
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FFE9B0] border border-[#D9A441] text-[#7E0F15] text-[12.5px] font-bold">
-              <Sparkles className="w-3.5 h-3.5" aria-hidden="true" />
-              {eyebrow}
-            </span>
+      <div className="absolute inset-0 pointer-events-none bg-[radial-gradient(ellipse_at_20%_30%,rgba(255,248,230,0.9),transparent_60%)]" aria-hidden="true" />
+      <div className="relative max-w-[1200px] mx-auto px-4 sm:px-6 pt-4 pb-10 sm:pb-14 md:min-h-[380px] flex flex-col">
+        {crumbs && <Breadcrumb items={crumbs} />}
+        <div className="mt-6 sm:mt-8 max-w-[600px]">
+          <h1 className="font-serif text-[34px] sm:text-[52px] font-bold text-[#7E0F15] leading-[1.08]! tracking-[-0.01em]">{title}</h1>
+          {lead && (
+            <p className="mt-2.5 font-serif text-[19px] sm:text-[24px] font-semibold text-[#8E1B1B] leading-snug">{lead}</p>
           )}
-          <h1 className="mt-3 font-serif text-[32px] sm:text-[46px] font-bold text-[#7E0F15] leading-[1.12]!">{title}</h1>
-          <div className="mt-3 flex items-center gap-3 text-[#B8893A]" aria-hidden="true">
-            <span className="h-px w-12 bg-[#D9A441]" />
-            <span>❦</span>
-            <span className="h-px w-12 bg-[#D9A441]" />
-          </div>
-          {subtitle && <p className="mt-3 text-[15px] sm:text-[16.5px] text-[#3A2A1E] leading-relaxed">{subtitle}</p>}
+          {shloka ? (
+            <p className="mt-3 font-shloka text-[17px] sm:text-[19px] text-[#A0522D]" lang="sa">
+              <span className="text-[#C8902E] mr-1.5">॥</span>{shloka}<span className="text-[#C8902E] ml-1.5">॥</span>
+            </p>
+          ) : (
+            <div className="mt-3 flex items-center gap-3 text-[#C8902E]" aria-hidden="true">
+              <span className="h-px w-10 bg-[#D9A441]" />
+              <span className="text-[13px]">✦</span>
+              <span className="h-px w-10 bg-[#D9A441]" />
+            </div>
+          )}
+          {subtitle && <p className="mt-3 text-[15px] sm:text-[16px] text-[#3A2A1E] leading-relaxed max-w-[540px]">{subtitle}</p>}
           {meta.length > 0 && (
             <ul className="mt-4 flex flex-wrap gap-2">
               {meta.map((m) => (
@@ -61,6 +73,11 @@ export function PageHero({ crumbs, eyebrow, title, subtitle, meta = [], image = 
       </div>
     </section>
   );
+}
+
+/** Small section title used across About / Contact / policy pages (reference: maroon serif, no ornament). */
+export function SectionTitle({ children, as: Tag = "h2", className = "" }) {
+  return <Tag className={`font-serif text-[22px] sm:text-[26px] font-bold text-[#7E0F15] leading-snug ${className}`}>{children}</Tag>;
 }
 
 export function P({ children }) {
@@ -219,121 +236,117 @@ function Toc({ sections, active, label }) {
  */
 export default function PolicyLayout({ hero, intro, highlights = [], sections, contact, current, footer }) {
   const { isHindi } = useLanguage();
-  const ids = sections.map((s) => s.id);
-  const active = useActiveSection(ids);
-  const tocLabel = isHindi ? "इस पृष्ठ पर" : "On this page";
+  const [open, setOpen] = useState(() => new Set([sections[0]?.id]));
 
   useEffect(() => {
     const { hash } = window.location;
     if (!hash) return undefined;
-    const t = setTimeout(() => document.getElementById(decodeURIComponent(hash.slice(1)))?.scrollIntoView({ block: "start" }), 300);
+    const id = decodeURIComponent(hash.slice(1));
+    if (!sections.some((s) => s.id === id)) return undefined;
+    setOpen((prev) => new Set(prev).add(id));
+    const t = setTimeout(() => document.getElementById(id)?.scrollIntoView({ block: "start" }), 300);
     return () => clearTimeout(t);
-  }, []);
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
+
+  const toggle = (id) =>
+    setOpen((prev) => {
+      const next = new Set(prev);
+      if (next.has(id)) next.delete(id);
+      else next.add(id);
+      return next;
+    });
+  const allOpen = open.size === sections.length;
 
   return (
     <div className="min-h-screen bg-[#FEF7E7] text-[#2A1A12]">
-      <PageHero {...hero}>
-        <div className="mt-5 flex flex-wrap gap-2 print:hidden">
-          <a
-            href={`#${ids[0]}`}
-            onClick={(e) => scrollToId(e, ids[0])}
-            className="inline-flex items-center gap-2 min-h-[44px] px-5 rounded-full bg-[#7E0F15] hover:bg-[#5A0A0F] text-white text-[14px] font-semibold"
-          >
-            {isHindi ? "पढ़ना शुरू करें" : "Start reading"} <ArrowRight className="w-4 h-4" aria-hidden="true" />
-          </a>
-          <button
-            type="button"
-            onClick={() => window.print()}
-            className="inline-flex items-center gap-2 min-h-[44px] px-5 rounded-full border border-[#D9A441] bg-[#FFF6E0] text-[#7E0F15] text-[14px] font-semibold hover:bg-[#F7E5B7] cursor-pointer"
-          >
-            <Printer className="w-4 h-4" aria-hidden="true" /> {isHindi ? "प्रिंट / PDF" : "Print / PDF"}
-          </button>
-        </div>
-      </PageHero>
+      <PageHero {...hero} />
 
-      <div className="max-w-[1200px] mx-auto px-4 sm:px-6 py-8 sm:py-12 lg:grid lg:grid-cols-[260px_minmax(0,1fr)] lg:gap-10">
-        {/* Desktop TOC */}
-        <aside className="hidden lg:block print:hidden">
-          <nav aria-label={tocLabel} className="sticky top-[88px] rounded-[16px] border border-[#E3D3B3] bg-[#FFF9EF] p-3">
-            <p className="px-3 pt-1 pb-2 text-[12px] font-bold uppercase tracking-wide text-[#B8893A]">{tocLabel}</p>
-            <Toc sections={sections} active={active} label={tocLabel} />
-          </nav>
-        </aside>
+      <div className="max-w-[1040px] mx-auto px-4 sm:px-6 py-8 sm:py-10 space-y-8">
+        {intro}
 
-        <div className="min-w-0 space-y-6">
-          {/* Mobile TOC */}
-          <details className="lg:hidden rounded-[14px] border border-[#E3D3B3] bg-[#FFF9EF] group print:hidden">
-            <summary className="flex items-center justify-between cursor-pointer list-none px-4 min-h-[48px] font-semibold text-[#7E0F15]">
-              {tocLabel} ({sections.length})
-              <ChevronDown className="w-4 h-4 transition-transform group-open:rotate-180" aria-hidden="true" />
-            </summary>
-            <div className="px-2 pb-3">
-              <Toc sections={sections} active={active} label={tocLabel} />
-            </div>
-          </details>
-
-          {intro}
-
-          {highlights.length > 0 && (
-            <div>
-              <h2 className="font-serif text-[20px] sm:text-[22px] font-bold text-[#7E0F15]">
-                {isHindi ? "संक्षेप में" : "At a glance"}
-              </h2>
-              <div className="mt-3 grid grid-cols-1 sm:grid-cols-3 gap-3">
-                {highlights.map(({ icon: Icon, title, text }) => (
-                  <div key={title} className="rounded-[14px] border border-[#E3D3B3] bg-[#FFF9EF] p-4">
-                    {Icon && <Icon className="w-5 h-5 text-[#B8893A]" aria-hidden="true" />}
-                    <p className="mt-2 font-semibold text-[#2A1A12] leading-snug">{title}</p>
-                    {text && <p className="mt-1 text-[13.5px] text-[#5A4636] leading-relaxed">{text}</p>}
-                  </div>
-                ))}
+        {highlights.length > 0 && (
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4">
+            {highlights.map(({ icon: Icon, title, text }) => (
+              <div key={title} className="rounded-[14px] border border-[#E8D4A8] bg-[#FFF9EF] p-4 sm:p-5 text-center shadow-[0_2px_10px_rgba(120,60,10,0.05)]">
+                {Icon && (
+                  <span className="mx-auto w-11 h-11 rounded-full bg-[#FFF1D6] border border-[#E8D4A8] text-[#9B1C1C] inline-flex items-center justify-center" aria-hidden="true">
+                    <Icon className="w-5 h-5" />
+                  </span>
+                )}
+                <p className="mt-2.5 font-serif text-[16.5px] font-bold text-[#7E0F15] leading-snug">{title}</p>
+                {text && <p className="mt-1 text-[13.5px] text-[#5A4636] leading-relaxed">{text}</p>}
               </div>
-            </div>
-          )}
+            ))}
+          </div>
+        )}
 
-          {sections.map(({ id, title, icon: Icon, content }, i) => (
-            <section
-              key={id}
-              id={id}
-              aria-labelledby={`${id}-title`}
-              className="scroll-mt-28 rounded-[18px] border border-[#E3D3B3] bg-[#FFF9EF] p-5 sm:p-7 shadow-[0_2px_10px_rgba(120,60,10,0.05)]"
+        <div>
+          <div className="flex items-end justify-between gap-3 mb-3">
+            <SectionTitle>{isHindi ? "विस्तृत जानकारी" : "Read the details"}</SectionTitle>
+            <button
+              type="button"
+              onClick={() => setOpen(allOpen ? new Set() : new Set(sections.map((s) => s.id)))}
+              className="shrink-0 min-h-[44px] px-2 text-[14px] font-semibold text-[#7E0F15] underline underline-offset-4 cursor-pointer print:hidden"
             >
-              <div className="flex items-start gap-3 pb-4 mb-4 border-b border-[#EFE2C6]">
-                <span className="w-10 h-10 rounded-full bg-[#FFE9B0] text-[#7E0F15] inline-flex items-center justify-center shrink-0" aria-hidden="true">
-                  {Icon ? <Icon className="w-5 h-5" /> : <span className="font-bold">{i + 1}</span>}
-                </span>
-                <h2 id={`${id}-title`} className="font-serif text-[20px] sm:text-[24px] font-bold text-[#7E0F15] leading-snug pt-1">
-                  <span className="text-[#B8893A] mr-1.5">{i + 1}.</span>
-                  {title}
-                </h2>
-              </div>
-              <div className="space-y-4">{content}</div>
-            </section>
-          ))}
+              {allOpen ? (isHindi ? "सब बंद करें" : "Collapse all") : isHindi ? "सब खोलें" : "Expand all"}
+            </button>
+          </div>
+          <div className="rounded-[16px] border border-[#E8D4A8] bg-[#FFF9EF] shadow-[0_2px_12px_rgba(120,60,10,0.06)] divide-y divide-[#EFE2C6] overflow-hidden">
+            {sections.map(({ id, title, icon: Icon, content }, i) => {
+              const isOpen = open.has(id);
+              return (
+                <section key={id} id={id} aria-labelledby={`${id}-title`} className="scroll-mt-28">
+                  <h2 id={`${id}-title`} className="m-0">
+                    <button
+                      type="button"
+                      aria-expanded={isOpen}
+                      aria-controls={`${id}-panel`}
+                      onClick={() => toggle(id)}
+                      className={`w-full flex items-center gap-3.5 text-left px-4 sm:px-6 min-h-[60px] py-3 cursor-pointer transition-colors ${isOpen ? "bg-[#FFF3DC]" : "hover:bg-[#FFF5E3]"}`}
+                    >
+                      <span className="w-9 h-9 rounded-[10px] bg-[#FFE9C2] text-[#9B1C1C] inline-flex items-center justify-center shrink-0" aria-hidden="true">
+                        {Icon ? <Icon className="w-[18px] h-[18px]" /> : <span className="font-bold text-[14px]">{i + 1}</span>}
+                      </span>
+                      <span className="flex-1 font-serif text-[16.5px] sm:text-[18px] font-bold text-[#2A1A12] leading-snug">{title}</span>
+                      <ChevronDown className={`w-5 h-5 text-[#9B1C1C] shrink-0 transition-transform duration-200 ${isOpen ? "rotate-180" : "-rotate-90"}`} aria-hidden="true" />
+                    </button>
+                  </h2>
+                  <div id={`${id}-panel`} hidden={!isOpen} className="px-4 sm:px-6 pb-6 pt-1 sm:pl-[74px] space-y-4 print:block">
+                    {content}
+                  </div>
+                </section>
+              );
+            })}
+          </div>
+        </div>
 
-          {contact && (
-            <div className="rounded-[18px] bg-[#7E0F15] text-white p-5 sm:p-7 flex flex-col sm:flex-row sm:items-center gap-4 justify-between">
+        {contact && (
+          <div className="rounded-[18px] border border-[#E8D4A8] bg-[linear-gradient(100deg,#FFF3DC,#FBE6BE)] p-5 sm:p-7 flex flex-col sm:flex-row sm:items-center gap-4 justify-between">
+            <div className="flex gap-4">
+              <span className="w-12 h-12 rounded-full bg-[#7E0F15] text-[#FFE9B0] inline-flex items-center justify-center shrink-0" aria-hidden="true">
+                <Mail className="w-5 h-5" />
+              </span>
               <div>
-                <p className="font-serif text-[20px] font-bold text-[#FFE9B0]">{contact.title}</p>
-                {contact.note && <p className="mt-1 text-[14.5px] text-white/85">{contact.note}</p>}
+                <p className="font-serif text-[20px] font-bold text-[#7E0F15]">{contact.title}</p>
+                {contact.note && <p className="mt-1 text-[14.5px] text-[#5A4636]">{contact.note}</p>}
                 {contact.email && (
-                  <a href={`mailto:${contact.email}`} className="mt-2 inline-flex items-center gap-2 text-[15px] font-semibold text-white underline underline-offset-4 break-all">
-                    <Mail className="w-4 h-4 text-[#FFE9B0]" aria-hidden="true" /> {contact.email}
+                  <a href={`mailto:${contact.email}`} className="mt-1.5 inline-flex items-center gap-2 text-[15px] font-semibold text-[#7E0F15] underline underline-offset-4 break-all">
+                    {contact.email}
                   </a>
                 )}
               </div>
-              {contact.action && (
-                <Link
-                  to={contact.action.to}
-                  className="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 rounded-full bg-[#D9A441] hover:bg-[#E8B95A] text-[#3A1A0A] text-[14px] font-bold shrink-0 print:hidden"
-                >
-                  {contact.action.label} <ArrowRight className="w-4 h-4" aria-hidden="true" />
-                </Link>
-              )}
             </div>
-          )}
-          {footer}
-        </div>
+            {contact.action && (
+              <Link
+                to={contact.action.to}
+                className="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 rounded-full bg-[#7E0F15] hover:bg-[#5A0A0F] text-white text-[14px] font-semibold shrink-0 print:hidden"
+              >
+                {contact.action.label} <ArrowRight className="w-4 h-4" aria-hidden="true" />
+              </Link>
+            )}
+          </div>
+        )}
+        {footer}
       </div>
 
       <div className="border-t border-[#E3D3B3] bg-[#FFF5DE] print:hidden">

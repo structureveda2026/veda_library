@@ -1,5 +1,6 @@
 import React from "react";
 import { AlertCircle, CheckCircle2, Languages, ListChecks, Lock, ShieldCheck, Workflow, BadgeCheck } from "lucide-react";
+import bannerHeritageImg from "../assets/images/library/banners/banner-vedas-heritage.jpg";
 import SEO from "../components/common/SEO.jsx";
 import { useLanguage } from "../context/LanguageContext.jsx";
 import PolicyLayout, { Callout, InfoGrid, P } from "../components/legal/PolicyLayout.jsx";
@@ -213,7 +214,10 @@ export default function EditorialPolicyPage() {
             { label: t("परिचय", "About"), path: "/about" },
             { label: t("संपादकीय नीति", "Editorial Policy") },
           ],
-          eyebrow: t("संपादकीय सत्यनिष्ठा एवं स्रोत प्रमाण", "Editorial integrity & source standards"),
+          tagline: t("प्रामाणिकता और शुद्धता के प्रति हमारा संकल्प", "Our commitment to authenticity and accuracy"),
+          shloka: "सत्यमेव जयते",
+          image: bannerHeritageImg,
+          imagePosition: "right center",
           title: t("संपादकीय नीति", "Editorial Policy"),
           subtitle: t(
             "सनातन ज्ञान परंपरा की शुचिता, प्रामाणिकता और विशुद्धता को अक्षुण्ण रखने हेतु Veda Library द्वारा निर्धारित आचार संहिता।",

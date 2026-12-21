@@ -1,5 +1,6 @@
 ﻿import React, { useState } from "react";
 import { Link } from "react-router-dom";
+import { PageHero } from "../components/legal/PolicyLayout.jsx";
 import SEO from "../components/common/SEO.jsx";
 import { useLanguage } from "../context/LanguageContext.jsx";
 import {
@@ -152,48 +153,18 @@ export default function ContactPage() {
         schema={contactSchema}
       />
 
-      {/* Standardized Breadcrumbs Bar */}
-      <div className="bg-[#FFF9EF] border-b border-[#E3D3B3] py-3.5 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-7xl mx-auto flex items-center gap-2 text-xs text-[#6B5A4A]">
-          <Link to="/library" className="hover:text-[#2A1A12] flex items-center gap-1 font-medium transition-colors">
-            <Home className="w-3.5 h-3.5 text-[#D9A441]" />
-            <span>{isHindi ? "पुस्तकालय" : "Library"}</span>
-          </Link>
-          <span className="text-[#D9A441]">›</span>
-          <span className="text-[#2A1A12] font-bold">
-            {isHindi ? "संपर्क" : "Contact Us"}
-          </span>
-        </div>
-      </div>
-
-      {/* Warm Editorial Parchment Hero */}
-      <section className="relative overflow-hidden bg-[#FEF7E7] text-[#2A1A12] py-6 sm:py-9 border-b border-[#E3D3B3]">
-        <div className="absolute inset-0 z-0 pointer-events-none">
-          <img
-            src={bannerKashiGhat}
-            alt="Kashi Ghat Background"
-            className="w-full h-full object-cover object-right"
-          />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#2A0A08]/85 via-[#3A0E0B]/60 to-[#3A0E0B]/20 max-sm:bg-[#2A0A08]/65" />
-        </div>
-
-        <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center sm:text-left">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#FFE9B0] border border-[#D9A441] text-[#7E0F15] text-[13px] font-semibold uppercase tracking-wider mb-4">
-            <MessageSquare className="w-4 h-4 text-[#7E0F15]" />
-            <span>{isHindi ? "विद्वत संवाद एवं सहायता" : "Get in touch"}</span>
-          </div>
-
-          <h1 className="text-3xl sm:text-4xl md:text-5xl font-serif font-bold text-white tracking-tight drop-shadow-md leading-tight">
-            {isHindi ? "संपर्क करें — वेद पुस्तकालय" : "Contact Veda Library"}
-          </h1>
-
-          <p className="mt-3 text-[14px] sm:text-base text-[#FEF7E7]/95 max-w-2xl leading-relaxed">
-            {isHindi
-              ? "पाठ शुद्धि, पांडुलिपि संदर्भ, शोध साझेदारी अथवा सामान्य पूछताछ हेतु हमारी संपादकीय टीम और विद्वत परिषद से जुड़ें।"
-              : "Found a mistake in a verse, have a research question, or want to work with us? Write to us and we will get back to you."}
-          </p>
-        </div>
-      </section>
+      <PageHero
+        image={bannerKashiGhat}
+        imagePosition="right center"
+        crumbs={[{ label: isHindi ? "होम" : "Home", path: "/" }, { label: isHindi ? "संपर्क" : "Contact" }]}
+        title={isHindi ? "संपर्क करें" : "Contact Us"}
+        tagline={isHindi ? "वेद पुस्तकालय से जुड़े रहें" : "Let's stay connected with Veda Library"}
+        subtitle={
+          isHindi
+            ? "कोई प्रश्न, सुझाव, पाठ में त्रुटि या सहायता चाहिए? हमें लिखें — हम आपकी वैदिक ज्ञान यात्रा में साथ हैं।"
+            : "Have a question, found a mistake in a verse, or need help? Write to us and we will get back to you."
+        }
+      />
 
       {/* Main Grid: Form + Contact Cards */}
       <main className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-8">

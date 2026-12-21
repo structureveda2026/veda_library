@@ -182,8 +182,8 @@ export default function AboutPage() {
       <PageHero
         image={bannerHeritage}
         crumbs={[{ label: t("पुस्तकालय", "Library"), path: "/library" }, { label: t("परिचय", "About") }]}
-        eyebrow={t("वेद संरचना डिजिटल ज्ञानकोष", "Veda Structure digital archive")}
-        title={t("वैदिक ज्ञान परंपरा का प्रामाणिक डिजिटल संग्रह", "Preserving the living wisdom of the Vedic tradition")}
+        tagline={t("वैदिक ज्ञान का संरक्षण, आने वाले कल के लिए", "Preserving Vedic wisdom for a better tomorrow")}
+        title={t("वेद पुस्तकालय परिचय", "About Veda Library")}
         subtitle={t(
           "Veda Structure सनातन धर्म, चारों वेदों, उपनिषदों, दर्शनों, गृह्यसूत्रों एवं षोडश संस्कारों का एक खुला डिजिटल संस्थान है, जहाँ प्रत्येक ऋचा अपने मूल सस्वर रूप और प्रामाणिक भाष्य के साथ सुरक्षित है।",
           "Veda Structure is a free, text-first and source-referenced digital library of India's scriptures — the Vedas, Upanishads, Darshanas, Grihya Sutras and Samskaras — with accurate Sanskrit and clear translations.",

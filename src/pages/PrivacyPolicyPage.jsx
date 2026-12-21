@@ -1,5 +1,6 @@
 import React from "react";
 import { Database, EyeOff, HardDrive, Lock, Scale, ShieldCheck, Ban } from "lucide-react";
+import bannerTempleHero from "../assets/images/library/banners/banner-temple-hero.jpg";
 import SEO from "../components/common/SEO.jsx";
 import { useLanguage } from "../context/LanguageContext.jsx";
 import PolicyLayout, { Bullets, Callout, InfoGrid, P } from "../components/legal/PolicyLayout.jsx";
@@ -153,7 +154,10 @@ export default function PrivacyPolicyPage() {
         current="privacy"
         hero={{
           crumbs: [{ label: t("होम", "Home"), path: "/" }, { label: t("गोपनीयता नीति", "Privacy Policy") }],
-          eyebrow: t("डेटा सुरक्षा एवं गोपनीयता", "Privacy & data protection"),
+          tagline: t("आपकी गोपनीयता, हमारी प्राथमिकता", "Your privacy, our priority"),
+          shloka: "सर्वे भवन्तु सुखिनः",
+          image: bannerTempleHero,
+          imagePosition: "right center",
           title: t("गोपनीयता नीति", "Privacy Policy"),
           subtitle: t(
             "वेद पुस्तकालय आपकी डिजिटल गोपनीयता और शोध अधिकारों का पूर्ण आदर करता है। जानिए हम डेटा का संग्रहण, संरक्षण और उपयोग किस प्रकार करते हैं।",
