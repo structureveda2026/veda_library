@@ -1,4 +1,4 @@
-﻿import React, { useState } from "react";
+import React, { useState } from "react";
 import { Link } from "react-router-dom";
 import { PageHero } from "../components/legal/PolicyLayout.jsx";
 import SEO from "../components/common/SEO.jsx";
@@ -120,10 +120,10 @@ export default function ContributePage() {
               <BookOpen className="w-4 h-4 text-[#D9A441]" />
             </div>
             <h2 className="font-serif text-base font-bold text-[#2A1A12]">
-              १. शुद्ध देवनागरी अनिवार्य
+              {isHindi ? "१. शुद्ध देवनागरी अनिवार्य" : "1. Devanagari text only"}
             </h2>
-            <p className="text-xs text-[#6B5A4A] font-devanagari leading-relaxed">
-              मूल संस्कृत मंत्र एवं श्लोक केवल शुद्ध देवनागरी लिपि में होने चाहिए। रोमन/IAST लिप्यंतरण मूल पाठ में स्वीकृत नहीं है।
+            <p className="text-xs text-[#6B5A4A] leading-relaxed">
+              {isHindi ? "मूल संस्कृत मंत्र एवं श्लोक केवल शुद्ध देवनागरी लिपि में होने चाहिए। रोमन/IAST लिप्यंतरण मूल पाठ में स्वीकृत नहीं है।" : "Original Sanskrit mantras and shlokas must be in correct Devanagari. Roman or IAST transliteration is not accepted for the main text."}
             </p>
           </div>
 
@@ -132,10 +132,10 @@ export default function ContributePage() {
               <ShieldCheck className="w-4 h-4 text-[#D9A441]" />
             </div>
             <h2 className="font-serif text-base font-bold text-[#2A1A12]">
-              २. प्रामाणिक भाष्य प्रमाण
+              {isHindi ? "२. प्रामाणिक भाष्य प्रमाण" : "2. Cite a trusted commentary"}
             </h2>
-            <p className="text-xs text-[#6B5A4A] font-devanagari leading-relaxed">
-              सायण, शंकराचार्य, उव्वट, महीधर अथवा प्रतिष्ठित शास्त्रीय टीकाकारों के संस्करण व अध्याय संख्या का संदर्भ अनिवार्य है।
+            <p className="text-xs text-[#6B5A4A] leading-relaxed">
+              {isHindi ? "सायण, शंकराचार्य, उव्वट, महीधर अथवा प्रतिष्ठित शास्त्रीय टीकाकारों के संस्करण व अध्याय संख्या का संदर्भ अनिवार्य है।" : "Mention the edition and chapter from Sayana, Shankaracharya, Uvata, Mahidhara or another respected commentator."}
             </p>
           </div>
 
@@ -144,10 +144,10 @@ export default function ContributePage() {
               <CheckCircle2 className="w-4 h-4 text-[#D9A441]" />
             </div>
             <h2 className="font-serif text-base font-bold text-[#2A1A12]">
-              ३. सहकर्मी समीक्षा (Peer Review)
+              {isHindi ? "३. सहकर्मी समीक्षा (Peer Review)" : "3. Scholar review"}
             </h2>
-            <p className="text-xs text-[#6B5A4A] font-devanagari leading-relaxed">
-              प्रत्येक प्रविष्टि को 'Approved' होने से पूर्व वेद विद्वान मंडल द्वारा सूक्ष्मता से परखा जाएगा।
+            <p className="text-xs text-[#6B5A4A] leading-relaxed">
+              {isHindi ? "प्रत्येक प्रविष्टि को 'Approved' होने से पूर्व वेद विद्वान मंडल द्वारा सूक्ष्मता से परखा जाएगा।" : "Our panel of Vedic scholars checks every entry carefully before it is approved."}
             </p>
           </div>
         </section>
@@ -217,7 +217,7 @@ export default function ContributePage() {
                     required
                     value={formData.name}
                     onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                    placeholder="उदा. डॉ. विद्याधर शर्मा"
+                    placeholder={isHindi ? "उदा. डॉ. विद्याधर शर्मा" : "e.g. Dr. Vidyadhar Sharma"}
                     className="w-full px-3.5 py-2 rounded-xl bg-[#FFF9EF] border border-[#E3D3B3] text-xs text-[#2A1A12] focus:outline-none focus:border-[#D9A441] focus:ring-1 focus:ring-[#D9A441]"
                   />
                 </div>
@@ -246,10 +246,10 @@ export default function ContributePage() {
                     onChange={(e) => setFormData({ ...formData, contributionType: e.target.value })}
                     className="w-full px-3.5 py-2 rounded-xl bg-[#FFF9EF] border border-[#E3D3B3] text-xs text-[#2A1A12] focus:outline-none focus:border-[#D9A441] focus:ring-1 focus:ring-[#D9A441]"
                   >
-                    <option value="translation">संस्कृत से हिन्दी/अंग्रेजी अनुवाद</option>
-                    <option value="manuscript">दुर्लभ पांडुलिपि प्रतिलेखन</option>
-                    <option value="commentary">सायण/शंकर भाष्य संदर्भ</option>
-                    <option value="editorial">समीक्षक / प्रूफरीडर</option>
+                    <option value="translation">{isHindi ? "संस्कृत से हिन्दी/अंग्रेजी अनुवाद" : "Translation from Sanskrit to Hindi/English"}</option>
+                    <option value="manuscript">{isHindi ? "दुर्लभ पांडुलिपि प्रतिलेखन" : "Rare manuscript transcription"}</option>
+                    <option value="commentary">{isHindi ? "सायण/शंकर भाष्य संदर्भ" : "Sayana/Shankara commentary references"}</option>
+                    <option value="editorial">{isHindi ? "समीक्षक / प्रूफरीडर" : "Reviewer / proofreader"}</option>
                   </select>
                 </div>
                 <div>
@@ -261,7 +261,7 @@ export default function ContributePage() {
                     required
                     value={formData.scripture}
                     onChange={(e) => setFormData({ ...formData, scripture: e.target.value })}
-                    placeholder="उदा. ऋग्वेद शाकल संहिता (मण्डल ७)"
+                    placeholder={isHindi ? "उदा. ऋग्वेद शाकल संहिता (मण्डल ७)" : "e.g. Rigveda Shakala Samhita (Mandala 7)"}
                     className="w-full px-3.5 py-2 rounded-xl bg-[#FFF9EF] border border-[#E3D3B3] text-xs text-[#2A1A12] focus:outline-none focus:border-[#D9A441] focus:ring-1 focus:ring-[#D9A441]"
                   />
                 </div>
@@ -290,7 +290,7 @@ export default function ContributePage() {
                   required
                   value={formData.sourceCitation}
                   onChange={(e) => setFormData({ ...formData, sourceCitation: e.target.value })}
-                  placeholder="उदा. वैदिक संशोधन मण्डल, पुणे (१९३३), खण्ड ३, पृष्ठ ४१२"
+                  placeholder={isHindi ? "उदा. वैदिक संशोधन मण्डल, पुणे (१९३३), खण्ड ३, पृष्ठ ४१२" : "e.g. Vaidika Samshodhana Mandala, Pune (1933), Vol. 3, p. 412"}
                   className="w-full px-3.5 py-2 rounded-xl bg-[#FFF9EF] border border-[#E3D3B3] text-xs text-[#2A1A12] focus:outline-none focus:border-[#D9A441] focus:ring-1 focus:ring-[#D9A441]"
                 />
               </div>
