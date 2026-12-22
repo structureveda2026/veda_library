@@ -11,9 +11,9 @@ import {
   Flame,
   Scroll,
   Sun,
-  Filter,
-  Loader2
+  Filter
 } from "lucide-react";
+import { VedaSpinner } from "./GlobalLoading.jsx";
 import { MASTER_CATEGORIES } from "../../data/megaMenuData.js";
 import { TOPIC_CHIPS, GRANTHA_ARCHIVE } from "../../data/libraryHomeData.js";
 import VedicLibraryService from "../../services/vedicLibraryService.js";
@@ -335,7 +335,7 @@ export default function SearchModal({ isOpen, onClose, initialQuery = "" }) {
         <div className="p-4 overflow-y-auto overscroll-contain space-y-4 text-left flex-1">
           {isLoadingInitial && (
             <div aria-live="polite" className="flex items-center gap-2 py-2 text-xs font-medium text-[#5A4634]">
-              <Loader2 className="w-3.5 h-3.5 animate-spin text-[var(--veda-red-800)]" aria-hidden="true" />
+              <VedaSpinner size="xs" />
               <span>{isHindi ? "लोड हो रहा है…" : "Loading…"}</span>
             </div>
           )}

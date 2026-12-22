@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useMemo } from "react";
+import GlobalLoading from "../components/common/GlobalLoading.jsx";
 import { useParams, Link, useNavigate } from "react-router-dom";
 import {
   Calendar,
@@ -204,24 +205,7 @@ export default function BlogDetailPage() {
 
   /* ---------------- Loading ---------------- */
   if (loading) {
-    return (
-      <div className="bg-[var(--veda-cream-100)] min-h-screen">
-        <div className="max-w-[1200px] mx-auto px-4 sm:px-6 py-10 animate-pulse grid lg:grid-cols-2 gap-8">
-          <div className="space-y-4">
-            <div className="h-4 w-40 rounded bg-[#F1E6CF]" />
-            <div className="h-10 w-5/6 rounded bg-[#F1E6CF]" />
-            <div className="h-10 w-2/3 rounded bg-[#F1E6CF]" />
-            <div className="h-5 w-3/4 rounded bg-[#FFF1D6]" />
-          </div>
-          <div className="aspect-[16/10] rounded-[18px] bg-[#F1E6CF]" />
-        </div>
-        <div className="max-w-[720px] mx-auto px-4 space-y-3 pb-16">
-          {[1, 2, 3, 4, 5].map((k) => (
-            <div key={k} className="h-4 rounded bg-[#F1E6CF]" />
-          ))}
-        </div>
-      </div>
-    );
+    return <GlobalLoading label={L("Loading article…", "लेख लोड हो रहा है…", "Lekh load ho raha hai…")} />;
   }
 
   /* ---------------- Not found ---------------- */

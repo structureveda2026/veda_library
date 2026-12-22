@@ -3,6 +3,7 @@ import { useParams, Link, useNavigate } from "react-router-dom";
 import { useLanguage } from "../context/LanguageContext.jsx";
 import { playTempleChime } from "../lib/playTempleChime.js";
 import SEO from "../components/common/SEO.jsx";
+import GlobalLoading from "../components/common/GlobalLoading.jsx";
 import {
   Home,
   BookOpen,
@@ -352,20 +353,7 @@ export default function MantraStotraDetailPage() {
         : { path: "/library/mantra", label: L("Mantras", "मंत्र") };
 
   if (loading) {
-    return (
-      <div className="min-h-screen bg-[var(--veda-cream-100)]">
-        <div className="max-w-[1200px] mx-auto px-4 sm:px-6 py-10 animate-pulse" role="status" aria-live="polite">
-          <div className="h-4 w-56 rounded bg-[#F1E6CF]" />
-          <div className="mt-8 h-10 w-2/3 rounded bg-[#F1E6CF]" />
-          <div className="mt-3 h-5 w-1/2 rounded bg-[#F1E6CF]" />
-          <div className="mt-10 grid grid-cols-1 lg:grid-cols-12 gap-6">
-            <div className="lg:col-span-8 h-[360px] rounded-[16px] bg-[var(--veda-surface)] border border-[#E3D3B3]" />
-            <div className="lg:col-span-4 h-[280px] rounded-[16px] bg-[var(--veda-surface)] border border-[#E3D3B3]" />
-          </div>
-          <span className="sr-only">{L("Loading…", "लोड हो रहा है…")}</span>
-        </div>
-      </div>
-    );
+    return <GlobalLoading label={L("Loading mantra…", "मंत्र लोड हो रहा है…")} />;
   }
 
   if (!mantra) {

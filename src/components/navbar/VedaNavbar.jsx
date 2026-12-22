@@ -131,8 +131,8 @@ export default function VedaNavbar({ onOpenSearch }) {
       }`}
     >
       <div className="max-w-[1200px] mx-auto px-4 sm:px-6">
-        <div className="flex items-center justify-between h-[56px] lg:h-[64px] gap-4">
-          {/* LEFT: Existing Veda Structure Logo (~40px mobile, ~50px laptop/desktop) */}
+        <div className="flex items-center justify-between h-[60px] lg:h-[64px] gap-4">
+          {/* LEFT: Existing Veda Structure Logo (~48px mobile, ~50px sm/desktop) */}
           <Link
             to="/"
             onClick={(e) => handleNavClick("/", e)}
@@ -141,7 +141,7 @@ export default function VedaNavbar({ onOpenSearch }) {
             <img
               src="/veda-structure-logo.avif"
               alt="Veda Structure Logo"
-              className="h-[40px] lg:h-[50px] w-auto object-contain transition-transform duration-200 group-hover:scale-[1.03]"
+              className="h-[48px] sm:h-[50px] lg:h-[50px] w-auto object-contain transition-transform duration-200 group-hover:scale-[1.03]"
             />
           </Link>
 

@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useMemo } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { scrollFocusedInputIntoView } from "../utils/mobileScroll.js";
+import GlobalLoading from "../components/common/GlobalLoading.jsx";
 import {
   Search,
   Sparkles,
@@ -945,20 +946,7 @@ export default function BlogListPage() {
 
               <div className="mt-5">
                 {loading ? (
-                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                    {[1, 2, 3, 4, 5, 6].map((k) => (
-                      <div
-                        key={k}
-                        className="rounded-[14px] border border-[#E3D3B3] bg-[var(--veda-surface)] overflow-hidden animate-pulse"
-                      >
-                        <div className="aspect-[16/10] bg-[#F1E6CF]" />
-                        <div className="p-4 space-y-2.5">
-                          <div className="h-4 w-3/4 rounded bg-[#F1E6CF]" />
-                          <div className="h-3 w-1/2 rounded bg-[#FFF1D6]" />
-                        </div>
-                      </div>
-                    ))}
-                  </div>
+                  <GlobalLoading compact label={L("Loading articles…", "लेख लोड हो रहे हैं…", "Lekh load ho rahe hain…")} />
                 ) : blogs.length === 0 ? (
                   <div className="rounded-[16px] border border-dashed border-[var(--veda-gold-500)] bg-[var(--veda-surface)] px-6 py-12 text-center">
                     <span

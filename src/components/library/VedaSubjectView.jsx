@@ -16,7 +16,8 @@ import {
   SlidersHorizontal,
 } from "lucide-react";
 import Breadcrumb from "./Breadcrumb.jsx";
-import { EmptyState, LoadingSkeleton } from "./LibraryStates.jsx";
+import { EmptyState } from "./LibraryStates.jsx";
+import GlobalLoading from "../common/GlobalLoading.jsx";
 import SEO from "../common/SEO.jsx";
 import VedicLibraryService from "../../services/vedicLibraryService.js";
 import { resolveLibraryImage, handleImageError } from "../../lib/libraryMedia.js";
@@ -500,7 +501,7 @@ export default function VedaSubjectView({ subject, isHindi = false }) {
             )}
 
             {state.loading ? (
-              <LoadingSkeleton rows={4} />
+              <GlobalLoading compact label={L("Loading Veda chapters…", "वेद अध्याय लोड हो रहे हैं…")} />
             ) : filteredLevel.length === 0 ? (
               <EmptyState
                 title={L("No divisions available", "कोई विभाग उपलब्ध नहीं है")}

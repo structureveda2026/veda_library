@@ -238,6 +238,22 @@ input[type="search"]::-webkit-search-results-decoration {
   animation: fadeIn 180ms ease-out;
 }
 
+@keyframes vedaProgress {
+  0% {
+    transform: translateX(-100%);
+  }
+  50% {
+    transform: translateX(40%);
+  }
+  100% {
+    transform: translateX(220%);
+  }
+}
+
+.animate-veda-progress {
+  animation: vedaProgress 1.5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
 /* Hub card hover accent glow effect */
 .hub-card {
   position: relative;
@@ -336,7 +352,8 @@ input[type="search"]::-webkit-search-results-decoration {
     scroll-behavior: auto !important;
   }
   .animate-spin-slow,
-  .animate-fadeIn {
+  .animate-fadeIn,
+  .animate-veda-progress {
     animation: none;
   }
 }

@@ -2,6 +2,7 @@ import React, { useState, useMemo, useEffect } from "react";
 import { useParams, useNavigate, Link } from "react-router-dom";
 import { useLanguage } from "../../context/LanguageContext.jsx";
 import SEO from "../common/SEO.jsx";
+import GlobalLoading from "../common/GlobalLoading.jsx";
 import {
   Home,
   CheckCircle2,
@@ -729,6 +730,9 @@ export default function ArticleDetailPage({ onNavigateHome, onNavigateKnowledge 
   const isVedaTextDetail = isVedaRoute;
   if (isVedaTextDetail) {
     const textNode = liveVedaNode;
+    if (!textNode && liveVedaLoading) {
+      return <GlobalLoading label={isHindi ? "वेद पाठ लोड हो रहा है…" : "Loading Veda text…"} />;
+    }
     if (!textNode) {
       return (
         <div className="grid min-h-[60vh] place-items-center bg-[var(--veda-surface)] px-4 py-12 text-[var(--veda-ink-900)]">

@@ -1,5 +1,6 @@
 import React, { useState, useMemo, useEffect, useRef } from "react";
 import { scrollFocusedInputIntoView } from "../utils/mobileScroll.js";
+import GlobalLoading from "../components/common/GlobalLoading.jsx";
 import {
   Link,
   useSearchParams,
@@ -1223,11 +1224,7 @@ export default function MantraStotraHubPage() {
 
             {/* Horizontal Mantra List */}
             {loading && items.length === 0 ? (
-              <div className="space-y-3">
-                {[1, 2, 3, 4, 5, 6].map((k) => (
-                  <div key={k} className="h-24 rounded-[14px] border border-[#E3D3B3] bg-[var(--veda-surface)] animate-pulse" />
-                ))}
-              </div>
+              <GlobalLoading compact label={L("Loading mantras & stotras…", "मंत्र और स्तोत्र लोड हो रहे हैं…")} />
             ) : filteredMantras.length === 0 ? (
               <div className="rounded-[16px] border border-dashed border-[var(--veda-gold-500)] bg-[var(--veda-surface)] px-6 py-12 text-center">
                 <span className="font-serif text-[34px] text-[var(--veda-gold-500)]" aria-hidden="true">ॐ</span>

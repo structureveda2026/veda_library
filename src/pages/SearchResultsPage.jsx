@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useState } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
-import { Search, X, ArrowRight, BookOpen, Sparkles, Home, Loader2, ChevronLeft, ChevronRight, SlidersHorizontal } from "lucide-react";
+import { Search, X, ArrowRight, BookOpen, Sparkles, Home, ChevronLeft, ChevronRight, SlidersHorizontal } from "lucide-react";
+import { VedaSpinner } from "../components/common/GlobalLoading.jsx";
 import SEO from "../components/common/SEO.jsx";
 import Breadcrumb from "../components/library/Breadcrumb.jsx";
 import { scrollFocusedInputIntoView } from "../utils/mobileScroll.js";
@@ -378,7 +379,7 @@ export default function SearchResultsPage() {
                 <p className="text-[14px] text-[#6B5A4A]">
                   {loading ? (
                     <span className="inline-flex items-center gap-2">
-                      <Loader2 className="w-4 h-4 animate-spin text-[var(--veda-gold-500)]" />
+                      <VedaSpinner size="xs" />
                       {isHindi ? "खोज रहे हैं…" : "Searching…"}
                     </span>
                   ) : (
