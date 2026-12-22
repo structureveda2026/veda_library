@@ -185,30 +185,38 @@ export default function HeroSection() {
       <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none bg-[#F5E8CE]">
         <img
           src={heroVedaSage}
-          srcSet={`${heroVedaSageCompact} 768w, ${heroVedaSage} 1600w`}
+          srcSet={`${heroVedaSageCompact} 900w, ${heroVedaSage} 1600w`}
           sizes="100vw"
           alt={
             isHindi
               ? "गंगा घाट पर पांडुलिपियों का अध्ययन करते वैदिक ऋषि"
               : "Vedic Sage Reading Sacred Manuscripts on the Ganga Ghats"
           }
+          loading="eager"
           fetchPriority="high"
-          decoding="async"
-          className="w-full h-full object-cover object-[78%_center] md:object-center"
+          decoding="sync"
+          className="w-full h-full object-cover object-[80%_center] md:object-[82%_center] lg:object-center"
         />
         <div
-          className="absolute inset-0 hidden md:block"
+          className="absolute inset-0 hidden lg:block"
           style={{
             background:
-              "radial-gradient(ellipse 36% 80% at 28% 50%, rgba(254, 247, 231, 0.55) 0%, rgba(254, 247, 231, 0) 100%)",
+              "radial-gradient(ellipse 30% 70% at 39% 44%, rgba(254, 247, 231, 0.42) 0%, rgba(254, 247, 231, 0) 100%)",
           }}
         />
-        <div className="absolute inset-0 md:hidden bg-gradient-to-b from-[#FEF7E7]/95 via-[#FEF7E7]/88 to-[#FEF7E7]/72" />
+        <div
+          className="absolute inset-0 hidden md:block lg:hidden"
+          style={{
+            background:
+              "linear-gradient(90deg, rgba(254, 247, 231, 0.78) 0%, rgba(254, 247, 231, 0.45) 45%, rgba(254, 247, 231, 0) 72%)",
+          }}
+        />
+        <div className="absolute inset-0 md:hidden bg-gradient-to-b from-[#FEF7E7]/94 via-[#FEF7E7]/86 to-[#FEF7E7]/72" />
       </div>
 
       {/* Hero Foreground Content — <=70vh on mobile so search + chips stay above the fold */}
       <div className="relative z-20 max-w-[1200px] mx-auto px-4 sm:px-6 min-h-[260px] max-h-[70vh] sm:max-h-none sm:min-h-[320px] lg:min-h-[360px] flex items-center py-4 sm:py-7">
-        <div className="w-full max-w-[490px] mx-auto md:mx-0 md:ml-[5%] lg:ml-[7%] flex flex-col items-center text-center">
+        <div className="w-full max-w-[460px] mx-auto md:mx-0 md:max-w-[400px] lg:max-w-[480px] lg:ml-[12%] flex flex-col items-center md:items-start lg:items-center text-center md:text-left lg:text-center">
           <h1 className="font-serif text-[30px] sm:text-[42px] lg:text-[48px] font-bold text-[#7E0F15] tracking-tight leading-[1.08]">
             {t("home.heroTitle")}
           </h1>
@@ -218,7 +226,7 @@ export default function HeroSection() {
           </p>
 
           {/* Sanskrit Motto with Gold Ornamental Divider */}
-          <div className="flex items-center justify-center gap-2.5 my-1.5 w-full max-w-[360px]">
+          <div className="flex items-center justify-center md:justify-start lg:justify-center gap-2.5 my-1.5 w-full max-w-[360px]">
             <span className="flex-1 h-[1px] bg-gradient-to-r from-transparent to-[#D9A441]" />
             <span className="text-[#9A6B16] text-xs select-none" aria-hidden="true">❦</span>
             <span className="font-serif text-[15px] sm:text-[18px] font-semibold text-[#7E0F15] whitespace-nowrap">

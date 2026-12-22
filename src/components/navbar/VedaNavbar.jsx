@@ -14,6 +14,7 @@ import VedicLibraryService from "../../services/vedicLibraryService.js";
 
 export default function VedaNavbar({ onOpenSearch }) {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [isMobileDropdownOpen, setIsMobileDropdownOpen] = useState(false);
   const [isLibraryMenuOpen, setIsLibraryMenuOpen] = useState(false);
   const [librarySections, setLibrarySections] = useState([]);
   const [isScrolled, setIsScrolled] = useState(false);
@@ -335,27 +336,58 @@ export default function VedaNavbar({ onOpenSearch }) {
 
           {navLinks.map((item) => (
             <div key={item.id}>
-              <Link
-                to={item.path}
-                onClick={(e) => handleNavClick(item.path, e)}
-                className="flex items-center justify-between min-h-[44px] px-3 py-2.5 rounded-lg text-sm font-medium text-[#3D2719] hover:bg-[#F9EBC7] hover:text-[#6D1B18]"
-              >
-                <span>{item.label}</span>
-                <ArrowRight className="w-4 h-4 opacity-50" />
-              </Link>
-              {item.hasDropdown && (
-                <div className="ml-4 pl-3 border-l border-[#E6D3A3] space-y-1 mt-1">
-                  {libraryDropdownItems.slice(0, 5).map((sub) => (
-                    <Link
-                      key={sub.id}
-                      to={sub.path}
-                      onClick={(e) => handleNavClick(sub.path, e)}
-                      className="flex items-center min-h-[40px] px-3 py-1.5 rounded-md text-[13px] font-medium text-[#5C4433] hover:bg-[#F9EBC7]"
-                    >
-                      {sub.label}
-                    </Link>
-                  ))}
-                </div>
+              {item.hasDropdown ? (
+                <>
+                  <button
+                    type="button"
+                    aria-expanded={isMobileDropdownOpen}
+                    onClick={() => setIsMobileDropdownOpen((v) => !v)}
+                    className="w-full flex items-center justify-between min-h-[44px] px-3 py-2.5 rounded-lg text-sm font-medium text-[#3D2719] hover:bg-[#F9EBC7] hover:text-[#6D1B18] cursor-pointer bg-transparent border-0"
+                  >
+                    <span>{item.label}</span>
+                    <ChevronDown
+                      className={`w-4 h-4 opacity-70 transition-transform ${
+                        isMobileDropdownOpen ? "rotate-180" : ""
+                      }`}
+                    />
+                  </button>
+                  {isMobileDropdownOpen && (
+                    <div className="ml-4 pl-3 border-l border-[#E6D3A3] space-y-1 mt-1">
+                      <Link
+                        to={item.path}
+                        onClick={(e) => {
+                          setIsMobileDropdownOpen(false);
+                          handleNavClick(item.path, e);
+                        }}
+                        className="flex items-center min-h-[40px] px-3 py-1.5 rounded-md text-[13px] font-semibold text-[#7E0F15] hover:bg-[#F9EBC7]"
+                      >
+                        {isHindi ? `सभी ${item.label}` : `All ${item.label}`}
+                      </Link>
+                      {libraryDropdownItems.slice(0, 5).map((sub) => (
+                        <Link
+                          key={sub.id}
+                          to={sub.path}
+                          onClick={(e) => {
+                            setIsMobileDropdownOpen(false);
+                            handleNavClick(sub.path, e);
+                          }}
+                          className="flex items-center min-h-[40px] px-3 py-1.5 rounded-md text-[13px] font-medium text-[#5C4433] hover:bg-[#F9EBC7]"
+                        >
+                          {sub.label}
+                        </Link>
+                      ))}
+                    </div>
+                  )}
+                </>
+              ) : (
+                <Link
+                  to={item.path}
+                  onClick={(e) => handleNavClick(item.path, e)}
+                  className="flex items-center justify-between min-h-[44px] px-3 py-2.5 rounded-lg text-sm font-medium text-[#3D2719] hover:bg-[#F9EBC7] hover:text-[#6D1B18]"
+                >
+                  <span>{item.label}</span>
+                  <ArrowRight className="w-4 h-4 opacity-50" />
+                </Link>
               )}
             </div>
           ))}
