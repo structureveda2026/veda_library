@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
+import { scrollFocusedInputIntoView } from "../../utils/mobileScroll.js";
 import {
   BookOpen,
   ChevronRight,
@@ -376,6 +377,7 @@ export default function VedaSubjectView({ subject, isHindi = false }) {
                   id="veda-filter-input"
                   type="search"
                   value={levelFilter}
+                  onFocus={scrollFocusedInputIntoView}
                   onChange={(e) => setLevelFilter(e.target.value)}
                   placeholder={L("Search…", "खोजें…")}
                   className="w-full min-h-[40px] pl-9 pr-3 rounded-[8px] border border-[#E3D3B3] bg-[#FFFDF8] text-[13.5px] focus:outline-none focus:ring-2 focus:ring-[var(--veda-gold-500)]"

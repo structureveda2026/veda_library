@@ -24,6 +24,7 @@ import {
 } from "lucide-react";
 
 import { COLLECTIONS_LIST, getCollectionById } from "../../data/collectionsData";
+import { scrollFocusedInputIntoView } from "../../utils/mobileScroll.js";
 import kashiAartiImg from "../../assets/images/library/banners/banner-kashi-ghat.jpg";
 import { useLanguage } from "../../context/LanguageContext.jsx";
 
@@ -264,6 +265,7 @@ export default function CollectionsPage({ onSelectArticle }) {
                     <input
                       type="text"
                       value={itemSearchQuery}
+                      onFocus={scrollFocusedInputIntoView}
                       onChange={(e) => setItemSearchQuery(e.target.value)}
                       placeholder={isHindi ? "संग्रह में खोजें..." : "Search in collection..."}
                       className="w-full pl-8 pr-7 py-1 rounded-lg text-xs bg-[var(--veda-surface)] border border-[#E3D3B3] focus:border-[var(--veda-gold-500)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--veda-red-800)]/25 placeholder:text-[#6B5A4A]/60 font-devanagari text-[var(--veda-ink-900)]"
@@ -486,6 +488,7 @@ export default function CollectionsPage({ onSelectArticle }) {
             <input
               type="text"
               value={searchQuery}
+              onFocus={scrollFocusedInputIntoView}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder={
                 isHindi

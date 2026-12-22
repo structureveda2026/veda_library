@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useMemo } from "react";
 import { Link, useSearchParams } from "react-router-dom";
+import { scrollFocusedInputIntoView } from "../utils/mobileScroll.js";
 import {
   Search,
   Sparkles,
@@ -504,6 +505,7 @@ export default function BlogListPage() {
             <input
               type="search"
               value={searchInput}
+              onFocus={scrollFocusedInputIntoView}
               onChange={(e) => setSearchInput(e.target.value)}
               aria-label={L("Search articles", "लेख खोजें", "Lekh khojen")}
               placeholder={L(

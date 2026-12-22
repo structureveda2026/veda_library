@@ -3,6 +3,7 @@ import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { Search, X, ArrowRight, BookOpen, Sparkles, Home, Loader2, ChevronLeft, ChevronRight, SlidersHorizontal } from "lucide-react";
 import SEO from "../components/common/SEO.jsx";
 import Breadcrumb from "../components/library/Breadcrumb.jsx";
+import { scrollFocusedInputIntoView } from "../utils/mobileScroll.js";
 import { useLanguage } from "../context/LanguageContext.jsx";
 import VedicLibraryService from "../services/vedicLibraryService.js";
 import { QUICK_INDEX } from "../data/searchIndex.js";
@@ -268,6 +269,7 @@ export default function SearchResultsPage() {
             <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4.5 h-4.5 text-[#8B7A68] pointer-events-none" aria-hidden="true" />
             <input
               value={input}
+              onFocus={scrollFocusedInputIntoView}
               onChange={(e) => setInput(e.target.value)}
               placeholder={isHindi ? "जैसे: गायत्री, अग्नि, उपनिषद" : "e.g. Gayatri, Agni, Upanishad"}
               aria-label={isHindi ? "खोजें" : "Search"}

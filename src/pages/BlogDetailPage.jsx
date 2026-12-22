@@ -421,7 +421,7 @@ export default function BlogDetailPage() {
           <div className="hidden md:block absolute inset-0 bg-[linear-gradient(90deg,#FBEFD5_0%,rgba(251,239,213,0.85)_18%,rgba(251,239,213,0)_42%)]" />
           <div className="md:hidden absolute inset-0 bg-gradient-to-b from-black/52 via-black/42 to-black/58" />
         </div>
-        <div className="relative max-w-[1200px] mx-auto px-4 sm:px-6 pt-3 pb-6 md:pt-5 md:pb-12 min-h-[195px] md:min-h-0 flex flex-col justify-center">
+        <div className="relative max-w-[1200px] mx-auto px-4 sm:px-6 pt-3 pb-4 md:pt-5 md:pb-12 min-h-[175px] md:min-h-0 flex flex-col justify-center">
           <div className="print:hidden">
             <Breadcrumb
               onDarkMobile
@@ -442,26 +442,26 @@ export default function BlogDetailPage() {
             <h1 className={`mt-2.5 md:mt-3 font-serif text-[24px] sm:text-[34px] lg:text-[38px] font-bold text-[var(--veda-cream-50)] md:text-[var(--veda-red-800)] drop-shadow-[0_2px_6px_rgba(0,0,0,0.55)] md:drop-shadow-none leading-[1.2] md:leading-[1.12] ${isDevanagari ? "font-shloka" : ""}`}>
               {title}
             </h1>
-            {subtitle && <p className="mt-1.5 md:mt-2.5 text-[14px] sm:text-[17px] text-white/95 md:text-[var(--veda-ink-700)] drop-shadow-[0_1px_3px_rgba(0,0,0,0.6)] md:drop-shadow-none leading-snug md:leading-relaxed">{subtitle}</p>}
+            {subtitle && <p className="hidden md:block mt-2.5 text-[17px] text-[var(--veda-ink-700)] leading-relaxed">{subtitle}</p>}
 
-            <div className="mt-3 md:mt-4 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[13px] md:text-[13.5px] text-white/85 md:text-[#5A4636] drop-shadow-[0_1px_2px_rgba(0,0,0,0.55)] md:drop-shadow-none font-medium">
+            <div className="mt-2 md:mt-4 flex flex-wrap items-center gap-x-3.5 gap-y-1 text-[12.5px] md:text-[13.5px] text-white/90 md:text-[#5A4636] drop-shadow-[0_1px_2px_rgba(0,0,0,0.55)] md:drop-shadow-none font-medium">
               <span className="inline-flex items-center gap-1.5 text-[var(--veda-cream-50)] md:text-[var(--veda-ink-900)] font-semibold">
-                <User className="w-4 h-4 text-[#FCE8B8] md:text-[#B8893A]" aria-hidden="true" />
+                <User className="w-3.5 h-3.5 md:w-4 md:h-4 text-[#FCE8B8] md:text-[#B8893A]" aria-hidden="true" />
                 {blog.author || "Veda Library"}
               </span>
               <span className="inline-flex items-center gap-1">
-                <Clock className="w-4 h-4 text-[#FCE8B8] md:text-[#B8893A]" aria-hidden="true" />
+                <Clock className="w-3.5 h-3.5 md:w-4 md:h-4 text-[#FCE8B8] md:text-[#B8893A]" aria-hidden="true" />
                 {readTime}
               </span>
               {date && (
-                <span className="inline-flex items-center gap-1">
-                  <Calendar className="w-4 h-4 text-[#FCE8B8] md:text-[#B8893A]" aria-hidden="true" />
+                <span className="hidden md:inline-flex items-center gap-1">
+                  <Calendar className="w-4 h-4 text-[#B8893A]" aria-hidden="true" />
                   {date}
                 </span>
               )}
             </div>
 
-            <div className="mt-5 flex flex-wrap items-center gap-2 print:hidden">
+            <div className="hidden md:flex mt-5 flex-wrap items-center gap-2 print:hidden">
               <PrimaryButton onClick={() => document.getElementById("article-body")?.scrollIntoView({ behavior: "smooth" })}>
                 {L("Start reading", "पढ़ना शुरू करें", "Padhna shuru karen")}
               </PrimaryButton>
@@ -479,6 +479,22 @@ export default function BlogDetailPage() {
           </div>
         </div>
       </header>
+
+      {/* Mobile-only compact action bar placed cleanly below hero banner */}
+      <div className="md:hidden bg-[var(--veda-surface)] border-b border-[#E3D3B3] px-4 py-3 print:hidden">
+        <div className="flex flex-wrap items-center gap-2">
+          <PrimaryButton onClick={() => document.getElementById("article-body")?.scrollIntoView({ behavior: "smooth" })}>
+            {L("Start reading", "पढ़ना शुरू करें", "Padhna shuru karen")}
+          </PrimaryButton>
+          <ActionButton onClick={handleShare} label={L("Share", "साझा करें", "Share karen")}>
+            <Share2 className="w-4 h-4" aria-hidden="true" />
+            <span>{L("Share", "साझा करें", "Share")}</span>
+          </ActionButton>
+          <ActionButton onClick={handleSave} active={saved} label={saved ? L("Saved", "सहेजा गया", "Saved") : L("Save", "सहेजें", "Save")}>
+            {saved ? <BookmarkCheck className="w-4 h-4" aria-hidden="true" /> : <Bookmark className="w-4 h-4" aria-hidden="true" />}
+          </ActionButton>
+        </div>
+      </div>
 
       {/* BODY: Left article + Right Table of Contents & Share (matching Reference Image 4) */}
       <div className="max-w-[1200px] mx-auto px-4 sm:px-6 pt-8 sm:pt-10 pb-12">

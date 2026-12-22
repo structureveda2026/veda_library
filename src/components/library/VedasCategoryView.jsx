@@ -309,9 +309,10 @@ export default function VedasCategoryView({
           </h2>
           <Link
             to="/library/knowledge"
-            className="text-[13.5px] font-semibold text-[var(--veda-red-800)] hover:underline whitespace-nowrap"
+            className="inline-flex items-center gap-1 text-[13.5px] font-semibold text-[var(--veda-red-800)] hover:underline whitespace-nowrap"
           >
-            Learn More →
+            <span>Learn More</span>
+            <ArrowRight className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
           </Link>
         </div>
 
@@ -350,9 +351,10 @@ export default function VedasCategoryView({
           </h2>
           <Link
             to="/library/knowledge"
-            className="text-[13.5px] font-semibold text-[var(--veda-red-800)] hover:underline whitespace-nowrap"
+            className="inline-flex items-center gap-1 text-[13.5px] font-semibold text-[var(--veda-red-800)] hover:underline whitespace-nowrap"
           >
-            View All Topics →
+            <span>View All Topics</span>
+            <ArrowRight className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
           </Link>
         </div>
 
@@ -380,32 +382,33 @@ export default function VedasCategoryView({
       </section>
 
       {/* 6. Featured Suktas — Maroon VerseBlock + 2 Parchment Cards */}
-      <section className="max-w-[1200px] mx-auto px-4 sm:px-6 pb-14 sm:pb-16">
-        <div className="flex items-center justify-between gap-4 mb-6">
-          <h2 className="font-serif text-[24px] sm:text-[30px] font-bold text-[var(--veda-ink-900)]">
+      <section className="max-w-[1200px] mx-auto px-4 sm:px-6 pb-10 sm:pb-14">
+        <div className="flex items-center justify-between gap-3 mb-4 sm:mb-5">
+          <h2 className="font-serif text-[22px] sm:text-[28px] font-bold text-[var(--veda-ink-900)]">
             Featured Suktas
           </h2>
           <Link
             to="/library/sukti"
-            className="text-[13.5px] font-semibold text-[var(--veda-red-800)] hover:underline whitespace-nowrap"
+            className="inline-flex items-center gap-1 text-[13.5px] font-semibold text-[var(--veda-red-800)] hover:underline whitespace-nowrap"
           >
-            View All Suktas →
+            <span>View All Suktas</span>
+            <ArrowRight className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
           </Link>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
           {/* Left Maroon VerseBlock Card */}
-          <div className="lg:col-span-6 rounded-[12px] border border-[var(--veda-gold-500)]/50 bg-gradient-to-br from-[#6A0E14] to-[#570104] text-[#FBE9D0] p-5 sm:p-6 shadow-[0_1px_2px_rgba(60,30,10,0.06)] flex flex-col justify-between gap-5">
+          <div className="lg:col-span-6 rounded-[12px] border border-[var(--veda-gold-500)]/50 bg-gradient-to-br from-[#6A0E14] to-[#570104] text-[#FFF9EF] p-4 sm:p-5 shadow-[0_1px_2px_rgba(60,30,10,0.06)] flex flex-col justify-between gap-3.5 text-center sm:text-left">
             <div>
-              <span className="text-[13px] font-bold uppercase tracking-widest text-[#8A5A00] block">
+              <span className="text-[12px] font-bold uppercase tracking-widest text-[#FCE8B8] block">
                 FEATURED MANTRA
               </span>
-              <h3 className="font-serif text-[22px] font-bold text-white mt-1">
+              <h3 className="font-serif text-[20px] sm:text-[22px] font-bold text-white mt-0.5">
                 Gayatri Mantra
               </h3>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-4 items-start">
-                <p className="font-serif text-[19px] sm:text-[21px] font-semibold text-[#F6D365] leading-[1.75]">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4 mt-3 items-start">
+                <p className="font-serif text-[18px] sm:text-[19px] font-semibold text-[#F6D365] leading-[1.6] sm:leading-[1.65]">
                   ॐ भूर्भुवः स्वः ।
                   <br />
                   तत्सवितुर्वरेण्यं
@@ -414,7 +417,7 @@ export default function VedasCategoryView({
                   <br />
                   धियो यो नः प्रचोदयात् ॥
                 </p>
-                <p className="text-[13.5px] text-[#FBE9D0]/90 italic leading-relaxed sm:pt-1">
+                <p className="text-[13px] sm:text-[13.5px] text-white/95 italic leading-relaxed sm:pt-0.5">
                   Oṁ bhūr bhuvaḥ svaḥ
                   <br />
                   tat savitur vareṇyaṁ
@@ -426,7 +429,7 @@ export default function VedasCategoryView({
               </div>
             </div>
 
-            <div className="flex items-center justify-between gap-4 pt-3 border-t border-[var(--veda-gold-500)]/30">
+            <div className="flex flex-wrap items-center justify-between gap-3 pt-2.5 border-t border-[var(--veda-gold-500)]/30">
               <button
                 type="button"
                 onClick={toggleGayatriAudio}
@@ -439,29 +442,29 @@ export default function VedasCategoryView({
                 className={`inline-flex items-center gap-2.5 text-[13px] font-semibold transition-opacity ${
                   speechSupported
                     ? "text-white hover:text-[#F6D365] cursor-pointer"
-                    : "text-white/60 cursor-not-allowed"
+                    : "text-white/70 cursor-not-allowed"
                 }`}
               >
-                <span className="w-9 h-9 rounded-full bg-[#FBE9D0] text-[#6A0E14] flex items-center justify-center shrink-0">
+                <span className="w-8 h-8 rounded-full bg-[#FCE8B8] text-[#6A0E14] flex items-center justify-center shrink-0">
                   {isPlayingGayatri ? <Pause className="w-4 h-4" /> : <Play className="w-4 h-4 ml-0.5" />}
                 </span>
                 <span>{isPlayingGayatri ? "Pause Audio" : "Play Audio"}</span>
               </button>
 
-              <span className="text-[13px] text-[#FBE9D0]/85 font-medium">
+              <span className="text-[13px] text-[#FCE8B8] font-medium">
                 Rigveda 3.62.10
               </span>
             </div>
           </div>
 
           {/* Right 2 Parchment Cards */}
-          <div className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-4">
             <Link
               to="/library/sukti"
               className="group rounded-[12px] border border-[#E3D3B3] hover:border-[#B8893A] bg-[var(--veda-surface)] shadow-[0_1px_2px_rgba(60,30,10,0.06)] overflow-hidden flex flex-col justify-between transition-colors"
             >
               <div>
-                <div className="aspect-[16/10] overflow-hidden bg-[#F1E6CF]">
+                <div className="aspect-[16/9] lg:aspect-auto lg:h-[126px] overflow-hidden bg-[#F1E6CF]">
                   <img
                     src={deityVishnu}
                     alt="Purusha Sukta illustration"
@@ -469,22 +472,23 @@ export default function VedasCategoryView({
                     className="w-full h-full object-cover object-top group-hover:scale-103 transition-transform duration-300"
                   />
                 </div>
-                <div className="p-4">
-                  <h3 className="font-serif text-[18px] font-bold text-[var(--veda-ink-900)] group-hover:text-[var(--veda-red-800)]">
+                <div className="p-3.5">
+                  <h3 className="font-serif text-[17px] sm:text-[18px] font-bold text-[var(--veda-ink-900)] group-hover:text-[var(--veda-red-800)] leading-snug">
                     Purusha Sukta
                   </h3>
-                  <p className="font-serif text-[15px] font-bold text-[var(--veda-red-800)]">
+                  <p className="font-serif text-[14.5px] font-bold text-[var(--veda-red-800)]">
                     पुरुष सूक्त
                   </p>
-                  <p className="text-[13px] text-[#6B5A4A] mt-1.5 line-clamp-2">
+                  <p className="text-[13px] text-[var(--veda-ink-500)] mt-1 line-clamp-2 leading-snug">
                     The cosmic being from whom all creation emanates.
                   </p>
                 </div>
               </div>
-              <div className="px-4 pb-4">
-                <p className="text-[12px] text-[#6B5A4A]">Rigveda 10.90</p>
-                <span className="mt-1 inline-block text-[13px] font-bold text-[var(--veda-red-800)] group-hover:underline">
-                  Read & Listen →
+              <div className="px-3.5 pb-3.5 pt-1 flex items-center justify-between gap-2 border-t border-[var(--veda-cream-300)]/60 sm:border-t-0 sm:pt-0 sm:block">
+                <p className="text-[12px] font-medium text-[var(--veda-ink-500)]">Rigveda 10.90</p>
+                <span className="sm:mt-1 inline-flex items-center gap-1 text-[13px] font-bold text-[var(--veda-red-800)] group-hover:underline">
+                  <span>Read & Listen</span>
+                  <ArrowRight className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                 </span>
               </div>
             </Link>
@@ -494,7 +498,7 @@ export default function VedasCategoryView({
               className="group rounded-[12px] border border-[#E3D3B3] hover:border-[#B8893A] bg-[var(--veda-surface)] shadow-[0_1px_2px_rgba(60,30,10,0.06)] overflow-hidden flex flex-col justify-between transition-colors"
             >
               <div>
-                <div className="aspect-[16/10] overflow-hidden bg-[#F1E6CF]">
+                <div className="aspect-[16/9] lg:aspect-auto lg:h-[126px] overflow-hidden bg-[#F1E6CF]">
                   <img
                     src={cardYagyaFire}
                     alt="Agni Sukta sacred fire illustration"
@@ -502,22 +506,23 @@ export default function VedasCategoryView({
                     className="w-full h-full object-cover group-hover:scale-103 transition-transform duration-300"
                   />
                 </div>
-                <div className="p-4">
-                  <h3 className="font-serif text-[18px] font-bold text-[var(--veda-ink-900)] group-hover:text-[var(--veda-red-800)]">
+                <div className="p-3.5">
+                  <h3 className="font-serif text-[17px] sm:text-[18px] font-bold text-[var(--veda-ink-900)] group-hover:text-[var(--veda-red-800)] leading-snug">
                     Agni Sukta
                   </h3>
-                  <p className="font-serif text-[15px] font-bold text-[var(--veda-red-800)]">
+                  <p className="font-serif text-[14.5px] font-bold text-[var(--veda-red-800)]">
                     अग्नि सूक्त
                   </p>
-                  <p className="text-[13px] text-[#6B5A4A] mt-1.5 line-clamp-2">
+                  <p className="text-[13px] text-[var(--veda-ink-500)] mt-1 line-clamp-2 leading-snug">
                     Hymns to Agni, the divine fire, messenger between worlds.
                   </p>
                 </div>
               </div>
-              <div className="px-4 pb-4">
-                <p className="text-[12px] text-[#6B5A4A]">Rigveda 1.1</p>
-                <span className="mt-1 inline-block text-[13px] font-bold text-[var(--veda-red-800)] group-hover:underline">
-                  Read & Listen →
+              <div className="px-3.5 pb-3.5 pt-1 flex items-center justify-between gap-2 border-t border-[var(--veda-cream-300)]/60 sm:border-t-0 sm:pt-0 sm:block">
+                <p className="text-[12px] font-medium text-[var(--veda-ink-500)]">Rigveda 1.1</p>
+                <span className="sm:mt-1 inline-flex items-center gap-1 text-[13px] font-bold text-[var(--veda-red-800)] group-hover:underline">
+                  <span>Read & Listen</span>
+                  <ArrowRight className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                 </span>
               </div>
             </Link>

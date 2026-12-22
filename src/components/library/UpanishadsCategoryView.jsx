@@ -16,6 +16,7 @@ import {
   SectionHeading,
 } from "./CategorySectionPrimitives.jsx";
 import Breadcrumb from "./Breadcrumb.jsx";
+import { scrollFocusedInputIntoView } from "../../utils/mobileScroll.js";
 import {
   UPANISHAD_ETYMOLOGY,
   MAHAVAKYAS_DATA,
@@ -418,6 +419,7 @@ export default function UpanishadsCategoryView({ isHindi = false }) {
             <input
               type="search"
               value={searchQuery}
+              onFocus={scrollFocusedInputIntoView}
               onChange={(e) => updateUrlParams({ q: e.target.value, page: 1 })}
               placeholder={isHindi ? "उपनिषदों में खोजें..." : "Search in Upanishads..."}
               aria-label={isHindi ? "उपनिषदों में खोजें" : "Search in Upanishads"}

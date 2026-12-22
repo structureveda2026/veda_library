@@ -1,4 +1,5 @@
 import React, { useState, useMemo, useEffect, useRef } from "react";
+import { scrollFocusedInputIntoView } from "../utils/mobileScroll.js";
 import {
   Link,
   useSearchParams,
@@ -1075,22 +1076,22 @@ export default function MantraStotraHubPage() {
       </section>
 
       {/* 5 CATEGORY ICON TABS */}
-      <div className="max-w-[1060px] mx-auto px-4 sm:px-6 mt-4 md:-mt-8 relative z-10">
-        <div className="grid grid-cols-2 sm:grid-cols-5 gap-3">
+      <div className="max-w-[1060px] mx-auto px-4 sm:px-6 mt-3 md:-mt-8 relative z-10">
+        <div className="flex overflow-x-auto sm:grid sm:grid-cols-5 gap-2 sm:gap-3 pb-1 sm:pb-0 scrollbar-none">
           {HERO_TABS.map(({ id, en, hi, Icon, action, isActive }) => (
             <button
               key={id}
               type="button"
               aria-pressed={isActive}
               onClick={action}
-              className={`flex flex-col items-center justify-center gap-2 rounded-[12px] border px-3 py-4 text-center transition-[color,background-color,border-color,box-shadow,transform] cursor-pointer ${
+              className={`shrink-0 sm:shrink flex flex-row sm:flex-col items-center justify-center gap-1.5 sm:gap-2 rounded-full sm:rounded-[12px] border px-3.5 py-2.5 sm:px-3 sm:py-4 text-center whitespace-nowrap sm:whitespace-normal transition-[color,background-color,border-color,box-shadow,transform] cursor-pointer ${
                 isActive
-                  ? "bg-[var(--veda-red-800)] border-[var(--veda-red-800)] text-white shadow-[0_8px_20px_rgba(126,15,21,0.25)]"
+                  ? "bg-[var(--veda-red-800)] border-[var(--veda-red-800)] text-white shadow-[0_4px_12px_rgba(126,15,21,0.22)] sm:shadow-[0_8px_20px_rgba(126,15,21,0.25)]"
                   : "bg-[var(--veda-surface)] border-[#E3D3B3] text-[var(--veda-red-800)] hover:border-[var(--veda-gold-500)] hover:bg-[var(--veda-cream-150)] shadow-[0_2px_8px_rgba(120,60,10,0.06)]"
               }`}
             >
-              <Icon className={`w-6 h-6 ${isActive ? "text-[#FFE9B0]" : "text-[#8A5A00]"}`} aria-hidden="true" />
-              <span className="font-serif text-[14px] sm:text-[15px] font-bold leading-tight">
+              <Icon className={`w-4 h-4 sm:w-6 sm:h-6 shrink-0 ${isActive ? "text-[#FFE9B0]" : "text-[#8A5A00]"}`} aria-hidden="true" />
+              <span className="font-serif text-[13.5px] sm:text-[15px] font-bold leading-tight">
                 {isHindi ? hi : en}
               </span>
             </button>
@@ -1098,12 +1099,13 @@ export default function MantraStotraHubPage() {
         </div>
 
         {/* SEARCH BAR */}
-        <form onSubmit={handleSearchSubmit} role="search" className="mt-5 max-w-[780px] mx-auto flex items-center gap-2.5">
+        <form onSubmit={handleSearchSubmit} role="search" className="mt-3 sm:mt-5 max-w-[780px] mx-auto flex items-center gap-2.5">
           <div className="relative flex-1">
             <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4.5 h-4.5 text-[#8B7A68] pointer-events-none" aria-hidden="true" />
             <input
               type="search"
               value={searchInput}
+              onFocus={scrollFocusedInputIntoView}
               onChange={(e) => setSearchInput(e.target.value)}
               aria-label={L("Search mantras and stotras", "मंत्र एवं स्तोत्र खोजें")}
               placeholder={L("Search mantras...", "मंत्र खोजें...")}

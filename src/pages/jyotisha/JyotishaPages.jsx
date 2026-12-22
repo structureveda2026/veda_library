@@ -3,6 +3,7 @@ import { Link, useLocation, useNavigate, useParams } from "react-router-dom";
 import { ArrowLeft, ArrowRight, BookOpen, Check, ChevronDown, ChevronLeft, ChevronRight, Clock, Copy, Search, Sparkles, Sunrise, X } from "lucide-react";
 import SEO from "../../components/common/SEO.jsx";
 import Breadcrumb from "../../components/library/Breadcrumb.jsx";
+import { scrollFocusedInputIntoView } from "../../utils/mobileScroll.js";
 import { InPageNav, OrnateHeading, PrimaryButton, SecondaryButton } from "../../components/library/vedaSubjectShared.jsx";
 import { useLanguage } from "../../context/LanguageContext.jsx";
 import BlogService from "../../services/blogService.js";
@@ -324,6 +325,7 @@ export function JyotishaHubPage() {
             <input
               type="search"
               value={q}
+              onFocus={scrollFocusedInputIntoView}
               onChange={(e) => setQ(e.target.value)}
               aria-label={L("Search grahas, rashis, nakshatras", "ग्रह, राशि, नक्षत्र खोजें", "Graha, rashi, nakshatra khojen")}
               placeholder={L("Search Jyotisha topics…", "ज्योतिष विषय खोजें…", "Jyotish vishay khojen…")}
@@ -681,7 +683,7 @@ function RashiListPage() {
             <Chip key={k} active={el === k} onClick={() => setEl(k)}>{t(v)}</Chip>
           ))}
         </div>
-        <div className="grid gap-4 grid-cols-2 lg:grid-cols-4">
+        <div className="grid gap-2.5 sm:gap-4 grid-cols-2 lg:grid-cols-4">
           {list.map((r) => {
             const lord = findGraha(r.lord);
             const p = rashiProfile(r.n);
@@ -690,15 +692,15 @@ function RashiListPage() {
                 key={r.n}
                 id={`rashi-${r.n}`}
                 to={`${BASE}/rashi/${p.slug}`}
-                className="group scroll-mt-36 flex flex-col items-center text-center rounded-[16px] border border-[#E3D3B3] bg-[var(--veda-surface)] px-3 py-5 sm:p-6 shadow-[0_2px_10px_rgba(120,60,10,0.06)] hover:border-[var(--veda-gold-500)] hover:-translate-y-0.5 hover:shadow-[0_12px_26px_rgba(120,60,10,0.14)] transition-[color,background-color,border-color,box-shadow,transform]"
+                className="group scroll-mt-36 flex flex-col items-center text-center rounded-[14px] sm:rounded-[16px] border border-[#E3D3B3] bg-[var(--veda-surface)] px-2.5 py-3 sm:p-6 shadow-[0_2px_10px_rgba(120,60,10,0.06)] hover:border-[var(--veda-gold-500)] hover:-translate-y-0.5 hover:shadow-[0_12px_26px_rgba(120,60,10,0.14)] transition-[color,background-color,border-color,box-shadow,transform]"
               >
-                <span className="w-16 h-16 sm:w-20 sm:h-20 inline-flex items-center justify-center rounded-full bg-[radial-gradient(circle_at_35%_30%,#FFF3D1,#F5D488)] ring-1 ring-[var(--veda-gold-500)] text-[var(--veda-red-800)] text-[32px] sm:text-[40px] shadow-[inset_0_-4px_10px_rgba(184,137,58,0.25)]" aria-hidden="true">
+                <span className="w-11 h-11 sm:w-20 sm:h-20 inline-flex items-center justify-center rounded-full bg-[radial-gradient(circle_at_35%_30%,#FFF3D1,#F5D488)] ring-1 ring-[var(--veda-gold-500)] text-[var(--veda-red-800)] text-[22px] sm:text-[40px] shadow-[inset_0_-4px_10px_rgba(184,137,58,0.25)]" aria-hidden="true">
                   {glyph(r.glyph)}
                 </span>
-                <h2 className="mt-3 font-serif text-[19px] sm:text-[21px] font-bold text-[var(--veda-red-800)] leading-tight">{t(r.name)}</h2>
-                <p className="text-[13px] text-[#6B5A4A]">{lang === "hi" ? r.english : `${r.name.hi} · ${r.english}`}</p>
-                <p className="mt-2 text-[12.5px] font-semibold text-[#8A5A00]">{t(p.sunTransit)}</p>
-                <div className="mt-3 pt-3 w-full border-t border-[#EFE3CB] flex items-center justify-center gap-2 text-[12.5px] text-[var(--veda-ink-700)]">
+                <h2 className="mt-2 sm:mt-3 font-serif text-[17px] sm:text-[21px] font-bold text-[var(--veda-red-800)] leading-tight">{t(r.name)}</h2>
+                <p className="text-[12px] sm:text-[13px] text-[#6B5A4A]">{lang === "hi" ? r.english : `${r.name.hi} · ${r.english}`}</p>
+                <p className="mt-1 sm:mt-2 text-[12px] sm:text-[12.5px] font-semibold text-[#8A5A00] leading-tight">{t(p.sunTransit)}</p>
+                <div className="mt-2 pt-2 sm:mt-3 sm:pt-3 w-full border-t border-[#EFE3CB] flex items-center justify-center gap-1.5 sm:gap-2 text-[12px] sm:text-[12.5px] text-[var(--veda-ink-700)]">
                   <span>{t(lord.name).split(" ")[0]}</span>
                   <span className="text-[var(--veda-gold-500)]" aria-hidden="true">•</span>
                   <span>{t(ELEMENTS[r.element]).split(" ")[0]}</span>
