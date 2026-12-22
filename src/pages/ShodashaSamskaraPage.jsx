@@ -1,4 +1,4 @@
-﻿import React, { useState, useMemo, useEffect } from "react";
+import React, { useState, useMemo, useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
 import {
   Sparkles,
@@ -158,14 +158,14 @@ export default function ShodashaSamskaraPage() {
           <img
             src={bannerAltar}
             alt="Sacred Vedic Samskaras Altar"
-            className="w-full h-full object-cover object-right"
+            className="absolute inset-y-0 right-0 w-full md:w-[60%] h-full object-cover object-right md:[mask-image:linear-gradient(90deg,transparent_0%,#000_38%)] md:[-webkit-mask-image:linear-gradient(90deg,transparent_0%,#000_38%)]"
           />
-          <div className="absolute inset-0 bg-[#2A0A08]/65 sm:bg-[#2A0A08]/50" />
+          <div className="md:hidden absolute inset-0 bg-[#FEF7E7]/88" />
         </div>
 
         <div className="relative z-10 max-w-7xl mx-auto">
           {/* Breadcrumb */}
-          <div className="flex items-center gap-2 text-[13px] font-medium text-[#FEF7E7]/85 mb-3">
+          <div className="flex items-center gap-2 text-[13px] font-medium text-[#3A2A1E] mb-3">
             <Link to="/" className="hover:text-[#7E0F15] transition-colors flex items-center gap-1">
               <Home className="w-3.5 h-3.5 text-[#D9A441]" />
               <span>{isHindi ? "होम" : "Home"}</span>
@@ -175,7 +175,7 @@ export default function ShodashaSamskaraPage() {
               {isHindi ? "वेद पुस्तकालय" : "Veda Library"}
             </Link>
             <span className="text-[#D9A441]">›</span>
-            <span className="text-[#FFE9B0] font-bold">
+            <span className="text-[#2A1A12] font-bold">
               {isHindi ? "षोडश संस्कार" : "16 Samskaras"}
             </span>
           </div>
@@ -190,11 +190,11 @@ export default function ShodashaSamskaraPage() {
             </span>
           </div>
 
-          <h1 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-white mb-3 leading-tight drop-shadow-md">
+          <h1 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-[#7E0F15] mb-3 leading-tight">
             {isHindi ? "षोडश (१६) संस्कार" : "The 16 Sacred Samskaras"}
           </h1>
 
-          <p className="text-[14px] sm:text-base text-[#FEF7E7]/95 max-w-3xl leading-relaxed mb-6 font-devanagari">
+          <p className="text-[14px] sm:text-base text-[#3A2A1E] max-w-3xl leading-relaxed mb-6 font-devanagari">
             {isHindi
               ? "जन्म से पूर्व गर्भाधान से लेकर जीवन के अंतिम पड़ाव अन्त्येष्टि तक — मानव देह, मन और आत्मा को परिष्कृत कर देवत्व की ओर अग्रसर करने वाली १६ पावन वैदिक विधियाँ, सस्वर मन्त्र (उदात्त, अनुदात्त, स्वरित) एवं उनका आयुर्वेद सम्मत वैज्ञानिक आधार।"
               : "From conception to the final rites — the 16 samskaras that mark each stage of life, with their mantras, timing and the Grihya Sutras they come from."}

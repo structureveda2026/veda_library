@@ -1,4 +1,4 @@
-﻿import React, { useState, useMemo } from "react";
+import React, { useState, useMemo } from "react";
 import { useNavigate, Link, useParams } from "react-router-dom";
 import SEO from "../../components/common/SEO.jsx";
 import {
@@ -113,20 +113,17 @@ export default function CollectionsPage({ onSelectArticle }) {
             <img
               src={currentCollection.image}
               alt={currentCollection.title}
-              className="w-full h-full object-cover object-center opacity-85 scale-102 transition-transform duration-700"
+              className="absolute inset-y-0 right-0 w-full md:w-[60%] h-full object-cover object-center md:[mask-image:linear-gradient(90deg,transparent_0%,#000_38%)] md:[-webkit-mask-image:linear-gradient(90deg,transparent_0%,#000_38%)]"
             />
-            {/* Luminous gentle gradient overlay preserving image visibility */}
-            <div className="absolute inset-0 bg-gradient-to-t from-[#2A1A12]/90 via-[#2A1A12]/45 to-[#2A1A12]/60" />
-            <div className="absolute inset-0 bg-gradient-to-r from-[#2A1A12]/80 via-transparent to-[#2A1A12]/80" />
-            <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-amber-500/15 via-transparent to-[#2A1A12]/70" />
+            <div className="md:hidden absolute inset-0 bg-[#FEF7E7]/88" />
           </div>
 
           <div className="relative z-10 max-w-7xl mx-auto">
             {/* Breadcrumb Navigation */}
-            <div className="flex flex-wrap items-center gap-2 text-xs font-medium text-white/80 mb-4">
+            <div className="flex flex-wrap items-center gap-2 text-xs font-medium text-[#6B5A4A] mb-4">
               <Link
                 to="/"
-                className="hover:text-white transition-colors cursor-pointer flex items-center gap-1"
+                className="hover:text-[#7E0F15] transition-colors cursor-pointer flex items-center gap-1"
               >
                 <Home className="w-3.5 h-3.5 text-[#D9A441]" />
                 <span>{isHindi ? "होम" : "Home"}</span>
@@ -134,14 +131,14 @@ export default function CollectionsPage({ onSelectArticle }) {
               <span className="text-[#D9A441]">›</span>
               <Link
                 to="/library"
-                className="hover:text-white transition-colors cursor-pointer"
+                className="hover:text-[#7E0F15] transition-colors cursor-pointer"
               >
                 {isHindi ? "वेद पुस्तकालय" : "Veda Library"}
               </Link>
               <span className="text-[#D9A441]">›</span>
               <Link
                 to="/library/collections"
-                className="hover:text-white transition-colors cursor-pointer"
+                className="hover:text-[#7E0F15] transition-colors cursor-pointer"
               >
                 {isHindi ? "विशिष्ट संग्रह" : "Collections"}
               </Link>
@@ -173,13 +170,13 @@ export default function CollectionsPage({ onSelectArticle }) {
               </span>
             </div>
 
-            <h1 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-white mb-2 leading-tight">
+            <h1 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-[#7E0F15] mb-2 leading-tight">
               {currentCollection.title}
             </h1>
             <p className="font-devanagari text-xl sm:text-2xl text-[#8A5A00] font-semibold mb-3">
               {currentCollection.hindiTitle}
             </p>
-            <p className="text-sm sm:text-base text-white/90 font-devanagari max-w-3xl leading-relaxed mb-6">
+            <p className="text-sm sm:text-base text-[#3A2A1E] font-devanagari max-w-3xl leading-relaxed mb-6">
               {currentCollection.desc}
             </p>
 
@@ -196,7 +193,7 @@ export default function CollectionsPage({ onSelectArticle }) {
               <button
                 type="button"
                 onClick={handleShare}
-                className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white font-medium text-xs border border-white/30 backdrop-blur-xs transition-all cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#FFFDF7] hover:bg-[#FFE9B0] text-[#7E0F15] font-medium text-xs border border-[#D9A441] transition-all cursor-pointer"
               >
                 <Share2 className="w-3.5 h-3.5 text-[#D9A441]" />
                 <span>{copiedNotification ? (isHindi ? "लिंक कॉपी हुआ!" : "Link Copied!") : (isHindi ? "संग्रह साझा करें" : "Share Collection")}</span>
@@ -440,14 +437,14 @@ export default function CollectionsPage({ onSelectArticle }) {
           <img
             src={kashiAartiImg}
             alt="Sacred Kashi Traditions and Collections"
-            className="w-full h-full object-cover object-right"
+            className="absolute inset-y-0 right-0 w-full md:w-[60%] h-full object-cover object-right md:[mask-image:linear-gradient(90deg,transparent_0%,#000_38%)] md:[-webkit-mask-image:linear-gradient(90deg,transparent_0%,#000_38%)]"
           />
-          <div className="absolute inset-0 bg-[#2A0A08]/65 sm:bg-[#2A0A08]/50" />
+          <div className="md:hidden absolute inset-0 bg-[#FEF7E7]/88" />
         </div>
 
         <div className="relative z-10 max-w-7xl mx-auto">
           {/* Breadcrumb */}
-          <div className="flex items-center gap-2 text-[13px] font-medium text-[#FEF7E7]/85 mb-3">
+          <div className="flex items-center gap-2 text-[13px] font-medium text-[#3A2A1E] mb-3">
             <Link
               to="/"
               className="hover:text-[#7E0F15] transition-colors cursor-pointer flex items-center gap-1"
@@ -463,7 +460,7 @@ export default function CollectionsPage({ onSelectArticle }) {
               {isHindi ? "वेद पुस्तकालय" : "Veda Library"}
             </Link>
             <span className="text-[#D9A441]">›</span>
-            <span className="text-[#FFE9B0] font-bold">{isHindi ? "विशिष्ट संग्रह" : "Collections"}</span>
+            <span className="text-[#2A1A12] font-bold">{isHindi ? "विशिष्ट संग्रह" : "Collections"}</span>
           </div>
 
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FFE9B0] text-[#7E0F15] border border-[#D9A441] text-[13px] font-bold tracking-wider uppercase mb-3">
@@ -471,10 +468,10 @@ export default function CollectionsPage({ onSelectArticle }) {
             <span>{isHindi ? "विशिष्ट संग्रह • प्रमुख संकलन" : "COLLECTIONS • FEATURED"}</span>
           </div>
 
-          <h1 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-white mb-2 leading-tight drop-shadow-md">
+          <h1 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-[#7E0F15] mb-2 leading-tight">
             {isHindi ? "विशिष्ट ज्ञान संग्रह" : "Knowledge Collections"}
           </h1>
-          <p className="text-[14px] sm:text-base text-[#FEF7E7]/95 font-devanagari max-w-3xl leading-relaxed mb-6">
+          <p className="text-[14px] sm:text-base text-[#3A2A1E] font-devanagari max-w-3xl leading-relaxed mb-6">
             {isHindi
               ? "इस समय पुस्तकालय में सर्वाधिक अध्ययन किए जा रहे प्रमुख वैदिक, मंत्र, पूजा, यज्ञ, संस्कार, दर्शन एवं इतिहास संग्रह।"
               : "Popular collections across Vedic texts, mantras, rituals, and philosophy."}

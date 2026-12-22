@@ -1,4 +1,4 @@
-﻿import React, { useState, useMemo, useEffect } from "react";
+import React, { useState, useMemo, useEffect } from "react";
 import { useNavigate, Link, useSearchParams } from "react-router-dom";
 import SEO from "../common/SEO.jsx";
 import {
@@ -272,13 +272,13 @@ export default function KnowledgePage({ onNavigateHome }) {
           <img
             src={bannerTempleGhat}
             alt="Temple Ghats"
-            className="w-full h-full object-cover object-right"
+            className="absolute inset-y-0 right-0 w-full md:w-[60%] h-full object-cover object-right md:[mask-image:linear-gradient(90deg,transparent_0%,#000_38%)] md:[-webkit-mask-image:linear-gradient(90deg,transparent_0%,#000_38%)]"
           />
-          <div className="absolute inset-0 bg-[#2A0A08]/65 sm:bg-[#2A0A08]/50" />
+          <div className="md:hidden absolute inset-0 bg-[#FEF7E7]/88" />
         </div>
         <div className="relative z-10 max-w-7xl mx-auto">
           {/* Breadcrumb */}
-          <div className="flex items-center gap-2 text-[13px] font-medium text-[#FEF7E7]/85 mb-2">
+          <div className="flex items-center gap-2 text-[13px] font-medium text-[#3A2A1E] mb-2">
             <Link
               to="/"
               className="hover:text-[#7E0F15] transition-colors cursor-pointer flex items-center gap-1"
@@ -294,7 +294,7 @@ export default function KnowledgePage({ onNavigateHome }) {
               {isHindi ? "वेद लाइब्रेरी" : "Veda Library"}
             </Link>
             <span className="text-[#D9A441]">›</span>
-            <span className="text-[#FFE9B0] font-bold">
+            <span className="text-[#2A1A12] font-bold">
               {isHindi ? "ज्ञान शाखाएँ" : "Knowledge Branches"}
             </span>
           </div>
@@ -302,10 +302,10 @@ export default function KnowledgePage({ onNavigateHome }) {
           <span className="inline-block text-[13px] font-bold uppercase tracking-wider bg-[#FFE9B0] text-[#7E0F15] border border-[#D9A441] px-3 py-0.5 rounded-full mb-2">
             {isHindi ? "१२ ज्ञान शाखाएँ • वैदिक वर्गीकरण" : "12 branches of knowledge"}
           </span>
-          <h1 className="font-serif text-3xl sm:text-4xl font-bold tracking-tight text-white mb-1.5 drop-shadow-md">
+          <h1 className="font-serif text-3xl sm:text-4xl font-bold tracking-tight text-[#7E0F15] mb-1.5">
             {isHindi ? "ज्ञान शाखाओं का अन्वेषण" : "Explore Knowledge Branches"}
           </h1>
-          <p className="text-[14px] sm:text-[15px] text-[#FEF7E7]/95 font-devanagari max-w-2xl leading-relaxed">
+          <p className="text-[14px] sm:text-[15px] text-[#3A2A1E] font-devanagari max-w-2xl leading-relaxed">
             {isHindi
               ? "वेद, वेदाङ्ग, उपनिषद, दर्शन, धर्म, मंत्र, पूजा, ज्योतिष, आयुर्वेद एवं पारंपरिक ज्ञान का संपूर्ण संरचित संग्रह।"
               : "Every part of the library in one place — Vedas, Vedangas, Upanishads, Darshanas, mantras and more. Pick a branch to start."}
