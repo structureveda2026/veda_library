@@ -71,7 +71,7 @@ export function PageHero({
         {crumbs && <Breadcrumb items={crumbs} />}
         <div className="mt-2.5 sm:mt-3.5">
           <div className="max-w-[60%] sm:max-w-[58%] md:max-w-[390px] lg:max-w-[520px]">
-            <h1 className="font-serif text-[28px] sm:text-[38px] font-bold text-[#7E0F15] leading-[1.08]! tracking-[-0.01em]">
+            <h1 className="font-serif text-[28px] sm:text-[38px] font-bold text-[#7E0F15] leading-[1.2] tracking-[-0.01em]">
               {title}
             </h1>
             {lead && (

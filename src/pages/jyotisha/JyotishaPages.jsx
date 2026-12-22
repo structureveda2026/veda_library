@@ -70,12 +70,12 @@ function Hero({ crumbs, eyebrow, title, subtitle, children, side }) {
           <div className="flex-1 min-w-0">
             <div className="max-w-[60%] sm:max-w-[58%] md:max-w-[440px] lg:max-w-[500px]">
               {eyebrow && (
-                <span className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-0.5 mb-2 rounded-full bg-[#FFE9B0]/90 border border-[#D9A441] text-[#7E0F15] text-[11.5px] font-bold">
+                <span className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-0.5 mb-2 rounded-full bg-[#FFE9B0]/90 border border-[#D9A441] text-[#7E0F15] text-[12px] font-bold">
                   <Sparkles className="w-3 h-3" aria-hidden="true" />
                   {eyebrow}
                 </span>
               )}
-              <h1 className="font-serif text-[28px] sm:text-[38px] font-bold text-[#7E0F15] leading-[1.08]!">{title}</h1>
+              <h1 className="font-serif text-[28px] sm:text-[38px] font-bold text-[#7E0F15] leading-[1.2]">{title}</h1>
               {subtitle && <p className="mt-2 text-[13.5px] sm:text-[15.5px] text-[#3A2A1E] leading-relaxed">{subtitle}</p>}
             </div>
             <div className="mt-4 max-w-[500px]">{children}</div>
@@ -217,7 +217,7 @@ function TopicSwitcher({ current }) {
               </span>
               <span className="min-w-0 text-left">
                 <span className={`block font-serif text-[13.5px] font-bold leading-tight truncate ${active ? "text-white" : "text-[#7E0F15]"}`}>{t(tp.name)}</span>
-                <span className={`block text-[11px] leading-tight truncate ${active ? "text-white/80" : "text-[#6B5A4A]"}`}>{t(tp.sub)}</span>
+                <span className={`block text-[12px] leading-tight truncate ${active ? "text-white/80" : "text-[#6B5A4A]"}`}>{t(tp.sub)}</span>
               </span>
             </Link>
           );
@@ -273,7 +273,6 @@ export function JyotishaHubPage() {
       <SEO title={`${title} | Veda Library`} description={subtitle} canonical={BASE} />
       <Hero
         crumbs={[{ label: L("Library", "पुस्तकालय", "Library"), path: "/library" }, { label: title }]}
-        eyebrow={L("Vedanga · The eye of the Veda", "वेदाङ्ग · वेद का नेत्र", "Vedanga · Ved ka netra")}
         title={title}
         subtitle={subtitle}
       >

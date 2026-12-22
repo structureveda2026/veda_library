@@ -213,7 +213,7 @@ export default function SearchResultsPage() {
           />
           <div className="mt-2.5 sm:mt-3.5">
             <div className="max-w-[66%] sm:max-w-[60%] md:max-w-[460px] lg:max-w-[620px]">
-              <h1 className="font-serif text-[26px] sm:text-[36px] font-bold text-[#7E0F15] leading-[1.1]!">
+              <h1 className="font-serif text-[26px] sm:text-[36px] font-bold text-[#7E0F15] leading-[1.2]">
                 {isHindi ? "खोज परिणाम" : "Search Results"}
               </h1>
               <p className={`mt-1.5 text-[14px] sm:text-[15px] text-[#3A2A1E] ${query ? "hidden sm:block" : ""}`}>
@@ -365,7 +365,7 @@ export default function SearchResultsPage() {
                     <SlidersHorizontal className="w-3.5 h-3.5" aria-hidden="true" />
                     <span>{isHindi ? "फ़िल्टर" : "Filters"}</span>
                     {activeFilterCount > 0 && (
-                      <span className="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-white text-[#7E0F15] text-[11.5px] font-bold">
+                      <span className="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-white text-[#7E0F15] text-[12px] font-bold">
                         {activeFilterCount}
                       </span>
                     )}

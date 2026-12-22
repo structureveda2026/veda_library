@@ -372,7 +372,7 @@ export default function UpanishadsCategoryView({ isHindi = false }) {
 
           <div className="mt-3 sm:mt-4">
             <div className="max-w-[60%] sm:max-w-[56%] md:max-w-[400px] lg:max-w-[470px]">
-              <h1 className="font-serif text-[30px] sm:text-[42px] font-bold text-[#4B1F0A] leading-[1.08]! tracking-[-0.01em]">
+              <h1 className="font-serif text-[30px] sm:text-[42px] font-bold text-[#4B1F0A] leading-[1.2] tracking-[-0.01em]">
                 {isHindi ? "उपनिषद्" : "Upanishads"}
               </h1>
               <p className="mt-2.5 text-[14px] sm:text-[15.5px] text-[#3A2A1E] leading-relaxed">

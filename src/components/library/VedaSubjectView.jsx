@@ -303,7 +303,7 @@ export default function VedaSubjectView({ subject, isHindi = false }) {
           />
           <div className="mt-2.5 sm:mt-3.5">
             <div className="max-w-[60%] sm:max-w-[58%] md:max-w-[440px] lg:max-w-[500px]">
-              <h1 className="font-serif text-[28px] sm:text-[38px] font-bold text-[#7E0F15] leading-[1.08]!">
+              <h1 className="font-serif text-[28px] sm:text-[38px] font-bold text-[#7E0F15] leading-[1.2]">
                 {isHindi ? titleHi : titleEn}
               </h1>
               <p className="mt-1.5 font-serif text-[16px] sm:text-[20px] font-semibold text-[#8E1B1B]">
@@ -484,7 +484,7 @@ export default function VedaSubjectView({ subject, isHindi = false }) {
                   <SlidersHorizontal className="w-3.5 h-3.5" aria-hidden="true" />
                   <span>{L("Filters", "फ़िल्टर")}</span>
                   {activeFilterCount > 0 && (
-                    <span className="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-white text-[#7E0F15] text-[11.5px] font-bold">
+                    <span className="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-white text-[#7E0F15] text-[12px] font-bold">
                       {activeFilterCount}
                     </span>
                   )}

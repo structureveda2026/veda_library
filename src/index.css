@@ -130,14 +130,20 @@
     color: var(--color-text-secondary);
   }
 
-  /* Global Cursor Pointer Guarantee */
-  button,
+  /* Global Cursor Pointer Guarantee (preserve disabled cursor) */
+  button:not(:disabled),
   a,
-  [role="button"],
-  input[type="submit"],
-  input[type="button"],
-  .cursor-pointer {
-    cursor: pointer !important;
+  [role="button"]:not([aria-disabled="true"]),
+  input[type="submit"]:not(:disabled),
+  input[type="button"]:not(:disabled),
+  .cursor-pointer:not(:disabled) {
+    cursor: pointer;
+  }
+
+  /* Accessible keyboard focus indicator (only visible on keyboard nav) */
+  :focus-visible {
+    outline: 2px solid #D9A441;
+    outline-offset: 2px;
   }
 
   /* Section 40/41: Mobile Minimum Touch Target Helper (>= 44px) */
@@ -299,4 +305,22 @@ input[type="search"]::-webkit-search-results-decoration {
 .font-serif-title {
   font-family: "Noto Serif", "Noto Serif Devanagari", "Cormorant Garamond", Georgia, serif;
   line-height: 1.25;
+}
+
+/* Respect user motion preferences across animations, transitions, and smooth scroll */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .animate-spin-slow {
+    animation: none;
+  }
 }
