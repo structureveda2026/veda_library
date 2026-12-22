@@ -1,7 +1,8 @@
 import React, { useState, useEffect, lazy } from "react";
-import { useParams, useNavigate } from "react-router-dom";
+import { useParams, useNavigate, Navigate } from "react-router-dom";
 import GlobalLoading from "../components/common/GlobalLoading.jsx";
 import { getMantraById as getVedicMantraById } from "../data/vedicMantrasData.js";
+import { MANTRAS_STOTRAS_LIST } from "../data/mantraStotraData.js";
 import { CATEGORIES_DATA } from "../data/categoryTemplatesData.js";
 import VedicLibraryService from "../services/vedicLibraryService.js";
 
@@ -95,9 +96,28 @@ export function MantraIdOrBranchRoute({ onOpenSearch }) {
   return <MantraReaderPage onOpenSearch={onOpenSearch} />;
 }
 
+const MANTRA_FRIENDLY_SLUGS = {
+  "mahamrityunjaya-mantra": "maha-mrityunjaya-mantra",
+  mahamrityunjaya: "maha-mrityunjaya-mantra",
+  mrityunjaya: "maha-mrityunjaya-mantra",
+  "gayatri-mantra": "gayatri-maha-mantra",
+  gayatri: "gayatri-maha-mantra",
+};
+
 export function LibraryMantraSlugRoute({ onOpenSearch }) {
   const { slug } = useParams();
-  if (getVedicMantraById(slug)) {
+  const key = String(slug || "").trim().toLowerCase();
+  // Friendly names that have a full Mantra & Stotra page should open it.
+  const friendlyTarget = MANTRA_FRIENDLY_SLUGS[key];
+  if (friendlyTarget) {
+    return <Navigate to={`/library/mantra-stotra/${friendlyTarget}`} replace />;
+  }
+  // Mantra/Stotra library entries (e.g. maha-mrityunjaya-mantra) open the
+  // Mantra & Stotra detail page; only true Vedic mantra IDs open the reader.
+  const isStotraEntry = MANTRAS_STOTRAS_LIST.some(
+    (m) => String(m.slug || "").toLowerCase() === key || String(m.id || "").toLowerCase() === key
+  );
+  if (!isStotraEntry && getVedicMantraById(slug)) {
     return <MantraReaderPage onOpenSearch={onOpenSearch} />;
   }
   return <MantraStotraDetailPage />;
