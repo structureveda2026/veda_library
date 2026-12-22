@@ -1327,7 +1327,7 @@ ${mantra.hinglishTranslation || ""}
             <p className="text-sm font-semibold text-[#8A5A00]">
               {vedaDisplayName}{locationLine ? ` · ${locationLine}` : ""}
             </p>
-            <h1 className={`mt-1.5 text-[32px] sm:text-[44px] font-bold leading-[1.1]! text-[#7E0F15] ${isHindi ? "font-devanagari" : "font-serif"}`}>
+            <h1 className={`mt-1.5 text-[28px] sm:text-[38px] font-bold leading-[1.1]! text-[#7E0F15] ${isHindi ? "font-devanagari" : "font-serif"}`}>
               {suktaTitle}
             </h1>
 

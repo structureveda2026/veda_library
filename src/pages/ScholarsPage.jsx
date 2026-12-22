@@ -354,7 +354,7 @@ export default function ScholarsPage() {
               <span>{isHindi ? "विद्वान, भाष्यकार एवं शोध मंडल" : "Scholars & Contributors"}</span>
             </div>
 
-            <h1 className="font-serif text-[34px] sm:text-[48px] font-bold tracking-tight text-[#7E0F15] leading-[1.1]!">
+            <h1 className="font-serif text-[30px] sm:text-[40px] font-bold tracking-tight text-[#7E0F15] leading-[1.1]!">
               {selectedScholar
                 ? selectedScholar.name
                 : isHindi

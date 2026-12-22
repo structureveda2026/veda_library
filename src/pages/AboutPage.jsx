@@ -1,12 +1,13 @@
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
-import { ArrowRight, BookOpen, ChevronDown, CheckCircle2, HeartHandshake, Scale, ShieldCheck, Users } from "lucide-react";
+import { ArrowRight, BookOpen, ChevronDown, CheckCircle2, HeartHandshake, Scale, ShieldCheck, Users, Sparkles, Target } from "lucide-react";
 import SEO from "../components/common/SEO.jsx";
 import { useLanguage } from "../context/LanguageContext.jsx";
 import { PageHero, RelatedPolicies } from "../components/legal/PolicyLayout.jsx";
 import { InPageNav, OrnateHeading, PrimaryButton, SecondaryButton } from "../components/library/vedaSubjectShared.jsx";
 import bannerHeritage from "../assets/images/library/banners/banner-vedas-heritage.jpg";
 import bannerKashiGhat from "../assets/images/library/banners/banner-kashi-ghat.jpg";
+import bannerMantraSunrise from "../assets/images/library/banners/banner-mantra-sunrise.jpg";
 
 const PRINCIPLES = [
   {
@@ -200,31 +201,55 @@ export default function AboutPage() {
 
       {/* Mission */}
       <Section id="mission">
-        <div className="grid grid-cols-1 lg:grid-cols-[1fr_1.2fr] gap-8 items-start">
-          <div>
-            <p className="text-[12.5px] font-bold uppercase tracking-wide text-[#B8893A]">{t("तात्विक अधिष्ठान", "Why we exist")}</p>
-            <h2 className="mt-2 font-serif text-[26px] sm:text-[32px] font-bold text-[#7E0F15] leading-tight">
-              {t("श्रुति परंपरा से डिजिटल काल तक", "From the oral Shruti tradition to the digital age")}
-            </h2>
-            <p className="mt-4 text-[15.5px] text-[#3A2A1E] leading-[1.75]">
-              {t(
-                "प्राचीन काल में वेदों का संरक्षण 'श्रुति' (कर्ण-परंपरा) द्वारा किया गया। उदात्त, अनुदात्त और स्वरित के त्रि-स्तरीय स्वर-विधान ने सहस्रों वर्षों तक मंत्रों को बिना एक भी मात्रा बदले सुरक्षित रखा। Veda Structure का उद्देश्य उसी अपौरुषेय सत्य को आधुनिक डिजिटल युग में विशुद्ध रूप से पुनर्स्थापित करना है।",
-                "For millennia the Vedas were preserved orally (Shruti), with exact pitch accents — udatta, anudatta and svarita — keeping every syllable intact. Veda Structure carries that same care into a digital library anyone can read.",
-              )}
-            </p>
-          </div>
-          <div className="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-1 gap-3">
-            {PRINCIPLES.map(({ icon: Icon, hi, en, dHi, dEn }) => (
-              <Card key={en} className="p-5 flex gap-4">
-                <span className="w-11 h-11 rounded-full bg-[#FFE9B0] text-[#7E0F15] inline-flex items-center justify-center shrink-0" aria-hidden="true">
-                  <Icon className="w-5 h-5" />
-                </span>
+        <div className="grid grid-cols-1 lg:grid-cols-[1.4fr_1fr] gap-4 sm:gap-5 items-start">
+          <Card className="divide-y divide-[#EFE2C6]">
+            {[
+              { icon: Sparkles, title: t("हमारी दृष्टि", "Our Vision"), text: t("वैदिक ज्ञान और आधुनिक जीवन में उसकी प्रासंगिकता की गहरी समझ जगाना।", "To inspire a deeper understanding of Vedic wisdom and its relevance in modern life.") },
+              { icon: Target, title: t("हमारा लक्ष्य", "Our Mission"), text: t("प्रामाणिक वैदिक ज्ञान को सरल और सुलभ रूप में सुरक्षित, व्यवस्थित और साझा करना।", "To preserve, organise and share authentic Vedic knowledge in a simple and accessible way.") },
+            ].map(({ icon: Icon, title, text }) => (
+              <div key={title} className="flex gap-4 p-4 sm:p-5">
+                <span className="w-12 h-12 rounded-full bg-[#FFE9B0] text-[#7E0F15] inline-flex items-center justify-center shrink-0" aria-hidden="true"><Icon className="w-6 h-6" /></span>
                 <div>
-                  <h3 className="font-serif text-[18px] font-bold text-[#7E0F15]">{isHindi ? hi : en}</h3>
-                  <p className="mt-1 text-[14px] text-[#4A3A2C] leading-relaxed">{isHindi ? dHi : dEn}</p>
+                  <h2 className="font-serif text-[19px] font-bold text-[#7E0F15]">{title}</h2>
+                  <p className="mt-1 text-[14.5px] text-[#4A3A2C] leading-relaxed">{text}</p>
                 </div>
-              </Card>
+              </div>
             ))}
+            <div className="flex gap-4 p-4 sm:p-5">
+              <span className="w-12 h-12 rounded-full bg-[#FFE9B0] text-[#7E0F15] inline-flex items-center justify-center shrink-0" aria-hidden="true"><BookOpen className="w-6 h-6" /></span>
+              <div>
+                <h2 className="font-serif text-[19px] font-bold text-[#7E0F15]">{t("हम क्या देते हैं", "What We Offer")}</h2>
+                <ul className="mt-2 grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-1.5 text-[14.5px] text-[#3A2A1E]">
+                  {[
+                    t("मूल संस्कृत पाठ (देवनागरी)", "Original Sanskrit texts"),
+                    t("अर्थ एवं व्याख्या", "Meaning & explanation"),
+                    t("लेख एवं शोध", "Articles & insights"),
+                    t("ज्योतिष ज्ञान", "Astrological knowledge"),
+                    t("ऑडियो पाठ एवं जप", "Audio chanting & japa"),
+                    t("प्रामाणिक स्रोत संदर्भ", "Cited sources"),
+                  ].map((x) => (
+                    <li key={x} className="flex items-center gap-2"><CheckCircle2 className="w-4 h-4 text-[#B8893A] shrink-0" aria-hidden="true" />{x}</li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          </Card>
+          <div className="space-y-4">
+            <Card className="p-4 sm:p-5">
+              <h2 className="flex items-center gap-2 font-serif text-[19px] font-bold text-[#7E0F15]"><Scale className="w-5 h-5" aria-hidden="true" />{t("हमारा दृष्टिकोण", "Our Approach")}</h2>
+              <p className="mt-1.5 text-[14.5px] text-[#4A3A2C] leading-relaxed">
+                {t("हम विद्वत और सम्मानपूर्ण दृष्टि अपनाते हैं — पारंपरिक ज्ञान के साथ आधुनिक अध्ययन साधन, ताकि पढ़ना सरल और समृद्ध हो।", "We follow a scholarly and respectful approach, combining traditional wisdom with modern learning tools for a richer reading experience.")}
+              </p>
+            </Card>
+            <img src={bannerMantraSunrise} alt={t("सूर्योदय में मंदिर", "Temple at sunrise")} loading="lazy" className="w-full h-36 sm:h-40 object-cover rounded-2xl border border-[#E8D4A8]" />
+            <Card className="p-4 sm:p-5">
+              <h2 className="font-serif text-[19px] font-bold text-[#7E0F15]">{t("हमारी प्रेरणा", "Our Inspiration")}</h2>
+              <blockquote className="mt-2">
+                <p className="font-shloka text-[18px] text-[#2A1A12]" lang="sa">तमसो मा ज्योतिर्गमय</p>
+                <p className="mt-1 text-[14.5px] italic text-[#4A3A2C]">{t("“अंधकार से प्रकाश की ओर ले चलो।”", "“Lead me from darkness to light.”")}</p>
+                <footer className="mt-1 text-[13px] text-[#8A5A00]">— {t("बृहदारण्यक उपनिषद् 1.3.28", "Brihadaranyaka Upanishad 1.3.28")}</footer>
+              </blockquote>
+            </Card>
           </div>
         </div>
       </Section>

@@ -327,7 +327,7 @@ export default function BlogListPage() {
             }
           />
           <div className="mt-5 max-w-[600px]">
-            <h1 className="font-serif text-[36px] sm:text-[50px] font-bold text-[#7E0F15] leading-[1.08]! tracking-[-0.01em]">
+            <h1 className="font-serif text-[30px] sm:text-[42px] font-bold text-[#7E0F15] leading-[1.08]! tracking-[-0.01em]">
               {currentCategory !== "All" ? `${topicLabel(currentCategory, language)}` : heroTitle}
             </h1>
             <div className="mt-3 flex items-center gap-3 text-[#B8893A]" aria-hidden="true">

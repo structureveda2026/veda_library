@@ -37,10 +37,10 @@ export function PageHero({ crumbs, eyebrow, tagline, shloka, title, subtitle, me
         <div className="md:hidden absolute inset-0 bg-[linear-gradient(180deg,rgba(251,239,213,0.9)_0%,rgba(251,239,213,0.82)_55%,rgba(251,239,213,0.7)_100%)]" />
       </div>
       <div className="absolute inset-0 pointer-events-none bg-[radial-gradient(ellipse_at_20%_30%,rgba(255,248,230,0.9),transparent_60%)]" aria-hidden="true" />
-      <div className="relative max-w-[1200px] mx-auto px-4 sm:px-6 pt-4 pb-10 sm:pb-14 md:min-h-[380px] flex flex-col">
+      <div className="relative max-w-[1200px] mx-auto px-4 sm:px-6 pt-4 pb-8 sm:pb-10 md:min-h-[320px] flex flex-col">
         {crumbs && <Breadcrumb items={crumbs} />}
-        <div className="mt-6 sm:mt-8 max-w-[600px]">
-          <h1 className="font-serif text-[34px] sm:text-[52px] font-bold text-[#7E0F15] leading-[1.08]! tracking-[-0.01em]">{title}</h1>
+        <div className="mt-4 sm:mt-6 max-w-[600px]">
+          <h1 className="font-serif text-[30px] sm:text-[40px] font-bold text-[#7E0F15] leading-[1.08]! tracking-[-0.01em]">{title}</h1>
           {lead && (
             <p className="mt-2.5 font-serif text-[19px] sm:text-[24px] font-semibold text-[#8E1B1B] leading-snug">{lead}</p>
           )}
@@ -234,7 +234,7 @@ function Toc({ sections, active, label }) {
  * sections: [{ id, title, icon, content }]
  * contact: { email, label, note }
  */
-export default function PolicyLayout({ hero, intro, highlights = [], sections, contact, current, footer }) {
+export default function PolicyLayout({ hero, intro, highlights = [], highlightsTitle, afterHighlights, sections, contact, current, footer }) {
   const { isHindi } = useLanguage();
   const [open, setOpen] = useState(() => new Set([sections[0]?.id]));
 
@@ -265,7 +265,9 @@ export default function PolicyLayout({ hero, intro, highlights = [], sections, c
         {intro}
 
         {highlights.length > 0 && (
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4">
+          <div>
+          {highlightsTitle && <SectionTitle>{highlightsTitle}</SectionTitle>}
+          <div className={`grid grid-cols-1 gap-3 sm:gap-4 ${highlights.length === 4 ? "sm:grid-cols-2 lg:grid-cols-4" : "sm:grid-cols-3"} ${highlightsTitle ? "mt-3" : ""}`}>
             {highlights.map(({ icon: Icon, title, text }) => (
               <div key={title} className="rounded-[14px] border border-[#E8D4A8] bg-[#FFF9EF] p-4 sm:p-5 text-center shadow-[0_2px_10px_rgba(120,60,10,0.05)]">
                 {Icon && (
@@ -278,7 +280,10 @@ export default function PolicyLayout({ hero, intro, highlights = [], sections, c
               </div>
             ))}
           </div>
+          </div>
         )}
+
+        {afterHighlights}
 
         <div>
           <div className="flex items-end justify-between gap-3 mb-3">

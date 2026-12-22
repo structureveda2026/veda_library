@@ -1,5 +1,7 @@
 import React from "react";
-import { AlertCircle, CheckCircle2, Languages, ListChecks, Lock, ShieldCheck, Workflow, BadgeCheck } from "lucide-react";
+import { AlertCircle, CheckCircle2, Languages, ListChecks, Lock, ShieldCheck, Workflow, BadgeCheck, BookOpenCheck, Eye, HeartHandshake, ArrowRight, Flag } from "lucide-react";
+import { Link } from "react-router-dom";
+import { SectionTitle } from "../components/legal/PolicyLayout.jsx";
 import bannerHeritageImg from "../assets/images/library/banners/banner-vedas-heritage.jpg";
 import SEO from "../components/common/SEO.jsx";
 import { useLanguage } from "../context/LanguageContext.jsx";
@@ -96,33 +98,6 @@ export default function EditorialPolicyPage() {
   ];
 
   const sections = [
-    {
-      id: "review-workflow",
-      icon: Workflow,
-      title: t("सामग्री समीक्षा एवं अनुमोदन चक्र (५ चरण)", "Content review & approval (5 stages)"),
-      content: (
-        <>
-          <P>{t("प्रत्येक पाठ, मंत्र और आलेख प्रकाशित होने से पहले इन पाँच चरणों से गुजरता है:", "Every text, mantra and article passes through these five stages before and after it goes live:")}</P>
-          <ol className="relative space-y-3">
-            {STAGES.map((s, i) => (
-              <li key={s.step} className="flex gap-4">
-                <div className="flex flex-col items-center">
-                  <span className="w-9 h-9 rounded-full bg-[#7E0F15] text-white font-bold inline-flex items-center justify-center shrink-0">{i + 1}</span>
-                  {i < STAGES.length - 1 && <span className="flex-1 w-px bg-[#D9A441] my-1" aria-hidden="true" />}
-                </div>
-                <div className="flex-1 rounded-[14px] border border-[#E3D3B3] bg-[#FEF7E7] p-4 mb-1">
-                  <div className="flex flex-wrap items-center gap-2">
-                    <span className="font-semibold text-[#7E0F15] text-[16px]">{isHindi ? s.stepHi : s.step}</span>
-                    <span className="px-2 py-0.5 rounded-full bg-[#FFE9B0] text-[#7E0F15] text-[12px] font-semibold">{isHindi ? s.roleHi : s.roleEn}</span>
-                  </div>
-                  <p className="mt-1.5 text-[14.5px] text-[#3A2A1E] leading-relaxed">{isHindi ? s.descHi : s.descEn}</p>
-                </div>
-              </li>
-            ))}
-          </ol>
-        </>
-      ),
-    },
     {
       id: "source-metadata",
       icon: ListChecks,
@@ -225,19 +200,44 @@ export default function EditorialPolicyPage() {
           ),
           meta: [t("५-चरणीय समीक्षा", "5-stage review"), t("स्रोत-सत्यापित प्रकाशन", "Source-verified publishing")],
         }}
-        intro={
-          <Callout icon={ShieldCheck} title={t("मूल नियम", "The core rule")}>
-            {t(
-              "कोई भी असत्यापित सामग्री सीधे प्रकाशित नहीं होती — हर प्रविष्टि की समीक्षा, स्रोत-मिलान और विद्वत अनुमोदन आवश्यक है।",
-              "Nothing unverified is published directly — every entry is reviewed, matched to its sources and approved by a scholar.",
-            )}
-          </Callout>
-        }
+        highlightsTitle={t("हमारे सिद्धांत", "Our Principles")}
         highlights={[
-          { icon: Workflow, title: t("५ चरणों में समीक्षा", "Reviewed in 5 stages"), text: t("प्रारूप से प्रकाशन और संग्रहण तक।", "From draft to publication and archive.") },
-          { icon: BadgeCheck, title: t("९ अनिवार्य स्रोत विवरण", "9 required source details"), text: t("तभी 'Source Verified' बैज।", "Before any 'Source Verified' badge.") },
-          { icon: Languages, title: t("देवनागरी + ३ भाषाएँ", "Devanagari + 3 languages"), text: t("हिन्दी, English और हिंग्लिश भावार्थ।", "Hindi, English and Hinglish meaning.") },
+          { icon: BookOpenCheck, title: t("प्रामाणिक स्रोत", "Authentic Sources"), text: t("विश्वसनीय शास्त्रीय व विद्वत संस्करणों पर आधारित।", "Based on trusted scriptural and scholarly sources.") },
+          { icon: BadgeCheck, title: t("शुद्धता", "Accuracy"), text: t("पाठ और अनुवाद की सावधानीपूर्वक समीक्षा।", "Careful review of texts and translations.") },
+          { icon: Eye, title: t("पारदर्शिता", "Transparency"), text: t("स्पष्ट संदर्भ और स्रोत विवरण।", "Clear references and source details.") },
+          { icon: HeartHandshake, title: t("सम्मान", "Respect"), text: t("सभी परंपराओं और दृष्टिकोणों के प्रति।", "For all traditions and perspectives.") },
         ]}
+        afterHighlights={
+          <div className="space-y-4">
+            <section aria-labelledby="review-process">
+              <SectionTitle className="mb-3"><span id="review-process">{t("सामग्री समीक्षा प्रक्रिया", "Content Review Process")}</span></SectionTitle>
+              <ol className="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-5 gap-2.5">
+                {STAGES.map((st, i) => (
+                  <li key={st.step} className="relative rounded-[14px] border border-[#E8D4A8] bg-[#FFF9EF] p-3 text-center">
+                    <span className="mx-auto w-8 h-8 rounded-full bg-[#7E0F15] text-white text-sm font-bold inline-flex items-center justify-center">{i + 1}</span>
+                    <p className="mt-1.5 font-serif text-[15px] font-bold text-[#2A1A12]">{isHindi ? st.stepHi : st.step}</p>
+                    <p className="mt-0.5 text-[12.5px] text-[#8A5A00] font-semibold">{isHindi ? st.roleHi : st.roleEn}</p>
+                    <p className="mt-1 text-[13px] text-[#5A4636] leading-snug">{isHindi ? st.descHi : st.descEn}</p>
+                  </li>
+                ))}
+              </ol>
+            </section>
+            <aside className="rounded-[14px] border border-[#E8D4A8] bg-[#FFF1D6]/60 p-4 sm:p-5 sm:flex sm:items-center sm:justify-between sm:gap-6">
+              <div>
+              <p className="flex items-center gap-2 font-serif text-[18px] font-bold text-[#7E0F15]">
+                <Flag className="w-4.5 h-4.5" aria-hidden="true" />
+                {t("त्रुटि की सूचना दें", "Reporting Errors")}
+              </p>
+              <p className="mt-1.5 text-[14px] text-[#3A2A1E] leading-relaxed">
+                {t("किसी पाठ, अनुवाद या स्रोत में त्रुटि दिखे तो हमें बताएँ। हमारी टीम 24–48 घंटों में जाँच करती है।", "Found an error in a text, translation or source? Tell us and our team will check it within 24–48 hours.")}
+              </p>
+              </div>
+              <Link to="/contact" className="mt-3 sm:mt-0 shrink-0 inline-flex min-h-[44px] items-center gap-2 rounded-full bg-[#7E0F15] px-4 text-[14px] font-semibold text-white hover:bg-[#5A0A0F] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D9A441]">
+                {t("त्रुटि रिपोर्ट करें", "Report an Issue")} <ArrowRight className="w-4 h-4" aria-hidden="true" />
+              </Link>
+            </aside>
+          </div>
+        }
         sections={sections}
         contact={{
           title: t("क्या आप वैदिक शोधकर्ता या अनुवादक हैं?", "Are you a Vedic scholar, translator or researcher?"),

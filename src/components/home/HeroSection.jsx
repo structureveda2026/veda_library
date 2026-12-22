@@ -209,7 +209,7 @@ export default function HeroSection() {
       {/* Hero Foreground Content — <=70vh on mobile so search + chips stay above the fold */}
       <div className="relative z-20 max-w-[1200px] mx-auto px-4 sm:px-6 min-h-[260px] max-h-[70vh] sm:max-h-none sm:min-h-[320px] lg:min-h-[360px] flex items-center py-4 sm:py-7">
         <div className="w-full max-w-[490px] mx-auto md:mx-0 md:ml-[5%] lg:ml-[7%] flex flex-col items-center text-center">
-          <h1 className="font-serif text-3xl sm:text-5xl lg:text-[52px] font-bold text-[#7E0F15] tracking-tight leading-[1.08]">
+          <h1 className="font-serif text-[30px] sm:text-[42px] lg:text-[48px] font-bold text-[#7E0F15] tracking-tight leading-[1.08]">
             {t("home.heroTitle")}
           </h1>
 

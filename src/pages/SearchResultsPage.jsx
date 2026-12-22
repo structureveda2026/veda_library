@@ -193,7 +193,7 @@ export default function SearchResultsPage() {
             ]}
           />
           <div className="mt-5 max-w-[680px]">
-            <h1 className="font-serif text-[32px] sm:text-[44px] font-bold text-[#7E0F15] leading-[1.1]!">
+            <h1 className="font-serif text-[28px] sm:text-[38px] font-bold text-[#7E0F15] leading-[1.1]!">
               {isHindi ? "खोज परिणाम" : "Search Results"}
             </h1>
             <p className="mt-2 text-[15px] text-[#3A2A1E]">

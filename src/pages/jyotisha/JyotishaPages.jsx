@@ -55,7 +55,7 @@ function Hero({ crumbs, eyebrow, title, subtitle, children, side }) {
                 {eyebrow}
               </span>
             )}
-            <h1 className="mt-3 font-serif text-[34px] sm:text-[48px] font-bold text-[#7E0F15] leading-[1.1]!">{title}</h1>
+            <h1 className="mt-3 font-serif text-[30px] sm:text-[40px] font-bold text-[#7E0F15] leading-[1.1]!">{title}</h1>
             <div className="mt-3 flex items-center gap-3 text-[#B8893A]" aria-hidden="true">
               <span className="h-px w-12 bg-[#D9A441]" />
               <span>❦</span>

@@ -1059,7 +1059,7 @@ export default function MantraStotraHubPage() {
         <div className="relative max-w-[1200px] mx-auto px-4 sm:px-6 pt-5 pb-16 sm:pb-20">
           <Breadcrumb items={breadcrumbItems} />
           <div className="mt-6 max-w-[580px]">
-            <h1 className="font-serif text-[36px] sm:text-[52px] font-bold text-[#7E0F15] leading-[1.08]! tracking-[-0.01em]">
+            <h1 className="font-serif text-[30px] sm:text-[42px] font-bold text-[#7E0F15] leading-[1.08]! tracking-[-0.01em]">
               {heroHeading}
             </h1>
             <p className="mt-2.5 text-[16px] sm:text-[18px] text-[#3A2A1E] font-medium leading-relaxed">

@@ -166,17 +166,44 @@ export default function ContactPage() {
         }
       />
 
-      {/* Main Grid: Form + Contact Cards */}
-      <main className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10">
+      <main className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6 sm:space-y-8">
+        {/* Get in touch */}
+        <section aria-labelledby="get-in-touch">
+          <h2 id="get-in-touch" className="font-serif text-[22px] sm:text-2xl font-bold text-[#7E0F15] mb-3">
+            {isHindi ? "संपर्क सूत्र" : "Get in Touch"}
+          </h2>
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4">
+            {[
+              { icon: Mail, label: isHindi ? "ईमेल" : "Email Us", value: "support@vedastructure.com", href: "mailto:support@vedastructure.com" },
+              { icon: MessageSquare, label: isHindi ? "सहायता" : "Support", value: "+91 96213 40116", href: "tel:+919621340116" },
+              { icon: MapPin, label: isHindi ? "हमारा स्थान" : "Our Location", value: isHindi ? "काशी (वाराणसी), भारत" : "Kashi (Varanasi), India" },
+            ].map(({ icon: Icon, label, value, href }) => {
+              const body = (
+                <>
+                  <span className="mx-auto flex h-10 w-10 items-center justify-center rounded-full bg-[#FFF6E0] text-[#7E0F15]">
+                    <Icon className="h-5 w-5" aria-hidden="true" />
+                  </span>
+                  <span className="mt-2 block font-serif text-base font-bold text-[#2A1A12]">{label}</span>
+                  <span className="mt-0.5 block break-all text-sm text-[#6B5A4A]">{value}</span>
+                </>
+              );
+              const cls = "block rounded-2xl border border-[#E3D3B3] bg-[#FFF9EF] p-4 text-center shadow-xs transition-colors";
+              return href ? (
+                <a key={label} href={href} className={`${cls} hover:border-[#D9A441] hover:bg-[#FFF6E0] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D9A441]`}>{body}</a>
+              ) : (
+                <div key={label} className={cls}>{body}</div>
+              );
+            })}
+          </div>
+        </section>
 
-          {/* Left Column: Interactive Contact Form (lg:col-span-7) */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8">
           <div className="lg:col-span-7">
-            <div className="bg-[#FEF7E7] border border-[#E3D3B3] rounded-xl sm:rounded-2xl px-3.5 sm:px-8 py-5 sm:py-8 shadow-xs">
-              <h2 className="text-xl font-serif font-bold text-[#2A1A12] mb-2">
-                {isHindi ? "संदेश भेजें" : "Send an Inquiry"}
+            <div className="bg-[#FFF9EF] border border-[#E3D3B3] rounded-2xl p-4 sm:p-6 shadow-xs">
+              <h2 className="text-xl font-serif font-bold text-[#7E0F15] mb-1">
+                {isHindi ? "संदेश भेजें" : "Send Us a Message"}
               </h2>
-              <p className="text-xs text-[#666666] mb-6">
+              <p className="text-sm text-[#6B5A4A] mb-4">
                 {isHindi
                   ? "कृपया नीचे दिए गए प्रपत्र में अपना विवरण भरें। हम २४ से ४८ घंटों में उत्तर देंगे।"
                   : "Please fill out the form below. We typically respond within 24–48 hours."}
@@ -319,145 +346,60 @@ export default function ContactPage() {
             </div>
           </div>
 
-          {/* Right Column: Direct Channels & Sanctum (lg:col-span-5) */}
-          <div className="lg:col-span-5 space-y-6">
-
-            {/* Email Channels Card */}
-            <div className="bg-[#FEF7E7] border border-[#E3D3B3] rounded-2xl p-6 shadow-xs space-y-4">
-              <h3 className="font-serif font-bold text-base text-[#2A1A12] flex items-center gap-2">
-                <Mail className="w-4 h-4 text-[#D9A441]" />
-                <span>{isHindi ? "सीधे संपर्क सूत्र (Direct Channels)" : "Direct Email Channels"}</span>
-              </h3>
-
-              <div className="space-y-3">
-                <div className="p-3.5 rounded-xl bg-[#FAF7F2] border border-[#E3D3B3]">
-                  <span className="block text-[13px] font-bold uppercase tracking-wider text-[#2A1A12]">
-                    {isHindi ? "सामान्य पूछताछ व सहयोग" : "General & Archival Inquiries"}
-                  </span>
-                  <a
-                    href="mailto:support@vedastructure.com"
-                    className="text-sm font-semibold break-all text-[#2A1A12] hover:text-[#7E0F15] transition-colors"
-                  >
-                    support@vedastructure.com
-                  </a>
-                </div>
-
-                <div className="p-3.5 rounded-xl bg-[#FAF7F2] border border-[#E3D3B3]">
-                  <span className="block text-[13px] font-bold uppercase tracking-wider text-[#8A5A00]">
-                    {isHindi ? "संपादकीय मंडल व विद्वत परिषद" : "Editorial Board & Scholars"}
-                  </span>
-                  <a
-                    href="mailto:editor@vedastructure.com"
-                    className="text-sm font-semibold break-all text-[#2A1A12] hover:text-[#7E0F15] transition-colors"
-                  >
-                    editor@vedastructure.com
-                  </a>
-                </div>
-
-                <div className="p-3.5 rounded-xl bg-[#FAF7F2] border border-[#E3D3B3]">
-                  <span className="block text-[13px] font-bold uppercase tracking-wider text-[#2A1A12]">
-                    {isHindi ? "पांडुलिपि व अकादमिक शोध" : "Academic Research & Manuscripts"}
-                  </span>
-                  <a
-                    href="mailto:scholars@vedastructure.com"
-                    className="text-sm font-semibold break-all text-[#2A1A12] hover:text-[#7E0F15] transition-colors"
-                  >
-                    scholars@vedastructure.com
-                  </a>
-                </div>
-              </div>
-            </div>
-
-            {/* Research Sanctum Location */}
-            <div className="bg-[#FEF7E7] border border-[#E3D3B3] rounded-2xl p-6 shadow-xs space-y-3">
-              <div className="flex items-start gap-3">
-                <div className="w-10 h-10 rounded-xl bg-[#FFF6E0] flex items-center justify-center text-[#2A1A12] flex-shrink-0">
-                  <MapPin className="w-5 h-5 text-[#D9A441]" />
-                </div>
-                <div>
-                  <h4 className="font-serif font-bold text-sm text-[#2A1A12]">
-                    {isHindi ? "वैदिक शोध पीठ" : "Vedic Research Hub"}
-                  </h4>
-                  <p className="text-xs text-[#6B5A4A] mt-1 leading-relaxed">
-                    {isHindi
-                      ? "वेद स्ट्रक्चर डिजिटल आर्काइव, काशी (वाराणसी), उत्तर प्रदेश, भारत। फोन: +91 96213 40116"
-                      : "Veda Structure Digital Initiative, Kashi (Varanasi), Uttar Pradesh, India. Phone: +91 96213 40116"}
-                  </p>
-                </div>
-              </div>
-
-              <div className="flex items-center gap-2 pt-2 text-xs text-[#777777] border-t border-[#E3D3B3]">
-                <Clock className="w-3.5 h-3.5 text-[#D9A441]" />
-                <span>{isHindi ? "समीक्षा समय: सोमवार से शनिवार (10:00 - 18:00 IST)" : "Hours: Mon–Sat, 10:00–18:00 IST"}</span>
-              </div>
-            </div>
-
-            {/* Quick Links */}
-            <div className="p-5 rounded-2xl bg-[#7E0F15] text-[#FEF7E7] border border-[#333333] space-y-2">
-              <span className="text-[13px] font-bold uppercase tracking-wider text-[#8A5A00] block">
-                {isHindi ? "महत्वपूर्ण कड़ियां" : "Related Resources"}
-              </span>
-              <div className="flex flex-col gap-1.5 text-xs">
-                <Link to="/editorial-policy" className="hover:text-[#7E0F15] transition-colors flex items-center gap-1.5">
-                  <span className="text-[#D9A441]">›</span>
-                  <span>{isHindi ? "संपादकीय नीति (Editorial Policy)" : "Editorial Policy"}</span>
-                </Link>
-                <Link to="/contribute" className="hover:text-[#7E0F15] transition-colors flex items-center gap-1.5">
-                  <span className="text-[#D9A441]">›</span>
-                  <span>{isHindi ? "विद्वान योगदान (Contribute Guidelines)" : "Contribute Guidelines"}</span>
-                </Link>
-                <Link to="/scholars" className="hover:text-[#7E0F15] transition-colors flex items-center gap-1.5">
-                  <span className="text-[#D9A441]">›</span>
-                  <span>{isHindi ? "भाष्यकार व विद्वान (Scholars Directory)" : "Scholars Directory"}</span>
-                </Link>
-              </div>
-            </div>
-
-          </div>
-        </div>
-
-        {/* FAQ Section */}
-        <div className="mt-16">
-          <div className="text-center max-w-2xl mx-auto mb-8">
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FFF6E0] text-[#2A1A12] border border-[#D9A441]/40 text-xs font-semibold uppercase tracking-wider mb-2">
-              <HelpCircle className="w-3.5 h-3.5 text-[#D9A441]" />
-              <span>{isHindi ? "अक्सर पूछे जाने वाले प्रश्न" : "Frequently Asked Questions"}</span>
-            </div>
-            <h2 className="text-2xl font-serif font-bold text-[#2A1A12]">
-              {isHindi ? "विद्वत एवं शोध प्रश्नोत्तर" : "Scholarly Inquiries FAQ"}
-            </h2>
-          </div>
-
-          <div className="max-w-3xl mx-auto space-y-3">
-            {faqs.map((faq, idx) => {
-              const isOpen = openFaq === idx;
-              return (
-                <div
-                  key={idx}
-                  className="bg-[#FEF7E7] border border-[#E3D3B3] rounded-xl overflow-hidden transition-colors"
-                >
-                  <button
-                    type="button"
-                    onClick={() => setOpenFaq(isOpen ? null : idx)}
-                    className="w-full min-h-[48px] px-5 py-3.5 text-left flex items-center justify-between gap-4 cursor-pointer hover:bg-[#FAF7F2] transition-colors"
-                  >
-                    <span className="font-serif font-bold text-sm text-[#2A1A12]">
-                      {faq.q}
-                    </span>
-                    <ChevronDown
-                      className={`w-4 h-4 text-[#999999] transition-transform duration-200 flex-shrink-0 ${
-                        isOpen ? "rotate-180 text-[#D9A441]" : ""
-                      }`}
-                    />
-                  </button>
-                  {isOpen && (
-                    <div className="px-5 pb-4 pt-1 text-xs sm:text-sm text-[#6B5A4A] leading-relaxed border-t border-[#E3D3B3] bg-[#FAF7F2]/60">
-                      {faq.a}
+          {/* FAQ + response time */}
+          <div className="lg:col-span-5 space-y-4">
+            <section aria-labelledby="contact-faq" className="rounded-2xl border border-[#E3D3B3] bg-[#FFF9EF] p-4 sm:p-5 shadow-xs">
+              <h2 id="contact-faq" className="font-serif text-xl font-bold text-[#7E0F15] mb-3">
+                {isHindi ? "अक्सर पूछे जाने वाले प्रश्न" : "Frequently Asked Questions"}
+              </h2>
+              <div className="divide-y divide-[#E3D3B3] border-y border-[#E3D3B3]">
+                {faqs.map((faq, idx) => {
+                  const isOpen = openFaq === idx;
+                  return (
+                    <div key={idx}>
+                      <button
+                        type="button"
+                        aria-expanded={isOpen}
+                        aria-controls={`contact-faq-${idx}`}
+                        onClick={() => setOpenFaq(isOpen ? null : idx)}
+                        className="w-full min-h-[48px] py-3 text-left flex items-center justify-between gap-3 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D9A441] rounded"
+                      >
+                        <span className="flex items-start gap-2.5 text-sm font-semibold text-[#2A1A12]">
+                          <HelpCircle className="mt-0.5 h-4 w-4 shrink-0 text-[#D9A441]" aria-hidden="true" />
+                          {faq.q}
+                        </span>
+                        <ChevronRight className={`h-4 w-4 shrink-0 text-[#7E0F15] transition-transform ${isOpen ? "rotate-90" : ""}`} aria-hidden="true" />
+                      </button>
+                      {isOpen && (
+                        <p id={`contact-faq-${idx}`} className="pb-3 pl-[26px] text-sm leading-relaxed text-[#6B5A4A]">{faq.a}</p>
+                      )}
                     </div>
-                  )}
-                </div>
-              );
-            })}
+                  );
+                })}
+              </div>
+            </section>
+
+            <div className="flex items-start gap-3 rounded-2xl border border-[#E3D3B3] bg-gradient-to-br from-[#FFF6E0] to-[#FFF9EF] p-4 sm:p-5">
+              <Clock className="h-9 w-9 shrink-0 text-[#D9A441]" aria-hidden="true" />
+              <div>
+                <h3 className="font-serif text-base font-bold text-[#7E0F15]">{isHindi ? "उत्तर का समय" : "Our Response Time"}</h3>
+                <p className="mt-1 text-sm text-[#6B5A4A]">
+                  {isHindi ? "हम सामान्यतः 24–48 घंटों में उत्तर देते हैं (सोम–शनि, 10:00–18:00 IST)।" : "We usually respond within 24–48 hours (Mon–Sat, 10:00–18:00 IST)."}
+                </p>
+              </div>
+            </div>
+
+            <div className="rounded-2xl border border-[#E3D3B3] bg-[#FFF9EF] p-4 sm:p-5">
+              <h3 className="text-xs font-bold uppercase tracking-wider text-[#8A5A00]">{isHindi ? "विशेष विभाग" : "Write to a specific team"}</h3>
+              <ul className="mt-2 space-y-2 text-sm">
+                <li><span className="text-[#6B5A4A]">{isHindi ? "संपादकीय मंडल: " : "Editorial board: "}</span><a href="mailto:editor@vedastructure.com" className="font-semibold text-[#7E0F15] underline-offset-2 hover:underline break-all">editor@vedastructure.com</a></li>
+                <li><span className="text-[#6B5A4A]">{isHindi ? "पांडुलिपि व शोध: " : "Manuscripts & research: "}</span><a href="mailto:scholars@vedastructure.com" className="font-semibold text-[#7E0F15] underline-offset-2 hover:underline break-all">scholars@vedastructure.com</a></li>
+              </ul>
+              <div className="mt-3 flex flex-wrap gap-2 text-sm">
+                <Link to="/editorial-policy" className="inline-flex min-h-9 items-center rounded-full border border-[#E3D3B3] px-3 font-semibold text-[#7E0F15] hover:border-[#D9A441]">{isHindi ? "संपादकीय नीति" : "Editorial Policy"}</Link>
+                <Link to="/contribute" className="inline-flex min-h-9 items-center rounded-full border border-[#E3D3B3] px-3 font-semibold text-[#7E0F15] hover:border-[#D9A441]">{isHindi ? "योगदान करें" : "Contribute"}</Link>
+              </div>
+            </div>
           </div>
         </div>
       </main>

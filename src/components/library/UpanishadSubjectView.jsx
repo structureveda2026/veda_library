@@ -158,7 +158,7 @@ export default function UpanishadSubjectView({ subject, isHindi = false }) {
                 <Sparkles className="w-3.5 h-3.5" aria-hidden="true" />
                 {local ? L("Mukhya Upanishad", "मुख्योपनिषद्") : L("Muktika Canon", "मुक्तिका संग्रह")}
               </span>
-              <h1 className="mt-3 font-serif text-[34px] sm:text-[48px] font-bold text-[#7E0F15] leading-[1.1]">
+              <h1 className="mt-3 font-serif text-[30px] sm:text-[42px] font-bold text-[#7E0F15] leading-[1.1]">
                 {isHindi ? nameHi : nameEn}
               </h1>
               <p className="mt-1 font-serif text-[20px] sm:text-[24px] font-bold text-[#2A1A12]">{isHindi ? nameEn : nameHi}</p>

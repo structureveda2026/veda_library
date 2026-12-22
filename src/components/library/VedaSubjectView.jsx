@@ -286,7 +286,7 @@ export default function VedaSubjectView({ subject, isHindi = false }) {
             ]}
           />
           <div className="mt-6 max-w-[480px]">
-            <h1 className="font-serif text-[38px] sm:text-[52px] font-bold text-[#7E0F15] leading-[1.08]!">
+            <h1 className="font-serif text-[30px] sm:text-[42px] font-bold text-[#7E0F15] leading-[1.08]!">
               {isHindi ? titleHi : titleEn}
             </h1>
             <p className="mt-2 font-serif text-[18px] sm:text-[22px] font-semibold text-[#8E1B1B]">

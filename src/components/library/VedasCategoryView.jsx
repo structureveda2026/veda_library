@@ -172,7 +172,7 @@ export default function VedasCategoryView({
             ]}
           />
           <div className="mt-6 max-w-[580px]">
-            <h1 className="font-serif text-[36px] sm:text-[52px] font-bold text-[#7E0F15] leading-[1.08]! tracking-[-0.01em]">
+            <h1 className="font-serif text-[30px] sm:text-[42px] font-bold text-[#7E0F15] leading-[1.08]! tracking-[-0.01em]">
               {isHindi ? "चतुर्वेदाः" : "Four Vedas"}
             </h1>
             <p className="mt-2 font-serif text-[18px] sm:text-[22px] font-semibold text-[#8E1B1B]">

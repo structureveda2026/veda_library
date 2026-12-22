@@ -611,7 +611,7 @@ export default function MantraStotraDetailPage() {
             ]}
           />
           <div className="mt-6 max-w-[660px]">
-            <h1 className="font-serif text-[34px] sm:text-[48px] font-bold text-[#7E0F15] leading-[1.1]!">
+            <h1 className="font-serif text-[28px] sm:text-[38px] font-bold text-[#7E0F15] leading-[1.1]!">
               {primaryTitle}
             </h1>
             {showSecondaryTitle && (

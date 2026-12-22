@@ -438,7 +438,7 @@ export default function BlogDetailPage() {
             >
               {topicLabel(blog.category, language)}
             </Link>
-            <h1 className={`mt-3 font-serif text-[30px] sm:text-[42px] lg:text-[46px] font-bold text-[#7E0F15] leading-[1.12]! ${isDevanagari ? "font-shloka" : ""}`}>
+            <h1 className={`mt-3 font-serif text-[26px] sm:text-[34px] lg:text-[38px] font-bold text-[#7E0F15] leading-[1.12]! ${isDevanagari ? "font-shloka" : ""}`}>
               {title}
             </h1>
             {subtitle && <p className="mt-2.5 text-[15.5px] sm:text-[17px] text-[#3A2A1E] leading-relaxed">{subtitle}</p>}

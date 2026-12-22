@@ -113,47 +113,57 @@ export default function ContributePage() {
 
       {/* Main Container */}
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-8 space-y-6 sm:space-y-8">
-        {/* Guidelines Grid */}
-        <section className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <div className="p-6 rounded-2xl bg-[#FFF9EF] border border-[#E3D3B3] shadow-xs space-y-2">
-            <div className="w-9 h-9 rounded-lg bg-[#FFF6E0] border border-[#D9A441] flex items-center justify-center text-[#2A1A12] mb-3">
-              <BookOpen className="w-4 h-4 text-[#D9A441]" />
-            </div>
-            <h2 className="font-serif text-base font-bold text-[#2A1A12]">
-              १. शुद्ध देवनागरी अनिवार्य
-            </h2>
-            <p className="text-xs text-[#6B5A4A] font-devanagari leading-relaxed">
-              मूल संस्कृत मंत्र एवं श्लोक केवल शुद्ध देवनागरी लिपि में होने चाहिए। रोमन/IAST लिप्यंतरण मूल पाठ में स्वीकृत नहीं है।
-            </p>
-          </div>
+        {/* How to contribute */}
+        <section aria-labelledby="how-to-contribute">
+          <h2 id="how-to-contribute" className="font-serif text-[22px] sm:text-2xl font-bold text-[#7E0F15] mb-3">
+            {isHindi ? "योगदान कैसे करें?" : "How to Contribute?"}
+          </h2>
+          <ol className="grid grid-cols-2 lg:grid-cols-4 gap-3">
+            {[
+              isHindi ? "अपनी सामग्री तैयार करें" : "Prepare your content",
+              isHindi ? "फ़ॉर्म से भेजें" : "Submit via the form",
+              isHindi ? "विद्वत समीक्षा" : "Scholar review",
+              isHindi ? "प्रकाशन" : "Get published",
+            ].map((label, i) => (
+              <li key={label} className="rounded-2xl border border-[#E3D3B3] bg-[#FFF9EF] p-4 text-center shadow-xs">
+                <span className="mx-auto flex h-8 w-8 items-center justify-center rounded-full bg-[#7E0F15] text-sm font-bold text-white">{i + 1}</span>
+                <span className="mt-2 block font-serif text-[15px] font-bold text-[#2A1A12]">{label}</span>
+              </li>
+            ))}
+          </ol>
+        </section>
 
-          <div className="p-6 rounded-2xl bg-[#FFF9EF] border border-[#E3D3B3] shadow-xs space-y-2">
-            <div className="w-9 h-9 rounded-lg bg-[#FFF6E0] border border-[#D9A441] flex items-center justify-center text-[#2A1A12] mb-3">
-              <ShieldCheck className="w-4 h-4 text-[#D9A441]" />
-            </div>
-            <h2 className="font-serif text-base font-bold text-[#2A1A12]">
-              २. प्रामाणिक भाष्य प्रमाण
-            </h2>
-            <p className="text-xs text-[#6B5A4A] font-devanagari leading-relaxed">
-              सायण, शंकराचार्य, उव्वट, महीधर अथवा प्रतिष्ठित शास्त्रीय टीकाकारों के संस्करण व अध्याय संख्या का संदर्भ अनिवार्य है।
-            </p>
+        {/* Guidelines + submit */}
+        <section className="grid grid-cols-1 md:grid-cols-[1fr_320px] gap-4">
+          <div className="rounded-2xl border border-[#E3D3B3] bg-[#FFF9EF] p-4 sm:p-6 shadow-xs">
+            <h2 className="font-serif text-xl font-bold text-[#7E0F15]">{isHindi ? "दिशानिर्देश" : "Guidelines"}</h2>
+            <ul className="mt-3 space-y-3">
+              {[
+                { icon: BookOpen, title: isHindi ? "शुद्ध देवनागरी अनिवार्य" : "Pure Devanagari only", text: isHindi ? "मूल संस्कृत मंत्र एवं श्लोक केवल शुद्ध देवनागरी में हों। मूल पाठ में रोमन/IAST स्वीकृत नहीं।" : "Sanskrit mantras and shlokas must be in pure Devanagari. Roman/IAST is not accepted for the original text." },
+                { icon: ShieldCheck, title: isHindi ? "प्रामाणिक भाष्य प्रमाण" : "Cite an authentic source", text: isHindi ? "सायण, शंकराचार्य, उव्वट, महीधर या प्रतिष्ठित टीकाकार के संस्करण व अध्याय का संदर्भ दें।" : "Give the edition and chapter of Sayana, Shankaracharya, Uvata, Mahidhara or another recognised commentator." },
+                { icon: CheckCircle2, title: isHindi ? "सहकर्मी समीक्षा" : "Peer review", text: isHindi ? "हर प्रविष्टि प्रकाशन से पहले वेद विद्वान मंडल द्वारा जाँची जाती है।" : "Every entry is checked by our scholar panel before it is published." },
+              ].map(({ icon: Icon, title, text }) => (
+                <li key={title} className="flex gap-3">
+                  <Icon className="mt-0.5 h-5 w-5 shrink-0 text-[#7E0F15]" aria-hidden="true" />
+                  <div>
+                    <p className="text-[15px] font-semibold text-[#2A1A12]">{title}</p>
+                    <p className="text-sm text-[#6B5A4A] leading-relaxed">{text}</p>
+                  </div>
+                </li>
+              ))}
+            </ul>
           </div>
-
-          <div className="p-6 rounded-2xl bg-[#FFF9EF] border border-[#E3D3B3] shadow-xs space-y-2">
-            <div className="w-9 h-9 rounded-lg bg-[#FFF6E0] border border-[#D9A441] flex items-center justify-center text-[#2A1A12] mb-3">
-              <CheckCircle2 className="w-4 h-4 text-[#D9A441]" />
-            </div>
-            <h2 className="font-serif text-base font-bold text-[#2A1A12]">
-              ३. सहकर्मी समीक्षा (Peer Review)
-            </h2>
-            <p className="text-xs text-[#6B5A4A] font-devanagari leading-relaxed">
-              प्रत्येक प्रविष्टि को 'Approved' होने से पूर्व वेद विद्वान मंडल द्वारा सूक्ष्मता से परखा जाएगा।
-            </p>
+          <div className="hidden md:flex flex-col items-center justify-center rounded-2xl border border-[#E3D3B3] bg-gradient-to-br from-[#FFF6E0] to-[#FFF9EF] p-5 text-center">
+            <h2 className="font-serif text-xl font-bold text-[#7E0F15]">{isHindi ? "अपना योगदान भेजें" : "Submit Your Contribution"}</h2>
+            <p className="mt-1 text-sm text-[#6B5A4A]">{isHindi ? "कोई विचार है? हमें बताइए।" : "Have an idea? We'd love to hear from you."}</p>
+            <a href="#contribution-form" className="mt-4 inline-flex min-h-[44px] items-center gap-2 rounded-full bg-[#7E0F15] px-5 text-sm font-semibold text-white hover:bg-[#5A0A0F] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D9A441]">
+              {isHindi ? "अभी भेजें" : "Submit Now"} <span aria-hidden="true">→</span>
+            </a>
           </div>
         </section>
 
         {/* Submission Form */}
-        <section className="bg-[#FFF9EF] border border-[#E3D3B3] px-3.5 sm:px-8 py-5 sm:py-8 rounded-2xl space-y-6 shadow-xs">
+        <section id="contribution-form" className="scroll-mt-24 bg-[#FFF9EF] border border-[#E3D3B3] px-3.5 sm:px-8 py-5 sm:py-8 rounded-2xl space-y-6 shadow-xs">
           <div className="space-y-1">
             <span className="text-xs font-bold uppercase tracking-wider text-[#2A1A12] bg-[#7E0F15] text-white px-2.5 py-0.5 rounded border border-[#D9A441]">
               {isHindi ? "प्रस्ताव प्रपत्र" : "Proposal Form"}
