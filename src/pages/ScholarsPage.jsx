@@ -1,4 +1,4 @@
-﻿import React, { useState } from "react";
+import React, { useState } from "react";
 import { useParams, Link, useNavigate } from "react-router-dom";
 import SEO from "../components/common/SEO.jsx";
 import { useLanguage } from "../context/LanguageContext.jsx";
@@ -341,18 +341,18 @@ export default function ScholarsPage() {
           <img
             src={bannerSanctum}
             alt="Scholars"
-            className="w-full h-full object-cover object-right"
+            className="absolute inset-y-0 right-0 w-full md:w-[60%] h-full object-cover object-right md:[mask-image:linear-gradient(90deg,transparent_0%,#000_38%)] md:[-webkit-mask-image:linear-gradient(90deg,transparent_0%,#000_38%)]"
           />
-          <div className="absolute inset-0 bg-[#2A0A08]/70" />
+          <div className="md:hidden absolute inset-0 bg-[#FEF7E7]/88" />
         </div>
 
-        <div className="relative z-10 max-w-4xl mx-auto text-center space-y-3">
+        <div className="relative z-10 max-w-6xl mx-auto text-left space-y-3 md:pr-[45%]">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FFE9B0] border border-[#D9A441] text-[#7E0F15] text-[13px] font-bold uppercase tracking-wider">
             <Award className="w-3.5 h-3.5" />
             <span>{isHindi ? "विद्वान, भाष्यकार एवं शोध मंडल" : "Scholars"}</span>
           </div>
 
-          <h1 className="font-serif text-3xl sm:text-4xl font-bold tracking-tight text-[#FEF7E7] drop-shadow-md">
+          <h1 className="font-serif text-3xl sm:text-4xl font-bold tracking-tight text-[#7E0F15]">
             {selectedScholar
               ? selectedScholar.name
               : isHindi
@@ -360,7 +360,7 @@ export default function ScholarsPage() {
               : "Scholars and commentators"}
           </h1>
 
-          <p className="max-w-2xl mx-auto font-devanagari text-[14px] sm:text-base text-[#FEF7E7]/95">
+          <p className="max-w-xl font-devanagari text-[14px] sm:text-base text-[#3A2A1E]">
             {selectedScholar
               ? selectedScholar.title
               : isHindi

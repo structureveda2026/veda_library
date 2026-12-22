@@ -1,4 +1,4 @@
-﻿import React, { useState, useMemo } from "react";
+import React, { useState, useMemo } from "react";
 import { useNavigate, useSearchParams, Link } from "react-router-dom";
 import {
   BookOpen,
@@ -190,14 +190,14 @@ export default function PuranaItihasaPage({ onOpenSearch }) {
           <img
             src={TAB_BANNERS[activeTab] || bannerTempleGhat}
             alt="Vedic Temple Heritage"
-            className="w-full h-full object-cover object-right"
+            className="absolute inset-y-0 right-0 w-full md:w-[60%] h-full object-cover object-right md:[mask-image:linear-gradient(90deg,transparent_0%,#000_38%)] md:[-webkit-mask-image:linear-gradient(90deg,transparent_0%,#000_38%)]"
           />
-          <div className="absolute inset-0 bg-[#2A0A08]/65 sm:bg-[#2A0A08]/50" />
+          <div className="md:hidden absolute inset-0 bg-[#FEF7E7]/88" />
         </div>
 
         <div className="relative z-10 max-w-7xl mx-auto">
           {/* Breadcrumb */}
-          <div className="flex items-center gap-2 text-[13px] text-[#FEF7E7]/85 mb-3 font-medium">
+          <div className="flex items-center gap-2 text-[13px] text-[#3A2A1E] mb-3 font-medium">
             <Link to="/" className="hover:text-[#7E0F15] transition-colors min-h-[44px] md:min-h-0 inline-flex items-center">
               {isHindi ? "होम" : "Home"}
             </Link>
@@ -206,7 +206,7 @@ export default function PuranaItihasaPage({ onOpenSearch }) {
               {isHindi ? "वैदिक ज्ञानकोष" : "Veda Library"}
             </Link>
             <span className="text-[#D9A441]">›</span>
-            <span className="text-[#FFE9B0] font-bold">
+            <span className="text-[#7E0F15] font-bold">
               {isHindi ? "पुराण एवं इतिहास" : "Purana & Itihasa"}
             </span>
           </div>
@@ -219,14 +219,14 @@ export default function PuranaItihasaPage({ onOpenSearch }) {
                 <span>{isHindi ? "पुराण एवं इतिहास सागर" : "Puranas & Epics"}</span>
               </span>
 
-              <h1 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-[#FEF7E7] drop-shadow-md">
+              <h1 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-[#7E0F15]">
                 {isHindi ? "पुराण एवं इतिहास" : "Purana & Itihasa"}
-                <span className="block text-xl sm:text-2xl font-bold text-[#FFE9B0] mt-1 font-serif">
+                <span className="block text-xl sm:text-2xl font-bold text-[#2A1A12] mt-1 font-serif">
                   {isHindi ? "Epics, Puranas and the stories behind them" : "पुराण, रामायण एवं महाभारत"}
                 </span>
               </h1>
 
-              <p className="text-[#FEF7E7]/95 text-[14px] sm:text-[15px] font-devanagari leading-relaxed max-w-3xl">
+              <p className="text-[#3A2A1E] text-[14px] sm:text-[15px] font-devanagari leading-relaxed max-w-3xl">
                 {isHindi
                   ? "१८ महापुराण, वाल्मीकि रामायण, महाभारत एवं श्रीमद्भगवद्गीता — वेदों के अमूर्त ज्ञान को प्रत्यक्ष जीवन, आख्यान, अवतार लीला और धर्म की कसौटी पर कसने वाली भारत की सनातन ज्ञान परंपरा।"
                   : "The 18 Mahapuranas, the Valmiki Ramayana, the Mahabharata and the Bhagavad Gita — where Vedic ideas are told as stories of gods, kings and ordinary people."}
