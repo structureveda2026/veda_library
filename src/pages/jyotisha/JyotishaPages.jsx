@@ -1099,7 +1099,7 @@ function RashiDetailPage({ rashi }) {
             </NumberedBlock>
           </div>
 
-          <aside className="space-y-5 lg:sticky lg:top-[88px]">
+          <aside className="order-first lg:order-none space-y-5 lg:sticky lg:top-[88px]">
             <MaroonPanel title={L("Quick facts", "मुख्य तथ्य", "Mukhya tathya")}>
               <dl className="px-4 py-2">
                 <FactRow label={L("Symbol", "प्रतीक", "Prateek")} value={t(rashi.symbol)} />

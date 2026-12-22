@@ -753,10 +753,10 @@ export default function MantraReaderPage({ onOpenSearch }) {
 
       if (e.key === "ArrowLeft" && mantra.previousId) {
         e.preventDefault();
-        navigate(`/library/mantra/${mantra.previousId}`);
+        navigate(isVedaMantraRoute ? `/library/veda/${subject}/mantra/${mantra.previousId}` : `/library/mantra/${mantra.previousId}`);
       } else if (e.key === "ArrowRight" && mantra.nextId) {
         e.preventDefault();
-        navigate(`/library/mantra/${mantra.nextId}`);
+        navigate(isVedaMantraRoute ? `/library/veda/${subject}/mantra/${mantra.nextId}` : `/library/mantra/${mantra.nextId}`);
       } else if (e.code === "Space" && showJapa) {
         e.preventDefault();
         handleIncrementJapa();
@@ -770,7 +770,7 @@ export default function MantraReaderPage({ onOpenSearch }) {
     };
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [mantra, navigate, showJapa, japaCount, japaTarget, japaSound, todayTotalJapa]);
+  }, [mantra, navigate, showJapa, japaCount, japaTarget, japaSound, todayTotalJapa, isVedaMantraRoute, subject]);
 
   // Fullscreen Handler
   const handleToggleFullscreen = () => {
