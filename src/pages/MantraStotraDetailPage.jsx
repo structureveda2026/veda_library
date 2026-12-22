@@ -93,6 +93,8 @@ export default function MantraStotraDetailPage() {
   const [malasDone, setMalasDone] = useState(0);
   const [justTapped, setJustTapped] = useState(false);
   const [toastMsg, setToastMsg] = useState("");
+  const [openMobile, setOpenMobile] = useState({});
+  const toggleMobile = (id) => setOpenMobile((prev) => ({ ...prev, [id]: !prev[id] }));
 
   useEffect(() => {
     let cancelled = false;
@@ -562,14 +564,13 @@ export default function MantraStotraDetailPage() {
 
       {/* HERO */}
       <section className="relative overflow-hidden border-b border-[#E3D3B3]">
-        <div className="absolute inset-0" aria-hidden="true">
+        <div className="absolute inset-0 bg-[#FEF7E7]" aria-hidden="true">
           <img
             src={heroImageUrl}
             onError={handleImageError(DEFAULT_ALTAR_FALLBACK)}
             alt=""
-            className="w-full h-full object-cover object-center md:object-right"
+            className="absolute inset-y-0 right-0 w-full md:w-[60%] h-full object-cover object-center md:object-right md:[mask-image:linear-gradient(90deg,transparent_0%,#000_38%)] md:[-webkit-mask-image:linear-gradient(90deg,transparent_0%,#000_38%)]"
           />
-          <div className="hidden md:block absolute inset-0 bg-[linear-gradient(90deg,rgba(254,247,231,0.86)_0%,rgba(254,247,231,0.6)_30%,rgba(254,247,231,0.16)_52%,rgba(254,247,231,0)_68%)]" />
           <div className="md:hidden absolute inset-0 bg-gradient-to-b from-[#FEF7E7]/75 via-[#FEF7E7]/55 to-[#FEF7E7]/35" />
         </div>
         <div className="relative max-w-[1200px] mx-auto px-4 sm:px-6 pt-5 pb-14 sm:pb-16">
@@ -793,7 +794,15 @@ export default function MantraStotraDetailPage() {
                 <p className="mt-1 text-[14.5px] text-[#6B5A4A]">
                   {L("Traditionally recalled before beginning japa.", "जप आरम्भ करने से पहले इनका स्मरण किया जाता है।")}
                 </p>
-                <dl className="mt-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                <button
+                  type="button"
+                  onClick={() => toggleMobile("shadanga")}
+                  aria-expanded={!!openMobile.shadanga}
+                  className="sm:hidden mt-3 min-h-[44px] w-full inline-flex items-center justify-center gap-2 rounded-full border border-[#D9A441] bg-[#FFF6E0] text-[14px] font-semibold text-[#7E0F15] cursor-pointer"
+                >
+                  {openMobile.shadanga ? L("Hide details", "विवरण छिपाएँ") : L("Show details", "विवरण देखें")}
+                </button>
+                <dl className={`${openMobile.shadanga ? "grid" : "hidden sm:grid"} mt-5 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3`}>
                   {canonFields.map((f, i) => {
                     const pv = pickLang(f.data);
                     const sv = isHindi ? f.data?.en : f.data?.hi;
@@ -819,7 +828,15 @@ export default function MantraStotraDetailPage() {
               <section id="vidhi" className="scroll-mt-32 rounded-[16px] border border-[#E3D3B3] bg-[#FFF9EF] p-5 sm:p-7">
                 <p className="text-[12.5px] font-bold uppercase tracking-wider text-[#8A5A00]">{L("How to chant", "कैसे जप करें")}</p>
                 <h2 className="mt-1 font-serif text-[24px] sm:text-[26px] font-bold text-[#7E0F15]">{L("Japa Vidhi", "जप विधि")}</h2>
-                <dl className="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-x-6 divide-y divide-[#F0DDB4] sm:divide-y-0">
+                <button
+                  type="button"
+                  onClick={() => toggleMobile("vidhi")}
+                  aria-expanded={!!openMobile.vidhi}
+                  className="sm:hidden mt-3 min-h-[44px] w-full inline-flex items-center justify-center gap-2 rounded-full border border-[#D9A441] bg-[#FFF6E0] text-[14px] font-semibold text-[#7E0F15] cursor-pointer"
+                >
+                  {openMobile.vidhi ? L("Hide details", "विवरण छिपाएँ") : L("Show details", "विवरण देखें")}
+                </button>
+                <dl className={`${openMobile.vidhi ? "grid" : "hidden sm:grid"} mt-5 grid-cols-1 sm:grid-cols-2 gap-x-6 divide-y divide-[#F0DDB4] sm:divide-y-0`}>
                   {vidhiFields.map((f) => {
                     const pv = pickLang(f.data);
                     const sv = isHindi ? f.data?.en : f.data?.hi;

@@ -978,7 +978,7 @@ export default function MantraStotraHubPage() {
             </button>
             <Link
               to={detailHref(m)}
-              className="inline-flex items-center gap-1.5 min-h-[36px] px-4 rounded-full bg-[#7E0F15] hover:bg-[#5A0A0F] text-white text-[13.5px] font-semibold transition-colors"
+              className="inline-flex items-center gap-1.5 min-h-[44px] sm:min-h-[36px] px-4 rounded-full bg-[#7E0F15] hover:bg-[#5A0A0F] text-white text-[13.5px] font-semibold transition-colors"
             >
               {L("Read Text", "पाठ पढ़ें")} <ArrowRight className="w-4 h-4" aria-hidden="true" />
             </Link>
@@ -1156,7 +1156,7 @@ export default function MantraStotraHubPage() {
                     className={`block w-[72px] h-[72px] sm:w-[80px] sm:h-[80px] mx-auto rounded-full p-[3px] transition-all ${
                       active
                         ? "bg-[#7E0F15] shadow-[0_0_0_3px_#F4C95D]"
-                        : "bg-gradient-to-br from-[#F4C95D] via-[#D9A441] to-[#9A6A1E] group-hover:shadow-[0_6px_14px_rgba(120,60,10,0.22)]"
+                        : "bg-[#D9A441] group-hover:bg-[#B8893A] group-hover:shadow-[0_6px_14px_rgba(120,60,10,0.18)]"
                     }`}
                   >
                     {deity.imageUrl ? (
@@ -1195,25 +1195,24 @@ export default function MantraStotraHubPage() {
               <Link
                 key={m.id}
                 to={detailHref(m)}
-                className="group relative block h-[240px] rounded-[16px] overflow-hidden border border-[#D9A441]/60 shadow-[0_6px_18px_rgba(120,60,10,0.12)]"
+                className="group flex flex-col rounded-[16px] overflow-hidden border border-[#D9A441]/60 bg-[#FFF9EF] shadow-[0_6px_18px_rgba(120,60,10,0.10)] hover:border-[#D9A441]"
               >
                 <img
                   src={itemImage(m)}
                   onError={handleImageError(DEFAULT_ALTAR_FALLBACK)}
                   alt=""
                   loading="lazy"
-                  className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                  className="w-full h-[170px] object-cover group-hover:scale-105 transition-transform duration-700"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#2A1A12]/90 via-[#2A1A12]/40 to-transparent" />
-                <div className="absolute inset-x-0 bottom-0 p-5">
-                  <span className="text-[12px] font-bold uppercase tracking-wider text-[#F4C95D]">
+                <div className="relative p-5 border-t-2 border-[#D9A441] bg-[#FFF9EF]">
+                  <span className="text-[12px] font-bold uppercase tracking-wider text-[#8A5A00]">
                     {typeBadge(m)} · {pick(m.deity)}
                   </span>
-                  <h3 className="mt-1 font-serif text-[20px] font-bold text-white leading-snug! line-clamp-2">
+                  <h3 className="mt-1 font-serif text-[20px] font-bold text-[#7E0F15] leading-snug! line-clamp-2 group-hover:underline underline-offset-4">
                     {isHindi ? m.title?.hi || m.title?.en : m.title?.en || m.title?.hi}
                   </h3>
                   {firstLine(m) && (
-                    <p className="mt-1 font-shloka text-[14.5px] text-[#FFF1D6]/90 line-clamp-1">{firstLine(m)}</p>
+                    <p className="mt-1 font-shloka text-[14.5px] text-[#3A2A1E] line-clamp-1">{firstLine(m)}</p>
                   )}
                 </div>
               </Link>
@@ -1229,11 +1228,35 @@ export default function MantraStotraHubPage() {
           subtitle={L("Filter by category, or switch to list view for a quicker scan.", "श्रेणी से छाँटें, या जल्दी देखने के लिए सूची दृश्य चुनें।")}
         />
 
-        <div className="sticky top-[56px] lg:top-[64px] z-20 -mx-4 sm:mx-0 px-4 sm:px-0 py-2.5 bg-[#FEF7E7]/95 backdrop-blur border-b border-[#E3D3B3] sm:border sm:rounded-[14px] sm:px-3">
+        <div className="lg:grid lg:grid-cols-[240px_minmax(0,1fr)] lg:gap-8 lg:items-start">
+        <aside className="hidden lg:block sticky top-[88px] rounded-[16px] border border-[#E3D3B3] bg-[#FFF9EF] p-4" aria-label={L("Filter by category", "श्रेणी से छाँटें")}>
+          <h3 className="px-2 pb-2 mb-2 border-b border-[#E3D3B3] font-serif text-[17px] font-bold text-[#7E0F15]">{L("Categories", "श्रेणियाँ")}</h3>
+          <ul className="space-y-1">
+            {visibleCategories.map((cat) => {
+              const active = currentCategory === cat.id;
+              return (
+                <li key={cat.id}>
+                  <button
+                    type="button"
+                    aria-pressed={active}
+                    onClick={() => updateParams({ category: cat.id })}
+                    className={`w-full text-left min-h-[38px] px-3 rounded-[10px] text-[14px] font-semibold transition-colors cursor-pointer ${
+                      active ? "bg-[#7E0F15] text-white" : "text-[#3A2A1E] hover:bg-[#FFF1D6] hover:text-[#7E0F15]"
+                    }`}
+                  >
+                    {isHindi ? cat.nameHi : cat.nameEn}
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
+        </aside>
+        <div className="min-w-0">
+        <div className="sticky top-[56px] lg:top-[64px] z-20 -mx-4 sm:mx-0 px-4 sm:px-0 py-2.5 bg-[#FEF7E7]/95 backdrop-blur border-b border-[#E3D3B3] sm:border sm:rounded-[14px] sm:px-3 lg:static lg:border-0 lg:bg-transparent lg:backdrop-blur-none lg:p-0 lg:-mt-2">
           <div className="flex items-center gap-3">
             <div
               ref={categoryScrollRef}
-              className="flex-1 min-w-0 flex items-center gap-2 overflow-x-auto [scrollbar-width:none]"
+              className="flex-1 min-w-0 flex items-center gap-2 overflow-x-auto [scrollbar-width:none] lg:hidden"
             >
               {visibleCategories.map((cat) => {
                 const active = currentCategory === cat.id;
@@ -1255,7 +1278,7 @@ export default function MantraStotraHubPage() {
                 );
               })}
             </div>
-            <div className="shrink-0 inline-flex items-center p-1 rounded-full bg-[#FFF6E0] border border-[#E3D3B3]">
+            <div className="shrink-0 ml-auto inline-flex items-center p-1 rounded-full bg-[#FFF6E0] border border-[#E3D3B3]">
               {[
                 { id: "grid", Icon: LayoutGrid, label: L("Grid view", "ग्रिड दृश्य") },
                 { id: "list", Icon: List, label: L("List view", "सूची दृश्य") },
@@ -1309,7 +1332,7 @@ export default function MantraStotraHubPage() {
 
         <div className="mt-5">
           {loading && items.length === 0 ? (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+            <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-5">
               {[1, 2, 3, 4, 5, 6].map((k) => (
                 <div key={k} className="rounded-[16px] border border-[#E3D3B3] bg-[#FFF9EF] overflow-hidden animate-pulse">
                   <div className="h-44 bg-[#F1E6CF]" />
@@ -1340,7 +1363,7 @@ export default function MantraStotraHubPage() {
             </div>
           ) : viewMode === "grid" ? (
             <>
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+              <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-5">
                 {filteredMantras.map((m, idx) => (
                   <div key={m.id || m.slug || idx} className={idx >= 6 && !showAllMobile ? "hidden sm:block" : "block"}>
                     {renderCard(m, "grid")}
@@ -1418,6 +1441,8 @@ export default function MantraStotraHubPage() {
             </div>
           </div>
         )}
+      </div>
+        </div>
       </section>
 
       {/* CONTINUE EXPLORING */}
