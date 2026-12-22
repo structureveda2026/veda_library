@@ -1,4 +1,4 @@
-﻿import React, { useState, useMemo, useEffect } from "react";
+import React, { useState, useMemo, useEffect } from "react";
 import { useNavigate, useSearchParams, useLocation, Link } from "react-router-dom";
 import {
   BookOpen,
@@ -359,14 +359,7 @@ export default function UpanishadDarshanaPage({ onOpenSearch }) {
           <img
             src={bannerKashiGhat}
             alt="Sacred Kashi Ghat Philosophical Hermitage"
-            className="w-full h-full object-cover object-right"
-          />
-          <div
-            className="absolute inset-0"
-            style={{
-              background:
-                "linear-gradient(90deg, rgba(254,247,231,0.86) 0%, rgba(254,247,231,0.6) 30%, rgba(254,247,231,0.16) 52%, rgba(254,247,231,0) 68%)",
-            }}
+            className="absolute inset-y-0 right-0 w-full md:w-[60%] h-full object-cover object-right md:[mask-image:linear-gradient(90deg,transparent_0%,#000_38%)] md:[-webkit-mask-image:linear-gradient(90deg,transparent_0%,#000_38%)]"
           />
           <div className="absolute inset-0 bg-[#FEF7E7]/80 sm:hidden" />
         </div>

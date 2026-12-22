@@ -1520,14 +1520,7 @@ export default function SubjectDetailPage({
             src={resolveSubjectBannerImage(subject, normalizedCategory, subjectData)}
             onError={handleImageError(DEFAULT_SANCTUM_FALLBACK)}
             alt={`${subjectData.name} (${subjectData.enName}) — ${catData.name} | Veda Library`}
-            className="w-full h-full object-cover object-right"
-          />
-          <div
-            className="absolute inset-0"
-            style={{
-              background:
-                "linear-gradient(90deg, rgba(254,247,231,0.86) 0%, rgba(254,247,231,0.6) 30%, rgba(254,247,231,0.16) 52%, rgba(254,247,231,0) 68%)",
-            }}
+            className="absolute inset-y-0 right-0 w-full md:w-[60%] h-full object-cover object-right md:[mask-image:linear-gradient(90deg,transparent_0%,#000_38%)] md:[-webkit-mask-image:linear-gradient(90deg,transparent_0%,#000_38%)]"
           />
           {/* Mobile: image sits behind the text, so lighten it evenly for readability */}
           <div className="absolute inset-0 bg-[#FEF7E7]/85 md:hidden" />

@@ -35,8 +35,7 @@ function Hero({ crumbs, eyebrow, title, subtitle, children, side }) {
   return (
     <section className="relative overflow-hidden border-b border-[#E3D3B3]">
       <div className="absolute inset-0" aria-hidden="true">
-        <img src={bannerJyotisha} alt="" className="w-full h-full object-cover object-right" />
-        <div className="hidden md:block absolute inset-0 bg-[linear-gradient(90deg,rgba(254,247,231,0.94)_0%,rgba(254,247,231,0.82)_38%,rgba(254,247,231,0.3)_58%,rgba(254,247,231,0)_74%)]" />
+        <img src={bannerJyotisha} alt="" className="absolute inset-y-0 right-0 w-full md:w-[60%] h-full object-cover object-right md:[mask-image:linear-gradient(90deg,transparent_0%,#000_38%)] md:[-webkit-mask-image:linear-gradient(90deg,transparent_0%,#000_38%)]" />
         <div className="md:hidden absolute inset-0 bg-gradient-to-b from-[#FEF7E7]/88 via-[#FEF7E7]/75 to-[#FEF7E7]/60" />
       </div>
       <div className="relative max-w-[1200px] mx-auto px-4 sm:px-6 pt-5 pb-12 sm:pb-16">
