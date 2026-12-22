@@ -1,13 +1,15 @@
 import React, { useEffect, useMemo, useState } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
-import { Search, X, ArrowRight, BookOpen, Sparkles, Home, Loader2 } from "lucide-react";
+import { Search, X, ArrowRight, BookOpen, Sparkles, Home, Loader2, ChevronLeft, ChevronRight, SlidersHorizontal } from "lucide-react";
 import SEO from "../components/common/SEO.jsx";
+import Breadcrumb from "../components/library/Breadcrumb.jsx";
 import { useLanguage } from "../context/LanguageContext.jsx";
 import VedicLibraryService from "../services/vedicLibraryService.js";
 import { QUICK_INDEX } from "../data/searchIndex.js";
 import { MASTER_CATEGORIES } from "../data/megaMenuData.js";
 import { GRANTHA_ARCHIVE } from "../data/libraryHomeData.js";
 import { ALL_SCRIPTURE_READER_LIBRARY } from "../data/scriptures/index.js";
+import bannerSacredScroll from "../assets/images/library/banners/banner-sacred-scroll.jpg";
 
 const SUGGESTIONS = ["Agni", "Gayatri", "Rigveda", "Bhagavad Gita", "Upanishad", "Purana"];
 
@@ -75,8 +77,15 @@ export default function SearchResultsPage() {
   const [input, setInput] = useState(query);
   const [mantras, setMantras] = useState([]);
   const [loading, setLoading] = useState(false);
+  const [selectedCats, setSelectedCats] = useState([]);
+  const [sortBy, setSortBy] = useState("relevant");
+  const [page, setPage] = useState(1);
+  const PER_PAGE = 10;
 
-  useEffect(() => setInput(query), [query]);
+  useEffect(() => {
+    setInput(query);
+    setPage(1);
+  }, [query]);
 
   useEffect(() => {
     if (!query) {
@@ -104,8 +113,6 @@ export default function SearchResultsPage() {
     });
   }, [query, localIndex]);
 
-  const total = pageResults.length + mantras.length;
-
   const submit = (e) => {
     e.preventDefault();
     const q = input.trim();
@@ -115,8 +122,55 @@ export default function SearchResultsPage() {
   const mantraPath = (m) =>
     m.vedaId ? `/library/veda/${m.vedaId}/mantra/${m.slug || m.id}` : `/library/mantra/${m.slug || m.id}`;
 
+  const combinedResults = useMemo(() => {
+    const mItems = mantras.map((m) => ({
+      key: `m-${m.id}`,
+      title: m.textName || m.sanskrit?.slice(0, 60) || "Mantra",
+      subtitle: m.sanskrit || "",
+      meta: [m.vedaName, m.mantraNumber].filter(Boolean).join(" · ") || (isHindi ? "मंत्र" : "Mantra"),
+      category: "Mantras",
+      path: mantraPath(m),
+      isMantra: true,
+    }));
+    const pItems = pageResults.map((r) => ({
+      key: `p-${r.path}`,
+      title: r.title,
+      subtitle: r.subtitle || "",
+      meta: r.type,
+      category: r.type === "Mantra" || r.type === "Sukta" ? "Mantras" : r.type === "Section" ? "Sections" : "Texts",
+      path: r.path,
+      isMantra: r.type === "Mantra" || r.type === "Sukta",
+    }));
+    let all = [...mItems, ...pItems];
+    if (selectedCats.length > 0) {
+      all = all.filter((item) => selectedCats.includes(item.category));
+    }
+    if (sortBy === "az") {
+      all = [...all].sort((a, b) => String(a.title).localeCompare(String(b.title)));
+    }
+    return all;
+  }, [mantras, pageResults, selectedCats, sortBy, isHindi]);
+
+  const categoryCounts = useMemo(() => {
+    const counts = { Mantras: mantras.length, Texts: 0, Sections: 0 };
+    pageResults.forEach((r) => {
+      const cat = r.type === "Mantra" || r.type === "Sukta" ? "Mantras" : r.type === "Section" ? "Sections" : "Texts";
+      counts[cat] = (counts[cat] || 0) + 1;
+    });
+    return counts;
+  }, [mantras.length, pageResults]);
+
+  const totalPages = Math.max(1, Math.ceil(combinedResults.length / PER_PAGE));
+  const safePage = Math.min(page, totalPages);
+  const pagedResults = combinedResults.slice((safePage - 1) * PER_PAGE, safePage * PER_PAGE);
+
+  const toggleCat = (cat) => {
+    setPage(1);
+    setSelectedCats((prev) => (prev.includes(cat) ? prev.filter((c) => c !== cat) : [...prev, cat]));
+  };
+
   return (
-    <div className="min-h-[70vh] bg-[#FEF7E7] text-[#2A1A12] pb-20">
+    <div className="min-h-screen bg-[#FEF7E7] text-[#2A1A12] pb-16">
       <SEO
         title={query ? `Search results for "${query}" | Veda Library` : "Search | Veda Library"}
         description="Search Veda Library for mantras, suktas, Vedas, Upanishads, Puranas and other texts."
@@ -124,179 +178,240 @@ export default function SearchResultsPage() {
         robots="noindex, follow"
       />
 
-      <nav aria-label="Breadcrumb" className="bg-[#FFF9EF] border-b border-[#E3D3B3] py-3 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-4xl mx-auto flex items-center gap-2 text-[13px] text-[#6B5A4A]">
-          <Link to="/" className="flex items-center gap-1 hover:text-[#7E0F15] min-h-[32px]">
-            <Home className="w-3.5 h-3.5 text-[#D9A441]" />
-            {isHindi ? "होम" : "Home"}
-          </Link>
-          <span className="text-[#D9A441]">›</span>
-          <span className="text-[#7E0F15] font-semibold">{isHindi ? "खोज" : "Search"}</span>
+      {/* HERO (matching Reference Image 4 bottom-right) */}
+      <section className="relative overflow-hidden bg-[#FBEFD5] border-b border-[#E3D3B3]">
+        <div className="absolute inset-y-0 right-0 w-full md:w-[58%]" aria-hidden="true">
+          <img src={bannerSacredScroll} alt="" className="w-full h-full object-cover object-center" />
+          <div className="hidden md:block absolute inset-0 bg-[linear-gradient(90deg,#FBEFD5_0%,rgba(251,239,213,0.85)_18%,rgba(251,239,213,0)_42%)]" />
+          <div className="md:hidden absolute inset-0 bg-[linear-gradient(180deg,rgba(251,239,213,0.92)_0%,rgba(251,239,213,0.78)_60%,rgba(251,239,213,0.58)_100%)]" />
         </div>
-      </nav>
+        <div className="relative max-w-[1200px] mx-auto px-4 sm:px-6 pt-5 pb-10 sm:pb-12">
+          <Breadcrumb
+            items={[
+              { label: isHindi ? "होम" : "Home", path: "/" },
+              { label: isHindi ? "खोज परिणाम" : "Search Results" },
+            ]}
+          />
+          <div className="mt-5 max-w-[680px]">
+            <h1 className="font-serif text-[32px] sm:text-[44px] font-bold text-[#7E0F15] leading-[1.1]!">
+              {isHindi ? "खोज परिणाम" : "Search Results"}
+            </h1>
+            <p className="mt-2 text-[15px] text-[#3A2A1E]">
+              {isHindi ? "अपनी रुचि के वैदिक मंत्र, सूक्त, ग्रंथ और लेख खोजें।" : "Find the wisdom you are looking for across Vedas, Mantras and Articles."}
+            </p>
 
-      <section className="px-4 sm:px-6 lg:px-8 pt-8 sm:pt-12">
-        <div className="max-w-4xl mx-auto">
-          <h1 className="font-serif text-3xl sm:text-4xl font-bold text-[#7E0F15]">
-            {query
-              ? isHindi
-                ? `"${query}" के परिणाम`
-                : `Results for "${query}"`
-              : isHindi
-                ? "लाइब्रेरी में खोजें"
-                : "Search the library"}
-          </h1>
-          <p className="mt-2 text-sm text-[#6B5A4A]">
-            {query
-              ? loading
-                ? isHindi
-                  ? "खोज रहे हैं…"
-                  : "Searching…"
-                : isHindi
-                  ? `${total} परिणाम मिले`
-                  : `${total} ${total === 1 ? "result" : "results"}`
-              : isHindi
-                ? "मंत्र, सूक्त, ग्रंथ या ऋषि का नाम लिखें।"
-                : "Type a mantra, sukta, text or rishi name."}
-          </p>
-
-          <form
-            onSubmit={submit}
-            role="search"
-            className="mt-5 flex items-center bg-white rounded-full border border-[#D9A441]/80 p-1 pl-4 gap-2 focus-within:border-[#7E0F15] focus-within:ring-2 focus-within:ring-[#7E0F15]/20"
-          >
-            <Search className="w-4 h-4 text-[#7A634C] shrink-0" aria-hidden="true" />
-            <input
-              value={input}
-              onChange={(e) => setInput(e.target.value)}
-              placeholder={isHindi ? "जैसे: गायत्री, अग्नि, उपनिषद" : "e.g. Gayatri, Agni, Upanishad"}
-              aria-label={isHindi ? "खोजें" : "Search"}
-              className="flex-1 min-w-0 bg-transparent text-[15px] focus:outline-none min-h-[44px]"
-            />
-            {input && (
+            <form onSubmit={submit} role="search" className="mt-5 flex items-center gap-2.5">
+              <div className="relative flex-1">
+                <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4.5 h-4.5 text-[#8B7A68] pointer-events-none" aria-hidden="true" />
+                <input
+                  value={input}
+                  onChange={(e) => setInput(e.target.value)}
+                  placeholder={isHindi ? "जैसे: गायत्री, अग्नि, उपनिषद" : "e.g. Gayatri, Agni, Upanishad"}
+                  aria-label={isHindi ? "खोजें" : "Search"}
+                  className="w-full min-h-[46px] pl-11 pr-10 rounded-[10px] bg-[#FFFDF8] border border-[#E3D3B3] text-[15px] text-[#2A1A12] placeholder:text-[#8B7A68] shadow-[0_2px_6px_rgba(120,60,10,0.06)] focus:outline-none focus:ring-2 focus:ring-[#D9A441]"
+                />
+                {input && (
+                  <button
+                    type="button"
+                    onClick={() => setInput("")}
+                    aria-label="Clear"
+                    className="absolute right-2.5 top-1/2 -translate-y-1/2 w-7 h-7 inline-flex items-center justify-center text-[#8B7A68] hover:text-[#7E0F15] cursor-pointer"
+                  >
+                    <X className="w-4 h-4" />
+                  </button>
+                )}
+              </div>
               <button
-                type="button"
-                onClick={() => setInput("")}
-                aria-label="Clear"
-                className="w-10 h-10 inline-flex items-center justify-center text-[#7A634C] hover:text-[#7E0F15]"
+                type="submit"
+                className="min-h-[46px] px-6 rounded-[10px] bg-[#7E0F15] hover:bg-[#5A0A0F] text-white text-[14px] font-semibold shadow-xs transition-colors cursor-pointer shrink-0"
               >
-                <X className="w-4 h-4" />
+                {isHindi ? "खोजें" : "Search"}
               </button>
-            )}
-            <button
-              type="submit"
-              className="min-h-[44px] px-5 rounded-full bg-[#7E0F15] hover:bg-[#5A0A0F] text-white text-sm font-semibold"
-            >
-              {isHindi ? "खोजें" : "Search"}
-            </button>
-          </form>
+            </form>
 
-          <div className="mt-4 flex flex-wrap gap-2">
-            {SUGGESTIONS.map((s) => (
-              <Link
-                key={s}
-                to={`/search?q=${encodeURIComponent(s)}`}
-                className="min-h-[36px] inline-flex items-center px-3.5 rounded-full border border-[#E3D3B3] bg-[#FFF9EF] text-[13px] font-medium text-[#5A4634] hover:border-[#D9A441] hover:text-[#7E0F15]"
-              >
-                {s}
-              </Link>
-            ))}
+            <div className="mt-4 flex flex-wrap gap-2">
+              {SUGGESTIONS.map((s) => (
+                <Link
+                  key={s}
+                  to={`/search?q=${encodeURIComponent(s)}`}
+                  className="min-h-[32px] inline-flex items-center px-3.5 rounded-full border border-[#E3D3B3] bg-[#FFF9EF]/90 text-[12.5px] font-semibold text-[#7E0F15] hover:border-[#D9A441] hover:bg-[#FFF6E0]"
+                >
+                  {s}
+                </Link>
+              ))}
+            </div>
           </div>
         </div>
       </section>
 
       {query && (
-        <section className="px-4 sm:px-6 lg:px-8 mt-8">
-          <div className="max-w-4xl mx-auto space-y-8">
-            {loading && (
-              <div className="flex items-center gap-2 text-sm text-[#6B5A4A]">
-                <Loader2 className="w-4 h-4 animate-spin text-[#D9A441]" />
-                {isHindi ? "मंत्र खोज रहे हैं…" : "Looking through mantras…"}
-              </div>
-            )}
-
-            {mantras.length > 0 && (
-              <div>
-                <h2 className="font-serif text-xl font-bold text-[#2A1A12] mb-3">
-                  {isHindi ? "मंत्र और सूक्त" : "Mantras & suktas"}
+        <section className="max-w-[1200px] mx-auto px-4 sm:px-6 pt-8">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
+            {/* LEFT FILTERS SIDEBAR */}
+            <aside className="lg:col-span-3 rounded-[14px] border border-[#E3D3B3] bg-[#FFF9EF] p-5 shadow-[0_2px_8px_rgba(120,60,10,0.06)] space-y-5">
+              <div className="flex items-center justify-between border-b border-[#EFE3CB] pb-3">
+                <h2 className="font-serif text-[19px] font-bold text-[#7E0F15] flex items-center gap-2">
+                  <SlidersHorizontal className="w-4 h-4 text-[#B8893A]" aria-hidden="true" />
+                  {isHindi ? "फ़िल्टर" : "Filters"}
                 </h2>
-                <ul className="divide-y divide-[#E3D3B3] rounded-2xl border border-[#E3D3B3] bg-[#FFF9EF] overflow-hidden">
-                  {mantras.map((m) => (
-                    <li key={m.id}>
-                      <Link
-                        to={mantraPath(m)}
-                        className="flex items-start justify-between gap-4 px-4 sm:px-5 py-4 hover:bg-[#FAF0D6] transition-colors"
-                      >
-                        <div className="min-w-0">
-                          <p className="text-[12px] font-semibold uppercase tracking-wider text-[#8A5A00]">
-                            {[m.vedaName, m.mantraNumber].filter(Boolean).join(" · ")}
-                          </p>
-                          <p className="mt-1 font-devanagari text-[17px] leading-relaxed text-[#5C1412] line-clamp-2">
-                            {m.sanskrit || m.textName}
+                {selectedCats.length > 0 && (
+                  <button
+                    type="button"
+                    onClick={() => setSelectedCats([])}
+                    className="text-[12.5px] font-semibold text-[#7E0F15] underline cursor-pointer"
+                  >
+                    {isHindi ? "रीसेट" : "Reset"}
+                  </button>
+                )}
+              </div>
+
+              <div>
+                <p className="text-[13.5px] font-bold text-[#2A1A12] mb-2.5">{isHindi ? "श्रेणी" : "Category"}</p>
+                <div className="space-y-2">
+                  {[
+                    { id: "Mantras", label: isHindi ? "मंत्र और सूक्त" : "Mantras & Suktas" },
+                    { id: "Texts", label: isHindi ? "ग्रंथ और पाठ" : "Texts & Readers" },
+                    { id: "Sections", label: isHindi ? "विभाग" : "Sections" },
+                  ].map((c) => (
+                    <label key={c.id} className="flex items-center justify-between gap-2 text-[14px] text-[#3A2A1E] cursor-pointer">
+                      <span className="flex items-center gap-2">
+                        <input
+                          type="checkbox"
+                          checked={selectedCats.includes(c.id)}
+                          onChange={() => toggleCat(c.id)}
+                          className="w-4 h-4 accent-[#7E0F15] rounded cursor-pointer"
+                        />
+                        <span>{c.label}</span>
+                      </span>
+                      <span className="text-[12.5px] text-[#8A5A00] font-semibold">({categoryCounts[c.id] || 0})</span>
+                    </label>
+                  ))}
+                </div>
+              </div>
+
+              <div className="pt-3 border-t border-[#EFE3CB]">
+                <label htmlFor="search-sort" className="block text-[13.5px] font-bold text-[#2A1A12] mb-2">
+                  {isHindi ? "क्रम" : "Sort By"}
+                </label>
+                <select
+                  id="search-sort"
+                  value={sortBy}
+                  onChange={(e) => setSortBy(e.target.value)}
+                  className="w-full min-h-[40px] px-3 rounded-[8px] border border-[#E3D3B3] bg-[#FFFDF8] text-[13.5px] text-[#2A1A12] focus:outline-none focus:ring-2 focus:ring-[#D9A441]"
+                >
+                  <option value="relevant">{isHindi ? "सर्वाधिक उपयुक्त" : "Most Relevant"}</option>
+                  <option value="az">{isHindi ? "नाम के अनुसार (A–Z)" : "Alphabetical (A–Z)"}</option>
+                </select>
+              </div>
+            </aside>
+
+            {/* RIGHT RESULTS LIST */}
+            <div className="lg:col-span-9 min-w-0 space-y-4">
+              <div className="flex flex-wrap items-center justify-between gap-3 pb-2 border-b border-[#E3D3B3]">
+                <p className="text-[14px] text-[#6B5A4A]">
+                  {loading ? (
+                    <span className="inline-flex items-center gap-2">
+                      <Loader2 className="w-4 h-4 animate-spin text-[#D9A441]" />
+                      {isHindi ? "खोज रहे हैं…" : "Searching…"}
+                    </span>
+                  ) : (
+                    <>
+                      {isHindi ? "परिणाम:" : "Showing"}{" "}
+                      <strong className="text-[#2A1A12]">
+                        {combinedResults.length === 0 ? 0 : (safePage - 1) * PER_PAGE + 1}–{Math.min(safePage * PER_PAGE, combinedResults.length)}
+                      </strong>{" "}
+                      {isHindi ? "कुल" : "of"} <strong className="text-[#2A1A12]">{combinedResults.length}</strong>{" "}
+                      {isHindi ? `("${query}")` : `results for "${query}"`}
+                    </>
+                  )}
+                </p>
+
+                {totalPages > 1 && (
+                  <div className="flex items-center gap-1.5">
+                    <button
+                      type="button"
+                      disabled={safePage <= 1}
+                      onClick={() => setPage((p) => Math.max(1, p - 1))}
+                      className="w-8 h-8 rounded-full border border-[#E3D3B3] bg-[#FFF9EF] inline-flex items-center justify-center text-[#7E0F15] disabled:opacity-40 cursor-pointer"
+                    >
+                      <ChevronLeft className="w-4 h-4" />
+                    </button>
+                    <span className="px-2 text-[13px] font-semibold text-[#7E0F15]">
+                      {safePage} / {totalPages}
+                    </span>
+                    <button
+                      type="button"
+                      disabled={safePage >= totalPages}
+                      onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
+                      className="w-8 h-8 rounded-full border border-[#E3D3B3] bg-[#FFF9EF] inline-flex items-center justify-center text-[#7E0F15] disabled:opacity-40 cursor-pointer"
+                    >
+                      <ChevronRight className="w-4 h-4" />
+                    </button>
+                  </div>
+                )}
+              </div>
+
+              {!loading && combinedResults.length === 0 ? (
+                <div className="rounded-[16px] border border-[#E3D3B3] bg-[#FFF9EF] p-8 text-center">
+                  <p className="font-serif text-[22px] font-bold text-[#7E0F15]">
+                    {isHindi ? "कुछ नहीं मिला" : "Nothing found"}
+                  </p>
+                  <p className="mt-2 text-[14.5px] text-[#6B5A4A] max-w-md mx-auto">
+                    {isHindi
+                      ? "दूसरी वर्तनी आज़माएँ (जैसे Shiva / Shiv) या ऊपर दिए सुझावों में से कोई चुनें।"
+                      : "Try another spelling (for example Shiva or Shiv), or pick one of the suggestions above."}
+                  </p>
+                  <Link
+                    to="/library/knowledge"
+                    className="mt-5 inline-flex items-center gap-2 min-h-[42px] px-5 rounded-[10px] bg-[#7E0F15] text-white text-[14px] font-semibold hover:bg-[#5A0A0F]"
+                  >
+                    {isHindi ? "सभी विभाग देखें" : "Browse all sections"}
+                    <ArrowRight className="w-4 h-4" />
+                  </Link>
+                </div>
+              ) : (
+                <div className="space-y-3">
+                  {pagedResults.map((r) => (
+                    <div
+                      key={r.key}
+                      className="group flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-[14px] border border-[#E3D3B3] bg-[#FFF9EF] p-4 hover:border-[#D9A441] hover:bg-[#FFFDF8] hover:shadow-[0_4px_14px_rgba(120,60,10,0.08)] transition-all"
+                    >
+                      <div className="flex items-start gap-3.5 min-w-0 flex-1">
+                        <span className="w-11 h-11 rounded-[10px] bg-[#FFE9B0] border border-[#D9A441]/60 inline-flex items-center justify-center shrink-0 mt-0.5">
+                          {r.isMantra ? (
+                            <Sparkles className="w-5 h-5 text-[#7E0F15]" aria-hidden="true" />
+                          ) : (
+                            <BookOpen className="w-5 h-5 text-[#7E0F15]" aria-hidden="true" />
+                          )}
+                        </span>
+                        <div className="min-w-0 flex-1">
+                          <Link to={r.path}>
+                            <h3 className="font-serif text-[18px] font-bold text-[#7E0F15] leading-snug group-hover:underline underline-offset-4">
+                              {r.title}
+                            </h3>
+                          </Link>
+                          {r.subtitle && (
+                            <p className="mt-1 text-[13.5px] text-[#3A2A1E] line-clamp-2 font-devanagari">
+                              {r.subtitle}
+                            </p>
+                          )}
+                          <p className="mt-1.5 text-[12px] font-semibold uppercase tracking-wider text-[#8A5A00]">
+                            {r.meta}
                           </p>
                         </div>
-                        <ArrowRight className="w-4 h-4 mt-1 text-[#D9A441] shrink-0" />
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            )}
-
-            {pageResults.length > 0 && (
-              <div>
-                <h2 className="font-serif text-xl font-bold text-[#2A1A12] mb-3">
-                  {isHindi ? "ग्रंथ और विभाग" : "Texts & sections"}
-                </h2>
-                <ul className="grid sm:grid-cols-2 gap-3">
-                  {pageResults.slice(0, 30).map((r) => (
-                    <li key={r.path}>
+                      </div>
                       <Link
                         to={r.path}
-                        className="h-full flex items-start gap-3 p-4 rounded-2xl border border-[#E3D3B3] bg-[#FFF9EF] hover:border-[#D9A441] hover:shadow-sm transition-all"
+                        className="inline-flex items-center justify-center gap-1.5 min-h-[38px] px-4 rounded-[8px] border border-[#E3D3B3] bg-[#FFF6E0] hover:bg-[#7E0F15] hover:border-[#7E0F15] hover:text-white text-[13px] font-semibold text-[#7E0F15] transition-colors shrink-0"
                       >
-                        <span className="mt-0.5 w-9 h-9 shrink-0 rounded-full bg-[#FFF1D0] border border-[#E9CF95] inline-flex items-center justify-center">
-                          {r.type === "Mantra" || r.type === "Sukta" ? (
-                            <Sparkles className="w-4 h-4 text-[#8A5A00]" />
-                          ) : (
-                            <BookOpen className="w-4 h-4 text-[#8A5A00]" />
-                          )}
-                        </span>
-                        <span className="min-w-0">
-                          <span className="block text-[12px] font-semibold uppercase tracking-wider text-[#8A5A00]">
-                            {r.type}
-                          </span>
-                          <span className="block font-semibold text-[15px] text-[#2A1A12] leading-snug">{r.title}</span>
-                          {r.subtitle && (
-                            <span className="block mt-0.5 text-[13px] text-[#6B5A4A] line-clamp-2">{r.subtitle}</span>
-                          )}
-                        </span>
+                        {isHindi ? "पढ़ें" : "Read More"}
+                        <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
                       </Link>
-                    </li>
+                    </div>
                   ))}
-                </ul>
-              </div>
-            )}
-
-            {!loading && total === 0 && (
-              <div className="rounded-2xl border border-[#E3D3B3] bg-[#FFF9EF] p-6 sm:p-8 text-center">
-                <p className="font-serif text-xl font-bold text-[#2A1A12]">
-                  {isHindi ? "कुछ नहीं मिला" : "Nothing found"}
-                </p>
-                <p className="mt-2 text-sm text-[#6B5A4A] max-w-md mx-auto">
-                  {isHindi
-                    ? "दूसरी वर्तनी आज़माएँ (जैसे Shiva / Shiv) या ऊपर दिए सुझावों में से कोई चुनें।"
-                    : "Try another spelling (for example Shiva or Shiv), or pick one of the suggestions above."}
-                </p>
-                <Link
-                  to="/library/knowledge"
-                  className="mt-5 inline-flex items-center gap-2 min-h-[44px] px-5 rounded-full bg-[#7E0F15] text-white text-sm font-semibold hover:bg-[#5A0A0F]"
-                >
-                  {isHindi ? "सभी विभाग देखें" : "Browse all sections"}
-                  <ArrowRight className="w-4 h-4" />
-                </Link>
-              </div>
-            )}
+                </div>
+              )}
+            </div>
           </div>
         </section>
       )}

@@ -32,7 +32,7 @@ export function PageHero({ crumbs, eyebrow, tagline, shloka, title, subtitle, me
           className="w-full h-full object-cover"
           style={{ objectPosition: imagePosition }}
         />
-        <div className="hidden md:block absolute inset-0 bg-[linear-gradient(90deg,#FBEFD5_0%,rgba(251,239,213,0.88)_18%,rgba(251,239,213,0.35)_45%,rgba(251,239,213,0)_70%)]" />
+        <div className="hidden md:block absolute inset-0 bg-[linear-gradient(90deg,#FBEFD5_0%,rgba(251,239,213,0.92)_28%,rgba(251,239,213,0)_50%)]" />
         <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(251,239,213,0.25)_0%,rgba(251,239,213,0)_30%,rgba(251,239,213,0)_75%,rgba(251,239,213,0.6)_100%)]" />
         <div className="md:hidden absolute inset-0 bg-[linear-gradient(180deg,rgba(251,239,213,0.9)_0%,rgba(251,239,213,0.82)_55%,rgba(251,239,213,0.7)_100%)]" />
       </div>

@@ -18,7 +18,7 @@ import {
   Check,
   Layers
 } from "lucide-react";
-import bannerSanctum from "../assets/images/library/banners/banner-sanctum.jpg";
+import bannerSacredScroll from "../assets/images/library/banners/banner-sacred-scroll.jpg";
 
 const SCHOLARS_DIRECTORY = [
   {
@@ -174,7 +174,7 @@ const SCHOLARS_DIRECTORY = [
     title: "गायत्री महामंत्र के द्रष्टा एवं ऋग्वेद मण्डल ३ के ऋषि",
     period: "वैदिक काल",
     tradition: "ऋग्वेद मण्डल ३",
-    avatar: bannerSanctum,
+    avatar: null,
     bio: "ब्रह्मर्षि विश्वामित्र ऋग्वेद के तृतीय मण्डल के प्रमुख द्रष्टा ऋषि हैं, जिन्होंने मानवता को सविता देव की उपासना का सर्वोत्कृष्ट गायत्री महामंत्र प्रदान किया।",
     disciplines: ["ऋग्वेद मण्डल ३", "गायत्री महामंत्र", "सविता उपासना", "नदी संवाद सूक्त"],
     works: ["ऋग्वेद मण्डल ३ (६२ सूक्त)", "गायत्री महामंत्र (ऋग्वेद ३.६२.१०)", "विश्वामित्र-नदी संवाद (३.३३)"],
@@ -189,7 +189,7 @@ const SCHOLARS_DIRECTORY = [
     title: "ऋग्वेद मण्डल ७ के द्रष्टा एवं महामृत्युंजय मंत्र ऋषि",
     period: "वैदिक काल",
     tradition: "ऋग्वेद मण्डल ७",
-    avatar: bannerSanctum,
+    avatar: null,
     bio: "सप्तर्षियों में प्रमुख महर्षि वसिष्ठ ऋग्वेद के सप्तम मण्डल के द्रष्टा हैं। वरुण सूक्त एवं महामृत्युंजय मंत्र (७.५९.१२) उनकी आध्यात्मिक परंपरा की अमूल्य धरोहर हैं।",
     disciplines: ["ऋग्वेद मण्डल ७", "महामृत्युंजय मंत्र", "वरुण सूक्त", "सूर्य उपासना"],
     works: ["ऋग्वेद मण्डल ७ (१०४ सूक्त)", "महामृत्युंजय मंत्र (७.५९.१२)", "वसिष्ठ धर्मसूत्र"],
@@ -204,7 +204,7 @@ const SCHOLARS_DIRECTORY = [
     title: "ऋग्वेद मण्डल ५ के प्रमुख द्रष्टा ऋषि",
     period: "वैदिक काल",
     tradition: "ऋग्वेद मण्डल ५",
-    avatar: bannerSanctum,
+    avatar: null,
     bio: "सप्तर्षियों में अन्यतम महर्षि अत्रि एवं आत्रेय वंश ने ऋग्वेद के पञ्चम मण्डल में अग्नि, इन्द्र, मरुत् एवं सूर्य विषयक गहन सूक्तों का साक्षात्कार किया।",
     disciplines: ["ऋग्वेद मण्डल ५", "अग्नि व सूर्य सूक्त", "आयुर्वेद परंपरा"],
     works: ["ऋग्वेद मण्डल ५ (८७ सूक्त)", "अत्रि संहिता"],
@@ -219,7 +219,7 @@ const SCHOLARS_DIRECTORY = [
     title: "ऋग्वेद मण्डल ६ के द्रष्टा एवं आयुर्वेद प्रवर्तक",
     period: "वैदिक काल",
     tradition: "ऋग्वेद मण्डल ६",
-    avatar: bannerSanctum,
+    avatar: null,
     bio: "महर्षि भारद्वाज ऋग्वेद के षष्ठ मण्डल के द्रष्टा ऋषि हैं। चरक संहिता के अनुसार आयुर्वेद ज्ञान को पृथ्वी पर लाने वाले आद्य आचार्यों में उनकी गणना होती है।",
     disciplines: ["ऋग्वेद मण्डल ६", "इन्द्र व अग्नि सूक्त", "आयुर्वेद परंपरा"],
     works: ["ऋग्वेद मण्डल ६ (७५ सूक्त)", "भारद्वाज श्रौतसूत्र"],
@@ -234,7 +234,7 @@ const SCHOLARS_DIRECTORY = [
     title: "ऋग्वेद मण्डल ४ व न्याय दर्शन परंपरा के ऋषि",
     period: "वैदिक काल",
     tradition: "ऋग्वेद मण्डल ४ / न्याय",
-    avatar: bannerSanctum,
+    avatar: null,
     bio: "वैदिक ऋषि गौतम (गौतम-वामदेव परंपरा) ने अग्नि, इन्द्र व ऋभु विषयक सूक्तों का दर्शन किया और भारतीय धर्मसूत्र एवं न्याय परंपरा को आधार प्रदान किया।",
     disciplines: ["ऋग्वेद मण्डल १ व ४", "गौतम धर्मसूत्र", "न्याय प्रमाण मीमांसा"],
     works: ["गौतम धर्मसूत्र", "वैदिक सूक्त संग्रह"],
@@ -249,7 +249,7 @@ const SCHOLARS_DIRECTORY = [
     title: "ऋग्वेद मण्डल ९ (पवमान सोम) व सृष्टि परंपरा के ऋषि",
     period: "वैदिक काल",
     tradition: "ऋग्वेद मण्डल ९",
-    avatar: bannerSanctum,
+    avatar: null,
     bio: "महर्षि कश्यप सप्तर्षियों में प्रमुख हैं तथा ऋग्वेद के नवम मण्डल (पवमान सोम) में उनके प्रसिद्ध सूक्त संकलित हैं। वे कौमारभृत्य एवं नीति परंपरा से भी जुड़े हैं।",
     disciplines: ["ऋग्वेद मण्डल ९", "पवमान सोम सूक्त", "कश्यप संहिता"],
     works: ["पवमान सोम सूक्त (ऋग्वेद ९)", "काश्यप संहिता"],
@@ -299,7 +299,7 @@ export default function ScholarsPage() {
   ];
 
   return (
-    <div className="bg-[#FEF7E7] min-h-screen text-[#2A1A12] selection:bg-[#7E0F15] text-white selection:text-[#2A1A12]">
+    <div className="bg-[#FEF7E7] min-h-screen text-[#2A1A12] selection:bg-[#D9A441]/30 selection:text-[#2A1A12]">
       <SEO
         title={
           selectedScholar
@@ -336,37 +336,40 @@ export default function ScholarsPage() {
       </div>
 
       {/* Hero */}
-      <section className="relative bg-[#FEF7E7] text-[#2A1A12] py-6 sm:py-9 px-4 sm:px-6 lg:px-8 border-b border-[#E3D3B3] overflow-hidden">
-        <div className="absolute inset-0 z-0 pointer-events-none">
+      <section className="relative overflow-hidden bg-[#FBEFD5] border-b border-[#E3D3B3]">
+        <div className="absolute inset-y-0 right-0 w-full md:w-[58%]" aria-hidden="true">
           <img
-            src={bannerSanctum}
-            alt="Scholars"
-            className="w-full h-full object-cover object-right"
+            src={bannerSacredScroll}
+            alt=""
+            className="w-full h-full object-cover object-center"
           />
-          <div className="absolute inset-0 bg-[#2A0A08]/70" />
+          <div className="hidden md:block absolute inset-0 bg-[linear-gradient(90deg,#FBEFD5_0%,rgba(251,239,213,0.85)_18%,rgba(251,239,213,0)_42%)]" />
+          <div className="md:hidden absolute inset-0 bg-[linear-gradient(180deg,rgba(251,239,213,0.92)_0%,rgba(251,239,213,0.78)_60%,rgba(251,239,213,0.58)_100%)]" />
         </div>
 
-        <div className="relative z-10 max-w-4xl mx-auto text-center space-y-3">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FFE9B0] border border-[#D9A441] text-[#7E0F15] text-[13px] font-bold uppercase tracking-wider">
-            <Award className="w-3.5 h-3.5" />
-            <span>{isHindi ? "विद्वान, भाष्यकार एवं शोध मंडल" : "Scholars"}</span>
+        <div className="relative max-w-[1200px] mx-auto px-4 sm:px-6 py-10 sm:py-14">
+          <div className="max-w-[640px] space-y-3">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FFE9B0] border border-[#D9A441] text-[#7E0F15] text-[12.5px] font-bold uppercase tracking-wider">
+              <Award className="w-3.5 h-3.5" />
+              <span>{isHindi ? "विद्वान, भाष्यकार एवं शोध मंडल" : "Scholars & Contributors"}</span>
+            </div>
+
+            <h1 className="font-serif text-[34px] sm:text-[48px] font-bold tracking-tight text-[#7E0F15] leading-[1.1]!">
+              {selectedScholar
+                ? selectedScholar.name
+                : isHindi
+                ? "वैदिक विद्वान, टीकाकार एवं संपादक मंडल"
+                : "Scholars and commentators"}
+            </h1>
+
+            <p className="font-devanagari text-[15px] sm:text-[16.5px] text-[#3A2A1E] leading-relaxed">
+              {selectedScholar
+                ? selectedScholar.title
+                : isHindi
+                ? "सायणाचार्य से शंकराचार्य तक, सनातन ज्ञान परंपरा के आधिकारिक संरक्षकों और भाष्यकारों की प्रामाणिक जीवनी व ग्रंथ-सम्पदा।"
+                : "The rishis, acharyas and commentators whose work this library draws on — who they were and what they wrote."}
+            </p>
           </div>
-
-          <h1 className="font-serif text-3xl sm:text-4xl font-bold tracking-tight text-[#FEF7E7] drop-shadow-md">
-            {selectedScholar
-              ? selectedScholar.name
-              : isHindi
-              ? "वैदिक विद्वान, टीकाकार एवं संपादक मंडल"
-              : "Scholars and commentators"}
-          </h1>
-
-          <p className="max-w-2xl mx-auto font-devanagari text-[14px] sm:text-base text-[#FEF7E7]/95">
-            {selectedScholar
-              ? selectedScholar.title
-              : isHindi
-              ? "सायणाचार्य से शंकराचार्य तक, सनातन ज्ञान परंपरा के आधिकारिक संरक्षकों और भाष्यकारों की प्रामाणिक जीवनी व ग्रंथ-सम्पदा।"
-              : "The rishis, acharyas and commentators whose work this library draws on — who they were and what they wrote."}
-          </p>
         </div>
       </section>
 
@@ -501,76 +504,61 @@ export default function ScholarsPage() {
             </div>
           </div>
         ) : (
-          /* Scholars Directory Grid (Bento Dossier Cards) */
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {SCHOLARS_DIRECTORY.map((s) => (
-              <div role="button" tabIndex={0} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); e.currentTarget.click(); } }}
-                key={s.slug}
-                onClick={() => navigate(`/scholars/${s.slug}`)}
-                className="group p-6 rounded-2xl bg-[#FFF9EF] border border-[#E3D3B3] hover:border-[#D9A441] shadow-2xs hover:shadow-lg hover:-translate-y-1 transition-all cursor-pointer flex flex-col justify-between"
-              >
-                <div className="space-y-4">
-                  {/* Header Monogram & Name */}
-                  <div className="flex items-center gap-3.5">
+          /* Scholars Directory Grid + About Veda Library Sidebar (matching Reference Image 4 Bottom-Left) */
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+            <div className="lg:col-span-9 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+              {SCHOLARS_DIRECTORY.map((s) => (
+                <div
+                  role="button"
+                  tabIndex={0}
+                  onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); e.currentTarget.click(); } }}
+                  key={s.slug}
+                  onClick={() => navigate(`/scholars/${s.slug}`)}
+                  className="group p-5 rounded-[16px] bg-[#FFF9EF] border border-[#E3D3B3] hover:border-[#D9A441] shadow-[0_2px_8px_rgba(120,60,10,0.06)] hover:-translate-y-0.5 transition-all cursor-pointer flex flex-col items-center text-center justify-between"
+                >
+                  <div className="flex flex-col items-center">
                     <div
                       aria-hidden="true"
-                      className="w-16 h-16 rounded-full bg-gradient-to-br from-[#7E0F15] to-[#4A080C] text-[#FFE9B0] font-devanagari text-2xl font-bold flex items-center justify-center ring-2 ring-[#D9A441] ring-offset-2 shrink-0 shadow-xs select-none"
+                      className="w-16 h-16 rounded-full bg-gradient-to-br from-[#7E0F15] to-[#4A080C] text-[#FFE9B0] font-devanagari text-2xl font-bold flex items-center justify-center ring-2 ring-[#D9A441] ring-offset-2 ring-offset-[#FFF9EF] shadow-xs select-none"
                     >
                       {s.monogram || s.name.charAt(0)}
                     </div>
-                    <div>
-                      <h3 className="font-serif text-lg font-bold text-[#2A1A12] group-hover:text-[#7E0F15] transition-colors leading-snug">
-                        {s.name}
-                      </h3>
-                      <span className="text-[13px] font-bold text-[#2A1A12] bg-[#FFF6E0] border border-[#D9A441] px-2.5 py-0.5 rounded-full inline-block mt-1">
-                        {s.badge}
-                      </span>
-                    </div>
+                    <h3 className="mt-3 font-serif text-[18px] font-bold text-[#7E0F15] leading-snug">
+                      {s.name}
+                    </h3>
+                    <p className="mt-1 text-[13px] font-medium text-[#6B5A4A] line-clamp-2">
+                      {s.badge}
+                    </p>
+                    <p className="mt-2 text-[12.5px] text-[#3A2A1E] font-devanagari line-clamp-2 leading-relaxed">
+                      {s.bio}
+                    </p>
                   </div>
 
-                  <p className="text-xs text-[#6B5A4A] font-devanagari line-clamp-3 leading-relaxed">
-                    {s.bio}
-                  </p>
-
-                  {/* Traditional Discipline Badges */}
-                  <div className="pt-1">
-                    <span className="text-[13px] font-bold uppercase tracking-wider text-[#6B5A4A] block mb-1">
-                      शास्त्रीय अधिकार:
-                    </span>
-                    <div className="flex flex-wrap gap-1">
-                      {s.disciplines.slice(0, 2).map((d, didx) => (
-                        <span
-                          key={didx}
-                          className="text-[13px] px-2 py-0.5 rounded bg-[#FFF6E0] border border-[#E3D3B3] text-[#2A1A12] font-semibold"
-                        >
-                          {d}
-                        </span>
-                      ))}
-                      {s.disciplines.length > 2 && (
-                        <span className="text-[13px] px-1.5 py-0.5 text-[#6B5A4A] font-semibold">
-                          +{s.disciplines.length - 2}
-                        </span>
-                      )}
-                    </div>
-                  </div>
-
-                  {/* Timeline Highlight */}
-                  {s.timeline && s.timeline.length > 0 && (
-                    <div className="p-2.5 rounded-xl bg-[#FFF6E0]/70 border border-[#E3D3B3] text-[13px] font-devanagari text-[#6B5A4A]">
-                      <span className="font-bold text-[#2A1A12] block mb-0.5">
-                        मुख्य कालक्रम ({s.timeline[0].era}):
-                      </span>
-                      <p className="line-clamp-1">{s.timeline[0].title}</p>
-                    </div>
-                  )}
+                  <span className="mt-4 inline-flex items-center gap-1.5 px-4 py-1.5 rounded-[8px] border border-[#E3D3B3] bg-[#FFF6E0] group-hover:bg-[#7E0F15] group-hover:border-[#7E0F15] group-hover:text-white text-[13px] font-semibold text-[#7E0F15] transition-colors">
+                    {isHindi ? "प्रोफ़ाइल देखें" : "View Profile"}
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </span>
                 </div>
+              ))}
+            </div>
 
-                <div className="mt-5 pt-3 border-t border-[#E3D3B3] flex items-center justify-between text-xs font-bold text-[#2A1A12] group-hover:text-[#7E0F15]">
-                  <span>पूर्ण जीवन वृत्त व ग्रन्थ देखें</span>
-                  <ArrowRight className="w-3.5 h-3.5 text-[#D9A441] group-hover:translate-x-1 transition-transform" />
-                </div>
-              </div>
-            ))}
+            <aside className="lg:col-span-3 rounded-[16px] border border-[#E3D3B3] bg-[#FFF6E0] p-5 shadow-[0_2px_8px_rgba(120,60,10,0.06)] space-y-3">
+              <h2 className="font-serif text-[19px] font-bold text-[#7E0F15]">
+                {isHindi ? "वेद लाइब्रेरी के बारे में" : "About Veda Library"}
+              </h2>
+              <p className="text-[13.5px] text-[#3A2A1E] leading-relaxed">
+                {isHindi
+                  ? "वैदिक ज्ञान, संहिताओं और प्रामाणिक भाष्यों को सहज रूप में संरक्षित और प्रस्तुत करने वाला डिजिटल मंच।"
+                  : "A dedicated platform to preserve and share the wisdom of the Vedas, supporting spiritual and intellectual growth for all."}
+              </p>
+              <Link
+                to="/about"
+                className="inline-flex items-center gap-1.5 min-h-[40px] px-5 rounded-[8px] bg-[#7E0F15] hover:bg-[#5A0A0F] text-white text-[13.5px] font-semibold transition-colors"
+              >
+                {isHindi ? "और जानें" : "Learn More"}
+                <ArrowRight className="w-4 h-4" />
+              </Link>
+            </aside>
           </div>
         )}
       </div>

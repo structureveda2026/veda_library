@@ -9,28 +9,28 @@ const buttonVariants = cva(
       variant: {
         // Master Brand Identity Primary CTA
         default:
-          "bg-[#7E0F15] text-white text-[#111111] font-semibold shadow-2xs hover:bg-[#D9A441] active:scale-[0.98]",
+          "bg-[#7E0F15] text-white font-semibold shadow-2xs hover:bg-[#5A0A0F] active:scale-[0.98]",
         primary:
-          "bg-[#7E0F15] text-white text-[#111111] font-semibold shadow-2xs hover:bg-[#D9A441] active:scale-[0.98]",
+          "bg-[#7E0F15] text-white font-semibold shadow-2xs hover:bg-[#5A0A0F] active:scale-[0.98]",
         // Secondary contrast button
         secondary:
-          "bg-[#7E0F15] text-[#D9A441] font-medium shadow-2xs hover:bg-black hover:text-[#7E0F15] active:scale-[0.98]",
+          "bg-[#FFF6E0] text-[#7E0F15] border border-[#E3D3B3] font-medium shadow-2xs hover:border-[#D9A441] hover:bg-[#FFE9B0] active:scale-[0.98]",
         // Spiritual sacred actions
         spiritual:
-          "bg-[#C62828] text-[#FFFFFF] font-medium shadow-2xs hover:bg-[#A71D1D] active:scale-[0.98]",
+          "bg-[#7E0F15] text-[#FFFFFF] font-medium shadow-2xs hover:bg-[#5A0A0F] active:scale-[0.98]",
         sacred:
-          "bg-[#C62828] text-[#FFFFFF] font-medium shadow-2xs hover:bg-[#A71D1D] active:scale-[0.98]",
+          "bg-[#7E0F15] text-[#FFFFFF] font-medium shadow-2xs hover:bg-[#5A0A0F] active:scale-[0.98]",
         // Sacred & premium highlight
         premium:
-          "bg-[#D9A441] text-[#111111] font-semibold shadow-2xs hover:bg-[#C28E2E] active:scale-[0.98]",
+          "bg-[#D9A441] text-[#2A1A12] font-semibold shadow-2xs hover:bg-[#C28E2E] active:scale-[0.98]",
         outline:
-          "border border-[#E5E5E5] bg-[#FFFFFF] text-[#111111] hover:border-[#D9A441] hover:bg-[#FFFDF5] shadow-2xs active:scale-[0.98]",
+          "border border-[#E3D3B3] bg-[#FFF9EF] text-[#7E0F15] hover:border-[#D9A441] hover:bg-[#FFF6E0] shadow-2xs active:scale-[0.98]",
         ghost:
-          "text-[#111111] hover:bg-[#FFF6E0] hover:text-[#111111] active:scale-[0.98]",
+          "text-[#2A1A12] hover:bg-[#FFF6E0] hover:text-[#7E0F15] active:scale-[0.98]",
         destructive:
-          "bg-[#C62828] text-white shadow-2xs hover:bg-[#A71D1D] active:scale-[0.98]",
+          "bg-[#7E0F15] text-white shadow-2xs hover:bg-[#5A0A0F] active:scale-[0.98]",
         link:
-          "text-[#111111] underline-offset-4 hover:underline hover:text-[#7E0F15]",
+          "text-[#7E0F15] underline-offset-4 hover:underline hover:text-[#5A0A0F]",
       },
       size: {
         default: "h-10 px-4 py-2",

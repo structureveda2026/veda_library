@@ -26,8 +26,13 @@ import {
   Compass,
   Printer,
   ChevronRight,
-  Bell
+  Bell,
+  Bookmark,
+  BookmarkCheck,
+  Headphones,
+  Flower2,
 } from "lucide-react";
+import bannerMantraSunrise from "../assets/images/library/banners/banner-mantra-sunrise.jpg";
 import {
   MANTRAS_STOTRAS_LIST,
 } from "../data/mantraStotraData.js";
@@ -83,8 +88,32 @@ export default function MantraStotraDetailPage() {
     setLangMode(isHindi ? "hi" : "en");
   }, [isHindi]);
   const [copied, setCopied] = useState(false);
+  const [bookmarked, setBookmarked] = useState(false);
   const [isPlayingAudio, setIsPlayingAudio] = useState(false);
   const audioRef = useRef(null);
+
+  useEffect(() => {
+    try {
+      const saved = JSON.parse(localStorage.getItem("veda_bookmarked_mantras") || "[]");
+      setBookmarked(Array.isArray(saved) && saved.includes(slug));
+    } catch {
+      setBookmarked(false);
+    }
+  }, [slug]);
+
+  const handleToggleBookmark = () => {
+    try {
+      const saved = JSON.parse(localStorage.getItem("veda_bookmarked_mantras") || "[]");
+      const list = Array.isArray(saved) ? saved : [];
+      const next = list.includes(slug) ? list.filter((x) => x !== slug) : [...list, slug];
+      localStorage.setItem("veda_bookmarked_mantras", JSON.stringify(next));
+      setBookmarked(!list.includes(slug));
+      setToastMsg(!list.includes(slug) ? (isHindi ? "बुकमार्क सहेजा गया" : "Bookmarked") : (isHindi ? "बुकमार्क हटाया गया" : "Removed from bookmarks"));
+      setTimeout(() => setToastMsg(null), 2200);
+    } catch {
+      setBookmarked((b) => !b);
+    }
+  };
 
   // Embedded Japa Counter
   const [japaCount, setJapaCount] = useState(0);
@@ -561,18 +590,18 @@ export default function MantraStotraDetailPage() {
       )}
 
       {/* HERO */}
-      <section className="relative overflow-hidden border-b border-[#E3D3B3]">
-        <div className="absolute inset-0" aria-hidden="true">
+      <section className="relative overflow-hidden bg-[#FBEFD5] border-b border-[#E3D3B3]">
+        <div className="absolute inset-y-0 right-0 w-full md:w-[58%]" aria-hidden="true">
           <img
-            src={heroImageUrl}
-            onError={handleImageError(DEFAULT_ALTAR_FALLBACK)}
+            src={bannerMantraSunrise}
+            onError={handleImageError(heroImageUrl)}
             alt=""
-            className="w-full h-full object-cover object-center md:object-right"
+            className="w-full h-full object-cover object-center"
           />
-          <div className="hidden md:block absolute inset-0 bg-[linear-gradient(90deg,rgba(254,247,231,0.86)_0%,rgba(254,247,231,0.6)_30%,rgba(254,247,231,0.16)_52%,rgba(254,247,231,0)_68%)]" />
-          <div className="md:hidden absolute inset-0 bg-gradient-to-b from-[#FEF7E7]/75 via-[#FEF7E7]/55 to-[#FEF7E7]/35" />
+          <div className="hidden md:block absolute inset-0 bg-[linear-gradient(90deg,#FBEFD5_0%,rgba(251,239,213,0.85)_18%,rgba(251,239,213,0)_42%)]" />
+          <div className="md:hidden absolute inset-0 bg-[linear-gradient(180deg,rgba(251,239,213,0.92)_0%,rgba(251,239,213,0.78)_60%,rgba(251,239,213,0.58)_100%)]" />
         </div>
-        <div className="relative max-w-[1200px] mx-auto px-4 sm:px-6 pt-5 pb-14 sm:pb-16">
+        <div className="relative max-w-[1200px] mx-auto px-4 sm:px-6 pt-5 pb-12 sm:pb-14">
           <Breadcrumb
             items={[
               { label: L("Home", "होम"), path: "/" },
@@ -582,76 +611,61 @@ export default function MantraStotraDetailPage() {
             ]}
           />
           <div className="mt-6 max-w-[660px]">
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FFE9B0] border border-[#D9A441] text-[#7E0F15] text-[12.5px] font-bold">
-                <Sparkles className="w-3.5 h-3.5" aria-hidden="true" />
-                {pickLang(mantra.categoryLabel) || typeHub.label}
-              </span>
-              {pickLang(mantra.deity) && (
-                deityHubPath ? (
-                  <Link to={deityHubPath} className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FFF9EF] border border-[#E3D3B3] text-[#7E0F15] text-[12.5px] font-semibold hover:border-[#D9A441]">
-                    <Flame className="w-3.5 h-3.5" aria-hidden="true" />
-                    {pickLang(mantra.deity)}
-                  </Link>
-                ) : (
-                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FFF9EF] border border-[#E3D3B3] text-[#7E0F15] text-[12.5px] font-semibold">
-                    <Flame className="w-3.5 h-3.5" aria-hidden="true" />
-                    {pickLang(mantra.deity)}
-                  </span>
-                )
-              )}
-              {mantra.readTime && (
-                <span className="inline-flex items-center gap-1 text-[13px] text-[#6B5A4A]">
-                  <Clock className="w-3.5 h-3.5" aria-hidden="true" /> {mantra.readTime}
-                </span>
-              )}
-            </div>
-            <h1 className="mt-3 font-serif text-[32px] sm:text-[46px] font-bold text-[#7E0F15] leading-[1.12]!">
+            <h1 className="font-serif text-[34px] sm:text-[48px] font-bold text-[#7E0F15] leading-[1.1]!">
               {primaryTitle}
             </h1>
             {showSecondaryTitle && (
-              <p className="mt-1 font-serif text-[19px] sm:text-[22px] font-bold text-[#2A1A12]">{secondaryTitle}</p>
+              <p className="mt-1.5 font-devanagari text-[20px] sm:text-[24px] font-semibold text-[#A0522D]">
+                {secondaryTitle}
+              </p>
             )}
-            <div className="mt-3 flex items-center gap-3 text-[#B8893A]" aria-hidden="true">
-              <span className="h-px w-12 bg-[#D9A441]" />
-              <span>❦</span>
-              <span className="h-px w-12 bg-[#D9A441]" />
-            </div>
             {displaySubtitle && (
-              <p className="mt-3 text-[15px] sm:text-[16.5px] text-[#3A2A1E] leading-relaxed">{displaySubtitle}</p>
+              <p className="mt-2.5 text-[15px] sm:text-[16px] text-[#3A2A1E] leading-relaxed max-w-xl">
+                {displaySubtitle}
+              </p>
             )}
-            <div className="mt-6 flex flex-wrap gap-3">
-              <PrimaryButton onClick={() => document.getElementById("text")?.scrollIntoView({ behavior: "smooth" })}>
-                {L("Start Reading", "पाठ आरम्भ करें")}
-              </PrimaryButton>
+            <div className="mt-5 flex flex-wrap gap-2.5">
               <button
                 type="button"
                 onClick={handleToggleAudio}
                 aria-pressed={isPlayingAudio}
-                className={`${iconBtn} ${
+                className={`inline-flex items-center gap-2 min-h-[40px] px-4 rounded-full border text-[13.5px] font-semibold transition-colors cursor-pointer ${
                   isPlayingAudio
                     ? "bg-[#7E0F15] border-[#7E0F15] text-white"
                     : "bg-[#FFF6E0] border-[#D9A441] text-[#7E0F15] hover:bg-[#F7E5B7]"
                 }`}
               >
-                {isPlayingAudio ? <Pause className="w-4 h-4" aria-hidden="true" /> : <Play className="w-4 h-4" aria-hidden="true" />}
-                {isPlayingAudio ? L("Stop", "रोकें") : L("Listen", "सुनें")}
+                <Headphones className="w-4 h-4" aria-hidden="true" />
+                {isPlayingAudio ? L("Stop Audio", "रोकें") : L("Audio", "ऑडियो")}
               </button>
               <button
                 type="button"
-                onClick={handleCopyAll}
-                className={`${iconBtn} bg-[#FFF9EF] border-[#E3D3B3] text-[#7E0F15] hover:border-[#D9A441]`}
+                onClick={handleToggleBookmark}
+                aria-pressed={bookmarked}
+                className={`inline-flex items-center gap-2 min-h-[40px] px-4 rounded-full border text-[13.5px] font-semibold transition-colors cursor-pointer ${
+                  bookmarked
+                    ? "bg-[#7E0F15] border-[#7E0F15] text-white"
+                    : "bg-[#FFF9EF] border-[#E3D3B3] text-[#7E0F15] hover:border-[#D9A441]"
+                }`}
               >
-                {copied ? <Check className="w-4 h-4 text-emerald-700" aria-hidden="true" /> : <Copy className="w-4 h-4" aria-hidden="true" />}
-                {copied ? L("Copied", "कॉपी हुआ") : L("Copy", "कॉपी")}
+                {bookmarked ? <BookmarkCheck className="w-4 h-4" aria-hidden="true" /> : <Bookmark className="w-4 h-4" aria-hidden="true" />}
+                {bookmarked ? L("Bookmarked", "सहेजा गया") : L("Bookmark", "बुकमार्क")}
               </button>
               <button
                 type="button"
                 onClick={handleShare}
-                aria-label={L("Share", "साझा करें")}
-                className={`${iconBtn} px-3 bg-[#FFF9EF] border-[#E3D3B3] text-[#7E0F15] hover:border-[#D9A441]`}
+                className="inline-flex items-center gap-2 min-h-[40px] px-4 rounded-full border bg-[#FFF9EF] border-[#E3D3B3] text-[#7E0F15] hover:border-[#D9A441] text-[13.5px] font-semibold transition-colors cursor-pointer"
               >
                 <Share2 className="w-4 h-4" aria-hidden="true" />
+                {L("Share", "साझा करें")}
+              </button>
+              <button
+                type="button"
+                onClick={() => window.print()}
+                className="inline-flex items-center gap-2 min-h-[40px] px-4 rounded-full border bg-[#FFF9EF] border-[#E3D3B3] text-[#7E0F15] hover:border-[#D9A441] text-[13.5px] font-semibold transition-colors cursor-pointer"
+              >
+                <Printer className="w-4 h-4" aria-hidden="true" />
+                {L("Print", "प्रिंट")}
               </button>
             </div>
           </div>
@@ -668,7 +682,7 @@ export default function MantraStotraDetailPage() {
                   <Icon className="w-3.5 h-3.5" aria-hidden="true" />
                   {label}
                 </dt>
-                <dd className="mt-1 text-[14px] font-semibold text-[#2A1A12] leading-snug line-clamp-2" title={String(value)}>
+                <dd className="mt-1 text-[14px] font-semibold text-[#2A1A12] leading-normal line-clamp-2" title={String(value)}>
                   {value}
                 </dd>
               </div>
@@ -685,112 +699,156 @@ export default function MantraStotraDetailPage() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
           <main className="lg:col-span-8 space-y-8 min-w-0">
             {/* READER */}
-            <section id="text" className="scroll-mt-32 rounded-[16px] border border-[#E3D3B3] bg-[#FFF9EF] shadow-[0_1px_2px_rgba(60,30,10,0.06)] overflow-hidden">
-              <div className="flex flex-wrap items-center justify-between gap-3 px-4 sm:px-6 py-3 border-b border-[#E3D3B3] bg-[#FFF6E0]">
-                <div role="group" aria-label={L("Meaning language", "अर्थ की भाषा")} className="inline-flex items-center p-1 rounded-full bg-[#FFF9EF] border border-[#E3D3B3]">
-                  {[
-                    { id: "hi", label: L("Hindi", "हिन्दी") },
-                    { id: "en", label: "English" },
-                    { id: "hinglish", label: "Hinglish" },
-                    { id: "both", label: L("All", "सभी") },
-                  ].map((opt) => (
-                    <button
-                      key={opt.id}
-                      type="button"
-                      aria-pressed={langMode === opt.id}
-                      onClick={() => setLangMode(opt.id)}
-                      className={`min-h-[32px] px-3 rounded-full text-[13px] font-semibold transition-colors cursor-pointer ${
-                        langMode === opt.id ? "bg-[#7E0F15] text-white" : "text-[#7E0F15] hover:bg-[#F7E5B7]"
-                      }`}
-                    >
-                      {opt.label}
-                    </button>
-                  ))}
+            <section id="text" className="scroll-mt-32 relative pt-4">
+              <div className="rounded-[16px] border-2 border-[#D9A441]/70 bg-[#FFF9EF] shadow-[0_4px_16px_rgba(120,60,10,0.08)] overflow-visible">
+                {/* Centered maroon pill badge */}
+                <div className="flex justify-center -mt-4">
+                  <span className="inline-flex items-center px-5 py-1 rounded-full bg-[#7E0F15] text-white font-devanagari text-[13.5px] font-bold shadow-xs">
+                    ॥ {L("मूल पाठ", "मूल मंत्र")} ॥
+                  </span>
                 </div>
-                <div role="group" aria-label={L("Text size", "अक्षर आकार")} className="inline-flex items-center p-1 rounded-full bg-[#FFF9EF] border border-[#E3D3B3]">
-                  {[
-                    { id: "normal", label: "A", cls: "text-[12px]" },
-                    { id: "large", label: "A", cls: "text-[15px]" },
-                    { id: "xlarge", label: "A", cls: "text-[18px]" },
-                  ].map((opt) => (
-                    <button
-                      key={opt.id}
-                      type="button"
-                      aria-pressed={fontSize === opt.id}
-                      aria-label={`${L("Text size", "अक्षर आकार")} ${opt.id}`}
-                      onClick={() => setFontSize(opt.id)}
-                      className={`w-8 h-8 rounded-full font-serif font-bold transition-colors cursor-pointer ${opt.cls} ${
-                        fontSize === opt.id ? "bg-[#7E0F15] text-white" : "text-[#7E0F15] hover:bg-[#F7E5B7]"
-                      }`}
-                    >
-                      {opt.label}
-                    </button>
-                  ))}
-                </div>
-              </div>
 
-              <div className="px-4 sm:px-8 py-6 sm:py-8">
-                <p className="text-center font-shloka text-[15px] font-semibold text-[#B8893A]" aria-hidden="true">॥ ॐ ॥</p>
-
-                {mantra.audioUrl && (
-                  <div className="mt-4 rounded-[12px] border border-[#E3D3B3] bg-[#FFF6E0] p-3">
-                    <p className="flex items-center gap-1.5 text-[13px] font-semibold text-[#7E0F15]">
-                      <Volume2 className="w-4 h-4" aria-hidden="true" /> {L("Audio recitation", "सस्वर पाठ")}
-                    </p>
-                    <audio controls src={mantra.audioUrl} className="mt-2 w-full h-10" />
-                  </div>
-                )}
-
-                {isMultiVerse ? (
-                  <ol className="mt-4 space-y-5">
-                    {verseList.map((v, vIdx) => (
-                      <li key={v.verseNo ?? vIdx} className="rounded-[14px] border border-[#F0DDB4] bg-[#FFFCF5] p-4 sm:p-6">
-                        <p className="flex items-center gap-2 text-[12.5px] font-bold uppercase tracking-wider text-[#8A5A00]">
-                          <span className="w-7 h-7 rounded-full bg-[#7E0F15] text-white inline-flex items-center justify-center text-[12px]">
-                            {v.verseNo ?? vIdx + 1}
-                          </span>
-                          {L("Verse", "श्लोक")}
-                        </p>
-                        <div className="mt-3">
-                          <SanskritLines text={v.sanskrit} />
-                        </div>
-                        {v.transliteration && langMode !== "hi" && (
-                          <p className="mt-2 text-center italic text-[14px] text-[#6B5A4A] whitespace-pre-line">{v.transliteration}</p>
-                        )}
-                        <div className="mt-4">{renderMeanings(v.meaningHi, v.meaningEn, v.meaningHinglish)}</div>
-                      </li>
+                {/* Language & Font controls */}
+                <div className="flex flex-wrap items-center justify-between gap-3 px-4 sm:px-6 pt-4 pb-3 border-b border-[#EFE3CB]">
+                  <div role="group" aria-label={L("Meaning language", "अर्थ की भाषा")} className="inline-flex items-center p-1 rounded-full bg-[#FFF6E0] border border-[#E3D3B3]">
+                    {[
+                      { id: "hi", label: L("Hindi", "हिन्दी") },
+                      { id: "en", label: "English" },
+                      { id: "hinglish", label: "Hinglish" },
+                      { id: "both", label: L("All", "सभी") },
+                    ].map((opt) => (
+                      <button
+                        key={opt.id}
+                        type="button"
+                        aria-pressed={langMode === opt.id}
+                        onClick={() => setLangMode(opt.id)}
+                        className={`min-h-[30px] px-3 rounded-full text-[12.5px] font-semibold transition-colors cursor-pointer ${
+                          langMode === opt.id ? "bg-[#7E0F15] text-white" : "text-[#7E0F15] hover:bg-[#F7E5B7]"
+                        }`}
+                      >
+                        {opt.label}
+                      </button>
                     ))}
-                  </ol>
-                ) : (
-                  <div className="mt-4">
-                    <div className="rounded-[14px] border border-[#F0DDB4] bg-[#FFFCF5] px-4 py-6 sm:py-8">
-                      <SanskritLines text={mantra.keyVerse?.sanskrit || verseList[0]?.sanskrit || ""} />
-                      {transliteration && langMode !== "hi" && (
-                        <p className="mt-3 text-center italic text-[14.5px] text-[#6B5A4A] whitespace-pre-line">{transliteration}</p>
-                      )}
+                  </div>
+                  <div role="group" aria-label={L("Text size", "अक्षर आकार")} className="inline-flex items-center p-1 rounded-full bg-[#FFF6E0] border border-[#E3D3B3]">
+                    {[
+                      { id: "normal", label: "A", cls: "text-[12px]" },
+                      { id: "large", label: "A", cls: "text-[15px]" },
+                      { id: "xlarge", label: "A", cls: "text-[18px]" },
+                    ].map((opt) => (
+                      <button
+                        key={opt.id}
+                        type="button"
+                        aria-pressed={fontSize === opt.id}
+                        aria-label={`${L("Text size", "अक्षर आकार")} ${opt.id}`}
+                        onClick={() => setFontSize(opt.id)}
+                        className={`w-7 h-7 rounded-full font-serif font-bold transition-colors cursor-pointer ${opt.cls} ${
+                          fontSize === opt.id ? "bg-[#7E0F15] text-white" : "text-[#7E0F15] hover:bg-[#F7E5B7]"
+                        }`}
+                      >
+                        {opt.label}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="px-4 sm:px-8 py-6">
+                  {isMultiVerse ? (
+                    <ol className="space-y-5">
+                      {verseList.map((v, vIdx) => (
+                        <li key={v.verseNo ?? vIdx} className="rounded-[14px] border border-[#F0DDB4] bg-[#FFFCF5] p-4 sm:p-6">
+                          <p className="flex items-center gap-2 text-[12.5px] font-bold uppercase tracking-wider text-[#8A5A00]">
+                            <span className="w-6 h-6 rounded-full bg-[#7E0F15] text-white inline-flex items-center justify-center text-[12px]">
+                              {v.verseNo ?? vIdx + 1}
+                            </span>
+                            {L("Verse", "श्लोक")}
+                          </p>
+                          <div className="mt-3">
+                            <SanskritLines text={v.sanskrit} />
+                          </div>
+                          {v.transliteration && langMode !== "hi" && (
+                            <p className="mt-2 text-center italic text-[14px] text-[#6B5A4A] whitespace-pre-line">{v.transliteration}</p>
+                          )}
+                          <div className="mt-4">{renderMeanings(v.meaningHi, v.meaningEn, v.meaningHinglish)}</div>
+                        </li>
+                      ))}
+                    </ol>
+                  ) : (
+                    <div>
+                      <div className="rounded-[14px] border border-[#F0DDB4] bg-[#FFFCF5] px-4 py-6 sm:py-8">
+                        <SanskritLines text={mantra.keyVerse?.sanskrit || verseList[0]?.sanskrit || ""} />
+                        {transliteration && langMode !== "hi" && (
+                          <p className="mt-3 text-center italic text-[14.5px] text-[#6B5A4A] whitespace-pre-line">{transliteration}</p>
+                        )}
+                      </div>
+                      <div className="mt-4">{renderMeanings(singleHi, singleEn, hinglishSummary)}</div>
                     </div>
-                    <div className="mt-4">{renderMeanings(singleHi, singleEn, hinglishSummary)}</div>
-                  </div>
-                )}
+                  )}
 
-                {isMultiVerse && (langMode === "both" || langMode === "hinglish") && hinglishSummary && !hasPerVerseHinglish && (
-                  <div className="mt-5">
-                    <MeaningBlock tone="hg" heading={L("Hinglish guide", "हिंग्लिश व्याख्या")} text={hinglishSummary} />
-                  </div>
-                )}
+                  {isMultiVerse && (langMode === "both" || langMode === "hinglish") && hinglishSummary && !hasPerVerseHinglish && (
+                    <div className="mt-5">
+                      <MeaningBlock tone="hg" heading={L("Hinglish guide", "हिंग्लिश व्याख्या")} text={hinglishSummary} />
+                    </div>
+                  )}
 
-                <p className="mt-6 text-center font-shloka text-[15px] font-semibold text-[#B8893A]" aria-hidden="true">॥ इति ॥</p>
+                  {/* Built-in audio & action bar matching reference */}
+                  <div className="mt-6 pt-4 border-t border-[#EFE3CB] flex flex-wrap items-center justify-between gap-3">
+                    {mantra.audioUrl ? (
+                      <audio controls src={mantra.audioUrl} className="w-full sm:w-auto sm:flex-1 h-10" />
+                    ) : (
+                      <button
+                        type="button"
+                        onClick={handleToggleAudio}
+                        className="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-[#FFF6E0] border border-[#D9A441] text-[#7E0F15] text-[13.5px] font-semibold hover:bg-[#F7E5B7] cursor-pointer"
+                      >
+                        <span className="w-7 h-7 rounded-full bg-[#7E0F15] text-white inline-flex items-center justify-center">
+                          {isPlayingAudio ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5 ml-0.5" />}
+                        </span>
+                        {isPlayingAudio ? L("Playing recitation…", "पाठ चल रहा है…") : L("Play Recitation", "सस्वर पाठ सुनें")}
+                      </button>
+                    )}
+
+                    <div className="flex flex-wrap items-center gap-2">
+                      <button
+                        type="button"
+                        onClick={handleCopyAll}
+                        className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg border border-[#E3D3B3] bg-[#FFF6E0] text-[#7E0F15] text-[13px] font-semibold hover:border-[#D9A441] cursor-pointer"
+                      >
+                        {copied ? <Check className="w-3.5 h-3.5 text-emerald-700" /> : <Copy className="w-3.5 h-3.5" />}
+                        {copied ? L("Copied", "कॉपी हुआ") : L("Copy Text", "कॉपी करें")}
+                      </button>
+                      <button
+                        type="button"
+                        onClick={handleShare}
+                        className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg border border-[#E3D3B3] bg-[#FFF6E0] text-[#7E0F15] text-[13px] font-semibold hover:border-[#D9A441] cursor-pointer"
+                      >
+                        <Share2 className="w-3.5 h-3.5" />
+                        {L("Share", "साझा करें")}
+                      </button>
+                      <button
+                        type="button"
+                        onClick={handleToggleBookmark}
+                        className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg border border-[#E3D3B3] bg-[#FFF6E0] text-[#7E0F15] text-[13px] font-semibold hover:border-[#D9A441] cursor-pointer"
+                      >
+                        {bookmarked ? <BookmarkCheck className="w-3.5 h-3.5" /> : <Bookmark className="w-3.5 h-3.5" />}
+                        {bookmarked ? L("Saved", "सहेजा") : L("Bookmark", "बुकमार्क")}
+                      </button>
+                    </div>
+                  </div>
+                </div>
               </div>
             </section>
 
             {/* SHADANGA */}
             {canonFields.length > 0 && (
               <section id="shadanga" className="scroll-mt-32 rounded-[16px] border border-[#E3D3B3] bg-[#FFF9EF] p-5 sm:p-7">
-                <p className="text-[12.5px] font-bold uppercase tracking-wider text-[#8A5A00]">{L("Before you chant", "जप से पूर्व")}</p>
-                <h2 className="mt-1 font-serif text-[24px] sm:text-[26px] font-bold text-[#7E0F15]">
-                  {L("Shadanga — the six limbs", "षडङ्ग विनियोग")}
-                </h2>
-                <p className="mt-1 text-[14.5px] text-[#6B5A4A]">
+                <div className="flex items-center gap-3">
+                  <span className="w-7 h-7 rounded-full bg-[#7E0F15] text-white text-[13px] font-bold inline-flex items-center justify-center shrink-0">1</span>
+                  <h2 className="font-serif text-[22px] sm:text-[24px] font-bold text-[#7E0F15]">
+                    {L("Shadanga — The Six Limbs", "षडङ्ग विनियोग")}
+                  </h2>
+                </div>
+                <p className="mt-1.5 text-[14.5px] text-[#6B5A4A]">
                   {L("Traditionally recalled before beginning japa.", "जप आरम्भ करने से पहले इनका स्मरण किया जाता है।")}
                 </p>
                 <dl className="mt-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
@@ -814,11 +872,14 @@ export default function MantraStotraDetailPage() {
               </section>
             )}
 
-            {/* VIDHI */}
+            {/* VIDHI / CHANTING GUIDE */}
             {vidhiFields.length > 0 && (
-              <section id="vidhi" className="scroll-mt-32 rounded-[16px] border border-[#E3D3B3] bg-[#FFF9EF] p-5 sm:p-7">
-                <p className="text-[12.5px] font-bold uppercase tracking-wider text-[#8A5A00]">{L("How to chant", "कैसे जप करें")}</p>
-                <h2 className="mt-1 font-serif text-[24px] sm:text-[26px] font-bold text-[#7E0F15]">{L("Japa Vidhi", "जप विधि")}</h2>
+              <section id="vidhi" className="scroll-mt-32 relative pt-3">
+                <div className="rounded-[16px] border border-[#E3D3B3] bg-[#FFF6E0] p-5 sm:p-7">
+                  <span className="inline-flex items-center px-4 py-1 rounded-full bg-[#7E0F15] text-white text-[13px] font-bold -mt-9 mb-3 shadow-xs">
+                    {L("Chanting Guide", "जप विधि")}
+                  </span>
+                  <h2 className="font-serif text-[22px] sm:text-[24px] font-bold text-[#7E0F15]">{L("Japa Vidhi", "जप एवं पाठ विधि")}</h2>
                 <dl className="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-x-6 divide-y divide-[#F0DDB4] sm:divide-y-0">
                   {vidhiFields.map((f) => {
                     const pv = pickLang(f.data);
@@ -834,14 +895,17 @@ export default function MantraStotraDetailPage() {
                     );
                   })}
                 </dl>
+                </div>
               </section>
             )}
 
             {/* BENEFITS */}
             {benefits.length > 0 && (
               <section id="benefits" className="scroll-mt-32 rounded-[16px] border border-[#E3D3B3] bg-[#FFF9EF] p-5 sm:p-7">
-                <p className="text-[12.5px] font-bold uppercase tracking-wider text-[#8A5A00]">{L("Phalashruti", "फलश्रुति")}</p>
-                <h2 className="mt-1 font-serif text-[24px] sm:text-[26px] font-bold text-[#7E0F15]">{L("Benefits of recitation", "पाठ के लाभ")}</h2>
+                <div className="flex items-center gap-3">
+                  <span className="w-7 h-7 rounded-full bg-[#7E0F15] text-white text-[13px] font-bold inline-flex items-center justify-center shrink-0">2</span>
+                  <h2 className="font-serif text-[22px] sm:text-[24px] font-bold text-[#7E0F15]">{L("Benefits of Recitation", "पाठ के लाभ")}</h2>
+                </div>
                 <ul className="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-3">
                   {benefits.map((b, idx) => {
                     const pv = pickLang(b.text);
@@ -877,8 +941,10 @@ export default function MantraStotraDetailPage() {
 
             {/* SOURCE */}
             <section id="source" className="scroll-mt-32 rounded-[16px] border border-[#E3D3B3] bg-[#FFF9EF] p-5 sm:p-7">
-              <p className="text-[12.5px] font-bold uppercase tracking-wider text-[#8A5A00]">{L("Reference", "संदर्भ")}</p>
-              <h2 className="mt-1 font-serif text-[24px] sm:text-[26px] font-bold text-[#7E0F15]">{L("Source & citation", "स्रोत एवं संदर्भ")}</h2>
+              <div className="flex items-center gap-3">
+                <span className="w-7 h-7 rounded-full bg-[#7E0F15] text-white text-[13px] font-bold inline-flex items-center justify-center shrink-0">3</span>
+                <h2 className="font-serif text-[22px] sm:text-[24px] font-bold text-[#7E0F15]">{L("Source & Citation", "स्रोत एवं संदर्भ")}</h2>
+              </div>
               <dl className="mt-4 divide-y divide-[#F0DDB4] text-[14.5px]">
                 {[
                   [L("Text", "पाठ"), primaryTitle],
@@ -904,7 +970,26 @@ export default function MantraStotraDetailPage() {
           </main>
 
           {/* SIDEBAR */}
-          <aside className="lg:col-span-4 space-y-5 lg:sticky lg:top-[132px]">
+          <aside className="lg:col-span-4 space-y-5 lg:sticky lg:top-[88px]">
+            {/* Contents Card (matching Reference Image 1) */}
+            <div className="rounded-[14px] border border-[#E3D3B3] bg-[#FFF9EF] overflow-hidden shadow-[0_2px_8px_rgba(120,60,10,0.06)]">
+              <div className="bg-[#7E0F15] px-4 py-3 text-white font-serif text-[17px] font-bold">
+                {L("Contents", "विषय-सूची")}
+              </div>
+              <ul className="divide-y divide-[#F0DDB4]">
+                {navItems.map((item) => (
+                  <li key={item.href}>
+                    <a
+                      href={item.href}
+                      className="flex items-center gap-2.5 px-4 py-2.5 text-[14px] font-medium text-[#3A2A1E] hover:bg-[#FFF6E0] hover:text-[#7E0F15] transition-colors"
+                    >
+                      <span className="w-1.5 h-1.5 rounded-full bg-[#D9A441] shrink-0" aria-hidden="true" />
+                      <span>{item.label}</span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
             <div className="rounded-[16px] border border-[#D9A441]/70 bg-[#FFF9EF] p-5 text-center shadow-[0_6px_18px_rgba(120,60,10,0.08)]">
               <p className="text-[12.5px] font-bold uppercase tracking-wider text-[#8A5A00]">{L("Japa counter", "जप गणना")}</p>
               <button

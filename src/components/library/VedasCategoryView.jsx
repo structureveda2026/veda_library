@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
-import { ArrowRight, Play, Pause, Plus, Minus, Search } from "lucide-react";
+import { ArrowRight, ChevronRight, Flower2, Play, Pause, Plus, Minus, Search } from "lucide-react";
 import Breadcrumb from "./Breadcrumb.jsx";
 import { playTempleChime } from "../../lib/playTempleChime.js";
 
@@ -71,7 +71,7 @@ export default function VedasCategoryView({
 }) {
   const [openFaqIdx, setOpenFaqIdx] = useState(0);
   const [isPlayingGayatri, setIsPlayingGayatri] = useState(false);
-  const [localFilter, setLocalFilter] = useState("");
+  const [activeVedaIdx, setActiveVedaIdx] = useState(0);
 
   const speechSupported =
     typeof window !== "undefined" && "speechSynthesis" in window;
@@ -99,15 +99,6 @@ export default function VedasCategoryView({
     setIsPlayingGayatri(true);
     window.speechSynthesis.speak(utterance);
   };
-
-  const displayCards = cards.filter((c) => {
-    if (!localFilter.trim()) return true;
-    const q = localFilter.toLowerCase();
-    return (
-      String(c.name || "").toLowerCase().includes(q) ||
-      String(c.enName || "").toLowerCase().includes(q)
-    );
-  });
 
   const branchTotal = cards.reduce(
     (sum, c) => sum + (Array.isArray(c.children) ? c.children.length : 0),
@@ -137,154 +128,177 @@ export default function VedasCategoryView({
         ]
     ).slice(0, 4);
 
+  const fourVedas = cards.slice(0, 4);
+  const activeCard = fourVedas[activeVedaIdx] || fourVedas[0] || {
+    id: "rigveda",
+    slug: "rigveda",
+    name: "ऋग्वेद",
+    enName: "Rigveda",
+    enDesc: "The oldest of the Vedas, a treasure of hymns, wisdom and spiritual insight.",
+    children: [],
+  };
+  const activeSlug = String(activeCard.slug || activeCard.id || "rigveda").toLowerCase();
+  const activeKey = Object.keys(VEDA_CARD_IMAGES).find((k) => activeSlug.includes(k)) || "rigveda";
+  const activeImg = VEDA_CARD_IMAGES[activeKey];
+  const activeMeta = VEDA_REAL_META[activeKey] || {};
+  const activeChildren = Array.isArray(activeCard.children) && activeCard.children.length > 0
+    ? activeCard.children
+    : [
+        { id: "m1", name: "मण्डल १", enName: "Mandala 1", desc: "191 Sukta · 2,006 Mantra" },
+        { id: "m2", name: "मण्डल २", enName: "Mandala 2", desc: "43 Sukta · 429 Mantra" },
+        { id: "m3", name: "मण्डल ३", enName: "Mandala 3", desc: "62 Sukta · 617 Mantra" },
+      ];
+
   return (
     <div className="bg-[#FEF7E7] text-[#2A1A12] min-h-screen">
-      {/* 1 & 2. Breadcrumb + 2-Column Hero */}
-      <section className="max-w-[1200px] mx-auto px-4 sm:px-6 pt-5 pb-10 sm:pb-12">
-        <div className="mb-5">
-          <Breadcrumb
-            items={[
-              { label: "Home", path: "/" },
-              { label: "Veda Library", path: "/library" },
-              { label: "The Vedas" },
-            ]}
+      {/* 1. HERO (matching Mockup 3 Top-Right: Four Vedas) */}
+      <section className="relative overflow-hidden bg-[#FBEFD5] border-b border-[#E3D3B3]">
+        <div className="absolute inset-y-0 right-0 w-full md:w-[58%]" aria-hidden="true">
+          <img
+            src={bannerVedasHeritage}
+            alt="Vedic palm-leaf manuscripts and glowing diya"
+            className="w-full h-full object-cover object-center"
           />
+          <div className="hidden md:block absolute inset-0 bg-[linear-gradient(90deg,#FBEFD5_0%,rgba(251,239,213,0.85)_18%,rgba(251,239,213,0)_42%)]" />
+          <div className="md:hidden absolute inset-0 bg-[linear-gradient(180deg,rgba(251,239,213,0.92)_0%,rgba(251,239,213,0.78)_60%,rgba(251,239,213,0.58)_100%)]" />
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-          {/* Left Column */}
-          <div className="lg:col-span-6 space-y-3">
-            <span className="block font-serif text-[28px] sm:text-[32px] font-bold text-[#7E0F15] leading-none">
-              वेद
-            </span>
-            <h1 className="font-serif text-[34px] sm:text-[44px] font-bold text-[#2A1A12] leading-[1.1]">
-              The Vedas
+        <div className="relative max-w-[1200px] mx-auto px-4 sm:px-6 pt-5 pb-16 sm:pb-20">
+          <Breadcrumb
+            items={[
+              { label: isHindi ? "होम" : "Home", path: "/" },
+              { label: isHindi ? "वेद पुस्तकालय" : "Veda Library", path: "/library" },
+              { label: isHindi ? "चतुर्वेद" : "Four Vedas" },
+            ]}
+          />
+          <div className="mt-6 max-w-[580px]">
+            <h1 className="font-serif text-[36px] sm:text-[52px] font-bold text-[#7E0F15] leading-[1.08]! tracking-[-0.01em]">
+              {isHindi ? "चतुर्वेदाः" : "Four Vedas"}
             </h1>
-            <p className="text-[15px] text-[#3A2A1E] leading-relaxed line-clamp-2 max-w-lg">
+            <p className="mt-2 font-serif text-[18px] sm:text-[22px] font-semibold text-[#8E1B1B]">
+              {isHindi ? "शाश्वत ज्ञान के मूल स्रोत" : "The Fountain of Eternal Knowledge"}
+            </p>
+            <p className="mt-2.5 font-shloka text-[18px] text-[#A0522D]" lang="sa">
+              <span className="text-[#C8902E] mr-1.5">॥</span>चतुर्वेदाः<span className="text-[#C8902E] ml-1.5">॥</span>
+            </p>
+            <p className="mt-2.5 text-[15px] text-[#3A2A1E] leading-relaxed max-w-lg">
               {isHindi
-                ? catData?.description || "वैदिक ज्ञान परंपरा का मूल आधार — ऋग्वेद, यजुर्वेद, सामवेद एवं अथर्ववेद।"
+                ? catData?.description || "ऋग्वेद, यजुर्वेद, सामवेद और अथर्ववेद के शाश्वत ज्ञान में प्रवेश करें।"
                 : catData?.enDescription ||
-                  "The foundational Shruti corpus of Indian knowledge — hymns, ritual liturgy, sacred melodies, and philosophical inquiry."}
+                  "Dive into the wisdom of Rigveda, Yajurveda, Samaveda and Atharvaveda."}
             </p>
-
-            {/* Real Stats Row */}
-            <p className="text-[13.5px] font-medium text-[#6B5A4A] pt-0.5">
-              {cards.length || 4} Vedas · {branchTotal > 0 ? `${branchTotal} Branches · ` : ""}Samhita · Brahmana · Aranyaka · Upanishad
-            </p>
-
-            {/* Primary Maroon Button + Text Link */}
-            <div className="pt-2 flex flex-wrap items-center gap-5">
-              <a
-                href="#four-vedas"
-                className="inline-flex items-center gap-2 px-6 py-2.5 rounded-[8px] bg-[#7E0F15] hover:bg-[#5A0A0F] text-white text-[14px] font-semibold shadow-[0_1px_2px_rgba(60,30,10,0.06)] transition-colors"
-              >
-                <span>Explore the Four Vedas</span>
-                <ArrowRight className="w-4 h-4" />
-              </a>
-              <a
-                href="#vedas-faq"
-                className="text-[14px] font-semibold text-[#7E0F15] underline underline-offset-4 hover:text-[#5A0A0F] transition-colors"
-              >
-                About the Vedas
-              </a>
-            </div>
-          </div>
-
-          {/* Right Column: Framed Manuscript-Style Illustration */}
-          <div className="lg:col-span-6">
-            <div className="rounded-[12px] border border-[#D9A441]/70 p-1.5 bg-[#FFF9EF] shadow-[0_2px_8px_rgba(60,30,10,0.08)]">
-              <div className="aspect-[16/9] rounded-[8px] overflow-hidden">
-                <img
-                  src={bannerVedasHeritage}
-                  alt="Vedic sages chanting and studying palm-leaf manuscripts beside the sacred fire"
-                  className="w-full h-full object-cover"
-                />
-              </div>
-            </div>
           </div>
         </div>
       </section>
 
-      {/* 3. The Four Vedas */}
-      <section id="four-vedas" className="max-w-[1200px] mx-auto px-4 sm:px-6 pb-14 sm:pb-16 scroll-mt-20">
-        <div className="flex items-center justify-between gap-4 mb-6">
-          <h2 className="font-serif text-[24px] sm:text-[30px] font-bold text-[#2A1A12]">
-            The Four Vedas
-          </h2>
-          <Link
-            to="/library/collections"
-            className="text-[13.5px] font-semibold text-[#7E0F15] hover:underline whitespace-nowrap"
-          >
-            View All Texts →
-          </Link>
-        </div>
-
-        {/* Show compact filter toolbar ONLY if more than 4 items exist */}
-        {cards.length > 4 && (
-          <div className="mb-5 flex items-center justify-between gap-3">
-            <div className="relative max-w-xs w-full">
-              <Search className="w-4 h-4 text-[#6B5A4A] absolute left-3 top-1/2 -translate-y-1/2" />
-              <input
-                type="text"
-                value={localFilter}
-                onChange={(e) => setLocalFilter(e.target.value)}
-                placeholder="Filter texts..."
-                className="w-full pl-9 pr-3 py-2 rounded-[8px] border border-[#E3D3B3] bg-[#FFF9EF] text-sm text-[#2A1A12] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7E0F15]/25 focus:border-[#B8893A]"
-              />
-            </div>
-          </div>
-        )}
-
-        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4">
-          {displayCards.slice(0, 4).map((card, idx) => {
-            const slug = String(card.slug || card.id || "").toLowerCase();
-            const fallbackKey = Object.keys(VEDA_CARD_IMAGES).find((k) => slug.includes(k)) || "rigveda";
-            const imgSrc = VEDA_CARD_IMAGES[fallbackKey];
-            const realInfo = VEDA_REAL_META[fallbackKey] || {};
-            const branchCount = Array.isArray(card.children) ? card.children.length : 0;
-            const metaLine = branchCount > 0 ? `${realInfo.meta} · ${branchCount} Branches` : realInfo.meta;
-
+      {/* 2. FOUR VEDA TABS */}
+      <div className="max-w-[1060px] mx-auto px-4 sm:px-6 -mt-7 relative z-10">
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          {fourVedas.map((card, idx) => {
+            const active = idx === activeVedaIdx;
+            const label = isHindi ? card.name || card.enName : card.enName || card.name;
             return (
-              <article
+              <button
                 key={card.id || idx}
-                onClick={() => onSelectCard && onSelectCard(card)}
-                className="group rounded-[12px] border border-[#E3D3B3] hover:border-[#B8893A] bg-[#FFF9EF] shadow-[0_1px_2px_rgba(60,30,10,0.06)] overflow-hidden flex flex-col justify-between transition-colors cursor-pointer"
+                type="button"
+                aria-pressed={active}
+                onClick={() => setActiveVedaIdx(idx)}
+                className={`min-h-[48px] px-4 py-3 rounded-[10px] border font-serif text-[16px] sm:text-[18px] font-bold transition-all cursor-pointer ${
+                  active
+                    ? "bg-[#7E0F15] border-[#7E0F15] text-white shadow-[0_8px_20px_rgba(126,15,21,0.25)]"
+                    : "bg-[#FFF9EF] border-[#E3D3B3] text-[#7E0F15] hover:border-[#D9A441] hover:bg-[#FFF6E0] shadow-[0_2px_8px_rgba(120,60,10,0.06)]"
+                }`}
               >
-                <div>
-                  <div className="aspect-[16/10] overflow-hidden bg-[#F1E6CF]">
-                    <img
-                      src={imgSrc}
-                      alt={`${card.enName || card.name} manuscript illustration`}
-                      loading="lazy"
-                      className="w-full h-full object-cover group-hover:scale-103 transition-transform duration-300"
-                    />
-                  </div>
-                  <div className="p-4 pb-2">
-                    <h3 className="font-serif text-[20px] font-bold text-[#2A1A12] group-hover:text-[#7E0F15] leading-snug transition-colors">
-                      {card.enName || card.name}
-                    </h3>
-                    <p className="font-serif text-[16px] font-bold text-[#7E0F15] mt-0.5">
-                      {card.name}
-                    </p>
-                    <p className="text-[13.5px] text-[#6B5A4A] mt-1.5 line-clamp-2 leading-snug">
-                      {card.enDesc || card.desc || realInfo.desc}
-                    </p>
-                  </div>
-                </div>
-
-                <div className="px-4 pb-4 pt-2">
-                  <p className="text-[12.5px] font-medium text-[#6B5A4A] border-t border-[#E3D3B3]/70 pt-2.5">
-                    {metaLine}
-                  </p>
-                  <span className="mt-2 inline-flex items-center gap-1 text-[13.5px] font-bold text-[#7E0F15] group-hover:underline">
-                    Read →
-                  </span>
-                </div>
-              </article>
+                {label}
+              </button>
             );
           })}
         </div>
+      </div>
+
+      {/* 3. 2-COLUMN EXPLORER (Left Sections Sidebar + Right Intro & Mandalas) */}
+      <section id="four-vedas" className="max-w-[1200px] mx-auto px-4 sm:px-6 py-8 sm:py-10">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          {/* Left Sidebar */}
+          <aside className="lg:col-span-4 xl:col-span-3 rounded-[14px] border border-[#E3D3B3] bg-[#FFF9EF] overflow-hidden shadow-[0_2px_8px_rgba(120,60,10,0.06)]">
+            <div className="bg-[#FFF6E0] border-b border-[#E3D3B3] px-4 py-3 font-serif text-[17px] font-bold text-[#7E0F15]">
+              {isHindi ? `${activeCard.name} विभाग` : `${activeCard.enName || activeCard.name} Sections`}
+            </div>
+            <ul className="divide-y divide-[#F0DDB4]">
+              {activeChildren.slice(0, 8).map((child, idx) => (
+                <li key={child.id || idx}>
+                  <button
+                    type="button"
+                    onClick={() => onSelectCard && onSelectCard(activeCard)}
+                    className="w-full flex items-center justify-between gap-2 px-4 py-3 text-left text-[14px] font-semibold text-[#3A2A1E] hover:bg-[#FFF6E0] hover:text-[#7E0F15] transition-colors cursor-pointer"
+                  >
+                    <span className="truncate">{isHindi ? child.name || child.enName : child.enName || child.name}</span>
+                    <ChevronRight className="w-4 h-4 text-[#B8893A] shrink-0" aria-hidden="true" />
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </aside>
+
+          {/* Right Main Area */}
+          <div className="lg:col-span-8 xl:col-span-9 space-y-4 min-w-0">
+            {/* Active Veda Intro Card */}
+            <div className="rounded-[14px] border border-[#E3D3B3] bg-[#FFF9EF] p-5 flex flex-col sm:flex-row items-center justify-between gap-5 shadow-[0_2px_8px_rgba(120,60,10,0.06)]">
+              <div className="min-w-0 flex-1">
+                <h2 className="font-serif text-[26px] font-bold text-[#7E0F15]">
+                  {isHindi ? activeCard.name : activeCard.enName || activeCard.name}
+                </h2>
+                <p className="mt-1.5 text-[14.5px] text-[#3A2A1E] leading-relaxed">
+                  {isHindi
+                    ? activeCard.desc || activeMeta.desc
+                    : activeCard.enDesc || activeMeta.desc}
+                </p>
+                <div className="mt-4 flex flex-wrap items-center gap-3">
+                  <button
+                    type="button"
+                    onClick={() => onSelectCard && onSelectCard(activeCard)}
+                    className="inline-flex items-center gap-2 min-h-[40px] px-5 rounded-[8px] bg-[#7E0F15] hover:bg-[#5A0A0F] text-white text-[13.5px] font-semibold transition-colors cursor-pointer"
+                  >
+                    {isHindi ? `${activeCard.name} खोलें` : `Explore ${activeCard.enName || activeCard.name}`}
+                    <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                  </button>
+                  <span className="text-[13px] font-medium text-[#8A5A00]">{activeMeta.meta}</span>
+                </div>
+              </div>
+              <div className="w-full sm:w-44 aspect-[16/10] rounded-[10px] overflow-hidden border border-[#D9A441]/60 bg-[#F1E6CF] shrink-0">
+                <img src={activeImg} alt="" className="w-full h-full object-cover" />
+              </div>
+            </div>
+
+            {/* Divisions / Mandalas List */}
+            <div className="space-y-3">
+              {activeChildren.slice(0, 6).map((child, idx) => (
+                <button
+                  key={child.id || idx}
+                  type="button"
+                  onClick={() => onSelectCard && onSelectCard(activeCard)}
+                  className="w-full group flex items-center gap-4 rounded-[14px] border border-[#E3D3B3] bg-[#FFF9EF] p-4 text-left hover:border-[#D9A441] hover:bg-[#FFFDF8] hover:shadow-[0_4px_14px_rgba(120,60,10,0.08)] transition-all cursor-pointer"
+                >
+                  <span className="w-11 h-11 rounded-full bg-[#FFE9B0] border border-[#D9A441] text-[#7E0F15] inline-flex items-center justify-center shrink-0">
+                    <Flower2 className="w-5 h-5" aria-hidden="true" />
+                  </span>
+                  <div className="min-w-0 flex-1">
+                    <h3 className="font-serif text-[18px] font-bold text-[#7E0F15] leading-snug group-hover:underline underline-offset-4">
+                      {isHindi ? child.name || child.enName : child.enName || child.name}
+                    </h3>
+                    <p className="mt-0.5 text-[13px] text-[#6B5A4A] line-clamp-1">
+                      {child.enDesc || child.desc || activeMeta.meta}
+                    </p>
+                  </div>
+                  <ChevronRight className="w-5 h-5 text-[#B8893A] group-hover:text-[#7E0F15] shrink-0" aria-hidden="true" />
+                </button>
+              ))}
+            </div>
+          </div>
+        </div>
       </section>
+
+      {/* Compact Gayatri + Structure + FAQ preserved below */}
 
       {/* 4. Structure of the Vedas — Single Horizontal Timeline (Vertical on Mobile) */}
       <section className="max-w-[1200px] mx-auto px-4 sm:px-6 pb-14 sm:pb-16">

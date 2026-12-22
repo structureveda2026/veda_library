@@ -106,23 +106,23 @@ const THEMES = {
   sattvic: {
     id: "sattvic",
     name: "सात्विक",
-    subName: "Vedic Pure White",
+    subName: "Vedic Parchment",
     icon: Sun,
-    pageBg: "bg-[#FFF9EF] text-[#2A1A12]",
-    headerBg: "bg-white border-[#E3D3B3] text-[#2A1A12]",
-    cardBg: "bg-white border-[#E3D3B3] shadow-xs text-[#2A1A12]",
-    cardSubtle: "bg-white border-[#E3D3B3] text-[#6B5A4A]",
-    sanctuaryBg: "bg-white border-[#E3D3B3] shadow-xs",
+    pageBg: "bg-[#FEF7E7] text-[#2A1A12]",
+    headerBg: "bg-[#FFF9EF] border-[#E3D3B3] text-[#2A1A12]",
+    cardBg: "bg-[#FFF9EF] border-[#E3D3B3] shadow-xs text-[#2A1A12]",
+    cardSubtle: "bg-[#FFF6E0] border-[#E3D3B3] text-[#6B5A4A]",
+    sanctuaryBg: "bg-[#FFF9EF] border-[#D9A441]/70 shadow-xs",
     sanctuaryText: "text-[#2A1A12]",
     transliterationColor: "text-[#6B5A4A]",
-    accent: "text-[#D9A441]",
+    accent: "text-[#B8893A]",
     accentBg: "bg-[#7E0F15] text-white font-bold",
     badge: "bg-[#7E0F15] text-white border-[#D9A441] font-bold",
-    buttonPrimary: "bg-[#7E0F15] text-white hover:bg-[#D9A441] text-[#2A1A12] font-bold shadow-xs",
-    buttonSecondary: "bg-white hover:bg-stone-50 text-[#2A1A12] border-[#E3D3B3] hover:border-[#D9A441] shadow-xs",
-    chipBg: "bg-white hover:bg-[#FFF6E0] border-[#E3D3B3] text-[#6B5A4A]",
-    chipActive: "bg-[#7E0F15] text-white border-[#D9A441] text-[#2A1A12] font-bold ring-2 ring-[#D9A441]/40 shadow-xs",
-    highlightWord: "bg-[#7E0F15] text-white/30 text-[#2A1A12] ring-2 ring-[#D9A441] shadow-xs rounded px-1",
+    buttonPrimary: "bg-[#7E0F15] text-white hover:bg-[#5A0A0F] font-bold shadow-xs",
+    buttonSecondary: "bg-[#FFF9EF] hover:bg-[#FFF6E0] text-[#7E0F15] border-[#E3D3B3] hover:border-[#D9A441] shadow-xs",
+    chipBg: "bg-[#FFF9EF] hover:bg-[#FFF6E0] border-[#E3D3B3] text-[#6B5A4A]",
+    chipActive: "bg-[#7E0F15] text-white border-[#7E0F15] font-bold ring-2 ring-[#D9A441]/40 shadow-xs",
+    highlightWord: "bg-[#FFE9B0] text-[#7E0F15] ring-2 ring-[#D9A441] shadow-xs rounded px-1",
     subtleBorder: "border-[#E3D3B3]",
     isDark: false
   },
@@ -1276,7 +1276,7 @@ ${mantra.hinglishTranslation || ""}
   );
 
   return (
-    <div className="min-h-screen bg-[#FFF9EF] pb-16 font-sans text-[#2A1A12] selection:bg-[#D9A441]/30">
+    <div className="min-h-screen bg-[#FEF7E7] pb-16 font-sans text-[#2A1A12] selection:bg-[#D9A441]/30">
       <SEO
         title={seoTitle}
         description={seoDescription}
@@ -1302,108 +1302,143 @@ ${mantra.hinglishTranslation || ""}
         </div>
       )}
 
-      <div className="mx-auto max-w-[1200px] px-4 sm:px-6">
-        {/* Breadcrumb */}
-        <nav aria-label="Breadcrumb" className="pt-5 sm:pt-7">
-          <ol className="flex flex-wrap items-center gap-x-1.5 gap-y-1 text-sm text-[#6B5A4A]">
-            <li><Link to="/" className="hover:text-[#7E0F15]">{isHindi ? "होम" : "Home"}</Link></li>
-            <li aria-hidden="true"><ChevronRight className="h-3.5 w-3.5 text-[#D9A441]" /></li>
-            <li><Link to="/category/vedas" className="hover:text-[#7E0F15]">{isHindi ? "वेद" : "The Vedas"}</Link></li>
-            <li aria-hidden="true"><ChevronRight className="h-3.5 w-3.5 text-[#D9A441]" /></li>
-            <li><Link to={vedaHomePath} className="hover:text-[#7E0F15]">{isHindi ? mantra.vedaName || "वेद" : (VEDA_ENGLISH_NAMES[mantra.vedaId] || "Veda").replace(" Samhita", "")}</Link></li>
-            <li aria-hidden="true"><ChevronRight className="h-3.5 w-3.5 text-[#D9A441]" /></li>
-            <li aria-current="page" className="font-semibold text-[#7E0F15]">{locationLine || suktaTitle}</li>
-          </ol>
-        </nav>
+      {/* HERO — matching Reference Image 3 Middle-Right (Rigveda 1.1 Agni Sukta) */}
+      <header className="relative overflow-hidden bg-[#FBEFD5] border-b border-[#E3D3B3]">
+        <div className="absolute inset-y-0 right-0 w-full md:w-[58%]" aria-hidden="true">
+          <img src={heroImage} alt="" className="h-full w-full object-cover object-center" />
+          <div className="hidden md:block absolute inset-0 bg-[linear-gradient(90deg,#FBEFD5_0%,rgba(251,239,213,0.9)_18%,rgba(251,239,213,0)_42%)]" />
+          <div className="md:hidden absolute inset-0 bg-[linear-gradient(180deg,rgba(251,239,213,0.92)_0%,rgba(251,239,213,0.8)_60%,rgba(251,239,213,0.6)_100%)]" />
+        </div>
 
-        {/* Hero */}
-        <header className="mt-5 grid items-center gap-6 rounded-2xl border border-[#E3D3B3] bg-gradient-to-br from-[#FFF6E6] to-[#FBEBD0] p-5 sm:p-7 lg:grid-cols-[minmax(0,1fr)_380px] lg:gap-10">
-          <div className="min-w-0">
-            <p className="text-sm font-semibold text-[#9A6B1F]">
+        <div className="relative mx-auto max-w-[1200px] px-4 sm:px-6 pt-5 pb-10 sm:pb-12">
+          <nav aria-label="Breadcrumb">
+            <ol className="flex flex-wrap items-center gap-x-1.5 gap-y-1 text-sm text-[#6B5A4A]">
+              <li><Link to="/" className="hover:text-[#7E0F15]">{isHindi ? "होम" : "Home"}</Link></li>
+              <li aria-hidden="true"><ChevronRight className="h-3.5 w-3.5 text-[#D9A441]" /></li>
+              <li><Link to="/category/vedas" className="hover:text-[#7E0F15]">{isHindi ? "वेद" : "The Vedas"}</Link></li>
+              <li aria-hidden="true"><ChevronRight className="h-3.5 w-3.5 text-[#D9A441]" /></li>
+              <li><Link to={vedaHomePath} className="hover:text-[#7E0F15]">{isHindi ? mantra.vedaName || "वेद" : (VEDA_ENGLISH_NAMES[mantra.vedaId] || "Veda").replace(" Samhita", "")}</Link></li>
+              <li aria-hidden="true"><ChevronRight className="h-3.5 w-3.5 text-[#D9A441]" /></li>
+              <li aria-current="page" className="font-semibold text-[#7E0F15]">{locationLine || suktaTitle}</li>
+            </ol>
+          </nav>
+
+          <div className="mt-5 max-w-[540px]">
+            <p className="text-sm font-semibold text-[#8A5A00]">
               {vedaDisplayName}{locationLine ? ` · ${locationLine}` : ""}
             </p>
-            <h1 className={`mt-2 text-3xl font-bold leading-tight text-[#5A0B10] sm:text-4xl ${isHindi ? "font-devanagari" : "font-serif"}`}>
+            <h1 className={`mt-1.5 text-[32px] sm:text-[44px] font-bold leading-[1.1]! text-[#7E0F15] ${isHindi ? "font-devanagari" : "font-serif"}`}>
               {suktaTitle}
             </h1>
-            <dl className="mt-4 flex flex-wrap gap-2 text-sm">
-              <div className="inline-flex items-center gap-1.5 rounded-full border border-[#E3D3B3] bg-white/80 px-3 py-1.5">
-                <dt className="sr-only">{isHindi ? "मंत्र" : "Verses"}</dt>
-                <BookOpen className="h-4 w-4 text-[#D9A441]" aria-hidden="true" />
-                <dd className="font-semibold">{availableSuktaMantras.length} {isHindi ? "मंत्र" : "verses"}</dd>
-              </div>
+
+            <dl className="mt-4 flex flex-wrap gap-2.5 text-sm">
               {[
                 [isHindi ? "ऋषि" : "Rishi", metaRishi],
-                [isHindi ? "देवता" : "Deity", metaDevata],
-                [isHindi ? "छन्द" : "Metre", metaChhanda],
+                [isHindi ? "देवता" : "Devata", metaDevata],
+                [isHindi ? "छन्द" : "Chandas", metaChhanda],
               ].filter(([, value]) => value).map(([label, value]) => (
-                <div key={label} className="inline-flex items-center gap-1.5 rounded-full border border-[#E3D3B3] bg-white/80 px-3 py-1.5">
-                  <dt className="text-[#6B5A4A]">{label}:</dt>
-                  <dd className="font-semibold">{value}</dd>
+                <div key={label} className="inline-flex items-center gap-1.5 rounded-[10px] border border-[#E3D3B3] bg-[#FFF9EF]/95 px-3.5 py-2 shadow-2xs">
+                  <dt className="text-[12px] font-bold uppercase tracking-wide text-[#8A5A00]">{label}:</dt>
+                  <dd className="text-[13.5px] font-semibold text-[#2A1A12]">{value}</dd>
                 </div>
               ))}
             </dl>
-            <div className="mt-5 flex flex-wrap items-center gap-2">
-              <button
-                type="button"
-                onClick={handleToggleSpeech}
-                className="inline-flex min-h-11 items-center gap-2 rounded-full bg-[#7E0F15] px-4 text-sm sm:px-5 font-bold text-white shadow-sm transition-colors hover:bg-[#5A0B10] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D9A441]"
-              >
-                {isSpeaking ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4" />}
-                {isSpeaking
-                  ? (isHindi ? "रोकें" : "Pause")
-                  : isPausedSpeech
-                    ? (isHindi ? "जारी रखें" : "Resume")
-                    : (isHindi ? "सूक्त सुनें" : "Listen to sukta")}
-              </button>
-              {isPlayingSpeech && (
-                <button type="button" onClick={handleStopSpeech} aria-label={isHindi ? "बंद करें" : "Stop"} className={iconButton}>
-                  <Square className="h-4 w-4" />
-                </button>
-              )}
-              <button type="button" onClick={handleCopyMantra} aria-label={isHindi ? "पूरा सूक्त कॉपी करें" : "Copy full sukta"} title={isHindi ? "कॉपी करें" : "Copy"} className={iconButton}>
-                {copied ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}
-              </button>
-              <button type="button" onClick={handleShare} aria-label={isHindi ? "साझा करें" : "Share"} title={isHindi ? "साझा करें" : "Share"} className={iconButton}>
-                <Share2 className="h-4 w-4" />
-              </button>
-              <button type="button" onClick={handleToggleFavorite} aria-pressed={isBookmarked} aria-label={isHindi ? "सहेजें" : "Save"} title={isHindi ? "सहेजें" : "Save"} className={iconButton}>
-                {isBookmarked ? <BookmarkCheck className="h-4 w-4" /> : <Bookmark className="h-4 w-4" />}
-              </button>
-            </div>
           </div>
-          <div className="hidden overflow-hidden rounded-xl border border-[#E3D3B3] bg-white p-1.5 shadow-sm lg:block">
-            <img src={heroImage} alt={vedaDisplayName} width="380" height="220" className="h-[220px] w-full rounded-lg object-cover" />
-          </div>
-        </header>
+        </div>
+      </header>
 
-        <main className="mt-6 grid grid-cols-1 items-start gap-6 lg:grid-cols-[260px_minmax(0,1fr)]">
-          {/* Navigator */}
-          <aside aria-label={isHindi ? "सूक्त नेविगेशन" : "Sukta navigation"} className="min-w-0 rounded-2xl border border-[#E3D3B3] bg-white p-4 lg:sticky lg:top-[calc(var(--site-header-height,4rem)+1rem)]">
-            {renderNavigator()}
-          </aside>
-
-          <div className="min-w-0 space-y-6">
-            {/* Mobile reading controls */}
-            <div className="flex items-center justify-between gap-3 rounded-xl border border-[#E3D3B3] bg-white px-3 py-2 lg:hidden">
-              <span className="text-sm font-semibold">{isHindi ? "अक्षर आकार" : "Text size"}</span>
-              <div className="flex items-center gap-2">
-                <button type="button" onClick={() => setFontSizeIndex((size) => Math.max(0, size - 1))} disabled={fontSizeIndex <= 0} aria-label={isHindi ? "अक्षर छोटे करें" : "Decrease text size"} className="h-10 w-10 rounded-lg border border-[#E3D3B3] font-bold disabled:opacity-40">A−</button>
-                <button type="button" onClick={() => setFontSizeIndex((size) => Math.min(FONT_SIZES.length - 1, size + 1))} disabled={fontSizeIndex >= FONT_SIZES.length - 1} aria-label={isHindi ? "अक्षर बड़े करें" : "Increase text size"} className="h-10 w-10 rounded-lg border border-[#E3D3B3] font-bold disabled:opacity-40">A+</button>
+      {/* 2-COLUMN MAIN CONTENT (Left Reader + Right On This Page Sidebar) */}
+      <main className="mx-auto max-w-[1200px] px-4 sm:px-6 mt-8">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
+          {/* LEFT MAIN COLUMN */}
+          <div className="lg:col-span-8 min-w-0 space-y-6">
+            {/* Ornamental Sukta / Mantra Box */}
+            <section id="section-mantra" aria-label={isHindi ? "मंत्र" : "Verses"} className="scroll-mt-24 rounded-[16px] border-2 border-[#D9A441]/70 bg-[#FFF9EF] p-5 sm:p-8 shadow-[0_4px_16px_rgba(120,60,10,0.08)]">
+              <div className="flex items-center justify-between gap-2 pb-4 mb-5 border-b border-[#EFE3CB]">
+                <span className="text-[13px] font-bold uppercase tracking-wider text-[#8A5A00]">
+                  {availableSuktaMantras.length} {isHindi ? "मंत्र" : "verses"}
+                </span>
+                <div className="flex items-center gap-1.5">
+                  <button type="button" onClick={() => setFontSizeIndex((size) => Math.max(0, size - 1))} disabled={fontSizeIndex <= 0} aria-label={isHindi ? "अक्षर छोटे करें" : "Decrease text size"} className="h-8 w-8 rounded-lg border border-[#E3D3B3] bg-[#FFF6E0] text-xs font-bold text-[#7E0F15] hover:border-[#D9A441] disabled:opacity-40 cursor-pointer">A−</button>
+                  <button type="button" onClick={() => setFontSizeIndex((size) => Math.min(FONT_SIZES.length - 1, size + 1))} disabled={fontSizeIndex >= FONT_SIZES.length - 1} aria-label={isHindi ? "अक्षर बड़े करें" : "Increase text size"} className="h-8 w-8 rounded-lg border border-[#E3D3B3] bg-[#FFF6E0] text-xs font-bold text-[#7E0F15] hover:border-[#D9A441] disabled:opacity-40 cursor-pointer">A+</button>
+                </div>
               </div>
-            </div>
 
-            {/* Verses */}
-            <section aria-label={isHindi ? "मंत्र" : "Verses"} className="rounded-2xl border border-[#EADBC0] bg-white px-4 py-5 sm:px-8 sm:py-7">
-              <div className="space-y-4 sm:space-y-5">
+              <div className="space-y-5">
+                {availableSuktaMantras.map((item) => (
+                  <p
+                    id={`sukta-verse-${item.verseNumber}`}
+                    key={`${item.recordId}-${item.verseNumber}`}
+                    className={`scroll-mt-28 whitespace-pre-line rounded-lg text-center font-shloka font-semibold text-[#2A1A12] ${currentFontSize.cls} ${currentFontSize.lineCls}`}
+                  >
+                    {item.sanskrit}
+                  </p>
+                ))}
+              </div>
+
+              {/* Audio + Action Bar */}
+              <div className="mt-7 pt-4 border-t border-[#EFE3CB] flex flex-wrap items-center justify-between gap-3">
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={handleToggleSpeech}
+                    className="inline-flex items-center gap-2 min-h-[40px] px-4 rounded-full bg-[#7E0F15] hover:bg-[#5A0A0F] text-white text-[13.5px] font-semibold shadow-xs transition-colors cursor-pointer"
+                  >
+                    {isSpeaking ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4" />}
+                    {isSpeaking ? (isHindi ? "रोकें" : "Pause") : isPausedSpeech ? (isHindi ? "जारी रखें" : "Resume") : (isHindi ? "सूक्त सुनें" : "Play Audio")}
+                  </button>
+                  {isPlayingSpeech && (
+                    <button type="button" onClick={handleStopSpeech} aria-label={isHindi ? "बंद करें" : "Stop"} className={iconButton}>
+                      <Square className="h-4 w-4" />
+                    </button>
+                  )}
+                </div>
+
+                <div className="flex flex-wrap items-center gap-2">
+                  <button type="button" onClick={handleCopyMantra} className="inline-flex items-center gap-1.5 min-h-[36px] px-3.5 rounded-lg border border-[#E3D3B3] bg-[#FFF6E0] hover:border-[#D9A441] text-[#7E0F15] text-[13px] font-semibold cursor-pointer">
+                    {copied ? <Check className="h-3.5 w-3.5 text-emerald-700" /> : <Copy className="h-3.5 w-3.5" />}
+                    {copied ? (isHindi ? "कॉपी हुआ" : "Copied") : (isHindi ? "कॉपी" : "Copy Text")}
+                  </button>
+                  <button type="button" onClick={handleShare} className="inline-flex items-center gap-1.5 min-h-[36px] px-3.5 rounded-lg border border-[#E3D3B3] bg-[#FFF6E0] hover:border-[#D9A441] text-[#7E0F15] text-[13px] font-semibold cursor-pointer">
+                    <Share2 className="h-3.5 w-3.5" />
+                    {isHindi ? "साझा करें" : "Share"}
+                  </button>
+                  <button type="button" onClick={handleToggleFavorite} aria-pressed={isBookmarked} className="inline-flex items-center gap-1.5 min-h-[36px] px-3.5 rounded-lg border border-[#E3D3B3] bg-[#FFF6E0] hover:border-[#D9A441] text-[#7E0F15] text-[13px] font-semibold cursor-pointer">
+                    {isBookmarked ? <BookmarkCheck className="h-3.5 w-3.5" /> : <Bookmark className="h-3.5 w-3.5" />}
+                    {isBookmarked ? (isHindi ? "सहेजा" : "Saved") : (isHindi ? "बुकमार्क" : "Bookmark")}
+                  </button>
+                </div>
+              </div>
+            </section>
+
+            {/* Numbered Sections matching Reference Image 3 Middle-Right */}
+            <section id="section-verses-detail" className="scroll-mt-24 rounded-[16px] border border-[#E3D3B3] bg-[#FFF9EF] p-5 sm:p-6 space-y-4">
+              <div className="flex items-center gap-3">
+                <span className="w-7 h-7 rounded-full bg-[#7E0F15] text-white text-[13px] font-bold inline-flex items-center justify-center shrink-0">1</span>
+                <h2 className="font-serif text-[20px] sm:text-[22px] font-bold text-[#7E0F15]">
+                  {isHindi ? "मंत्र एवं भावार्थ" : "Mantra & Translation"}
+                </h2>
+              </div>
+              <div className="space-y-3">
                 {availableSuktaMantras.map((item) => {
+                  const meaning = getVerseMeaning(item);
                   return (
-                    <p
-                      id={`sukta-verse-${item.verseNumber}`}
-                      key={`${item.recordId}-${item.verseNumber}`}
-                      className={`scroll-mt-28 whitespace-pre-line rounded-lg text-center font-devanagari font-semibold text-[#2A1A12] ${currentFontSize.cls} ${currentFontSize.lineCls}`}
-                    >
-                      {item.sanskrit}
-                    </p>
+                    <div key={`detail-${item.recordId}-${item.verseNumber}`} className="rounded-[12px] border border-[#F0DDB4] bg-[#FFFCF5] p-4 space-y-2">
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="text-[12px] font-bold uppercase tracking-wider text-[#8A5A00]">
+                          {isHindi ? `मंत्र ${item.verseNumber}` : `Verse ${item.verseNumber}`}
+                        </span>
+                        <button type="button" onClick={() => handleCopyVerse(item)} className="text-[12px] font-semibold text-[#7E0F15] hover:underline cursor-pointer">
+                          {isHindi ? "कॉपी करें" : "Copy"}
+                        </button>
+                      </div>
+                      <p className="font-shloka text-[17px] leading-relaxed text-[#2A1A12] whitespace-pre-line">{item.sanskrit}</p>
+                      {meaning && (
+                        <p className={`text-[14.5px] leading-relaxed text-[#3A2A1E] pt-1 border-t border-[#F0DDB4] ${meaning.hindi ? "font-devanagari" : ""}`}>
+                          {meaning.text}
+                        </p>
+                      )}
+                    </div>
                   );
                 })}
               </div>
@@ -1411,10 +1446,13 @@ ${mantra.hinglishTranslation || ""}
 
             {/* About this sukta */}
             {(metaRishi || metaDevata || metaChhanda) && (
-              <section className="rounded-2xl border border-[#E3D3B3] bg-white p-5 sm:p-6">
-                <h2 className={`text-xl font-bold text-[#5A0B10] ${isHindi ? "font-devanagari" : "font-serif"}`}>
-                  {isHindi ? "सूक्त परिचय" : "About this sukta"}
-                </h2>
+              <section id="section-info" className="scroll-mt-24 rounded-[16px] border border-[#E3D3B3] bg-[#FFF9EF] p-5 sm:p-6">
+                <div className="flex items-center gap-3">
+                  <span className="w-7 h-7 rounded-full bg-[#7E0F15] text-white text-[13px] font-bold inline-flex items-center justify-center shrink-0">2</span>
+                  <h2 className="font-serif text-[20px] sm:text-[22px] font-bold text-[#7E0F15]">
+                    {isHindi ? "सूक्त परिचय" : "About This Sukta"}
+                  </h2>
+                </div>
                 <dl className="mt-4 grid gap-4 sm:grid-cols-3">
                   {[
                     { label: isHindi ? "ऋषि" : "Rishi", hint: isHindi ? "मंत्र द्रष्टा" : "Seer of the hymn", value: metaRishi, type: "rishi" },
@@ -1430,8 +1468,8 @@ ${mantra.hinglishTranslation || ""}
                         </span>
                       )}
                       <div className="min-w-0">
-                        <dt className="text-xs font-bold uppercase tracking-wide text-[#9A6B1F]">{label}</dt>
-                        <dd className="font-semibold leading-snug text-[#2A1A12]">{value || "—"}</dd>
+                        <dt className="text-xs font-bold uppercase tracking-wide text-[#8A5A00]">{label}</dt>
+                        <dd className="font-semibold leading-normal text-[#2A1A12]">{value || "—"}</dd>
                         <dd className="text-xs text-[#6B5A4A]">{hint}</dd>
                       </div>
                     </div>
@@ -1444,7 +1482,7 @@ ${mantra.hinglishTranslation || ""}
             {(previousSection || nextSection) && (
               <nav aria-label={isHindi ? "पिछला / अगला सूक्त" : "Previous and next sukta"} className="grid gap-3 sm:grid-cols-2">
                 {previousSection ? (
-                  <button type="button" onClick={() => goToSection(previousSection)} className="group flex min-h-16 items-center gap-3 rounded-2xl border border-[#E3D3B3] bg-white p-4 text-left transition-colors hover:border-[#D9A441] hover:bg-[#FFF6E0]">
+                  <button type="button" onClick={() => goToSection(previousSection)} className="group flex min-h-16 items-center gap-3 rounded-[14px] border border-[#E3D3B3] bg-[#FFF9EF] p-4 text-left transition-colors hover:border-[#D9A441] hover:bg-[#FFF6E0] cursor-pointer">
                     <ArrowLeft className="h-5 w-5 shrink-0 text-[#7E0F15]" />
                     <span>
                       <span className="block text-xs font-bold uppercase tracking-wide text-[#6B5A4A]">{isHindi ? "पिछला सूक्त" : "Previous sukta"}</span>
@@ -1453,7 +1491,7 @@ ${mantra.hinglishTranslation || ""}
                   </button>
                 ) : <span className="hidden sm:block" />}
                 {nextSection && (
-                  <button type="button" onClick={() => goToSection(nextSection)} className="group flex min-h-16 items-center justify-end gap-3 rounded-2xl border border-[#E3D3B3] bg-white p-4 text-right transition-colors hover:border-[#D9A441] hover:bg-[#FFF6E0]">
+                  <button type="button" onClick={() => goToSection(nextSection)} className="group flex min-h-16 items-center justify-end gap-3 rounded-[14px] border border-[#E3D3B3] bg-[#FFF9EF] p-4 text-right transition-colors hover:border-[#D9A441] hover:bg-[#FFF6E0] cursor-pointer">
                     <span>
                       <span className="block text-xs font-bold uppercase tracking-wide text-[#6B5A4A]">{isHindi ? "अगला सूक्त" : "Next sukta"}</span>
                       <span className="block font-semibold text-[#2A1A12]">{stripLeadingNumber(getMantraDisplaySectionName(isHindi ? nextSection.name : nextSection.enName || nextSection.name)) || getVedaNavigationLabel(nextSection)}</span>
@@ -1463,16 +1501,39 @@ ${mantra.hinglishTranslation || ""}
                 )}
               </nav>
             )}
-
-            <div className="text-center">
-              <Link to={vedaHomePath} className="inline-flex min-h-11 items-center gap-2 text-sm font-bold text-[#7E0F15] underline-offset-4 hover:underline">
-                <ArrowLeft className="h-4 w-4" />
-                {isHindi ? `${mantra.vedaName || "वेद"} की सूची पर लौटें` : `Back to ${(VEDA_ENGLISH_NAMES[mantra.vedaId] || "Veda").replace(" Samhita", "")}`}
-              </Link>
-            </div>
           </div>
-        </main>
-      </div>
+
+          {/* RIGHT SIDEBAR: On This Page + Sukta Navigator (matching Reference Image 3 Middle-Right) */}
+          <aside className="lg:col-span-4 space-y-5 lg:sticky lg:top-[calc(var(--site-header-height,4rem)+1rem)]">
+            <div className="rounded-[14px] border border-[#E3D3B3] bg-[#FFF9EF] overflow-hidden shadow-[0_2px_8px_rgba(120,60,10,0.06)]">
+              <div className="bg-[#7E0F15] px-4 py-3 text-white font-serif text-[17px] font-bold">
+                {isHindi ? "इस पृष्ठ पर" : "On This Page"}
+              </div>
+              <ul className="divide-y divide-[#F0DDB4]">
+                {[
+                  { href: "#section-mantra", label: isHindi ? "मूल मंत्र" : "Mantra" },
+                  { href: "#section-verses-detail", label: isHindi ? "मंत्र एवं भावार्थ" : "Translation & Meaning" },
+                  (metaRishi || metaDevata || metaChhanda) ? { href: "#section-info", label: isHindi ? "सूक्त परिचय" : "About This Sukta" } : null,
+                ].filter(Boolean).map((item) => (
+                  <li key={item.href}>
+                    <a
+                      href={item.href}
+                      className="flex items-center gap-2.5 px-4 py-2.5 text-[14px] font-medium text-[#3A2A1E] hover:bg-[#FFF6E0] hover:text-[#7E0F15] transition-colors"
+                    >
+                      <span className="w-1.5 h-1.5 rounded-full bg-[#D9A441] shrink-0" aria-hidden="true" />
+                      <span>{item.label}</span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div aria-label={isHindi ? "सूक्त नेविगेशन" : "Sukta navigation"} className="rounded-[14px] border border-[#E3D3B3] bg-[#FFF9EF] p-4 shadow-[0_2px_8px_rgba(120,60,10,0.06)]">
+              {renderNavigator()}
+            </div>
+          </aside>
+        </div>
+      </main>
     </div>
   );
 }

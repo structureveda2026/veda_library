@@ -406,9 +406,22 @@ export default function BlogDetailPage() {
         </div>
       )}
 
-      {/* HERO */}
-      <header className="border-b border-[#E3D3B3] bg-[linear-gradient(180deg,#FFF6E0_0%,#FEF7E7_100%)]">
-        <div className="max-w-[1200px] mx-auto px-4 sm:px-6 pt-5 pb-8 sm:pb-10">
+      {/* HERO (matching Reference Image 4 middle-left) */}
+      <header className="relative overflow-hidden bg-[#FBEFD5] border-b border-[#E3D3B3]">
+        <div className="absolute inset-y-0 right-0 w-full md:w-[58%]" aria-hidden="true">
+          <img
+            src={heroImage}
+            alt=""
+            className="w-full h-full object-cover object-right"
+            onError={(e) => {
+              const fb = topicImage(blog.category);
+              if (e.currentTarget.src !== fb) e.currentTarget.src = fb;
+            }}
+          />
+          <div className="hidden md:block absolute inset-0 bg-[linear-gradient(90deg,#FBEFD5_0%,rgba(251,239,213,0.85)_18%,rgba(251,239,213,0)_42%)]" />
+          <div className="md:hidden absolute inset-0 bg-[linear-gradient(180deg,rgba(251,239,213,0.92)_0%,rgba(251,239,213,0.8)_60%,rgba(251,239,213,0.6)_100%)]" />
+        </div>
+        <div className="relative max-w-[1200px] mx-auto px-4 sm:px-6 pt-5 pb-10 sm:pb-12">
           <div className="print:hidden">
             <Breadcrumb
               items={[
@@ -418,109 +431,58 @@ export default function BlogDetailPage() {
               ]}
             />
           </div>
-          <div className="mt-6 grid grid-cols-1 lg:grid-cols-[1.1fr_1fr] gap-7 lg:gap-10 items-center">
-            <div>
-              <Link
-                to={`/library/articles?category=${encodeURIComponent(blog.category || "")}`}
-                className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FFE9B0] border border-[#D9A441] text-[#7E0F15] text-[12.5px] font-bold hover:bg-[#F7E5B7]"
-              >
-                {topicLabel(blog.category, language)}
-              </Link>
-              <h1 className={`mt-3 font-serif text-[30px] sm:text-[40px] lg:text-[44px] font-bold text-[#7E0F15] leading-[1.15]! ${isDevanagari ? "font-shloka" : ""}`}>
-                {title}
-              </h1>
-              {subtitle && <p className="mt-3 text-[16px] sm:text-[17.5px] text-[#3A2A1E] leading-relaxed">{subtitle}</p>}
+          <div className="mt-5 max-w-[660px]">
+            <Link
+              to={`/library/articles?category=${encodeURIComponent(blog.category || "")}`}
+              className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FFE9B0] border border-[#D9A441] text-[#7E0F15] text-[12.5px] font-bold hover:bg-[#F7E5B7]"
+            >
+              {topicLabel(blog.category, language)}
+            </Link>
+            <h1 className={`mt-3 font-serif text-[30px] sm:text-[42px] lg:text-[46px] font-bold text-[#7E0F15] leading-[1.12]! ${isDevanagari ? "font-shloka" : ""}`}>
+              {title}
+            </h1>
+            {subtitle && <p className="mt-2.5 text-[15.5px] sm:text-[17px] text-[#3A2A1E] leading-relaxed">{subtitle}</p>}
 
-              <div className="mt-5 flex items-center gap-3">
-                {blog.authorAvatar ? (
-                  <img src={blog.authorAvatar} alt="" className="w-11 h-11 rounded-full object-cover ring-2 ring-[#D9A441]" />
-                ) : (
-                  <span className="w-11 h-11 rounded-full bg-[#FFE9B0] border border-[#D9A441] inline-flex items-center justify-center">
-                    <User className="w-5 h-5 text-[#7E0F15]" aria-hidden="true" />
-                  </span>
-                )}
-                <div className="min-w-0">
-                  <p className="text-[14.5px] font-bold text-[#2A1A12]">{blog.author || "Veda Structure Team"}</p>
-                  <p className="flex flex-wrap items-center gap-x-3 gap-y-0.5 text-[13px] text-[#6B5A4A]">
-                    {date && (
-                      <span className="inline-flex items-center gap-1">
-                        <Calendar className="w-3.5 h-3.5" aria-hidden="true" />
-                        {date}
-                      </span>
-                    )}
-                    <span className="inline-flex items-center gap-1">
-                      <Clock className="w-3.5 h-3.5" aria-hidden="true" />
-                      {readTime}
-                    </span>
-                    {blog.viewsCount > 0 && (
-                      <span className="inline-flex items-center gap-1">
-                        <Eye className="w-3.5 h-3.5" aria-hidden="true" />
-                        {blog.viewsCount.toLocaleString("en-IN")} {L("reads", "पाठक", "reads")}
-                      </span>
-                    )}
-                  </p>
-                </div>
-              </div>
-
-              <div className="mt-5 flex flex-wrap items-center gap-2 print:hidden">
-                <PrimaryButton onClick={() => document.getElementById("article-body")?.scrollIntoView({ behavior: "smooth" })}>
-                  {L("Start reading", "पढ़ना शुरू करें", "Padhna shuru karen")}
-                </PrimaryButton>
-                <ActionButton onClick={handleShare} label={L("Share", "साझा करें", "Share karen")}>
-                  <Share2 className="w-4 h-4" aria-hidden="true" />
-                  <span className="hidden sm:inline">{L("Share", "साझा करें", "Share")}</span>
-                </ActionButton>
-                <ActionButton
-                  onClick={() => window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(`${title} ${pageUrl}`)}`, "_blank", "noopener")}
-                  label={L("Share on WhatsApp", "व्हाट्सएप पर भेजें", "WhatsApp par bhejen")}
-                >
-                  <MessageCircle className="w-4 h-4" aria-hidden="true" />
-                </ActionButton>
-                <ActionButton onClick={handleSave} active={saved} label={saved ? L("Saved", "सहेजा गया", "Saved") : L("Save", "सहेजें", "Save")}>
-                  {saved ? <BookmarkCheck className="w-4 h-4" aria-hidden="true" /> : <Bookmark className="w-4 h-4" aria-hidden="true" />}
-                </ActionButton>
-                <ActionButton onClick={() => window.print()} label={L("Print", "प्रिंट करें", "Print")} className="hidden sm:inline-flex">
-                  <Printer className="w-4 h-4" aria-hidden="true" />
-                </ActionButton>
-              </div>
+            <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[13.5px] text-[#5A4636] font-medium">
+              <span className="inline-flex items-center gap-1.5 text-[#2A1A12] font-semibold">
+                <User className="w-4 h-4 text-[#B8893A]" aria-hidden="true" />
+                {blog.author || "Veda Library"}
+              </span>
+              <span className="inline-flex items-center gap-1">
+                <Clock className="w-4 h-4 text-[#B8893A]" aria-hidden="true" />
+                {readTime}
+              </span>
+              {date && (
+                <span className="inline-flex items-center gap-1">
+                  <Calendar className="w-4 h-4 text-[#B8893A]" aria-hidden="true" />
+                  {date}
+                </span>
+              )}
             </div>
-            <div className="relative rounded-[18px] overflow-hidden border border-[#D9A441]/60 shadow-[0_10px_28px_rgba(120,60,10,0.16)] aspect-[16/10] bg-[#2A1A12]">
-              <img
-                src={heroImage}
-                alt={blog.title || ""}
-                className="w-full h-full object-cover"
-                onError={(e) => {
-                  const fb = topicImage(blog.category);
-                  if (e.currentTarget.src !== fb) e.currentTarget.src = fb;
-                }}
-              />
+
+            <div className="mt-5 flex flex-wrap items-center gap-2 print:hidden">
+              <PrimaryButton onClick={() => document.getElementById("article-body")?.scrollIntoView({ behavior: "smooth" })}>
+                {L("Start reading", "पढ़ना शुरू करें", "Padhna shuru karen")}
+              </PrimaryButton>
+              <ActionButton onClick={handleShare} label={L("Share", "साझा करें", "Share karen")}>
+                <Share2 className="w-4 h-4" aria-hidden="true" />
+                <span className="hidden sm:inline">{L("Share", "साझा करें", "Share")}</span>
+              </ActionButton>
+              <ActionButton onClick={handleSave} active={saved} label={saved ? L("Saved", "सहेजा गया", "Saved") : L("Save", "सहेजें", "Save")}>
+                {saved ? <BookmarkCheck className="w-4 h-4" aria-hidden="true" /> : <Bookmark className="w-4 h-4" aria-hidden="true" />}
+              </ActionButton>
+              <ActionButton onClick={() => window.print()} label={L("Print", "प्रिंट करें", "Print")} className="hidden sm:inline-flex">
+                <Printer className="w-4 h-4" aria-hidden="true" />
+              </ActionButton>
             </div>
           </div>
         </div>
       </header>
 
-      {/* BODY */}
+      {/* BODY: Left article + Right Table of Contents & Share (matching Reference Image 4) */}
       <div className="max-w-[1200px] mx-auto px-4 sm:px-6 pt-8 sm:pt-10 pb-12">
-        <div className="grid grid-cols-1 lg:grid-cols-[250px_minmax(0,1fr)] gap-8 lg:gap-12">
-          {/* Side rail (desktop) */}
-          <aside className="hidden lg:block print:hidden">
-            <div className="sticky top-[88px] space-y-6 max-h-[calc(100vh-110px)] overflow-y-auto pr-1 [scrollbar-width:thin]">
-              {content.toc.length > 1 && (
-                <nav aria-label={L("On this page", "इस लेख में", "Is lekh mein")}>
-                  <p className="flex items-center gap-1.5 text-[12px] font-bold uppercase tracking-wider text-[#8A5A00]">
-                    <ListTree className="w-4 h-4" aria-hidden="true" />
-                    {L("On this page", "इस लेख में", "Is lekh mein")}
-                  </p>
-                  <div className="mt-2">
-                    <TocList />
-                  </div>
-                </nav>
-              )}
-              <ReaderControls />
-            </div>
-          </aside>
-
-          <div className="min-w-0">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+          <div className="lg:col-span-8 min-w-0">
             {/* Mobile: contents + controls */}
             <div className="lg:hidden mb-6 rounded-[14px] border border-[#E3D3B3] bg-[#FFF9EF] print:hidden">
               <button
@@ -650,6 +612,54 @@ export default function BlogDetailPage() {
               </div>
             </article>
           </div>
+
+          {/* RIGHT SIDEBAR: Table of Contents + Share (matching Reference Image 4) */}
+          <aside className="hidden lg:block lg:col-span-4 print:hidden">
+            <div className="sticky top-[88px] space-y-5">
+              {content.toc.length > 1 && (
+                <nav aria-label={L("Table of Contents", "विषय-सूची", "Vishay Suchi")} className="rounded-[14px] border border-[#E3D3B3] bg-[#FFF9EF] overflow-hidden shadow-[0_2px_8px_rgba(120,60,10,0.06)]">
+                  <div className="bg-[#7E0F15] px-4 py-3 text-white font-serif text-[17px] font-bold">
+                    {L("Table of Contents", "विषय-सूची", "Vishay Suchi")}
+                  </div>
+                  <div className="p-3">
+                    <TocList />
+                  </div>
+                </nav>
+              )}
+
+              <div className="rounded-[14px] border border-[#E3D3B3] bg-[#FFF9EF] p-4 shadow-[0_2px_8px_rgba(120,60,10,0.06)]">
+                <p className="text-[13.5px] font-bold text-[#7E0F15] mb-3">{L("Share this article", "यह लेख साझा करें", "Yeh lekh share karen")}</p>
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(`${title} ${pageUrl}`)}`, "_blank", "noopener")}
+                    aria-label="Share on WhatsApp"
+                    className="w-9 h-9 rounded-full border border-[#E3D3B3] bg-[#FFF6E0] hover:border-[#D9A441] text-[#7E0F15] inline-flex items-center justify-center cursor-pointer"
+                  >
+                    <MessageCircle className="w-4 h-4" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={handleShare}
+                    aria-label="Share"
+                    className="w-9 h-9 rounded-full border border-[#E3D3B3] bg-[#FFF6E0] hover:border-[#D9A441] text-[#7E0F15] inline-flex items-center justify-center cursor-pointer"
+                  >
+                    <Share2 className="w-4 h-4" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => copyText(pageUrl, L("Link copied", "लिंक कॉपी हुआ", "Link copy ho gaya"))}
+                    aria-label="Copy link"
+                    className="w-9 h-9 rounded-full border border-[#E3D3B3] bg-[#FFF6E0] hover:border-[#D9A441] text-[#7E0F15] inline-flex items-center justify-center cursor-pointer"
+                  >
+                    <Copy className="w-4 h-4" />
+                  </button>
+                </div>
+              </div>
+
+              <ReaderControls />
+            </div>
+          </aside>
         </div>
       </div>
 

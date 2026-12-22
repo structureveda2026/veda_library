@@ -7,22 +7,22 @@ const badgeVariants = cva(
   {
     variants: {
       variant: {
-        // Master Yellow Brand Identity
+        // Master Maroon Brand Identity
         default:
-          "border-transparent bg-[#7E0F15] text-white text-[#111111] shadow-2xs hover:bg-[#D9A441]",
+          "border-transparent bg-[#7E0F15] text-white shadow-2xs hover:bg-[#5A0A0F]",
         primary:
-          "border-transparent bg-[#7E0F15] text-white text-[#111111] shadow-2xs hover:bg-[#D9A441]",
-        // Secondary Black & Yellow
+          "border-transparent bg-[#7E0F15] text-white shadow-2xs hover:bg-[#5A0A0F]",
+        // Secondary Gold & Maroon
         secondary:
-          "border-transparent bg-[#7E0F15] text-[#D9A441] shadow-2xs hover:text-[#7E0F15]",
+          "border-[#E3D3B3] bg-[#FFF6E0] text-[#7E0F15] shadow-2xs hover:border-[#D9A441]",
         // Clean Minimal Outline
         outline:
-          "text-[#111111] border-[#E5E5E5] bg-[#FFFFFF] hover:border-[#D9A441]",
-        // Spiritual Sacred Red
+          "text-[#7E0F15] border-[#E3D3B3] bg-[#FFF9EF] hover:border-[#D9A441]",
+        // Spiritual Sacred Maroon
         destructive:
-          "border-transparent bg-[#C62828] text-white shadow-2xs hover:bg-[#A71D1D]",
+          "border-transparent bg-[#7E0F15] text-white shadow-2xs hover:bg-[#5A0A0F]",
         spiritual:
-          "border-transparent bg-[#C62828] text-white shadow-2xs hover:bg-[#A71D1D]",
+          "border-transparent bg-[#7E0F15] text-white shadow-2xs hover:bg-[#5A0A0F]",
         // Canonical status
         verified:
           "border-emerald-200 bg-emerald-50 text-emerald-800",

@@ -29,7 +29,7 @@ export default function PageHero({
             className="absolute inset-0"
             style={{
               background:
-                "linear-gradient(90deg, #FEF7E7 0%, rgba(254,247,231,0.95) 42%, rgba(254,247,231,0.6) 68%, rgba(254,247,231,0.12) 100%)",
+                "linear-gradient(90deg, #FEF7E7 0%, rgba(254,247,231,0.92) 28%, rgba(254,247,231,0) 50%)",
             }}
           />
         </div>

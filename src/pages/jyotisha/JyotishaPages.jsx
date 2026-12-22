@@ -34,15 +34,15 @@ function useJ() {
 function Hero({ crumbs, eyebrow, title, subtitle, children, side }) {
   return (
     <section className="relative overflow-hidden border-b border-[#E3D3B3]">
-      <div className="absolute inset-0" aria-hidden="true">
-        <img src={bannerJyotisha} alt="" className="w-full h-full object-cover object-right" />
-        <div className="hidden md:block absolute inset-0 bg-[linear-gradient(90deg,rgba(254,247,231,0.94)_0%,rgba(254,247,231,0.82)_38%,rgba(254,247,231,0.3)_58%,rgba(254,247,231,0)_74%)]" />
-        <div className="md:hidden absolute inset-0 bg-gradient-to-b from-[#FEF7E7]/88 via-[#FEF7E7]/75 to-[#FEF7E7]/60" />
+      <div className="absolute inset-y-0 right-0 w-full md:w-[58%]" aria-hidden="true">
+        <img src={bannerJyotisha} alt="" className="w-full h-full object-cover object-center" />
+        <div className="hidden md:block absolute inset-0 bg-[linear-gradient(90deg,#FEF7E7_0%,rgba(254,247,231,0.88)_18%,rgba(254,247,231,0)_42%)]" />
+        <div className="md:hidden absolute inset-0 bg-gradient-to-b from-[#FEF7E7]/90 via-[#FEF7E7]/78 to-[#FEF7E7]/60" />
       </div>
       <div className="relative max-w-[1200px] mx-auto px-4 sm:px-6 pt-5 pb-12 sm:pb-16">
         <Breadcrumb items={crumbs} />
         <div className="mt-6 flex flex-col md:flex-row md:items-end gap-6">
-          <div className="max-w-[640px] flex-1">
+          <div className="max-w-[480px] flex-1">
             {eyebrow && (
               <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FFE9B0] border border-[#D9A441] text-[#7E0F15] text-[12.5px] font-bold">
                 <Sparkles className="w-3.5 h-3.5" aria-hidden="true" />
@@ -238,21 +238,30 @@ export function JyotishaHubPage() {
         subtitle={subtitle}
       >
         <p className="mt-4 font-devanagari text-[17px] text-[#7E0F15] font-semibold">ज्योतिषामयनं चक्षुः</p>
-        <div className="mt-5 relative">
-          <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-[#B8893A] pointer-events-none" aria-hidden="true" />
-          <input
-            type="search"
-            value={q}
-            onChange={(e) => setQ(e.target.value)}
-            aria-label={L("Search grahas, rashis, nakshatras", "ग्रह, राशि, नक्षत्र खोजें", "Graha, rashi, nakshatra khojen")}
-            placeholder={L("Find a graha, rashi, nakshatra or bhava…", "ग्रह, राशि, नक्षत्र या भाव खोजें…", "Graha, rashi, nakshatra ya bhava khojen…")}
-            className="w-full min-h-[52px] pl-12 pr-12 rounded-full bg-white border border-[#E3D3B3] text-[15px] placeholder:text-[#8B7A68] shadow-[0_4px_14px_rgba(120,60,10,0.10)] focus:outline-none focus:ring-2 focus:ring-[#D9A441] font-devanagari [&::-webkit-search-cancel-button]:hidden"
-          />
-          {q && (
-            <button type="button" onClick={() => setQ("")} aria-label={L("Clear", "साफ़ करें", "Saaf karen")} className="absolute right-3 top-1/2 -translate-y-1/2 w-8 h-8 inline-flex items-center justify-center rounded-full text-[#8B7A68] hover:text-[#2A1A12] cursor-pointer">
-              <X className="w-4 h-4" aria-hidden="true" />
-            </button>
-          )}
+        <div className="mt-5 relative flex items-center gap-2">
+          <div className="relative flex-1">
+            <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-[#B8893A] pointer-events-none" aria-hidden="true" />
+            <input
+              type="search"
+              value={q}
+              onChange={(e) => setQ(e.target.value)}
+              aria-label={L("Search grahas, rashis, nakshatras", "ग्रह, राशि, नक्षत्र खोजें", "Graha, rashi, nakshatra khojen")}
+              placeholder={L("Search Jyotisha topics…", "ज्योतिष विषय खोजें…", "Jyotish vishay khojen…")}
+              className="w-full min-h-[48px] pl-12 pr-10 rounded-[10px] bg-[#FFFDF8] border border-[#E3D3B3] text-[15px] placeholder:text-[#8B7A68] shadow-[0_4px_14px_rgba(120,60,10,0.08)] focus:outline-none focus:ring-2 focus:ring-[#D9A441] font-devanagari [&::-webkit-search-cancel-button]:hidden"
+            />
+            {q && (
+              <button type="button" onClick={() => setQ("")} aria-label={L("Clear", "साफ़ करें", "Saaf karen")} className="absolute right-3 top-1/2 -translate-y-1/2 w-8 h-8 inline-flex items-center justify-center rounded-full text-[#8B7A68] hover:text-[#2A1A12] cursor-pointer">
+                <X className="w-4 h-4" aria-hidden="true" />
+              </button>
+            )}
+          </div>
+          <button
+            type="button"
+            onClick={() => { if (results[0]) window.location.href = results[0].to; }}
+            className="min-h-[48px] px-6 rounded-[10px] bg-[#7E0F15] hover:bg-[#5A0A0F] text-white text-[14.5px] font-semibold shadow-xs transition-colors cursor-pointer shrink-0"
+          >
+            {L("Search", "खोजें", "Khojen")}
+          </button>
           {q.trim() && (
             <div className="absolute z-20 left-0 right-0 mt-2 rounded-[16px] border border-[#E3D3B3] bg-white shadow-[0_12px_30px_rgba(120,60,10,0.16)] overflow-hidden">
               {results.length === 0 ? (
@@ -347,6 +356,52 @@ export function JyotishaHubPage() {
         <div className="mt-6 flex flex-wrap justify-center gap-3">
           <SecondaryButton to={`${BASE}/nakshatra`}>{L("27 nakshatras", "२७ नक्षत्र", "27 nakshatra")}</SecondaryButton>
           <SecondaryButton to={`${BASE}/bhava`}>{L("12 bhavas", "१२ भाव", "12 bhava")}</SecondaryButton>
+        </div>
+      </Section>
+
+      {/* Popular Searches (matching Reference Image 2) */}
+      <Section className="pt-0">
+        <OrnateHeading title={L("Popular Searches", "लोकप्रिय खोज")} />
+        <div className="flex flex-wrap justify-center gap-2.5">
+          {[
+            { label: L("Aries (Mesha)", "मेष राशि"), to: `${BASE}/rashi#rashi-1` },
+            { label: L("Taurus (Vrishabha)", "वृषभ राशि"), to: `${BASE}/rashi#rashi-2` },
+            { label: L("Gemini (Mithuna)", "मिथुन राशि"), to: `${BASE}/rashi#rashi-3` },
+            { label: L("Shani (Saturn)", "शनि ग्रह"), to: `${BASE}/graha/shani` },
+            { label: L("Rohini Nakshatra", "रोहिणी नक्षत्र"), to: `${BASE}/nakshatra#nakshatra-4` },
+            { label: L("Kendra Bhavas", "केन्द्र भाव"), to: `${BASE}/bhava` },
+          ].map((chip) => (
+            <Link
+              key={chip.to}
+              to={chip.to}
+              className="inline-flex items-center px-4 py-2 rounded-full border border-[#E3D3B3] bg-[#FFF9EF] text-[13.5px] font-semibold text-[#7E0F15] hover:border-[#D9A441] hover:bg-[#FFF6E0] transition-colors"
+            >
+              {chip.label}
+            </Link>
+          ))}
+        </div>
+
+        <div className="mt-10 rounded-[16px] border border-[#E3D3B3] bg-[#FFF6E0] p-5 sm:p-6 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-[0_2px_10px_rgba(120,60,10,0.06)]">
+          <div className="flex items-center gap-4">
+            <span className="w-12 h-12 rounded-full bg-[#FFE9B0] border border-[#D9A441] text-[#7E0F15] inline-flex items-center justify-center shrink-0">
+              <Sparkles className="w-6 h-6" aria-hidden="true" />
+            </span>
+            <div>
+              <h3 className="font-serif text-[19px] sm:text-[21px] font-bold text-[#7E0F15]">
+                {L("Ancient Knowledge for a Harmonious Life", "सामंजस्यपूर्ण जीवन के लिए प्राचीन ज्ञान")}
+              </h3>
+              <p className="text-[13.5px] sm:text-[14px] text-[#5A4636]">
+                {L("Explore Jyotisha and align with cosmic rhythms.", "ज्योतिष शास्त्र को जानें और ब्रह्माण्डीय लय से जुड़ें।")}
+              </p>
+            </div>
+          </div>
+          <Link
+            to="/library"
+            className="inline-flex items-center gap-2 min-h-[44px] px-6 rounded-[10px] bg-[#7E0F15] hover:bg-[#5A0A0F] text-white text-[14px] font-semibold transition-colors shrink-0"
+          >
+            {L("Explore Library", "पुस्तकालय देखें")}
+            <ArrowRight className="w-4 h-4" aria-hidden="true" />
+          </Link>
         </div>
       </Section>
 
