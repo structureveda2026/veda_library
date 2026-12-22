@@ -1,6 +1,7 @@
-﻿import React, { useState } from "react";
+import React, { useState } from "react";
 import { useParams, Link, useNavigate } from "react-router-dom";
 import SEO from "../components/common/SEO.jsx";
+import Breadcrumb from "../components/library/Breadcrumb.jsx";
 import { useLanguage } from "../context/LanguageContext.jsx";
 import {
   Users,
@@ -299,7 +300,7 @@ export default function ScholarsPage() {
   ];
 
   return (
-    <div className="bg-[#FEF7E7] min-h-screen text-[#2A1A12] selection:bg-[#D9A441]/30 selection:text-[#2A1A12]">
+    <div className="bg-[var(--veda-cream-100)] min-h-screen text-[var(--veda-ink-900)] selection:bg-[var(--veda-gold-500)]/30 selection:text-[var(--veda-ink-900)]">
       <SEO
         title={
           selectedScholar
@@ -315,25 +316,16 @@ export default function ScholarsPage() {
         schema={scholarsSchema}
       />
 
-      {/* Standardized Breadcrumbs Bar */}
-      <div className="bg-[#FFF9EF] border-b border-[#E3D3B3] py-3.5 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-6xl mx-auto flex items-center gap-2 text-xs text-[#6B5A4A]">
-          <Link to="/library" className="hover:text-[#2A1A12] flex items-center gap-1 font-medium transition-colors">
-            <Home className="w-3.5 h-3.5 text-[#D9A441]" />
-            <span>{isHindi ? "पुस्तकालय" : "Library"}</span>
-          </Link>
-          <span className="text-[#D9A441]">›</span>
-          <Link to="/scholars" className="hover:text-[#2A1A12] font-medium transition-colors">
-            {isHindi ? "विद्वान मंडल" : "Scholars Dossier"}
-          </Link>
-          {selectedScholar && (
-            <>
-              <span className="text-[#D9A441]">›</span>
-              <span className="text-[#2A1A12] font-bold truncate max-w-xs">{selectedScholar.name}</span>
-            </>
-          )}
-        </div>
-      </div>
+      <Breadcrumb
+        items={[
+          { label: isHindi ? "पुस्तकालय" : "Library", path: "/library" },
+          {
+            label: isHindi ? "विद्वान मंडल" : "Scholars Dossier",
+            path: selectedScholar ? "/scholars" : undefined,
+          },
+          ...(selectedScholar ? [{ label: selectedScholar.name }] : []),
+        ]}
+      />
 
       {/* Hero */}
       <section className="relative overflow-hidden bg-[#FBEFD5] border-b border-[#E3D3B3]">
@@ -344,17 +336,17 @@ export default function ScholarsPage() {
             className="w-full h-full object-cover object-center"
           />
           <div className="hidden md:block absolute inset-0 bg-[linear-gradient(90deg,#FBEFD5_0%,rgba(251,239,213,0.85)_18%,rgba(251,239,213,0)_42%)]" />
-          <div className="md:hidden absolute inset-0 bg-[linear-gradient(180deg,rgba(251,239,213,0.92)_0%,rgba(251,239,213,0.78)_60%,rgba(251,239,213,0.58)_100%)]" />
+          <div className="md:hidden absolute inset-0 bg-gradient-to-b from-black/52 via-black/42 to-black/58" />
         </div>
 
-        <div className="relative max-w-[1200px] mx-auto px-4 sm:px-6 py-10 sm:py-14">
-          <div className="max-w-[640px] space-y-3">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FFE9B0] border border-[#D9A441] text-[#7E0F15] text-[12.5px] font-bold uppercase tracking-wider">
+        <div className="relative max-w-[1200px] mx-auto px-4 sm:px-6 py-6 md:py-14 min-h-[195px] md:min-h-0 flex flex-col justify-center">
+          <div className="max-w-[640px] space-y-2 md:space-y-3">
+            <div className="hidden sm:inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FFE9B0] border border-[var(--veda-gold-500)] text-[var(--veda-red-800)] text-[12.5px] font-bold uppercase tracking-wider">
               <Award className="w-3.5 h-3.5" />
               <span>{isHindi ? "विद्वान, भाष्यकार एवं शोध मंडल" : "Scholars & Contributors"}</span>
             </div>
 
-            <h1 className="font-serif text-[30px] sm:text-[40px] font-bold tracking-tight text-[#7E0F15] leading-[1.1]!">
+            <h1 className="font-serif text-[26px] sm:text-[40px] font-bold tracking-tight text-[var(--veda-cream-50)] md:text-[var(--veda-red-800)] drop-shadow-[0_2px_6px_rgba(0,0,0,0.55)] md:drop-shadow-none leading-[1.2] md:leading-[1.1]">
               {selectedScholar
                 ? selectedScholar.name
                 : isHindi
@@ -362,7 +354,7 @@ export default function ScholarsPage() {
                 : "Scholars and commentators"}
             </h1>
 
-            <p className="font-devanagari text-[15px] sm:text-[16.5px] text-[#3A2A1E] leading-relaxed">
+            <p className="font-devanagari text-[13.5px] sm:text-[16.5px] text-white/95 md:text-[var(--veda-ink-700)] drop-shadow-[0_1px_3px_rgba(0,0,0,0.6)] md:drop-shadow-none leading-snug md:leading-relaxed">
               {selectedScholar
                 ? selectedScholar.title
                 : isHindi
@@ -380,38 +372,38 @@ export default function ScholarsPage() {
           <div className="space-y-8">
             <Link
               to="/scholars"
-              className="inline-flex items-center gap-1.5 text-xs font-bold text-[#2A1A12] hover:text-[#7E0F15] cursor-pointer"
+              className="inline-flex items-center gap-1.5 text-xs font-bold text-[var(--veda-ink-900)] hover:text-[var(--veda-red-800)] cursor-pointer"
             >
-              <ChevronLeft className="w-4 h-4 text-[#D9A441]" />
+              <ChevronLeft className="w-4 h-4 text-[var(--veda-gold-500)]" />
               <span>समस्त विद्वान मंडल सूची पर लौटें</span>
             </Link>
 
-            <div className="px-3.5 sm:px-8 py-5 sm:py-8 rounded-xl sm:rounded-3xl bg-[#FFF9EF] border border-[#E3D3B3] shadow-xs grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div className="px-3.5 sm:px-8 py-5 sm:py-8 rounded-xl sm:rounded-3xl bg-[var(--veda-surface)] border border-[#E3D3B3] shadow-xs grid grid-cols-1 md:grid-cols-3 gap-8">
               {/* Scholar Side Column */}
               <div className="space-y-5">
                 <div className="relative">
-                  <div className="w-full aspect-square rounded-2xl border border-[#E3D3B3] shadow-sm ring-2 ring-[#D9A441] bg-gradient-to-br from-[#7E0F15] via-[#5A0A0F] to-[#2A0A08] flex flex-col items-center justify-center p-6 text-center select-none">
+                  <div className="w-full aspect-square rounded-2xl border border-[#E3D3B3] shadow-sm ring-2 ring-[var(--veda-gold-500)] bg-gradient-to-br from-[var(--veda-red-800)] via-[var(--veda-red-900)] to-[#2A0A08] flex flex-col items-center justify-center p-6 text-center select-none">
                     <span className="font-devanagari text-6xl sm:text-7xl font-bold text-[#FFE9B0] drop-shadow-sm leading-none">
                       {selectedScholar.monogram || selectedScholar.name.charAt(0)}
                     </span>
-                    <span className="mt-3 text-xs font-devanagari text-[#FEF7E7]/85 max-w-[14rem] leading-snug">
+                    <span className="mt-3 text-xs font-devanagari text-[var(--veda-cream-100)]/85 max-w-[14rem] leading-snug">
                       {selectedScholar.tradition}
                     </span>
                   </div>
-                  <span className="absolute bottom-2 right-2 text-xs font-bold bg-[#7E0F15] text-white px-3 py-1 rounded-full shadow-2xs border border-[#D9A441]">
+                  <span className="absolute bottom-2 right-2 text-xs font-bold bg-[var(--veda-red-800)] text-white px-3 py-1 rounded-full shadow-2xs border border-[var(--veda-gold-500)]">
                     {selectedScholar.badge}
                   </span>
                 </div>
 
-                <div className="p-4 rounded-2xl bg-[#FFF6E0] border border-[#E3D3B3] space-y-2 text-xs">
+                <div className="p-4 rounded-2xl bg-[var(--veda-cream-150)] border border-[#E3D3B3] space-y-2 text-xs">
                   <p className="text-[#6B5A4A]">
-                    <strong className="text-[#2A1A12]">कालखंड:</strong> {selectedScholar.period}
+                    <strong className="text-[var(--veda-ink-900)]">कालखंड:</strong> {selectedScholar.period}
                   </p>
                   <p className="text-[#6B5A4A]">
-                    <strong className="text-[#2A1A12]">परंपरा:</strong> {selectedScholar.tradition}
+                    <strong className="text-[var(--veda-ink-900)]">परंपरा:</strong> {selectedScholar.tradition}
                   </p>
                   <p className="text-[#6B5A4A]">
-                    <strong className="text-[#2A1A12]">प्रमाणन:</strong> Veda Library विद्वत समीक्षा परिषद
+                    <strong className="text-[var(--veda-ink-900)]">प्रमाणन:</strong> Veda Library विद्वत समीक्षा परिषद
                   </p>
                 </div>
 
@@ -424,7 +416,7 @@ export default function ScholarsPage() {
                     {selectedScholar.disciplines.map((d, didx) => (
                       <span
                         key={didx}
-                        className="text-xs font-semibold px-2.5 py-1 rounded-full bg-[#FFF6E0] text-[#2A1A12] border border-[#D9A441]"
+                        className="text-xs font-semibold px-2.5 py-1 rounded-full bg-[var(--veda-cream-150)] text-[var(--veda-ink-900)] border border-[var(--veda-gold-500)]"
                       >
                         {d}
                       </span>
@@ -436,7 +428,7 @@ export default function ScholarsPage() {
               {/* Scholar Main Details & Timeline */}
               <div className="md:col-span-2 space-y-6">
                 <div>
-                  <h2 className="font-serif text-2xl sm:text-3xl font-bold text-[#2A1A12]">
+                  <h2 className="font-serif text-2xl sm:text-3xl font-bold text-[var(--veda-ink-900)]">
                     {selectedScholar.name}
                   </h2>
                   <p className="text-sm font-semibold text-[#8A5A00] mt-1">
@@ -446,7 +438,7 @@ export default function ScholarsPage() {
 
                 {/* Bio */}
                 <div className="space-y-2">
-                  <h3 className="font-serif text-base font-bold text-[#2A1A12]">
+                  <h3 className="font-serif text-base font-bold text-[var(--veda-ink-900)]">
                     जीवन परिचय एवं वैदिक योगदान
                   </h3>
                   <p className="text-sm font-devanagari text-[#6B5A4A] leading-relaxed">
@@ -456,17 +448,17 @@ export default function ScholarsPage() {
 
                 {/* Accredited Works List */}
                 <div className="space-y-3 pt-2">
-                  <h3 className="font-serif text-base font-bold text-[#2A1A12] flex items-center gap-2">
-                    <BookOpen className="w-4 h-4 text-[#D9A441]" />
+                  <h3 className="font-serif text-base font-bold text-[var(--veda-ink-900)] flex items-center gap-2">
+                    <BookOpen className="w-4 h-4 text-[var(--veda-gold-500)]" />
                     <span>प्रमुख ग्रन्थ, संहिता भाष्य एवं अनुक्रमणी (Accredited Works)</span>
                   </h3>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                     {selectedScholar.works.map((w, idx) => (
                       <div
                         key={idx}
-                        className="p-3.5 rounded-xl bg-[#FFF9EF] border border-[#E3D3B3] hover:border-[#D9A441] shadow-2xs text-xs font-semibold text-[#2A1A12] flex items-center gap-2.5 transition-colors"
+                        className="p-3.5 rounded-xl bg-[var(--veda-surface)] border border-[#E3D3B3] hover:border-[var(--veda-gold-500)] shadow-2xs text-xs font-semibold text-[var(--veda-ink-900)] flex items-center gap-2.5 transition-colors"
                       >
-                        <span className="w-2 h-2 rounded-full bg-[#D9A441] shrink-0" />
+                        <span className="w-2 h-2 rounded-full bg-[var(--veda-gold-500)] shrink-0" />
                         <span>{w}</span>
                       </div>
                     ))}
@@ -476,19 +468,19 @@ export default function ScholarsPage() {
                 {/* Biographical Timeline */}
                 {selectedScholar.timeline && (
                   <div className="space-y-4 pt-4 border-t border-[#E3D3B3]">
-                    <h3 className="font-serif text-lg font-bold text-[#2A1A12] flex items-center gap-2">
-                      <Milestone className="w-4 h-4 text-[#D9A441]" />
+                    <h3 className="font-serif text-lg font-bold text-[var(--veda-ink-900)] flex items-center gap-2">
+                      <Milestone className="w-4 h-4 text-[var(--veda-gold-500)]" />
                       <span>ऐतिहासिक जीवन यात्रा एवं कालक्रम (Biographical Timeline)</span>
                     </h3>
-                    <div className="relative pl-6 border-l-2 border-[#D9A441]/40 space-y-5">
+                    <div className="relative pl-6 border-l-2 border-[var(--veda-gold-500)]/40 space-y-5">
                       {selectedScholar.timeline.map((item, tidx) => (
                         <div key={tidx} className="relative group">
-                          <div className="absolute -left-[31px] top-1.5 w-3.5 h-3.5 rounded-full bg-[#7E0F15] text-white border-2 border-white shadow-2xs group-hover:scale-125 transition-transform" />
+                          <div className="absolute -left-[31px] top-1.5 w-3.5 h-3.5 rounded-full bg-[var(--veda-red-800)] text-white border-2 border-white shadow-2xs group-hover:scale-125 transition-transform" />
                           <div className="flex flex-wrap items-center gap-2">
-                            <span className="text-[13px] font-mono font-bold px-2 py-0.5 rounded bg-stone-100 text-[#2A1A12] border border-[#E3D3B3]">
+                            <span className="text-[13px] font-mono font-bold px-2 py-0.5 rounded bg-stone-100 text-[var(--veda-ink-900)] border border-[#E3D3B3]">
                               {item.era}
                             </span>
-                            <h4 className="font-serif text-sm font-bold text-[#2A1A12]">
+                            <h4 className="font-serif text-sm font-bold text-[var(--veda-ink-900)]">
                               {item.title}
                             </h4>
                           </div>
@@ -514,27 +506,27 @@ export default function ScholarsPage() {
                   onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); e.currentTarget.click(); } }}
                   key={s.slug}
                   onClick={() => navigate(`/scholars/${s.slug}`)}
-                  className="group p-5 rounded-[16px] bg-[#FFF9EF] border border-[#E3D3B3] hover:border-[#D9A441] shadow-[0_2px_8px_rgba(120,60,10,0.06)] hover:-translate-y-0.5 transition-all cursor-pointer flex flex-col items-center text-center justify-between"
+                  className="group p-5 rounded-[16px] bg-[var(--veda-surface)] border border-[#E3D3B3] hover:border-[var(--veda-gold-500)] shadow-[0_2px_8px_rgba(120,60,10,0.06)] hover:-translate-y-0.5 transition-[color,background-color,border-color,box-shadow,transform] cursor-pointer flex flex-col items-center text-center justify-between"
                 >
                   <div className="flex flex-col items-center">
                     <div
                       aria-hidden="true"
-                      className="w-16 h-16 rounded-full bg-gradient-to-br from-[#7E0F15] to-[#4A080C] text-[#FFE9B0] font-devanagari text-2xl font-bold flex items-center justify-center ring-2 ring-[#D9A441] ring-offset-2 ring-offset-[#FFF9EF] shadow-xs select-none"
+                      className="w-16 h-16 rounded-full bg-gradient-to-br from-[var(--veda-red-800)] to-[#4A080C] text-[#FFE9B0] font-devanagari text-2xl font-bold flex items-center justify-center ring-2 ring-[var(--veda-gold-500)] ring-offset-2 ring-offset-[#FFF9EF] shadow-xs select-none"
                     >
                       {s.monogram || s.name.charAt(0)}
                     </div>
-                    <h3 className="mt-3 font-serif text-[18px] font-bold text-[#7E0F15] leading-snug">
+                    <h3 className="mt-3 font-serif text-[18px] font-bold text-[var(--veda-red-800)] leading-snug">
                       {s.name}
                     </h3>
                     <p className="mt-1 text-[13px] font-medium text-[#6B5A4A] line-clamp-2">
                       {s.badge}
                     </p>
-                    <p className="mt-2 text-[12.5px] text-[#3A2A1E] font-devanagari line-clamp-2 leading-relaxed">
+                    <p className="mt-2 text-[12.5px] text-[var(--veda-ink-700)] font-devanagari line-clamp-2 leading-relaxed">
                       {s.bio}
                     </p>
                   </div>
 
-                  <span className="mt-4 inline-flex items-center gap-1.5 px-4 py-1.5 rounded-[8px] border border-[#E3D3B3] bg-[#FFF6E0] group-hover:bg-[#7E0F15] group-hover:border-[#7E0F15] group-hover:text-white text-[13px] font-semibold text-[#7E0F15] transition-colors">
+                  <span className="mt-4 inline-flex items-center gap-1.5 px-4 py-1.5 rounded-[8px] border border-[#E3D3B3] bg-[var(--veda-cream-150)] group-hover:bg-[var(--veda-red-800)] group-hover:border-[var(--veda-red-800)] group-hover:text-white text-[13px] font-semibold text-[var(--veda-red-800)] transition-colors">
                     {isHindi ? "प्रोफ़ाइल देखें" : "View Profile"}
                     <ArrowRight className="w-3.5 h-3.5" />
                   </span>
@@ -542,18 +534,18 @@ export default function ScholarsPage() {
               ))}
             </div>
 
-            <aside className="lg:col-span-3 rounded-[16px] border border-[#E3D3B3] bg-[#FFF6E0] p-5 shadow-[0_2px_8px_rgba(120,60,10,0.06)] space-y-3">
-              <h2 className="font-serif text-[19px] font-bold text-[#7E0F15]">
+            <aside className="lg:col-span-3 rounded-[16px] border border-[#E3D3B3] bg-[var(--veda-cream-150)] p-5 shadow-[0_2px_8px_rgba(120,60,10,0.06)] space-y-3">
+              <h2 className="font-serif text-[19px] font-bold text-[var(--veda-red-800)]">
                 {isHindi ? "वेद लाइब्रेरी के बारे में" : "About Veda Library"}
               </h2>
-              <p className="text-[13.5px] text-[#3A2A1E] leading-relaxed">
+              <p className="text-[13.5px] text-[var(--veda-ink-700)] leading-relaxed">
                 {isHindi
                   ? "वैदिक ज्ञान, संहिताओं और प्रामाणिक भाष्यों को सहज रूप में संरक्षित और प्रस्तुत करने वाला डिजिटल मंच।"
                   : "A dedicated platform to preserve and share the wisdom of the Vedas, supporting spiritual and intellectual growth for all."}
               </p>
               <Link
                 to="/about"
-                className="inline-flex items-center gap-1.5 min-h-[40px] px-5 rounded-[8px] bg-[#7E0F15] hover:bg-[#5A0A0F] text-white text-[13.5px] font-semibold transition-colors"
+                className="inline-flex items-center gap-1.5 min-h-[40px] px-5 rounded-[8px] bg-[var(--veda-red-800)] hover:bg-[var(--veda-red-900)] text-white text-[13.5px] font-semibold transition-colors"
               >
                 {isHindi ? "और जानें" : "Learn More"}
                 <ArrowRight className="w-4 h-4" />

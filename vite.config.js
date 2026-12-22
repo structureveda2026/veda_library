@@ -9,11 +9,16 @@ export default defineConfig({
     rolldownOptions: {
       output: {
         manualChunks(id) {
-          if (id.includes("node_modules/react") || id.includes("node_modules/react-dom") || id.includes("node_modules/react-router")) {
+          const normalized = id.replace(/\\/g, "/");
+          if (normalized.includes("node_modules/react") || normalized.includes("node_modules/react-dom") || normalized.includes("node_modules/react-router")) {
             return "react-vendor";
           }
-          if (id.includes("node_modules/lucide-react")) {
+          if (normalized.includes("node_modules/lucide-react")) {
             return "ui-icons";
+          }
+          if (normalized.includes("/src/data/scriptures/") && !normalized.endsWith("/index.js")) {
+            const name = normalized.split("/").pop().replace(/\.js$/, "");
+            return `scripture-${name}`;
           }
         },
       },

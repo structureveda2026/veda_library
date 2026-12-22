@@ -50,7 +50,7 @@ export default function HomePage({ onOpenSearch }) {
   ];
 
   return (
-    <div className="bg-[#FEF7E7] min-h-screen text-[#3A2A1E]">
+    <div className="bg-[var(--veda-cream-100)] min-h-screen text-[var(--veda-ink-700)]">
       <SEO
         title={
           isHindi
@@ -60,7 +60,7 @@ export default function HomePage({ onOpenSearch }) {
         description={
           isHindi
             ? "ऋग्वेद, यजुर्वेद, सामवेद, अथर्ववेद, उपनिषद, वैदिक मंत्र एवं स्तोत्रों का प्रामाणिक डिजिटल संग्रह।"
-            : "Explore the timeless wisdom of the Vedas, mantras and ancient knowledge. Rigveda, Yajurveda, Samaveda, Atharvaveda, Upanishads & Vedic Literature."
+            : "Read the Vedas and Upanishads, or browse mantras and articles in Veda Library."
         }
         canonical="/"
         schema={homeSchema}

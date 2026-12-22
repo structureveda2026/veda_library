@@ -70,6 +70,7 @@ function ScrollToTop() {
 }
 
 function MainLayout() {
+  const { isHindi } = useLanguage();
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [searchInitialQuery, setSearchInitialQuery] = useState("");
 
@@ -77,6 +78,19 @@ function MainLayout() {
     setSearchInitialQuery(typeof query === "string" ? query : "");
     setIsSearchOpen(true);
   };
+
+  // Warm the lazy SearchModal chunk on idle so the first tap opens instantly
+  useEffect(() => {
+    const preload = () => {
+      import("./components/common/SearchModal.jsx");
+    };
+    if (typeof window.requestIdleCallback === "function") {
+      const id = window.requestIdleCallback(preload);
+      return () => window.cancelIdleCallback(id);
+    }
+    const id = window.setTimeout(preload, 200);
+    return () => window.clearTimeout(id);
+  }, []);
 
   // Global Keyboard shortcut: ⌘K or Ctrl+K opens quick search modal
   useEffect(() => {
@@ -91,7 +105,10 @@ function MainLayout() {
   }, []);
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#FEF7E7] text-[#2A1A12] font-sans antialiased selection:bg-[#D9A441]/30 selection:text-[#2A1A12]">
+    <div className="min-h-screen flex flex-col bg-[var(--veda-cream-100)] text-[var(--veda-ink-900)] font-sans antialiased selection:bg-[var(--veda-gold-500)]/30 selection:text-[var(--veda-ink-900)]">
+      <a href="#main-content" className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[210] focus:rounded focus:bg-white focus:px-4 focus:py-3">
+        {isHindi ? "मुख्य सामग्री पर जाएँ" : "Skip to content"}
+      </a>
       {/* Scroll restoration */}
       <ScrollToTop />
 
@@ -112,8 +129,11 @@ function MainLayout() {
       {/* Sticky Global Header with Direct Clean Page Navigation */}
       <VedaNavbar onOpenSearch={handleOpenSearch} />
 
+      {/* Slim Breadcrumb Strip (populated by active page via Breadcrumb portal) */}
+      <div id="veda-breadcrumb-slot" />
+
       {/* Dynamic View Router */}
-      <main className="flex-1">
+      <main id="main-content" tabIndex={-1} className="flex-1 scroll-mt-24">
         <Suspense fallback={<GlobalLoading />}>
           <Routes>
           {/* ========================================================= */}
@@ -431,7 +451,7 @@ function MainLayout() {
   );
 }
 
-import { LanguageProvider } from "./context/LanguageContext.jsx";
+import { LanguageProvider, useLanguage } from "./context/LanguageContext.jsx";
 
 export default function App() {
   return (

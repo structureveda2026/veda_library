@@ -353,14 +353,14 @@ export default function MantraStotraDetailPage() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-[#FEF7E7]">
+      <div className="min-h-screen bg-[var(--veda-cream-100)]">
         <div className="max-w-[1200px] mx-auto px-4 sm:px-6 py-10 animate-pulse" role="status" aria-live="polite">
           <div className="h-4 w-56 rounded bg-[#F1E6CF]" />
           <div className="mt-8 h-10 w-2/3 rounded bg-[#F1E6CF]" />
           <div className="mt-3 h-5 w-1/2 rounded bg-[#F1E6CF]" />
           <div className="mt-10 grid grid-cols-1 lg:grid-cols-12 gap-6">
-            <div className="lg:col-span-8 h-[360px] rounded-[16px] bg-[#FFF9EF] border border-[#E3D3B3]" />
-            <div className="lg:col-span-4 h-[280px] rounded-[16px] bg-[#FFF9EF] border border-[#E3D3B3]" />
+            <div className="lg:col-span-8 h-[360px] rounded-[16px] bg-[var(--veda-surface)] border border-[#E3D3B3]" />
+            <div className="lg:col-span-4 h-[280px] rounded-[16px] bg-[var(--veda-surface)] border border-[#E3D3B3]" />
           </div>
           <span className="sr-only">{L("Loading…", "लोड हो रहा है…")}</span>
         </div>
@@ -370,7 +370,7 @@ export default function MantraStotraDetailPage() {
 
   if (!mantra) {
     return (
-      <div className="min-h-screen bg-[#FEF7E7]">
+      <div className="min-h-screen bg-[var(--veda-cream-100)]">
         <div className="max-w-[1200px] mx-auto px-4 sm:px-6 pt-5">
           <Breadcrumb
             items={[
@@ -381,8 +381,8 @@ export default function MantraStotraDetailPage() {
           />
         </div>
         <div className="max-w-xl mx-auto px-4 py-16 text-center">
-          <span className="font-serif text-[40px] text-[#D9A441]" aria-hidden="true">ॐ</span>
-          <h1 className="mt-2 font-serif text-[28px] font-bold text-[#7E0F15]">
+          <span className="font-serif text-[40px] text-[var(--veda-gold-500)]" aria-hidden="true">ॐ</span>
+          <h1 className="mt-2 font-serif text-[28px] font-bold text-[var(--veda-red-800)]">
             {L("We couldn't find this text", "यह पाठ नहीं मिला")}
           </h1>
           <p className="mt-3 text-[15px] text-[#6B5A4A] leading-relaxed">
@@ -536,11 +536,11 @@ export default function MantraStotraDetailPage() {
   const MeaningBlock = ({ tone, heading, text, devanagari }) => (
     <div
       className={`rounded-[12px] border px-4 py-3 ${
-        tone === "hi" ? "bg-[#FFF1D6] border-[#F0DDB4]" : tone === "en" ? "bg-[#FFF9EF] border-[#E3D3B3]" : "bg-[#FFF6E0] border-[#E3D3B3]"
+        tone === "hi" ? "bg-[#FFF1D6] border-[#F0DDB4]" : tone === "en" ? "bg-[var(--veda-surface)] border-[#E3D3B3]" : "bg-[var(--veda-cream-150)] border-[#E3D3B3]"
       }`}
     >
       <p className="text-[12px] font-bold uppercase tracking-wider text-[#8A5A00]">{heading}</p>
-      <p className={`mt-1 text-[15px] leading-[1.75] text-[#3A2A1E] ${devanagari ? "font-devanagari" : ""}`}>{text}</p>
+      <p className={`mt-1 text-[15px] leading-[1.75] text-[var(--veda-ink-700)] ${devanagari ? "font-devanagari" : ""}`}>{text}</p>
     </div>
   );
 
@@ -556,7 +556,7 @@ export default function MantraStotraDetailPage() {
   };
 
   const SanskritLines = ({ text }) => (
-    <div className={`font-shloka font-semibold text-center text-[#2A1A12] select-text ${verseFontClass}`}>
+    <div className={`font-shloka font-semibold text-center text-[var(--veda-ink-900)] select-text ${verseFontClass}`}>
       {String(text || "")
         .split("\n")
         .filter((l) => l.trim())
@@ -578,12 +578,12 @@ export default function MantraStotraDetailPage() {
     "inline-flex items-center justify-center gap-2 min-h-[44px] px-4 rounded-full border text-[14px] font-semibold transition-colors cursor-pointer";
 
   return (
-    <div className="bg-[#FEF7E7] min-h-screen text-[#2A1A12]">
+    <div className="bg-[var(--veda-cream-100)] min-h-screen text-[var(--veda-ink-900)]">
       <SEO title={seoTitle} description={seoDescription} canonical={canonicalUrl} schema={jsonLdSchema} />
 
       {toastMsg && (
         <div className="fixed top-[calc(var(--site-header-height,4rem)+0.75rem)] left-1/2 -translate-x-1/2 z-50" role="status">
-          <div className="px-4 py-2.5 rounded-full bg-[#7E0F15] text-white border border-[#D9A441] shadow-xl text-[14px] font-semibold font-devanagari">
+          <div className="px-4 py-2.5 rounded-full bg-[var(--veda-red-800)] text-white border border-[var(--veda-gold-500)] shadow-xl text-[14px] font-semibold font-devanagari">
             {toastMsg}
           </div>
         </div>
@@ -599,10 +599,11 @@ export default function MantraStotraDetailPage() {
             className="w-full h-full object-cover object-center"
           />
           <div className="hidden md:block absolute inset-0 bg-[linear-gradient(90deg,#FBEFD5_0%,rgba(251,239,213,0.85)_18%,rgba(251,239,213,0)_42%)]" />
-          <div className="md:hidden absolute inset-0 bg-[linear-gradient(180deg,rgba(251,239,213,0.92)_0%,rgba(251,239,213,0.78)_60%,rgba(251,239,213,0.58)_100%)]" />
+          <div className="md:hidden absolute inset-0 bg-gradient-to-b from-black/52 via-black/42 to-black/58" />
         </div>
-        <div className="relative max-w-[1200px] mx-auto px-4 sm:px-6 pt-5 pb-12 sm:pb-14">
+        <div className="relative max-w-[1200px] mx-auto px-4 sm:px-6 pt-3 pb-5 md:pt-5 md:pb-14 min-h-[195px] md:min-h-0 flex flex-col justify-center">
           <Breadcrumb
+            onDarkMobile
             items={[
               { label: L("Home", "होम"), path: "/" },
               { label: L("Mantra & Stotra", "मंत्र एवं स्तोत्र"), path: "/library/mantra-stotra" },
@@ -610,17 +611,17 @@ export default function MantraStotraDetailPage() {
               { label: primaryTitle },
             ]}
           />
-          <div className="mt-6 max-w-[660px]">
-            <h1 className="font-serif text-[28px] sm:text-[38px] font-bold text-[#7E0F15] leading-[1.1]!">
+          <div className="mt-3 md:mt-6 max-w-[660px]">
+            <h1 className="font-serif text-[26px] sm:text-[38px] font-bold text-[var(--veda-cream-50)] md:text-[var(--veda-red-800)] drop-shadow-[0_2px_6px_rgba(0,0,0,0.55)] md:drop-shadow-none leading-[1.2] md:leading-[1.1]">
               {primaryTitle}
             </h1>
             {showSecondaryTitle && (
-              <p className="mt-1.5 font-devanagari text-[20px] sm:text-[24px] font-semibold text-[#A0522D]">
+              <p className="mt-1 md:mt-1.5 font-devanagari text-[18px] sm:text-[24px] font-semibold text-[#FCE8B8] md:text-[#A0522D] drop-shadow-[0_1px_4px_rgba(0,0,0,0.55)] md:drop-shadow-none">
                 {secondaryTitle}
               </p>
             )}
             {displaySubtitle && (
-              <p className="mt-2.5 text-[15px] sm:text-[16px] text-[#3A2A1E] leading-relaxed max-w-xl">
+              <p className="mt-1.5 md:mt-2.5 text-[14px] sm:text-[16px] text-white/95 md:text-[var(--veda-ink-700)] drop-shadow-[0_1px_3px_rgba(0,0,0,0.6)] md:drop-shadow-none leading-snug md:leading-relaxed max-w-xl">
                 {displaySubtitle}
               </p>
             )}
@@ -631,8 +632,8 @@ export default function MantraStotraDetailPage() {
                 aria-pressed={isPlayingAudio}
                 className={`inline-flex items-center gap-2 min-h-[40px] px-4 rounded-full border text-[13.5px] font-semibold transition-colors cursor-pointer ${
                   isPlayingAudio
-                    ? "bg-[#7E0F15] border-[#7E0F15] text-white"
-                    : "bg-[#FFF6E0] border-[#D9A441] text-[#7E0F15] hover:bg-[#F7E5B7]"
+                    ? "bg-[var(--veda-red-800)] border-[var(--veda-red-800)] text-white"
+                    : "bg-[var(--veda-cream-150)] border-[var(--veda-gold-500)] text-[var(--veda-red-800)] hover:bg-[#F7E5B7]"
                 }`}
               >
                 <Headphones className="w-4 h-4" aria-hidden="true" />
@@ -644,8 +645,8 @@ export default function MantraStotraDetailPage() {
                 aria-pressed={bookmarked}
                 className={`inline-flex items-center gap-2 min-h-[40px] px-4 rounded-full border text-[13.5px] font-semibold transition-colors cursor-pointer ${
                   bookmarked
-                    ? "bg-[#7E0F15] border-[#7E0F15] text-white"
-                    : "bg-[#FFF9EF] border-[#E3D3B3] text-[#7E0F15] hover:border-[#D9A441]"
+                    ? "bg-[var(--veda-red-800)] border-[var(--veda-red-800)] text-white"
+                    : "bg-[var(--veda-surface)] border-[#E3D3B3] text-[var(--veda-red-800)] hover:border-[var(--veda-gold-500)]"
                 }`}
               >
                 {bookmarked ? <BookmarkCheck className="w-4 h-4" aria-hidden="true" /> : <Bookmark className="w-4 h-4" aria-hidden="true" />}
@@ -654,7 +655,7 @@ export default function MantraStotraDetailPage() {
               <button
                 type="button"
                 onClick={handleShare}
-                className="inline-flex items-center gap-2 min-h-[40px] px-4 rounded-full border bg-[#FFF9EF] border-[#E3D3B3] text-[#7E0F15] hover:border-[#D9A441] text-[13.5px] font-semibold transition-colors cursor-pointer"
+                className="inline-flex items-center gap-2 min-h-[40px] px-4 rounded-full border bg-[var(--veda-surface)] border-[#E3D3B3] text-[var(--veda-red-800)] hover:border-[var(--veda-gold-500)] text-[13.5px] font-semibold transition-colors cursor-pointer"
               >
                 <Share2 className="w-4 h-4" aria-hidden="true" />
                 {L("Share", "साझा करें")}
@@ -662,7 +663,7 @@ export default function MantraStotraDetailPage() {
               <button
                 type="button"
                 onClick={() => window.print()}
-                className="inline-flex items-center gap-2 min-h-[40px] px-4 rounded-full border bg-[#FFF9EF] border-[#E3D3B3] text-[#7E0F15] hover:border-[#D9A441] text-[13.5px] font-semibold transition-colors cursor-pointer"
+                className="inline-flex items-center gap-2 min-h-[40px] px-4 rounded-full border bg-[var(--veda-surface)] border-[#E3D3B3] text-[var(--veda-red-800)] hover:border-[var(--veda-gold-500)] text-[13.5px] font-semibold transition-colors cursor-pointer"
               >
                 <Printer className="w-4 h-4" aria-hidden="true" />
                 {L("Print", "प्रिंट")}
@@ -674,15 +675,15 @@ export default function MantraStotraDetailPage() {
 
       {/* QUICK FACTS */}
       {quickFacts.length > 0 && (
-        <div className="max-w-[1200px] mx-auto px-4 sm:px-6 -mt-7 relative z-10">
+        <div className="max-w-[1200px] mx-auto px-4 sm:px-6 mt-4 md:-mt-7 relative z-10">
           <dl className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3">
             {quickFacts.map(({ label, value, Icon }) => (
-              <div key={label} className="rounded-[12px] border border-[#E3D3B3] bg-[#FFF9EF] p-3.5 shadow-[0_2px_8px_rgba(120,60,10,0.06)]">
+              <div key={label} className="rounded-[12px] border border-[#E3D3B3] bg-[var(--veda-surface)] p-3.5 shadow-[0_2px_8px_rgba(120,60,10,0.06)]">
                 <dt className="flex items-center gap-1.5 text-[12.5px] font-semibold uppercase tracking-wide text-[#8A5A00]">
                   <Icon className="w-3.5 h-3.5" aria-hidden="true" />
                   {label}
                 </dt>
-                <dd className="mt-1 text-[14px] font-semibold text-[#2A1A12] leading-normal line-clamp-2" title={String(value)}>
+                <dd className="mt-1 text-[14px] font-semibold text-[var(--veda-ink-900)] leading-normal line-clamp-2" title={String(value)}>
                   {value}
                 </dd>
               </div>
@@ -697,20 +698,20 @@ export default function MantraStotraDetailPage() {
 
       <div className="max-w-[1200px] mx-auto px-4 sm:px-6 py-10 sm:py-12">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
-          <main className="lg:col-span-8 space-y-8 min-w-0">
+          <div className="lg:col-span-8 space-y-8 min-w-0">
             {/* READER */}
             <section id="text" className="scroll-mt-32 relative pt-4">
-              <div className="rounded-[16px] border-2 border-[#D9A441]/70 bg-[#FFF9EF] shadow-[0_4px_16px_rgba(120,60,10,0.08)] overflow-visible">
+              <div className="rounded-[16px] border-2 border-[var(--veda-gold-500)]/70 bg-[var(--veda-surface)] shadow-[0_4px_16px_rgba(120,60,10,0.08)] overflow-visible">
                 {/* Centered maroon pill badge */}
                 <div className="flex justify-center -mt-4">
-                  <span className="inline-flex items-center px-5 py-1 rounded-full bg-[#7E0F15] text-white font-devanagari text-[13.5px] font-bold shadow-xs">
+                  <span className="inline-flex items-center px-5 py-1 rounded-full bg-[var(--veda-red-800)] text-white font-devanagari text-[13.5px] font-bold shadow-xs">
                     ॥ {L("मूल पाठ", "मूल मंत्र")} ॥
                   </span>
                 </div>
 
                 {/* Language & Font controls */}
                 <div className="flex flex-wrap items-center justify-between gap-3 px-4 sm:px-6 pt-4 pb-3 border-b border-[#EFE3CB]">
-                  <div role="group" aria-label={L("Meaning language", "अर्थ की भाषा")} className="inline-flex items-center p-1 rounded-full bg-[#FFF6E0] border border-[#E3D3B3]">
+                  <div role="group" aria-label={L("Meaning language", "अर्थ की भाषा")} className="inline-flex items-center p-1 rounded-full bg-[var(--veda-cream-150)] border border-[#E3D3B3]">
                     {[
                       { id: "hi", label: L("Hindi", "हिन्दी") },
                       { id: "en", label: "English" },
@@ -723,14 +724,14 @@ export default function MantraStotraDetailPage() {
                         aria-pressed={langMode === opt.id}
                         onClick={() => setLangMode(opt.id)}
                         className={`min-h-[30px] px-3 rounded-full text-[12.5px] font-semibold transition-colors cursor-pointer ${
-                          langMode === opt.id ? "bg-[#7E0F15] text-white" : "text-[#7E0F15] hover:bg-[#F7E5B7]"
+                          langMode === opt.id ? "bg-[var(--veda-red-800)] text-white" : "text-[var(--veda-red-800)] hover:bg-[#F7E5B7]"
                         }`}
                       >
                         {opt.label}
                       </button>
                     ))}
                   </div>
-                  <div role="group" aria-label={L("Text size", "अक्षर आकार")} className="inline-flex items-center p-1 rounded-full bg-[#FFF6E0] border border-[#E3D3B3]">
+                  <div role="group" aria-label={L("Text size", "अक्षर आकार")} className="inline-flex items-center p-1 rounded-full bg-[var(--veda-cream-150)] border border-[#E3D3B3]">
                     {[
                       { id: "normal", label: "A", cls: "text-[12px]" },
                       { id: "large", label: "A", cls: "text-[15px]" },
@@ -743,7 +744,7 @@ export default function MantraStotraDetailPage() {
                         aria-label={`${L("Text size", "अक्षर आकार")} ${opt.id}`}
                         onClick={() => setFontSize(opt.id)}
                         className={`w-7 h-7 rounded-full font-serif font-bold transition-colors cursor-pointer ${opt.cls} ${
-                          fontSize === opt.id ? "bg-[#7E0F15] text-white" : "text-[#7E0F15] hover:bg-[#F7E5B7]"
+                          fontSize === opt.id ? "bg-[var(--veda-red-800)] text-white" : "text-[var(--veda-red-800)] hover:bg-[#F7E5B7]"
                         }`}
                       >
                         {opt.label}
@@ -758,7 +759,7 @@ export default function MantraStotraDetailPage() {
                       {verseList.map((v, vIdx) => (
                         <li key={v.verseNo ?? vIdx} className="rounded-[14px] border border-[#F0DDB4] bg-[#FFFCF5] p-4 sm:p-6">
                           <p className="flex items-center gap-2 text-[12.5px] font-bold uppercase tracking-wider text-[#8A5A00]">
-                            <span className="w-6 h-6 rounded-full bg-[#7E0F15] text-white inline-flex items-center justify-center text-[12px]">
+                            <span className="w-6 h-6 rounded-full bg-[var(--veda-red-800)] text-white inline-flex items-center justify-center text-[12px]">
                               {v.verseNo ?? vIdx + 1}
                             </span>
                             {L("Verse", "श्लोक")}
@@ -799,9 +800,9 @@ export default function MantraStotraDetailPage() {
                       <button
                         type="button"
                         onClick={handleToggleAudio}
-                        className="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-[#FFF6E0] border border-[#D9A441] text-[#7E0F15] text-[13.5px] font-semibold hover:bg-[#F7E5B7] cursor-pointer"
+                        className="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-[var(--veda-cream-150)] border border-[var(--veda-gold-500)] text-[var(--veda-red-800)] text-[13.5px] font-semibold hover:bg-[#F7E5B7] cursor-pointer"
                       >
-                        <span className="w-7 h-7 rounded-full bg-[#7E0F15] text-white inline-flex items-center justify-center">
+                        <span className="w-7 h-7 rounded-full bg-[var(--veda-red-800)] text-white inline-flex items-center justify-center">
                           {isPlayingAudio ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5 ml-0.5" />}
                         </span>
                         {isPlayingAudio ? L("Playing recitation…", "पाठ चल रहा है…") : L("Play Recitation", "सस्वर पाठ सुनें")}
@@ -812,7 +813,7 @@ export default function MantraStotraDetailPage() {
                       <button
                         type="button"
                         onClick={handleCopyAll}
-                        className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg border border-[#E3D3B3] bg-[#FFF6E0] text-[#7E0F15] text-[13px] font-semibold hover:border-[#D9A441] cursor-pointer"
+                        className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg border border-[#E3D3B3] bg-[var(--veda-cream-150)] text-[var(--veda-red-800)] text-[13px] font-semibold hover:border-[var(--veda-gold-500)] cursor-pointer"
                       >
                         {copied ? <Check className="w-3.5 h-3.5 text-emerald-700" /> : <Copy className="w-3.5 h-3.5" />}
                         {copied ? L("Copied", "कॉपी हुआ") : L("Copy Text", "कॉपी करें")}
@@ -820,7 +821,7 @@ export default function MantraStotraDetailPage() {
                       <button
                         type="button"
                         onClick={handleShare}
-                        className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg border border-[#E3D3B3] bg-[#FFF6E0] text-[#7E0F15] text-[13px] font-semibold hover:border-[#D9A441] cursor-pointer"
+                        className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg border border-[#E3D3B3] bg-[var(--veda-cream-150)] text-[var(--veda-red-800)] text-[13px] font-semibold hover:border-[var(--veda-gold-500)] cursor-pointer"
                       >
                         <Share2 className="w-3.5 h-3.5" />
                         {L("Share", "साझा करें")}
@@ -828,7 +829,7 @@ export default function MantraStotraDetailPage() {
                       <button
                         type="button"
                         onClick={handleToggleBookmark}
-                        className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg border border-[#E3D3B3] bg-[#FFF6E0] text-[#7E0F15] text-[13px] font-semibold hover:border-[#D9A441] cursor-pointer"
+                        className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg border border-[#E3D3B3] bg-[var(--veda-cream-150)] text-[var(--veda-red-800)] text-[13px] font-semibold hover:border-[var(--veda-gold-500)] cursor-pointer"
                       >
                         {bookmarked ? <BookmarkCheck className="w-3.5 h-3.5" /> : <Bookmark className="w-3.5 h-3.5" />}
                         {bookmarked ? L("Saved", "सहेजा") : L("Bookmark", "बुकमार्क")}
@@ -841,10 +842,10 @@ export default function MantraStotraDetailPage() {
 
             {/* SHADANGA */}
             {canonFields.length > 0 && (
-              <section id="shadanga" className="scroll-mt-32 rounded-[16px] border border-[#E3D3B3] bg-[#FFF9EF] p-5 sm:p-7">
+              <section id="shadanga" className="scroll-mt-32 rounded-[16px] border border-[#E3D3B3] bg-[var(--veda-surface)] p-5 sm:p-7">
                 <div className="flex items-center gap-3">
-                  <span className="w-7 h-7 rounded-full bg-[#7E0F15] text-white text-[13px] font-bold inline-flex items-center justify-center shrink-0">1</span>
-                  <h2 className="font-serif text-[22px] sm:text-[24px] font-bold text-[#7E0F15]">
+                  <span className="w-7 h-7 rounded-full bg-[var(--veda-red-800)] text-white text-[13px] font-bold inline-flex items-center justify-center shrink-0">1</span>
+                  <h2 className="font-serif text-[22px] sm:text-[24px] font-bold text-[var(--veda-red-800)]">
                     {L("Shadanga — The Six Limbs", "षडङ्ग विनियोग")}
                   </h2>
                 </div>
@@ -858,10 +859,10 @@ export default function MantraStotraDetailPage() {
                     return (
                       <div key={f.key} className="rounded-[12px] border border-[#E3D3B3] bg-[#FFFCF5] p-4">
                         <dt className="flex items-center gap-2 text-[12.5px] font-bold uppercase tracking-wide text-[#8A5A00]">
-                          <span className="w-6 h-6 rounded-full bg-[#FFE9B0] text-[#7E0F15] inline-flex items-center justify-center text-[12px]">{i + 1}</span>
+                          <span className="w-6 h-6 rounded-full bg-[#FFE9B0] text-[var(--veda-red-800)] inline-flex items-center justify-center text-[12px]">{i + 1}</span>
                           {f.label}
                         </dt>
-                        <dd className="mt-2 font-devanagari text-[15px] font-semibold text-[#2A1A12] leading-snug">{pv}</dd>
+                        <dd className="mt-2 font-devanagari text-[15px] font-semibold text-[var(--veda-ink-900)] leading-snug">{pv}</dd>
                         {sv && sv.trim().toLowerCase() !== String(pv).trim().toLowerCase() && (
                           <dd className="mt-0.5 text-[13px] text-[#6B5A4A]">{sv}</dd>
                         )}
@@ -875,11 +876,11 @@ export default function MantraStotraDetailPage() {
             {/* VIDHI / CHANTING GUIDE */}
             {vidhiFields.length > 0 && (
               <section id="vidhi" className="scroll-mt-32 relative pt-3">
-                <div className="rounded-[16px] border border-[#E3D3B3] bg-[#FFF6E0] p-5 sm:p-7">
-                  <span className="inline-flex items-center px-4 py-1 rounded-full bg-[#7E0F15] text-white text-[13px] font-bold -mt-9 mb-3 shadow-xs">
+                <div className="rounded-[16px] border border-[#E3D3B3] bg-[var(--veda-cream-150)] p-5 sm:p-7">
+                  <span className="inline-flex items-center px-4 py-1 rounded-full bg-[var(--veda-red-800)] text-white text-[13px] font-bold -mt-9 mb-3 shadow-xs">
                     {L("Chanting Guide", "जप विधि")}
                   </span>
-                  <h2 className="font-serif text-[22px] sm:text-[24px] font-bold text-[#7E0F15]">{L("Japa Vidhi", "जप एवं पाठ विधि")}</h2>
+                  <h2 className="font-serif text-[22px] sm:text-[24px] font-bold text-[var(--veda-red-800)]">{L("Japa Vidhi", "जप एवं पाठ विधि")}</h2>
                 <dl className="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-x-6 divide-y divide-[#F0DDB4] sm:divide-y-0">
                   {vidhiFields.map((f) => {
                     const pv = pickLang(f.data);
@@ -887,7 +888,7 @@ export default function MantraStotraDetailPage() {
                     return (
                       <div key={f.key} className={`py-3 sm:border-b sm:border-[#F0DDB4] ${f.wide ? "sm:col-span-2" : ""}`}>
                         <dt className="text-[13px] font-semibold text-[#8A5A00]">{f.label}</dt>
-                        <dd className="mt-0.5 font-devanagari text-[15px] text-[#2A1A12]">{pv}</dd>
+                        <dd className="mt-0.5 font-devanagari text-[15px] text-[var(--veda-ink-900)]">{pv}</dd>
                         {sv && sv.trim().toLowerCase() !== String(pv).trim().toLowerCase() && (
                           <dd className="text-[13px] text-[#6B5A4A]">{sv}</dd>
                         )}
@@ -901,10 +902,10 @@ export default function MantraStotraDetailPage() {
 
             {/* BENEFITS */}
             {benefits.length > 0 && (
-              <section id="benefits" className="scroll-mt-32 rounded-[16px] border border-[#E3D3B3] bg-[#FFF9EF] p-5 sm:p-7">
+              <section id="benefits" className="scroll-mt-32 rounded-[16px] border border-[#E3D3B3] bg-[var(--veda-surface)] p-5 sm:p-7">
                 <div className="flex items-center gap-3">
-                  <span className="w-7 h-7 rounded-full bg-[#7E0F15] text-white text-[13px] font-bold inline-flex items-center justify-center shrink-0">2</span>
-                  <h2 className="font-serif text-[22px] sm:text-[24px] font-bold text-[#7E0F15]">{L("Benefits of Recitation", "पाठ के लाभ")}</h2>
+                  <span className="w-7 h-7 rounded-full bg-[var(--veda-red-800)] text-white text-[13px] font-bold inline-flex items-center justify-center shrink-0">2</span>
+                  <h2 className="font-serif text-[22px] sm:text-[24px] font-bold text-[var(--veda-red-800)]">{L("Benefits of Recitation", "पाठ के लाभ")}</h2>
                 </div>
                 <ul className="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-3">
                   {benefits.map((b, idx) => {
@@ -913,37 +914,37 @@ export default function MantraStotraDetailPage() {
                     return (
                       <li key={idx} className="rounded-[12px] border border-[#F0DDB4] bg-[#FFF1D6]/60 p-4">
                         {cat && (
-                          <span className="inline-block px-2.5 py-0.5 rounded-full bg-[#7E0F15] text-white text-[12px] font-bold">{cat}</span>
+                          <span className="inline-block px-2.5 py-0.5 rounded-full bg-[var(--veda-red-800)] text-white text-[12px] font-bold">{cat}</span>
                         )}
-                        <p className="mt-2 font-devanagari text-[15px] leading-relaxed text-[#2A1A12]">{pv}</p>
+                        <p className="mt-2 font-devanagari text-[15px] leading-relaxed text-[var(--veda-ink-900)]">{pv}</p>
                       </li>
                     );
                   })}
                 </ul>
                 {hasRemedy && (
-                  <div className="mt-4 rounded-[12px] border-l-4 border-[#D9A441] bg-[#FFF6E0] px-4 py-3">
-                    <p className="flex items-center gap-1.5 text-[13px] font-bold text-[#7E0F15]">
+                  <div className="mt-4 rounded-[12px] border-l-4 border-[var(--veda-gold-500)] bg-[var(--veda-cream-150)] px-4 py-3">
+                    <p className="flex items-center gap-1.5 text-[13px] font-bold text-[var(--veda-red-800)]">
                       <Compass className="w-4 h-4" aria-hidden="true" /> {L("Jyotish remedy", "ज्योतिषीय उपाय")}
                     </p>
-                    <p className="mt-1 font-devanagari text-[15px] leading-relaxed text-[#2A1A12]">{mantra.astrologicalRemedy}</p>
+                    <p className="mt-1 font-devanagari text-[15px] leading-relaxed text-[var(--veda-ink-900)]">{mantra.astrologicalRemedy}</p>
                   </div>
                 )}
               </section>
             )}
             {!benefits.length && hasRemedy && (
-              <section className="rounded-[16px] border border-[#E3D3B3] border-l-4 border-l-[#D9A441] bg-[#FFF9EF] p-5 sm:p-7">
-                <h2 className="flex items-center gap-2 font-serif text-[22px] font-bold text-[#7E0F15]">
+              <section className="rounded-[16px] border border-[#E3D3B3] border-l-4 border-l-[var(--veda-gold-500)] bg-[var(--veda-surface)] p-5 sm:p-7">
+                <h2 className="flex items-center gap-2 font-serif text-[22px] font-bold text-[var(--veda-red-800)]">
                   <Compass className="w-5 h-5" aria-hidden="true" /> {L("Jyotish remedy", "ज्योतिषीय उपाय")}
                 </h2>
-                <p className="mt-2 font-devanagari text-[15px] leading-relaxed text-[#2A1A12]">{mantra.astrologicalRemedy}</p>
+                <p className="mt-2 font-devanagari text-[15px] leading-relaxed text-[var(--veda-ink-900)]">{mantra.astrologicalRemedy}</p>
               </section>
             )}
 
             {/* SOURCE */}
-            <section id="source" className="scroll-mt-32 rounded-[16px] border border-[#E3D3B3] bg-[#FFF9EF] p-5 sm:p-7">
+            <section id="source" className="scroll-mt-32 rounded-[16px] border border-[#E3D3B3] bg-[var(--veda-surface)] p-5 sm:p-7">
               <div className="flex items-center gap-3">
-                <span className="w-7 h-7 rounded-full bg-[#7E0F15] text-white text-[13px] font-bold inline-flex items-center justify-center shrink-0">3</span>
-                <h2 className="font-serif text-[22px] sm:text-[24px] font-bold text-[#7E0F15]">{L("Source & Citation", "स्रोत एवं संदर्भ")}</h2>
+                <span className="w-7 h-7 rounded-full bg-[var(--veda-red-800)] text-white text-[13px] font-bold inline-flex items-center justify-center shrink-0">3</span>
+                <h2 className="font-serif text-[22px] sm:text-[24px] font-bold text-[var(--veda-red-800)]">{L("Source & Citation", "स्रोत एवं संदर्भ")}</h2>
               </div>
               <dl className="mt-4 divide-y divide-[#F0DDB4] text-[14.5px]">
                 {[
@@ -958,22 +959,22 @@ export default function MantraStotraDetailPage() {
                   .map(([k, v]) => (
                     <div key={k} className="grid grid-cols-3 gap-3 py-2.5">
                       <dt className="font-semibold text-[#6B5A4A]">{k}</dt>
-                      <dd className="col-span-2 text-[#2A1A12] font-devanagari">{v}</dd>
+                      <dd className="col-span-2 text-[var(--veda-ink-900)] font-devanagari">{v}</dd>
                     </div>
                   ))}
               </dl>
-              <p className="mt-4 inline-flex items-center gap-1.5 text-[13.5px] text-[#2A1A12]">
+              <p className="mt-4 inline-flex items-center gap-1.5 text-[13.5px] text-[var(--veda-ink-900)]">
                 <CheckCircle2 className="w-4 h-4 text-emerald-700" aria-hidden="true" />
                 {L("Reviewed by the Veda Library editorial board", "वेद लाइब्रेरी सम्पादकीय मण्डल द्वारा समीक्षित")}
               </p>
             </section>
-          </main>
+          </div>
 
           {/* SIDEBAR */}
           <aside className="lg:col-span-4 space-y-5 lg:sticky lg:top-[88px]">
             {/* Contents Card (matching Reference Image 1) */}
-            <div className="rounded-[14px] border border-[#E3D3B3] bg-[#FFF9EF] overflow-hidden shadow-[0_2px_8px_rgba(120,60,10,0.06)]">
-              <div className="bg-[#7E0F15] px-4 py-3 text-white font-serif text-[17px] font-bold">
+            <div className="rounded-[14px] border border-[#E3D3B3] bg-[var(--veda-surface)] overflow-hidden shadow-[0_2px_8px_rgba(120,60,10,0.06)]">
+              <div className="bg-[var(--veda-red-800)] px-4 py-3 text-white font-serif text-[17px] font-bold">
                 {L("Contents", "विषय-सूची")}
               </div>
               <ul className="divide-y divide-[#F0DDB4]">
@@ -981,16 +982,16 @@ export default function MantraStotraDetailPage() {
                   <li key={item.href}>
                     <a
                       href={item.href}
-                      className="flex items-center gap-2.5 px-4 py-2.5 text-[14px] font-medium text-[#3A2A1E] hover:bg-[#FFF6E0] hover:text-[#7E0F15] transition-colors"
+                      className="flex items-center gap-2.5 px-4 py-2.5 text-[14px] font-medium text-[var(--veda-ink-700)] hover:bg-[var(--veda-cream-150)] hover:text-[var(--veda-red-800)] transition-colors"
                     >
-                      <span className="w-1.5 h-1.5 rounded-full bg-[#D9A441] shrink-0" aria-hidden="true" />
+                      <span className="w-1.5 h-1.5 rounded-full bg-[var(--veda-gold-500)] shrink-0" aria-hidden="true" />
                       <span>{item.label}</span>
                     </a>
                   </li>
                 ))}
               </ul>
             </div>
-            <div className="rounded-[16px] border border-[#D9A441]/70 bg-[#FFF9EF] p-5 text-center shadow-[0_6px_18px_rgba(120,60,10,0.08)]">
+            <div className="rounded-[16px] border border-[var(--veda-gold-500)]/70 bg-[var(--veda-surface)] p-5 text-center shadow-[0_6px_18px_rgba(120,60,10,0.08)]">
               <p className="text-[12.5px] font-bold uppercase tracking-wider text-[#8A5A00]">{L("Japa counter", "जप गणना")}</p>
               <button
                 type="button"
@@ -1007,7 +1008,7 @@ export default function MantraStotraDetailPage() {
                   />
                 </svg>
                 <span className="relative flex flex-col items-center justify-center h-full">
-                  <span className="font-serif text-[38px] font-bold text-[#7E0F15] leading-none">{japaCount}</span>
+                  <span className="font-serif text-[38px] font-bold text-[var(--veda-red-800)] leading-none">{japaCount}</span>
                   <span className="mt-1 text-[12.5px] text-[#6B5A4A]">/ {japaTarget}</span>
                 </span>
               </button>
@@ -1020,7 +1021,7 @@ export default function MantraStotraDetailPage() {
                     aria-pressed={japaTarget === n}
                     onClick={() => { setJapaTarget(n); setJapaCount(0); }}
                     className={`min-h-[32px] px-3 rounded-full border text-[13px] font-semibold cursor-pointer ${
-                      japaTarget === n ? "bg-[#7E0F15] border-[#7E0F15] text-white" : "bg-[#FFF6E0] border-[#E3D3B3] text-[#7E0F15]"
+                      japaTarget === n ? "bg-[var(--veda-red-800)] border-[var(--veda-red-800)] text-white" : "bg-[var(--veda-cream-150)] border-[#E3D3B3] text-[var(--veda-red-800)]"
                     }`}
                   >
                     {n}
@@ -1028,13 +1029,13 @@ export default function MantraStotraDetailPage() {
                 ))}
               </div>
               <div className="mt-4 flex items-center justify-between text-[13px] text-[#6B5A4A] border-t border-[#F0DDB4] pt-3">
-                <span>{L("Malas done", "पूर्ण माला")}: <strong className="text-[#2A1A12]">{malasDone}</strong></span>
+                <span>{L("Malas done", "पूर्ण माला")}: <strong className="text-[var(--veda-ink-900)]">{malasDone}</strong></span>
                 <span className="flex items-center gap-1">
                   <button
                     type="button"
                     onClick={() => setJapaSound((s) => !s)}
                     aria-label={japaSound ? L("Mute bell", "घंटी बंद") : L("Unmute bell", "घंटी चालू")}
-                    className="w-8 h-8 inline-flex items-center justify-center rounded-full hover:bg-[#F7E5B7] text-[#7E0F15] cursor-pointer"
+                    className="w-8 h-8 inline-flex items-center justify-center rounded-full hover:bg-[#F7E5B7] text-[var(--veda-red-800)] cursor-pointer"
                   >
                     {japaSound ? <Volume2 className="w-4 h-4" aria-hidden="true" /> : <VolumeX className="w-4 h-4" aria-hidden="true" />}
                   </button>
@@ -1042,7 +1043,7 @@ export default function MantraStotraDetailPage() {
                     type="button"
                     onClick={() => { setJapaCount(0); setMalasDone(0); }}
                     aria-label={L("Reset counter", "गणना रीसेट करें")}
-                    className="w-8 h-8 inline-flex items-center justify-center rounded-full hover:bg-[#F7E5B7] text-[#7E0F15] cursor-pointer"
+                    className="w-8 h-8 inline-flex items-center justify-center rounded-full hover:bg-[#F7E5B7] text-[var(--veda-red-800)] cursor-pointer"
                   >
                     <RotateCcw className="w-4 h-4" aria-hidden="true" />
                   </button>
@@ -1050,8 +1051,8 @@ export default function MantraStotraDetailPage() {
               </div>
             </div>
 
-            <div className="rounded-[16px] border border-[#E3D3B3] bg-[#FFF9EF] p-5">
-              <h2 className="font-serif text-[18px] font-bold text-[#7E0F15]">{L("Explore more", "और देखें")}</h2>
+            <div className="rounded-[16px] border border-[#E3D3B3] bg-[var(--veda-surface)] p-5">
+              <h2 className="font-serif text-[18px] font-bold text-[var(--veda-red-800)]">{L("Explore more", "और देखें")}</h2>
               <ul className="mt-3 space-y-1">
                 {[
                   deityHubPath ? { to: deityHubPath, label: L(`More for ${deityHubLabel}`, `${deityHubLabel} — और पाठ`) } : null,
@@ -1062,7 +1063,7 @@ export default function MantraStotraDetailPage() {
                   .filter(Boolean)
                   .map((l) => (
                     <li key={l.to}>
-                      <Link to={l.to} className="flex items-center justify-between min-h-[40px] px-2 -mx-2 rounded-[10px] text-[14.5px] font-semibold text-[#2A1A12] hover:bg-[#FFF1D6] hover:text-[#7E0F15]">
+                      <Link to={l.to} className="flex items-center justify-between min-h-[40px] px-2 -mx-2 rounded-[10px] text-[14.5px] font-semibold text-[var(--veda-ink-900)] hover:bg-[#FFF1D6] hover:text-[var(--veda-red-800)]">
                         <span className="truncate">{l.label}</span>
                         <ChevronRight className="w-4 h-4 text-[#B8893A] shrink-0" aria-hidden="true" />
                       </Link>
@@ -1075,7 +1076,7 @@ export default function MantraStotraDetailPage() {
                     <Link
                       key={t}
                       to={`/library/mantra-stotra?tag=${encodeURIComponent(t)}`}
-                      className="inline-flex items-center gap-1 min-h-[30px] px-3 rounded-full bg-[#FFF6E0] border border-[#E3D3B3] text-[12.5px] font-semibold text-[#6B5A4A] hover:text-[#7E0F15] hover:border-[#D9A441]"
+                      className="inline-flex items-center gap-1 min-h-[30px] px-3 rounded-full bg-[var(--veda-cream-150)] border border-[#E3D3B3] text-[12.5px] font-semibold text-[#6B5A4A] hover:text-[var(--veda-red-800)] hover:border-[var(--veda-gold-500)]"
                     >
                       <Tag className="w-3 h-3" aria-hidden="true" />
                       {t}
@@ -1090,7 +1091,7 @@ export default function MantraStotraDetailPage() {
 
       {/* RELATED */}
       {relatedMantras.length > 0 && (
-        <section id="related" className="scroll-mt-32 border-t border-[#E3D3B3] bg-[#FFF6E0]">
+        <section id="related" className="scroll-mt-32 border-t border-[#E3D3B3] bg-[var(--veda-cream-150)]">
           <div className="max-w-[1200px] mx-auto px-4 sm:px-6 py-12 sm:py-14">
             <OrnateHeading
               title={L("You may also chant", "ये पाठ भी करें")}
@@ -1109,9 +1110,9 @@ export default function MantraStotraDetailPage() {
                   <Link
                     key={rel.id}
                     to={`/library/mantra-stotra/${rel.slug}`}
-                    className="group flex flex-col rounded-[16px] border border-[#E3D3B3] bg-[#FFF9EF] overflow-hidden hover:border-[#D9A441] hover:shadow-[0_10px_24px_rgba(120,60,10,0.12)] transition-all"
+                    className="group flex flex-col rounded-[16px] border border-[#E3D3B3] bg-[var(--veda-surface)] overflow-hidden hover:border-[var(--veda-gold-500)] hover:shadow-[0_10px_24px_rgba(120,60,10,0.12)] transition-[color,background-color,border-color,box-shadow,transform]"
                   >
-                    <div className="relative h-36 overflow-hidden bg-[#2A1A12]">
+                    <div className="relative h-36 overflow-hidden bg-[var(--veda-ink-900)]">
                       <img
                         src={relImg}
                         onError={handleImageError(DEFAULT_ALTAR_FALLBACK)}
@@ -1125,9 +1126,9 @@ export default function MantraStotraDetailPage() {
                       </span>
                     </div>
                     <div className="p-4 flex-1 flex flex-col">
-                      <h3 className="font-serif text-[17px] font-bold text-[#7E0F15] leading-snug! line-clamp-2">{relTitle}</h3>
+                      <h3 className="font-serif text-[17px] font-bold text-[var(--veda-red-800)] leading-snug! line-clamp-2">{relTitle}</h3>
                       <p className="mt-1 text-[13.5px] text-[#6B5A4A] line-clamp-2">{pickLang(rel.subtitle)}</p>
-                      <span className="mt-auto pt-3 inline-flex items-center gap-1 text-[14px] font-semibold text-[#7E0F15]">
+                      <span className="mt-auto pt-3 inline-flex items-center gap-1 text-[14px] font-semibold text-[var(--veda-red-800)]">
                         {L("Read", "पाठ करें")} <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" aria-hidden="true" />
                       </span>
                     </div>

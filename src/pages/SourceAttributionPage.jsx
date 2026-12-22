@@ -116,12 +116,12 @@ export default function SourceAttributionPage() {
       content: (
         <ul className="grid grid-cols-1 md:grid-cols-2 gap-3">
           {sourceFields.map((item) => (
-            <li key={item.field} className="rounded-[14px] border border-[#E3D3B3] bg-[#FEF7E7] p-4">
-              <span className="flex items-center gap-2 font-semibold text-[#7E0F15]">
+            <li key={item.field} className="rounded-[14px] border border-[#E3D3B3] bg-[var(--veda-cream-100)] p-4">
+              <span className="flex items-center gap-2 font-semibold text-[var(--veda-red-800)]">
                 <CheckCircle2 className="w-4.5 h-4.5 text-[#2E7D32] shrink-0" aria-hidden="true" />
                 {item.field}
               </span>
-              <p className="mt-1.5 text-[14px] text-[#3A2A1E] leading-relaxed">{item.desc}</p>
+              <p className="mt-1.5 text-[14px] text-[var(--veda-ink-700)] leading-relaxed">{item.desc}</p>
             </li>
           ))}
         </ul>

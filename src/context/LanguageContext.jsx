@@ -79,12 +79,12 @@ export const TRANSLATIONS = {
       en: "वेदाः सर्वज्ञानस्य आधारः ॥",
     },
     heroDesc: {
-      hi: "वेदों, उपनिषदों, मंत्रों और प्राचीन भारतीय ज्ञान परंपरा का प्रामाणिक संग्रह।",
-      en: "Explore the timeless wisdom of the Vedas, mantras and ancient knowledge.",
+      hi: "वेद और उपनिषद् पढ़ें या मंत्र और लेख खोजें।",
+      en: "Read the Vedas and Upanishads, or browse mantras and articles.",
     },
     heroSearchPlaceholder: {
-      hi: "मंत्र, सूक्त, ऋषि खोजें (जैसे गायत्री, ऋग्वेद, अग्नि)...",
-      en: "Search mantra, sukta, rishi (e.g. Gayatri, Rigveda, Agni)...",
+      hi: "मंत्र, सूक्त, ऋषि खोजें (जैसे गायत्री, ऋग्वेद, अग्नि)…",
+      en: "Search mantra, sukta, rishi (e.g. Gayatri, Rigveda, Agni)…",
     },
     searchBtn: {
       hi: "खोजें",
@@ -99,8 +99,8 @@ export const TRANSLATIONS = {
       en: "Instant Matches",
     },
     searching: {
-      hi: "खोज रहे हैं...",
-      en: "Searching...",
+      hi: "खोज रहे हैं…",
+      en: "Searching…",
     },
     viewAllResults: {
       hi: "सभी परिणाम देखें",
@@ -187,12 +187,12 @@ export const TRANSLATIONS = {
       en: "Join Veda Library",
     },
     newsletterPromise: {
-      hi: "हर सप्ताह एक मंत्र, अर्थ सहित — सीधे आपके इनबॉक्स में।",
-      en: "One mantra every week, with meaning — straight to your inbox.",
+      hi: "हर सप्ताह एक मंत्र, अर्थ सहित: सीधे आपके इनबॉक्स में।",
+      en: "One mantra every week, with meaning: straight to your inbox.",
     },
     newsletterPlaceholder: {
-      hi: "अपना ईमेल लिखें...",
-      en: "Enter your email...",
+      hi: "अपना ईमेल लिखें…",
+      en: "Enter your email…",
     },
     subscribeBtn: {
       hi: "सदस्य बनें",
@@ -215,6 +215,7 @@ export const TRANSLATIONS = {
 
 const LANG_PREF_KEY = "veda_lang_pref";
 const LANG_BANNER_DISMISSED_KEY = "veda_lang_banner_dismissed";
+const LANG_BANNER_TTL_MS = 30 * 24 * 60 * 60 * 1000; // 30 days
 
 function detectInitialLanguage() {
   try {
@@ -234,7 +235,13 @@ export function LanguageProvider({ children }) {
   const [isLanguageModalOpen, setIsLanguageModalOpen] = useState(false);
   const [showLanguageBanner, setShowLanguageBanner] = useState(() => {
     try {
-      return !localStorage.getItem(LANG_BANNER_DISMISSED_KEY);
+      const raw = localStorage.getItem(LANG_BANNER_DISMISSED_KEY);
+      if (!raw) return true;
+      const ts = Number(raw);
+      if (!Number.isFinite(ts) || Date.now() - ts > LANG_BANNER_TTL_MS) {
+        return true;
+      }
+      return false;
     } catch {
       return true;
     }
@@ -258,7 +265,7 @@ export function LanguageProvider({ children }) {
   const dismissLanguageBanner = () => {
     setShowLanguageBanner(false);
     try {
-      localStorage.setItem(LANG_BANNER_DISMISSED_KEY, "true");
+      localStorage.setItem(LANG_BANNER_DISMISSED_KEY, String(Date.now()));
       if (!localStorage.getItem(LANG_PREF_KEY)) {
         localStorage.setItem(LANG_PREF_KEY, language);
       }

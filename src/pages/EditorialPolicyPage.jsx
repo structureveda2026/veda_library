@@ -120,24 +120,24 @@ export default function EditorialPolicyPage() {
       title: t("विशुद्ध देवनागरी एवं त्रिविध भाषा नीति", "Devanagari script & three-language policy"),
       content: (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-          <div className="rounded-[14px] border border-[#E3D3B3] bg-[#FEF7E7] p-4">
-            <p className="flex items-center gap-2 font-semibold text-[#7E0F15]">
+          <div className="rounded-[14px] border border-[#E3D3B3] bg-[var(--veda-cream-100)] p-4">
+            <p className="flex items-center gap-2 font-semibold text-[var(--veda-red-800)]">
               <AlertCircle className="w-4.5 h-4.5" aria-hidden="true" />
               {t("मूल संस्कृत केवल देवनागरी में", "Sacred Sanskrit: Devanagari only")}
             </p>
-            <p className="mt-2 text-[14.5px] text-[#3A2A1E] leading-relaxed">
+            <p className="mt-2 text-[14.5px] text-[var(--veda-ink-700)] leading-relaxed">
               {t(
                 "वेदमंत्र, सूक्त, स्तोत्र और उपनिषद केवल विशुद्ध देवनागरी लिपि में प्रस्तुत किए जाते हैं। पवित्र संस्कृत मंत्रों के लिए रोमन/IAST लिप्यंतरण का उपयोग नहीं किया जाता ताकि मंत्रों की ध्वनि-शुचिता और उच्चारण-परंपरा सुरक्षित रहे।",
                 "Sacred mantras, suktas, and stotras are rendered in pure Devanagari script. Roman/IAST transliteration is omitted in sacred verses to preserve traditional phonetics and chanting sanctity.",
               )}
             </p>
           </div>
-          <div className="rounded-[14px] border border-[#E3D3B3] bg-[#FEF7E7] p-4">
-            <p className="flex items-center gap-2 font-semibold text-[#7E0F15]">
+          <div className="rounded-[14px] border border-[#E3D3B3] bg-[var(--veda-cream-100)] p-4">
+            <p className="flex items-center gap-2 font-semibold text-[var(--veda-red-800)]">
               <CheckCircle2 className="w-4.5 h-4.5" aria-hidden="true" />
               {t("त्रिविध भाषा भावार्थ", "Three translation formats")}
             </p>
-            <ul className="mt-2 space-y-1.5 text-[14.5px] text-[#3A2A1E] leading-relaxed">
+            <ul className="mt-2 space-y-1.5 text-[14.5px] text-[var(--veda-ink-700)] leading-relaxed">
               <li><strong>हिन्दी (Hindi):</strong> {t("पद-पाठ, अन्वय और आध्यात्मिक भावार्थ।", "word division, prose order and spiritual meaning.")}</li>
               <li><strong>English:</strong> {t("स्पष्ट और अकादमिक दृष्टि से सटीक अंग्रेजी अनुवाद।", "a clear, academically accurate translation.")}</li>
               <li><strong>{t("सरल हिंग्लिश (Hinglish):", "Simple Hinglish:")}</strong> {t("युवाओं व वैश्विक जिज्ञासुओं हेतु सहज रोमन-हिन्दी व्याख्या।", "an easy Roman-Hindi explanation for young and global readers.")}</li>
@@ -153,7 +153,7 @@ export default function EditorialPolicyPage() {
       content: (
         <div className="overflow-x-auto rounded-[14px] border border-[#E3D3B3]">
           <table className="w-full text-left text-[14.5px]">
-            <thead className="bg-[#FFF1D6] text-[#7E0F15]">
+            <thead className="bg-[#FFF1D6] text-[var(--veda-red-800)]">
               <tr>
                 <th scope="col" className="px-4 py-3 font-semibold w-[160px]">{t("भूमिका", "Role")}</th>
                 <th scope="col" className="px-4 py-3 font-semibold">{t("अधिकार", "What they can do")}</th>
@@ -162,8 +162,8 @@ export default function EditorialPolicyPage() {
             <tbody>
               {ROLES.map((r) => (
                 <tr key={r.role} className="border-t border-[#EFE2C6] bg-[#FFFBF3]">
-                  <th scope="row" className="px-4 py-3 font-semibold text-[#2A1A12] align-top">{r.role}</th>
-                  <td className="px-4 py-3 text-[#3A2A1E] leading-relaxed">{isHindi ? r.hi : r.en}</td>
+                  <th scope="row" className="px-4 py-3 font-semibold text-[var(--veda-ink-900)] align-top">{r.role}</th>
+                  <td className="px-4 py-3 text-[var(--veda-ink-700)] leading-relaxed">{isHindi ? r.hi : r.en}</td>
                 </tr>
               ))}
             </tbody>
@@ -213,9 +213,9 @@ export default function EditorialPolicyPage() {
               <SectionTitle className="mb-3"><span id="review-process">{t("सामग्री समीक्षा प्रक्रिया", "Content Review Process")}</span></SectionTitle>
               <ol className="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-5 gap-2.5">
                 {STAGES.map((st, i) => (
-                  <li key={st.step} className="relative rounded-[14px] border border-[#E8D4A8] bg-[#FFF9EF] p-3 text-center">
-                    <span className="mx-auto w-8 h-8 rounded-full bg-[#7E0F15] text-white text-sm font-bold inline-flex items-center justify-center">{i + 1}</span>
-                    <p className="mt-1.5 font-serif text-[15px] font-bold text-[#2A1A12]">{isHindi ? st.stepHi : st.step}</p>
+                  <li key={st.step} className="relative rounded-[14px] border border-[#E8D4A8] bg-[var(--veda-surface)] p-3 text-center">
+                    <span className="mx-auto w-8 h-8 rounded-full bg-[var(--veda-red-800)] text-white text-sm font-bold inline-flex items-center justify-center">{i + 1}</span>
+                    <p className="mt-1.5 font-serif text-[15px] font-bold text-[var(--veda-ink-900)]">{isHindi ? st.stepHi : st.step}</p>
                     <p className="mt-0.5 text-[12.5px] text-[#8A5A00] font-semibold">{isHindi ? st.roleHi : st.roleEn}</p>
                     <p className="mt-1 text-[13px] text-[#5A4636] leading-snug">{isHindi ? st.descHi : st.descEn}</p>
                   </li>
@@ -224,15 +224,15 @@ export default function EditorialPolicyPage() {
             </section>
             <aside className="rounded-[14px] border border-[#E8D4A8] bg-[#FFF1D6]/60 p-4 sm:p-5 sm:flex sm:items-center sm:justify-between sm:gap-6">
               <div>
-              <p className="flex items-center gap-2 font-serif text-[18px] font-bold text-[#7E0F15]">
+              <p className="flex items-center gap-2 font-serif text-[18px] font-bold text-[var(--veda-red-800)]">
                 <Flag className="w-4.5 h-4.5" aria-hidden="true" />
                 {t("त्रुटि की सूचना दें", "Reporting Errors")}
               </p>
-              <p className="mt-1.5 text-[14px] text-[#3A2A1E] leading-relaxed">
+              <p className="mt-1.5 text-[14px] text-[var(--veda-ink-700)] leading-relaxed">
                 {t("किसी पाठ, अनुवाद या स्रोत में त्रुटि दिखे तो हमें बताएँ। हमारी टीम 24–48 घंटों में जाँच करती है।", "Found an error in a text, translation or source? Tell us and our team will check it within 24–48 hours.")}
               </p>
               </div>
-              <Link to="/contact" className="mt-3 sm:mt-0 shrink-0 inline-flex min-h-[44px] items-center gap-2 rounded-full bg-[#7E0F15] px-4 text-[14px] font-semibold text-white hover:bg-[#5A0A0F] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D9A441]">
+              <Link to="/contact" className="mt-3 sm:mt-0 shrink-0 inline-flex min-h-[44px] items-center gap-2 rounded-full bg-[var(--veda-red-800)] px-4 text-[14px] font-semibold text-white hover:bg-[var(--veda-red-900)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--veda-gold-500)]">
                 {t("त्रुटि रिपोर्ट करें", "Report an Issue")} <ArrowRight className="w-4 h-4" aria-hidden="true" />
               </Link>
             </aside>

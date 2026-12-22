@@ -906,7 +906,7 @@ export default function MantraStotraHubPage() {
       return (
         <article
           key={m.id}
-          className="group flex gap-4 rounded-[14px] border border-[#E3D3B3] bg-[#FFF9EF] p-3 sm:p-4 hover:border-[#D9A441] hover:shadow-[0_6px_18px_rgba(120,60,10,0.10)] transition-all"
+          className="group flex gap-4 rounded-[14px] border border-[#E3D3B3] bg-[var(--veda-surface)] p-3 sm:p-4 hover:border-[var(--veda-gold-500)] hover:shadow-[0_6px_18px_rgba(120,60,10,0.10)] transition-[color,background-color,border-color,box-shadow,transform]"
         >
           <Link to={detailHref(m)} className="shrink-0 w-20 h-20 sm:w-24 sm:h-24 rounded-[12px] overflow-hidden bg-[#F1E6CF]">
             <img
@@ -922,18 +922,18 @@ export default function MantraStotraHubPage() {
               {typeBadge(m)} · {pick(m.deity)}
             </p>
             <Link to={detailHref(m)}>
-              <h3 className="mt-0.5 font-serif text-[17px] sm:text-[18px] font-bold text-[#7E0F15] leading-snug! line-clamp-1 group-hover:underline underline-offset-4">
+              <h3 className="mt-0.5 font-serif text-[17px] sm:text-[18px] font-bold text-[var(--veda-red-800)] leading-snug! line-clamp-1 group-hover:underline underline-offset-4">
                 {title}
               </h3>
             </Link>
             {line && (
-              <p className="mt-1 font-shloka text-[14.5px] text-[#3A2A1E] line-clamp-1">{line}</p>
+              <p className="mt-1 font-shloka text-[14.5px] text-[var(--veda-ink-700)] line-clamp-1">{line}</p>
             )}
             <div className="mt-2 flex items-center justify-between gap-3 text-[13px] text-[#6B5A4A]">
               <span className="truncate">
                 {verseCount > 1 ? `${verseCount} ${L("verses", "श्लोक")}` : m.sourceRef || ""}
               </span>
-              <Link to={detailHref(m)} className="shrink-0 inline-flex items-center gap-1 font-semibold text-[#7E0F15]">
+              <Link to={detailHref(m)} className="shrink-0 inline-flex items-center gap-1 font-semibold text-[var(--veda-red-800)]">
                 {L("Read", "पाठ करें")} <ArrowRight className="w-4 h-4" aria-hidden="true" />
               </Link>
             </div>
@@ -945,9 +945,9 @@ export default function MantraStotraHubPage() {
     return (
       <article
         key={m.id}
-        className="group flex flex-col rounded-[16px] border border-[#E3D3B3] bg-[#FFF9EF] overflow-hidden shadow-[0_1px_2px_rgba(60,30,10,0.06)] hover:border-[#D9A441] hover:shadow-[0_10px_24px_rgba(120,60,10,0.12)] hover:-translate-y-0.5 transition-all duration-300"
+        className="group flex flex-col rounded-[16px] border border-[#E3D3B3] bg-[var(--veda-surface)] overflow-hidden shadow-[0_1px_2px_rgba(60,30,10,0.06)] hover:border-[var(--veda-gold-500)] hover:shadow-[0_10px_24px_rgba(120,60,10,0.12)] hover:-translate-y-0.5 transition-[color,background-color,border-color,box-shadow,transform] duration-300"
       >
-        <Link to={detailHref(m)} className="relative block h-44 overflow-hidden bg-[#2A1A12]">
+        <Link to={detailHref(m)} className="relative block h-44 overflow-hidden bg-[var(--veda-ink-900)]">
           <img
             src={itemImage(m)}
             onError={handleImageError(DEFAULT_ALTAR_FALLBACK)}
@@ -955,12 +955,12 @@ export default function MantraStotraHubPage() {
             loading="lazy"
             className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#2A1A12]/70 via-transparent to-transparent" />
-          <span className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-[#FFF6E0] border border-[#D9A441] text-[#7E0F15] text-[12px] font-bold">
+          <div className="absolute inset-0 bg-gradient-to-t from-[var(--veda-ink-900)]/70 via-transparent to-transparent" />
+          <span className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-[var(--veda-cream-150)] border border-[var(--veda-gold-500)] text-[var(--veda-red-800)] text-[12px] font-bold">
             {typeBadge(m)}
           </span>
           {verseCount > 1 && (
-            <span className="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-[#2A1A12]/70 text-[#FFF6E0] text-[12px] font-semibold">
+            <span className="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-[var(--veda-ink-900)]/70 text-[var(--veda-cream-150)] text-[12px] font-semibold">
               {verseCount} {L("verses", "श्लोक")}
             </span>
           )}
@@ -971,13 +971,13 @@ export default function MantraStotraHubPage() {
         </Link>
         <div className="flex flex-col flex-1 p-4 sm:p-5">
           <Link to={detailHref(m)}>
-            <h3 className="font-serif text-[18px] font-bold text-[#7E0F15] leading-snug! line-clamp-2 group-hover:underline underline-offset-4">
+            <h3 className="font-serif text-[18px] font-bold text-[var(--veda-red-800)] leading-snug! line-clamp-2 group-hover:underline underline-offset-4">
               {title}
             </h3>
           </Link>
           {showAlt && <p className="mt-0.5 text-[13.5px] text-[#6B5A4A] line-clamp-1">{altTitle}</p>}
           {line && (
-            <p className="mt-3 rounded-[10px] bg-[#FFF1D6] border border-[#F0DDB4] px-3 py-2 font-shloka text-[15px] leading-relaxed text-[#3A2A1E] line-clamp-2">
+            <p className="mt-3 rounded-[10px] bg-[#FFF1D6] border border-[#F0DDB4] px-3 py-2 font-shloka text-[15px] leading-relaxed text-[var(--veda-ink-700)] line-clamp-2">
               {line}
             </p>
           )}
@@ -988,8 +988,8 @@ export default function MantraStotraHubPage() {
               aria-label={isPlaying ? L("Stop audio", "ध्वनि रोकें") : L("Listen", "सुनें")}
               className={`inline-flex items-center gap-1.5 min-h-[44px] sm:min-h-[36px] px-3 rounded-full border text-[13px] font-semibold transition-colors cursor-pointer ${
                 isPlaying
-                  ? "bg-[#7E0F15] border-[#7E0F15] text-white"
-                  : "bg-[#FFF6E0] border-[#E3D3B3] text-[#7E0F15] hover:border-[#D9A441]"
+                  ? "bg-[var(--veda-red-800)] border-[var(--veda-red-800)] text-white"
+                  : "bg-[var(--veda-cream-150)] border-[#E3D3B3] text-[var(--veda-red-800)] hover:border-[var(--veda-gold-500)]"
               }`}
             >
               <Volume2 className="w-4 h-4" aria-hidden="true" />
@@ -997,7 +997,7 @@ export default function MantraStotraHubPage() {
             </button>
             <Link
               to={detailHref(m)}
-              className="inline-flex items-center gap-1.5 min-h-[36px] px-4 rounded-full bg-[#7E0F15] hover:bg-[#5A0A0F] text-white text-[13.5px] font-semibold transition-colors"
+              className="inline-flex items-center gap-1.5 min-h-[36px] px-4 rounded-full bg-[var(--veda-red-800)] hover:bg-[var(--veda-red-900)] text-white text-[13.5px] font-semibold transition-colors"
             >
               {L("Read Text", "पाठ पढ़ें")} <ArrowRight className="w-4 h-4" aria-hidden="true" />
             </Link>
@@ -1019,7 +1019,7 @@ export default function MantraStotraHubPage() {
   })();
 
   const FilterChip = ({ children, onClear }) => (
-    <span className="inline-flex items-center gap-1.5 pl-3 pr-1.5 py-1 rounded-full bg-[#FFF6E0] border border-[#D9A441] text-[13px] font-semibold text-[#7E0F15]">
+    <span className="inline-flex items-center gap-1.5 pl-3 pr-1.5 py-1 rounded-full bg-[var(--veda-cream-150)] border border-[var(--veda-gold-500)] text-[13px] font-semibold text-[var(--veda-red-800)]">
       {children}
       <button
         type="button"
@@ -1033,7 +1033,7 @@ export default function MantraStotraHubPage() {
   );
 
   return (
-    <div className="bg-[#FEF7E7] min-h-screen text-[#2A1A12]">
+    <div className="bg-[var(--veda-cream-100)] min-h-screen text-[var(--veda-ink-900)]">
       <SEO
         title={`${heroHeading} | Veda Library`}
         description={tagline}
@@ -1042,8 +1042,8 @@ export default function MantraStotraHubPage() {
 
       {toastMessage && (
         <div className="fixed top-[calc(var(--site-header-height,4rem)+0.75rem)] left-1/2 -translate-x-1/2 z-50" role="status">
-          <div className="flex items-center gap-2 px-4 py-2.5 rounded-full bg-[#FFF9EF] text-[#2A1A12] border border-[#D9A441] shadow-xl text-[13.5px] font-semibold">
-            <Sparkles className="w-4 h-4 text-[#D9A441]" aria-hidden="true" />
+          <div className="flex items-center gap-2 px-4 py-2.5 rounded-full bg-[var(--veda-surface)] text-[var(--veda-ink-900)] border border-[var(--veda-gold-500)] shadow-xl text-[13.5px] font-semibold">
+            <Sparkles className="w-4 h-4 text-[var(--veda-gold-500)]" aria-hidden="true" />
             <span>{toastMessage}</span>
           </div>
         </div>
@@ -1054,28 +1054,28 @@ export default function MantraStotraHubPage() {
         <div className="absolute inset-y-0 right-0 w-full md:w-[58%]" aria-hidden="true">
           <img src={bannerMantraSunrise} alt="" className="w-full h-full object-cover object-center" />
           <div className="hidden md:block absolute inset-0 bg-[linear-gradient(90deg,#FBEFD5_0%,rgba(251,239,213,0.85)_18%,rgba(251,239,213,0)_42%)]" />
-          <div className="md:hidden absolute inset-0 bg-[linear-gradient(180deg,rgba(251,239,213,0.92)_0%,rgba(251,239,213,0.78)_60%,rgba(251,239,213,0.58)_100%)]" />
+          <div className="md:hidden absolute inset-0 bg-gradient-to-b from-black/52 via-black/42 to-black/58" />
         </div>
-        <div className="relative max-w-[1200px] mx-auto px-4 sm:px-6 pt-5 pb-16 sm:pb-20">
-          <Breadcrumb items={breadcrumbItems} />
-          <div className="mt-6 max-w-[580px]">
-            <h1 className="font-serif text-[30px] sm:text-[42px] font-bold text-[#7E0F15] leading-[1.08]! tracking-[-0.01em]">
+        <div className="relative max-w-[1200px] mx-auto px-4 sm:px-6 pt-3 pb-5 md:pt-5 md:pb-20 min-h-[195px] md:min-h-0 flex flex-col justify-center">
+          <Breadcrumb items={breadcrumbItems} onDarkMobile />
+          <div className="mt-2.5 md:mt-6 max-w-[580px]">
+            <h1 className="font-serif text-[26px] sm:text-[42px] font-bold text-[var(--veda-cream-50)] md:text-[var(--veda-red-800)] drop-shadow-[0_2px_6px_rgba(0,0,0,0.55)] md:drop-shadow-none leading-[1.2] md:leading-[1.08] tracking-[-0.01em]">
               {heroHeading}
             </h1>
-            <p className="mt-2.5 text-[16px] sm:text-[18px] text-[#3A2A1E] font-medium leading-relaxed">
+            <p className="mt-1.5 md:mt-2.5 text-[14px] sm:text-[18px] text-white/95 md:text-[var(--veda-ink-700)] drop-shadow-[0_1px_3px_rgba(0,0,0,0.6)] md:drop-shadow-none font-medium leading-snug md:leading-relaxed">
               {tagline}
             </p>
-            <p className="mt-3 font-shloka text-[18px] sm:text-[20px] text-[#A0522D]" lang="sa">
-              <span className="text-[#C8902E] mr-1.5">॥</span>
+            <p className="mt-2 md:mt-3 font-shloka text-[15px] sm:text-[20px] text-[#FCE8B8] md:text-[#A0522D] drop-shadow-[0_1px_4px_rgba(0,0,0,0.6)] md:drop-shadow-none" lang="sa">
+              <span className="text-[var(--veda-gold-500)] md:text-[#C8902E] mr-1.5">॥</span>
               मन्त्राः जीवनस्य प्रकाशः
-              <span className="text-[#C8902E] ml-1.5">॥</span>
+              <span className="text-[var(--veda-gold-500)] md:text-[#C8902E] ml-1.5">॥</span>
             </p>
           </div>
         </div>
       </section>
 
       {/* 5 CATEGORY ICON TABS */}
-      <div className="max-w-[1060px] mx-auto px-4 sm:px-6 -mt-8 relative z-10">
+      <div className="max-w-[1060px] mx-auto px-4 sm:px-6 mt-4 md:-mt-8 relative z-10">
         <div className="grid grid-cols-2 sm:grid-cols-5 gap-3">
           {HERO_TABS.map(({ id, en, hi, Icon, action, isActive }) => (
             <button
@@ -1083,10 +1083,10 @@ export default function MantraStotraHubPage() {
               type="button"
               aria-pressed={isActive}
               onClick={action}
-              className={`flex flex-col items-center justify-center gap-2 rounded-[12px] border px-3 py-4 text-center transition-all cursor-pointer ${
+              className={`flex flex-col items-center justify-center gap-2 rounded-[12px] border px-3 py-4 text-center transition-[color,background-color,border-color,box-shadow,transform] cursor-pointer ${
                 isActive
-                  ? "bg-[#7E0F15] border-[#7E0F15] text-white shadow-[0_8px_20px_rgba(126,15,21,0.25)]"
-                  : "bg-[#FFF9EF] border-[#E3D3B3] text-[#7E0F15] hover:border-[#D9A441] hover:bg-[#FFF6E0] shadow-[0_2px_8px_rgba(120,60,10,0.06)]"
+                  ? "bg-[var(--veda-red-800)] border-[var(--veda-red-800)] text-white shadow-[0_8px_20px_rgba(126,15,21,0.25)]"
+                  : "bg-[var(--veda-surface)] border-[#E3D3B3] text-[var(--veda-red-800)] hover:border-[var(--veda-gold-500)] hover:bg-[var(--veda-cream-150)] shadow-[0_2px_8px_rgba(120,60,10,0.06)]"
               }`}
             >
               <Icon className={`w-6 h-6 ${isActive ? "text-[#FFE9B0]" : "text-[#8A5A00]"}`} aria-hidden="true" />
@@ -1107,14 +1107,14 @@ export default function MantraStotraHubPage() {
               onChange={(e) => setSearchInput(e.target.value)}
               aria-label={L("Search mantras and stotras", "मंत्र एवं स्तोत्र खोजें")}
               placeholder={L("Search mantras...", "मंत्र खोजें...")}
-              className="w-full min-h-[46px] pl-11 pr-10 rounded-[10px] bg-[#FFFDF8] border border-[#E3D3B3] text-[15px] text-[#2A1A12] placeholder:text-[#8B7A68] shadow-[0_2px_6px_rgba(120,60,10,0.05)] focus:outline-none focus:ring-2 focus:ring-[#D9A441] font-devanagari"
+              className="w-full min-h-[46px] pl-11 pr-10 rounded-[10px] bg-[#FFFDF8] border border-[#E3D3B3] text-[15px] text-[var(--veda-ink-900)] placeholder:text-[#8B7A68] shadow-[0_2px_6px_rgba(120,60,10,0.05)] focus:outline-none focus:ring-2 focus:ring-[var(--veda-gold-500)] font-devanagari"
             />
             {searchInput && (
               <button
                 type="button"
                 onClick={handleClearSearch}
                 aria-label={L("Clear search", "खोज साफ़ करें")}
-                className="absolute right-2.5 top-1/2 -translate-y-1/2 w-7 h-7 inline-flex items-center justify-center rounded-full text-[#8B7A68] hover:text-[#2A1A12] cursor-pointer"
+                className="absolute right-2.5 top-1/2 -translate-y-1/2 w-7 h-7 inline-flex items-center justify-center rounded-full text-[#8B7A68] hover:text-[var(--veda-ink-900)] cursor-pointer"
               >
                 <X className="w-4 h-4" aria-hidden="true" />
               </button>
@@ -1122,7 +1122,7 @@ export default function MantraStotraHubPage() {
           </div>
           <button
             type="submit"
-            className="min-h-[46px] px-7 rounded-[10px] bg-[#7E0F15] hover:bg-[#5A0A0F] text-white text-[14.5px] font-semibold shadow-xs transition-colors cursor-pointer shrink-0"
+            className="min-h-[46px] px-7 rounded-[10px] bg-[var(--veda-red-800)] hover:bg-[var(--veda-red-900)] text-white text-[14.5px] font-semibold shadow-xs transition-colors cursor-pointer shrink-0"
           >
             {L("Search", "खोजें")}
           </button>
@@ -1134,8 +1134,8 @@ export default function MantraStotraHubPage() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
           {/* LEFT SIDEBAR: BROWSE BY CATEGORY + QUOTE */}
           <aside className="lg:col-span-4 xl:col-span-3 space-y-5">
-            <div className="rounded-[14px] border border-[#E3D3B3] bg-[#FFF9EF] overflow-hidden shadow-[0_2px_8px_rgba(120,60,10,0.06)]">
-              <div className="bg-[#7E0F15] px-4 py-3 text-white font-serif text-[17px] font-bold">
+            <div className="rounded-[14px] border border-[#E3D3B3] bg-[var(--veda-surface)] overflow-hidden shadow-[0_2px_8px_rgba(120,60,10,0.06)]">
+              <div className="bg-[var(--veda-red-800)] px-4 py-3 text-white font-serif text-[17px] font-bold">
                 {L("Browse by Category", "श्रेणी के अनुसार")}
               </div>
               <ul className="divide-y divide-[#F0DDB4]">
@@ -1148,8 +1148,8 @@ export default function MantraStotraHubPage() {
                         onClick={() => updateParams({ deity: deity.id })}
                         className={`w-full flex items-center gap-3 px-4 py-2.5 text-left text-[14px] transition-colors cursor-pointer ${
                           active
-                            ? "bg-[#FFF1D6] text-[#7E0F15] font-bold"
-                            : "text-[#3A2A1E] hover:bg-[#FFF6E0] hover:text-[#7E0F15] font-medium"
+                            ? "bg-[#FFF1D6] text-[var(--veda-red-800)] font-bold"
+                            : "text-[var(--veda-ink-700)] hover:bg-[var(--veda-cream-150)] hover:text-[var(--veda-red-800)] font-medium"
                         }`}
                       >
                         {deity.imageUrl ? (
@@ -1157,10 +1157,10 @@ export default function MantraStotraHubPage() {
                             src={deity.imageUrl}
                             onError={handleImageError(DEFAULT_ALTAR_FALLBACK)}
                             alt=""
-                            className="w-6 h-6 rounded-full object-cover border border-[#D9A441]/50 shrink-0"
+                            className="w-6 h-6 rounded-full object-cover border border-[var(--veda-gold-500)]/50 shrink-0"
                           />
                         ) : (
-                          <span className="w-6 h-6 rounded-full bg-[#FFE9B0] text-[#7E0F15] inline-flex items-center justify-center text-[12px] font-serif shrink-0">
+                          <span className="w-6 h-6 rounded-full bg-[#FFE9B0] text-[var(--veda-red-800)] inline-flex items-center justify-center text-[12px] font-serif shrink-0">
                             ॐ
                           </span>
                         )}
@@ -1172,7 +1172,7 @@ export default function MantraStotraHubPage() {
               </ul>
             </div>
 
-            <div className="rounded-[14px] border border-[#E3D3B3] bg-[#FFF6E0] p-5 text-center shadow-[0_1px_4px_rgba(120,60,10,0.05)]">
+            <div className="rounded-[14px] border border-[#E3D3B3] bg-[var(--veda-cream-150)] p-5 text-center shadow-[0_1px_4px_rgba(120,60,10,0.05)]">
               <p className="font-serif italic text-[14.5px] text-[#5A4636] leading-relaxed">
                 {L(
                   "“Mantra is the bridge between the finite and the infinite.”",
@@ -1180,9 +1180,9 @@ export default function MantraStotraHubPage() {
                 )}
               </p>
               <div className="mt-3 flex items-center justify-center gap-2 text-[#C8902E]" aria-hidden="true">
-                <span className="h-px w-8 bg-[#D9A441]/60" />
+                <span className="h-px w-8 bg-[var(--veda-gold-500)]/60" />
                 <Flower2 className="w-4 h-4 text-[#B8893A]" />
-                <span className="h-px w-8 bg-[#D9A441]/60" />
+                <span className="h-px w-8 bg-[var(--veda-gold-500)]/60" />
               </div>
             </div>
           </aside>
@@ -1191,11 +1191,11 @@ export default function MantraStotraHubPage() {
           <div className="lg:col-span-8 xl:col-span-9 min-w-0">
             {/* Ornamental heading */}
             <div className="flex items-center justify-center gap-3 mb-5">
-              <span className="h-px flex-1 max-w-[80px] bg-gradient-to-r from-transparent to-[#D9A441]" aria-hidden="true" />
-              <h2 className="font-serif text-[24px] sm:text-[28px] font-bold text-[#7E0F15] text-center">
+              <span className="h-px flex-1 max-w-[80px] bg-gradient-to-r from-transparent to-[var(--veda-gold-500)]" aria-hidden="true" />
+              <h2 className="font-serif text-[24px] sm:text-[28px] font-bold text-[var(--veda-red-800)] text-center">
                 {isAllType ? L("Featured Mantras", "प्रमुख मंत्र एवं स्तोत्र") : typeDisplayLabel}
               </h2>
-              <span className="h-px flex-1 max-w-[80px] bg-gradient-to-l from-transparent to-[#D9A441]" aria-hidden="true" />
+              <span className="h-px flex-1 max-w-[80px] bg-gradient-to-l from-transparent to-[var(--veda-gold-500)]" aria-hidden="true" />
             </div>
 
             {/* Active filter chips */}
@@ -1212,7 +1212,7 @@ export default function MantraStotraHubPage() {
                 <button
                   type="button"
                   onClick={() => setSearchParams(isAllType ? {} : defaultType === currentType ? {} : { type: currentType })}
-                  className="text-[13px] font-semibold text-[#7E0F15] underline underline-offset-4 cursor-pointer ml-1"
+                  className="text-[13px] font-semibold text-[var(--veda-red-800)] underline underline-offset-4 cursor-pointer ml-1"
                 >
                   {L("Clear all", "सब हटाएँ")}
                 </button>
@@ -1223,13 +1223,13 @@ export default function MantraStotraHubPage() {
             {loading && items.length === 0 ? (
               <div className="space-y-3">
                 {[1, 2, 3, 4, 5, 6].map((k) => (
-                  <div key={k} className="h-24 rounded-[14px] border border-[#E3D3B3] bg-[#FFF9EF] animate-pulse" />
+                  <div key={k} className="h-24 rounded-[14px] border border-[#E3D3B3] bg-[var(--veda-surface)] animate-pulse" />
                 ))}
               </div>
             ) : filteredMantras.length === 0 ? (
-              <div className="rounded-[16px] border border-dashed border-[#D9A441] bg-[#FFF9EF] px-6 py-12 text-center">
-                <span className="font-serif text-[34px] text-[#D9A441]" aria-hidden="true">ॐ</span>
-                <h3 className="mt-2 font-serif text-[22px] font-bold text-[#7E0F15]">
+              <div className="rounded-[16px] border border-dashed border-[var(--veda-gold-500)] bg-[var(--veda-surface)] px-6 py-12 text-center">
+                <span className="font-serif text-[34px] text-[var(--veda-gold-500)]" aria-hidden="true">ॐ</span>
+                <h3 className="mt-2 font-serif text-[22px] font-bold text-[var(--veda-red-800)]">
                   {L("Nothing matches these filters", "इन फ़िल्टर से कोई पाठ नहीं मिला")}
                 </h3>
                 <p className="mt-2 text-[14.5px] text-[#6B5A4A]">
@@ -1256,7 +1256,7 @@ export default function MantraStotraHubPage() {
                     <Link
                       key={m.id || m.slug}
                       to={detailHref(m)}
-                      className="group flex items-center gap-4 rounded-[14px] border border-[#E3D3B3] bg-[#FFF9EF] p-3 sm:p-3.5 hover:border-[#D9A441] hover:bg-[#FFFDF8] hover:shadow-[0_4px_14px_rgba(120,60,10,0.08)] transition-all"
+                      className="group flex items-center gap-4 rounded-[14px] border border-[#E3D3B3] bg-[var(--veda-surface)] p-3 sm:p-3.5 hover:border-[var(--veda-gold-500)] hover:bg-[#FFFDF8] hover:shadow-[0_4px_14px_rgba(120,60,10,0.08)] transition-[color,background-color,border-color,box-shadow,transform]"
                     >
                       <div className="w-24 h-16 sm:w-28 sm:h-20 rounded-[10px] overflow-hidden bg-[#F1E6CF] border border-[#E3D3B3] shrink-0">
                         <img
@@ -1268,11 +1268,11 @@ export default function MantraStotraHubPage() {
                         />
                       </div>
                       <div className="min-w-0 flex-1">
-                        <h3 className="font-serif text-[17px] sm:text-[19px] font-bold text-[#7E0F15] leading-snug line-clamp-1 group-hover:underline underline-offset-4">
+                        <h3 className="font-serif text-[17px] sm:text-[19px] font-bold text-[var(--veda-red-800)] leading-snug line-clamp-1 group-hover:underline underline-offset-4">
                           {title}
                         </h3>
                         {subtitle && (
-                          <p className="mt-0.5 text-[13.5px] sm:text-[14px] text-[#3A2A1E] line-clamp-1">
+                          <p className="mt-0.5 text-[13.5px] sm:text-[14px] text-[var(--veda-ink-700)] line-clamp-1">
                             {subtitle}
                           </p>
                         )}
@@ -1280,7 +1280,7 @@ export default function MantraStotraHubPage() {
                           {tagsList.join("  •  ")}
                         </p>
                       </div>
-                      <ChevronRight className="w-5 h-5 text-[#B8893A] group-hover:text-[#7E0F15] group-hover:translate-x-0.5 transition-all shrink-0" aria-hidden="true" />
+                      <ChevronRight className="w-5 h-5 text-[#B8893A] group-hover:text-[var(--veda-red-800)] group-hover:translate-x-0.5 transition-[color,background-color,border-color,box-shadow,transform] shrink-0" aria-hidden="true" />
                     </Link>
                   );
                 })}
@@ -1295,7 +1295,7 @@ export default function MantraStotraHubPage() {
                   disabled={safePage <= 1}
                   onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
                   aria-label="Previous page"
-                  className="w-9 h-9 rounded-full border border-[#E3D3B3] bg-[#FFF9EF] inline-flex items-center justify-center text-[#7E0F15] disabled:opacity-40 hover:border-[#D9A441] cursor-pointer"
+                  className="w-9 h-9 rounded-full border border-[#E3D3B3] bg-[var(--veda-surface)] inline-flex items-center justify-center text-[var(--veda-red-800)] disabled:opacity-40 hover:border-[var(--veda-gold-500)] cursor-pointer"
                 >
                   <ChevronLeft className="w-4 h-4" />
                 </button>
@@ -1311,8 +1311,8 @@ export default function MantraStotraHubPage() {
                         onClick={() => setCurrentPage(p)}
                         className={`w-9 h-9 rounded-full text-[13.5px] font-bold transition-colors cursor-pointer ${
                           p === safePage
-                            ? "bg-[#7E0F15] text-white"
-                            : "bg-[#FFF9EF] border border-[#E3D3B3] text-[#3A2A1E] hover:border-[#D9A441]"
+                            ? "bg-[var(--veda-red-800)] text-white"
+                            : "bg-[var(--veda-surface)] border border-[#E3D3B3] text-[var(--veda-ink-700)] hover:border-[var(--veda-gold-500)]"
                         }`}
                       >
                         {p}
@@ -1324,7 +1324,7 @@ export default function MantraStotraHubPage() {
                   disabled={safePage >= totalPages}
                   onClick={() => setCurrentPage((p) => Math.min(totalPages, p + 1))}
                   aria-label="Next page"
-                  className="w-9 h-9 rounded-full border border-[#E3D3B3] bg-[#FFF9EF] inline-flex items-center justify-center text-[#7E0F15] disabled:opacity-40 hover:border-[#D9A441] cursor-pointer"
+                  className="w-9 h-9 rounded-full border border-[#E3D3B3] bg-[var(--veda-surface)] inline-flex items-center justify-center text-[var(--veda-red-800)] disabled:opacity-40 hover:border-[var(--veda-gold-500)] cursor-pointer"
                 >
                   <ChevronRight className="w-4 h-4" />
                 </button>
@@ -1334,13 +1334,13 @@ export default function MantraStotraHubPage() {
         </div>
 
         {/* BOTTOM CTA BANNER */}
-        <div className="mt-10 rounded-[16px] border border-[#E3D3B3] bg-[#FFF6E0] p-5 sm:p-6 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-[0_2px_10px_rgba(120,60,10,0.06)]">
+        <div className="mt-10 rounded-[16px] border border-[#E3D3B3] bg-[var(--veda-cream-150)] p-5 sm:p-6 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-[0_2px_10px_rgba(120,60,10,0.06)]">
           <div className="flex items-center gap-4">
-            <span className="w-12 h-12 rounded-full bg-[#FFE9B0] border border-[#D9A441] text-[#7E0F15] inline-flex items-center justify-center shrink-0">
+            <span className="w-12 h-12 rounded-full bg-[#FFE9B0] border border-[var(--veda-gold-500)] text-[var(--veda-red-800)] inline-flex items-center justify-center shrink-0">
               <BookOpen className="w-6 h-6" aria-hidden="true" />
             </span>
             <div>
-              <h3 className="font-serif text-[19px] sm:text-[21px] font-bold text-[#7E0F15]">
+              <h3 className="font-serif text-[19px] sm:text-[21px] font-bold text-[var(--veda-red-800)]">
                 {L("Explore More Sacred Knowledge", "अधिक वैदिक ज्ञान खोजें")}
               </h3>
               <p className="text-[13.5px] sm:text-[14px] text-[#5A4636]">
@@ -1353,7 +1353,7 @@ export default function MantraStotraHubPage() {
           </div>
           <Link
             to="/library/veda"
-            className="inline-flex items-center gap-2 min-h-[44px] px-6 rounded-[10px] bg-[#7E0F15] hover:bg-[#5A0A0F] text-white text-[14px] font-semibold transition-colors shrink-0"
+            className="inline-flex items-center gap-2 min-h-[44px] px-6 rounded-[10px] bg-[var(--veda-red-800)] hover:bg-[var(--veda-red-900)] text-white text-[14px] font-semibold transition-colors shrink-0"
           >
             {L("Browse Library", "पुस्तकालय देखें")}
             <ArrowRight className="w-4 h-4" aria-hidden="true" />

@@ -56,41 +56,35 @@ export function PageHero({
           style={{ objectPosition: imagePosition }}
         />
       </div>
-      {/* Mobile soft vignette artwork in top-right corner */}
-      <div
-        className="md:hidden absolute top-0 right-0 w-[38%] h-[146px] pointer-events-none"
-        style={{
-          maskImage: "radial-gradient(ellipse at 84% 42%, rgba(0,0,0,0.92) 24%, rgba(0,0,0,0) 68%)",
-          WebkitMaskImage: "radial-gradient(ellipse at 84% 42%, rgba(0,0,0,0.92) 24%, rgba(0,0,0,0) 68%)",
-        }}
-        aria-hidden="true"
-      >
+      {/* Mobile full-bleed artwork with light dark scrim matching Home hero */}
+      <div className="md:hidden absolute inset-0 pointer-events-none" aria-hidden="true">
         <img src={image} alt="" loading="eager" fetchPriority="high" decoding="sync" className="w-full h-full object-cover" style={{ objectPosition: imagePosition }} />
+        <div className="absolute inset-0 bg-gradient-to-b from-black/52 via-black/42 to-black/58" />
       </div>
-      <div className="relative max-w-[1200px] mx-auto px-4 sm:px-6 pt-3.5 pb-6 sm:pt-5 sm:pb-8 md:min-h-[220px] flex flex-col justify-center">
-        {crumbs && <Breadcrumb items={crumbs} />}
-        <div className="mt-2.5 sm:mt-3.5">
-          <div className="max-w-[60%] sm:max-w-[58%] md:max-w-[390px] lg:max-w-[520px]">
-            <h1 className="font-serif text-[28px] sm:text-[38px] font-bold text-[#7E0F15] leading-[1.2] tracking-[-0.01em]">
+      <div className="relative max-w-[1200px] mx-auto px-4 sm:px-6 pt-3 pb-4 md:pt-5 md:pb-8 min-h-[195px] md:min-h-[220px] flex flex-col justify-center">
+        {crumbs && <Breadcrumb items={crumbs} onDarkMobile />}
+        <div className="mt-2 md:mt-3.5">
+          <div className="max-w-full md:max-w-[390px] lg:max-w-[520px]">
+            <h1 className="font-serif text-[26px] sm:text-[38px] font-bold text-[var(--veda-cream-50)] md:text-[var(--veda-red-800)] drop-shadow-[0_2px_6px_rgba(0,0,0,0.55)] md:drop-shadow-none leading-[1.2] tracking-[-0.01em]">
               {title}
             </h1>
             {lead && (
-              <p className="mt-1.5 font-serif text-[16px] sm:text-[20px] font-semibold text-[#8E1B1B] leading-snug">
+              <p className="mt-1 md:mt-1.5 font-serif text-[15px] sm:text-[20px] font-semibold text-[#FCE8B8] md:text-[#8E1B1B] drop-shadow-[0_1px_4px_rgba(0,0,0,0.55)] md:drop-shadow-none leading-snug">
                 {lead}
               </p>
             )}
             {shloka && (
               <p
-                className="mt-2 font-shloka text-[15px] sm:text-[17px] text-[#A0522D]"
+                className="mt-1.5 md:mt-2 font-shloka text-[14.5px] sm:text-[17px] text-[#FCE8B8] md:text-[#A0522D] drop-shadow-[0_1px_3px_rgba(0,0,0,0.55)] md:drop-shadow-none"
                 lang="sa"
               >
-                <span className="text-[#C8902E] mr-1.5">॥</span>
+                <span className="text-[var(--veda-gold-500)] md:text-[#C8902E] mr-1.5">॥</span>
                 {shloka}
-                <span className="text-[#C8902E] ml-1.5">॥</span>
+                <span className="text-[var(--veda-gold-500)] md:text-[#C8902E] ml-1.5">॥</span>
               </p>
             )}
             {subtitle && (
-              <p className="mt-2 text-[13.5px] sm:text-[15.5px] text-[#3A2A1E] leading-relaxed max-w-[520px]">
+              <p className="mt-1.5 md:mt-2 text-[13.5px] sm:text-[15.5px] text-white/95 md:text-[var(--veda-ink-700)] drop-shadow-[0_1px_3px_rgba(0,0,0,0.6)] md:drop-shadow-none leading-snug md:leading-relaxed max-w-[520px]">
                 {subtitle}
               </p>
             )}
@@ -100,7 +94,7 @@ export function PageHero({
               {meta.map((m) => (
                 <li
                   key={m}
-                  className="inline-flex items-center px-3 py-1 rounded-full bg-[#FFF9EF]/90 border border-[#E3D3B3] text-[12.5px] font-semibold text-[#5A4636]"
+                  className="inline-flex items-center px-3 py-1 rounded-full bg-[var(--veda-surface)]/90 border border-[#E3D3B3] text-[12.5px] font-semibold text-[#5A4636]"
                 >
                   {m}
                 </li>
@@ -118,7 +112,7 @@ export function PageHero({
 export function SectionTitle({ children, as: Tag = "h2", className = "" }) {
   return (
     <Tag
-      className={`font-serif text-[22px] sm:text-[26px] font-bold text-[#7E0F15] leading-snug ${className}`}
+      className={`font-serif text-[22px] sm:text-[26px] font-bold text-[var(--veda-red-800)] leading-snug ${className}`}
     >
       {children}
     </Tag>
@@ -127,7 +121,7 @@ export function SectionTitle({ children, as: Tag = "h2", className = "" }) {
 
 export function P({ children }) {
   return (
-    <p className="text-[15px] sm:text-[15.5px] text-[#3A2A1E] leading-[1.75]">
+    <p className="text-[15px] sm:text-[15.5px] text-[var(--veda-ink-700)] leading-[1.75]">
       {children}
     </p>
   );
@@ -139,10 +133,10 @@ export function Bullets({ items }) {
       {items.map((it, i) => (
         <li
           key={i}
-          className="flex gap-3 text-[15px] text-[#3A2A1E] leading-relaxed"
+          className="flex gap-3 text-[15px] text-[var(--veda-ink-700)] leading-relaxed"
         >
           <span
-            className="mt-[9px] w-1.5 h-1.5 rounded-full bg-[#D9A441] shrink-0"
+            className="mt-[9px] w-1.5 h-1.5 rounded-full bg-[var(--veda-gold-500)] shrink-0"
             aria-hidden="true"
           />
           <span>{it}</span>
@@ -164,14 +158,14 @@ export function InfoGrid({ items, cols = 3 }) {
       {items.map((it, i) => (
         <div
           key={i}
-          className="rounded-[14px] border border-[#E3D3B3] bg-[#FEF7E7] p-4"
+          className="rounded-[14px] border border-[#E3D3B3] bg-[var(--veda-cream-100)] p-4"
         >
           {it.kicker && (
             <span className="block text-[12px] font-bold uppercase tracking-wide text-[#B8893A]">
               {it.kicker}
             </span>
           )}
-          <span className="block font-semibold text-[#7E0F15] text-[15px] leading-snug">
+          <span className="block font-semibold text-[var(--veda-red-800)] text-[15px] leading-snug">
             {it.title}
           </span>
           {it.text && (
@@ -187,20 +181,20 @@ export function InfoGrid({ items, cols = 3 }) {
 
 export function Callout({ icon: Icon = Info, title, children }) {
   return (
-    <div className="rounded-[16px] border border-[#D9A441] bg-[#FFF3D6] p-5 sm:p-6 flex gap-4">
+    <div className="rounded-[16px] border border-[var(--veda-gold-500)] bg-[#FFF3D6] p-5 sm:p-6 flex gap-4">
       <span
-        className="w-11 h-11 rounded-full bg-[#7E0F15] text-[#FFE9B0] inline-flex items-center justify-center shrink-0"
+        className="w-11 h-11 rounded-full bg-[var(--veda-red-800)] text-[#FFE9B0] inline-flex items-center justify-center shrink-0"
         aria-hidden="true"
       >
         <Icon className="w-5 h-5" />
       </span>
       <div>
         {title && (
-          <h2 className="font-serif text-[19px] sm:text-[21px] font-bold text-[#7E0F15] leading-snug">
+          <h2 className="font-serif text-[19px] sm:text-[21px] font-bold text-[var(--veda-red-800)] leading-snug">
             {title}
           </h2>
         )}
-        <div className="mt-1.5 text-[15px] text-[#3A2A1E] leading-relaxed">
+        <div className="mt-1.5 text-[15px] text-[var(--veda-ink-700)] leading-relaxed">
           {children}
         </div>
       </div>
@@ -270,7 +264,7 @@ export function RelatedPolicies({ current }) {
     >
       <h2
         id="related-policies"
-        className="font-serif text-[22px] sm:text-[26px] font-bold text-[#7E0F15]"
+        className="font-serif text-[22px] sm:text-[26px] font-bold text-[var(--veda-red-800)]"
       >
         {isHindi ? "अन्य नीतियाँ एवं जानकारी" : "Other policies & information"}
       </h2>
@@ -279,15 +273,15 @@ export function RelatedPolicies({ current }) {
           <Link
             key={key}
             to={to}
-            className="group rounded-[16px] border border-[#E3D3B3] bg-[#FFF9EF] p-4 hover:border-[#D9A441] hover:shadow-[0_8px_22px_rgba(120,60,10,0.12)] transition-all"
+            className="group rounded-[16px] border border-[#E3D3B3] bg-[var(--veda-surface)] p-4 hover:border-[var(--veda-gold-500)] hover:shadow-[0_8px_22px_rgba(120,60,10,0.12)] transition-[color,background-color,border-color,box-shadow,transform]"
           >
             <span
-              className="w-9 h-9 rounded-full bg-[#FFE9B0] text-[#7E0F15] inline-flex items-center justify-center"
+              className="w-9 h-9 rounded-full bg-[#FFE9B0] text-[var(--veda-red-800)] inline-flex items-center justify-center"
               aria-hidden="true"
             >
               <Icon className="w-4.5 h-4.5" />
             </span>
-            <span className="mt-3 flex items-center justify-between gap-2 font-semibold text-[#7E0F15]">
+            <span className="mt-3 flex items-center justify-between gap-2 font-semibold text-[var(--veda-red-800)]">
               {isHindi ? hi : en}
               <ArrowRight
                 className="w-4 h-4 transition-transform group-hover:translate-x-0.5"
@@ -349,8 +343,8 @@ function Toc({ sections, active, label }) {
             aria-current={active === s.id ? "true" : undefined}
             className={`flex gap-2.5 rounded-[10px] px-3 py-2 text-[14px] leading-snug transition-colors ${
               active === s.id
-                ? "bg-[#7E0F15] text-white font-semibold"
-                : "text-[#4A3A2C] hover:bg-[#FFF1D6] hover:text-[#7E0F15]"
+                ? "bg-[var(--veda-red-800)] text-white font-semibold"
+                : "text-[#4A3A2C] hover:bg-[#FFF1D6] hover:text-[var(--veda-red-800)]"
             }`}
           >
             <span
@@ -413,7 +407,7 @@ export default function PolicyLayout({
   const allOpen = open.size === sections.length;
 
   return (
-    <div className="min-h-screen bg-[#FEF7E7] text-[#2A1A12]">
+    <div className="min-h-screen bg-[var(--veda-cream-100)] text-[var(--veda-ink-900)]">
       <PageHero {...hero} />
 
       <div className="max-w-[1040px] mx-auto px-4 sm:px-6 py-8 sm:py-10 space-y-8">
@@ -428,7 +422,7 @@ export default function PolicyLayout({
               {highlights.map(({ icon: Icon, title, text }) => (
                 <div
                   key={title}
-                  className="rounded-[14px] border border-[#E8D4A8] bg-[#FFF9EF] p-4 sm:p-5 text-center shadow-[0_2px_10px_rgba(120,60,10,0.05)]"
+                  className="rounded-[14px] border border-[#E8D4A8] bg-[var(--veda-surface)] p-4 sm:p-5 text-center shadow-[0_2px_10px_rgba(120,60,10,0.05)]"
                 >
                   {Icon && (
                     <span
@@ -438,7 +432,7 @@ export default function PolicyLayout({
                       <Icon className="w-5 h-5" />
                     </span>
                   )}
-                  <p className="mt-2.5 font-serif text-[16.5px] font-bold text-[#7E0F15] leading-snug">
+                  <p className="mt-2.5 font-serif text-[16.5px] font-bold text-[var(--veda-red-800)] leading-snug">
                     {title}
                   </p>
                   {text && (
@@ -466,7 +460,7 @@ export default function PolicyLayout({
                   allOpen ? new Set() : new Set(sections.map((s) => s.id)),
                 )
               }
-              className="shrink-0 min-h-[44px] px-2 text-[14px] font-semibold text-[#7E0F15] underline underline-offset-4 cursor-pointer print:hidden"
+              className="shrink-0 min-h-[44px] px-2 text-[14px] font-semibold text-[var(--veda-red-800)] underline underline-offset-4 cursor-pointer print:hidden"
             >
               {allOpen
                 ? isHindi
@@ -477,7 +471,7 @@ export default function PolicyLayout({
                   : "Expand all"}
             </button>
           </div>
-          <div className="rounded-[16px] border border-[#E8D4A8] bg-[#FFF9EF] shadow-[0_2px_12px_rgba(120,60,10,0.06)] divide-y divide-[#EFE2C6] overflow-hidden">
+          <div className="rounded-[16px] border border-[#E8D4A8] bg-[var(--veda-surface)] shadow-[0_2px_12px_rgba(120,60,10,0.06)] divide-y divide-[#EFE2C6] overflow-hidden">
             {sections.map(({ id, title, icon: Icon, content }, i) => {
               const isOpen = open.has(id);
               return (
@@ -505,7 +499,7 @@ export default function PolicyLayout({
                           <span className="font-bold text-[14px]">{i + 1}</span>
                         )}
                       </span>
-                      <span className="flex-1 font-serif text-[16.5px] sm:text-[18px] font-bold text-[#2A1A12] leading-snug">
+                      <span className="flex-1 font-serif text-[16.5px] sm:text-[18px] font-bold text-[var(--veda-ink-900)] leading-snug">
                         {title}
                       </span>
                       <ChevronDown
@@ -531,13 +525,13 @@ export default function PolicyLayout({
           <div className="rounded-[18px] border border-[#E8D4A8] bg-[linear-gradient(100deg,#FFF3DC,#FBE6BE)] p-5 sm:p-7 flex flex-col sm:flex-row sm:items-center gap-4 justify-between">
             <div className="flex gap-4">
               <span
-                className="w-12 h-12 rounded-full bg-[#7E0F15] text-[#FFE9B0] inline-flex items-center justify-center shrink-0"
+                className="w-12 h-12 rounded-full bg-[var(--veda-red-800)] text-[#FFE9B0] inline-flex items-center justify-center shrink-0"
                 aria-hidden="true"
               >
                 <Mail className="w-5 h-5" />
               </span>
               <div>
-                <p className="font-serif text-[20px] font-bold text-[#7E0F15]">
+                <p className="font-serif text-[20px] font-bold text-[var(--veda-red-800)]">
                   {contact.title}
                 </p>
                 {contact.note && (
@@ -548,7 +542,7 @@ export default function PolicyLayout({
                 {contact.email && (
                   <a
                     href={`mailto:${contact.email}`}
-                    className="mt-1.5 inline-flex items-center gap-2 text-[15px] font-semibold text-[#7E0F15] underline underline-offset-4 break-all"
+                    className="mt-1.5 inline-flex items-center gap-2 text-[15px] font-semibold text-[var(--veda-red-800)] underline underline-offset-4 break-all"
                   >
                     {contact.email}
                   </a>
@@ -558,7 +552,7 @@ export default function PolicyLayout({
             {contact.action && (
               <Link
                 to={contact.action.to}
-                className="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 rounded-full bg-[#7E0F15] hover:bg-[#5A0A0F] text-white text-[14px] font-semibold shrink-0 print:hidden"
+                className="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 rounded-full bg-[var(--veda-red-800)] hover:bg-[var(--veda-red-900)] text-white text-[14px] font-semibold shrink-0 print:hidden"
               >
                 {contact.action.label}{" "}
                 <ArrowRight className="w-4 h-4" aria-hidden="true" />

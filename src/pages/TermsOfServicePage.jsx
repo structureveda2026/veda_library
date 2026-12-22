@@ -20,13 +20,13 @@ function CitationBox({ label, copyLabel, copiedLabel }) {
     }
   };
   return (
-    <div className="rounded-[14px] border border-[#E3D3B3] bg-[#2A1A12] text-[#FDEFD2] p-4 sm:p-5">
+    <div className="rounded-[14px] border border-[#E3D3B3] bg-[var(--veda-ink-900)] text-[#FDEFD2] p-4 sm:p-5">
       <div className="flex items-center justify-between gap-3">
         <span className="text-[12px] font-bold uppercase tracking-wide text-[#8A5A00]">{label}</span>
         <button
           type="button"
           onClick={copy}
-          className="inline-flex items-center gap-1.5 min-h-[36px] px-3 rounded-full bg-[#D9A441] text-[#2A1A12] text-[13px] font-bold cursor-pointer"
+          className="inline-flex items-center gap-1.5 min-h-[36px] px-3 rounded-full bg-[var(--veda-gold-500)] text-[var(--veda-ink-900)] text-[13px] font-bold cursor-pointer"
         >
           {copied ? <Check className="w-4 h-4" aria-hidden="true" /> : <Copy className="w-4 h-4" aria-hidden="true" />}
           {copied ? copiedLabel : copyLabel}

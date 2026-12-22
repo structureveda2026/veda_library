@@ -104,7 +104,7 @@ export default function UpanishadSubjectView({ subject, isHindi = false }) {
 
   if (!local && !muktika && !live) {
     return (
-      <div className="bg-[#FEF7E7] min-h-[70vh] px-4 py-12">
+      <div className="bg-[var(--veda-cream-100)] min-h-[70vh] px-4 py-12">
         <SEO title="Upanishad not found | Veda Library" description="This Upanishad is not available yet." />
         <EmptyState
           title={L("Upanishad not found", "उपनिषद् उपलब्ध नहीं")}
@@ -134,12 +134,12 @@ export default function UpanishadSubjectView({ subject, isHindi = false }) {
       label: L("Reader", "पाठ"),
       value: scripture
         ? L(`${chapterCount} section${chapterCount === 1 ? "" : "s"} available`, `${chapterCount} खण्ड उपलब्ध`)
-        : L("Coming soon", "शीघ्र उपलब्ध"),
+        : L("Unavailable", "उपलब्ध नहीं"),
     },
   ].filter((f) => f.value);
 
   return (
-    <div className="bg-[#FEF7E7] text-[#2A1A12] min-h-screen">
+    <div className="bg-[var(--veda-cream-100)] text-[var(--veda-ink-900)] min-h-screen">
       <SEO title={`${nameEn} (${nameHi}) | Veda Library`} description={theme || nameEn} />
 
       {/* HERO */}
@@ -154,20 +154,20 @@ export default function UpanishadSubjectView({ subject, isHindi = false }) {
           />
           <div className="mt-6 grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
             <div className="md:col-span-7">
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FFE9B0] border border-[#D9A441] text-[#7E0F15] text-[12.5px] font-bold">
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FFE9B0] border border-[var(--veda-gold-500)] text-[var(--veda-red-800)] text-[12.5px] font-bold">
                 <Sparkles className="w-3.5 h-3.5" aria-hidden="true" />
                 {local ? L("Mukhya Upanishad", "मुख्योपनिषद्") : L("Muktika Canon", "मुक्तिका संग्रह")}
               </span>
-              <h1 className="mt-3 font-serif text-[30px] sm:text-[42px] font-bold text-[#7E0F15] leading-[1.1]">
+              <h1 className="mt-3 font-serif text-[30px] sm:text-[42px] font-bold text-[var(--veda-red-800)] leading-[1.1]">
                 {isHindi ? nameHi : nameEn}
               </h1>
-              <p className="mt-1 font-serif text-[20px] sm:text-[24px] font-bold text-[#2A1A12]">{isHindi ? nameEn : nameHi}</p>
+              <p className="mt-1 font-serif text-[20px] sm:text-[24px] font-bold text-[var(--veda-ink-900)]">{isHindi ? nameEn : nameHi}</p>
               <div className="mt-3 flex items-center gap-3 text-[#B8893A]" aria-hidden="true">
-                <span className="h-px w-12 bg-[#D9A441]" />
+                <span className="h-px w-12 bg-[var(--veda-gold-500)]" />
                 <span>❦</span>
-                <span className="h-px w-12 bg-[#D9A441]" />
+                <span className="h-px w-12 bg-[var(--veda-gold-500)]" />
               </div>
-              {theme && <p className="mt-3 text-[15.5px] sm:text-[17px] text-[#3A2A1E] leading-relaxed">{theme}</p>}
+              {theme && <p className="mt-3 text-[15.5px] sm:text-[17px] text-[var(--veda-ink-700)] leading-relaxed">{theme}</p>}
               <div className="mt-6 flex flex-wrap gap-3">
                 {readerTo ? (
                   <PrimaryButton to={readerTo}>{L("Read Full Text", "सम्पूर्ण पाठ पढ़ें")}</PrimaryButton>
@@ -178,7 +178,7 @@ export default function UpanishadSubjectView({ subject, isHindi = false }) {
               </div>
             </div>
             <div className="md:col-span-5">
-              <div className="relative rounded-[18px] overflow-hidden border-2 border-[#D9A441]/70 shadow-[0_12px_32px_rgba(120,60,10,0.18)] aspect-[4/3] bg-[#F1E6CF]">
+              <div className="relative rounded-[18px] overflow-hidden border-2 border-[var(--veda-gold-500)]/70 shadow-[0_12px_32px_rgba(120,60,10,0.18)] aspect-[4/3] bg-[#F1E6CF]">
                 <img src={cardUpanishad} alt="" className="w-full h-full object-cover" />
                 {mahavakya && (
                   <div className="absolute inset-x-0 bottom-0 p-4 bg-gradient-to-t from-[#3A0A0C]/90 to-transparent text-center">
@@ -193,14 +193,14 @@ export default function UpanishadSubjectView({ subject, isHindi = false }) {
       </section>
 
       {/* FACTS */}
-      <div className="max-w-[1200px] mx-auto px-4 sm:px-6 -mt-6 relative z-10">
+      <div className="max-w-[1200px] mx-auto px-4 sm:px-6 mt-4 md:-mt-6 relative z-10">
         <dl className="grid grid-cols-2 lg:grid-cols-4 gap-3">
           {facts.map(({ icon: Icon, label, value }) => (
-            <div key={label} className="rounded-[12px] border border-[#E3D3B3] bg-[#FFF9EF] p-3.5 shadow-[0_2px_8px_rgba(120,60,10,0.06)]">
+            <div key={label} className="rounded-[12px] border border-[#E3D3B3] bg-[var(--veda-surface)] p-3.5 shadow-[0_2px_8px_rgba(120,60,10,0.06)]">
               <dt className="flex items-center gap-1.5 text-[12.5px] font-semibold uppercase tracking-wide text-[#8A5A00]">
                 <Icon className="w-3.5 h-3.5" aria-hidden="true" /> {label}
               </dt>
-              <dd className="mt-1 text-[14px] font-semibold text-[#2A1A12] leading-snug">{value}</dd>
+              <dd className="mt-1 text-[14px] font-semibold text-[var(--veda-ink-900)] leading-snug">{value}</dd>
             </div>
           ))}
         </dl>
@@ -213,25 +213,25 @@ export default function UpanishadSubjectView({ subject, isHindi = false }) {
       {/* OVERVIEW + SHANTI */}
       <SectionShell>
         <div id="overview" className="scroll-mt-32 grid grid-cols-1 lg:grid-cols-12 gap-6">
-          <div className="lg:col-span-6 rounded-[16px] border border-[#E3D3B3] bg-[#FFF9EF] p-6 sm:p-8">
+          <div className="lg:col-span-6 rounded-[16px] border border-[#E3D3B3] bg-[var(--veda-surface)] p-6 sm:p-8">
             <p className="text-[12.5px] font-bold uppercase tracking-wider text-[#8A5A00]">{L("Central Theme", "केन्द्रीय विषय")}</p>
-            <h2 className="mt-1 font-serif text-[26px] font-bold text-[#7E0F15]">{L(`About ${nameEn}`, `${nameHi} परिचय`)}</h2>
-            <p className="mt-3 text-[15.5px] text-[#3A2A1E] leading-[1.8]">{theme}</p>
+            <h2 className="mt-1 font-serif text-[26px] font-bold text-[var(--veda-red-800)]">{L(`About ${nameEn}`, `${nameHi} परिचय`)}</h2>
+            <p className="mt-3 text-[15.5px] text-[var(--veda-ink-700)] leading-[1.8]">{theme}</p>
             {!isHindi && local?.centralTheme && (
               <p className="mt-3 text-[14.5px] text-[#6B5A4A] leading-relaxed" lang="hi">{local.centralTheme}</p>
             )}
             {vedaText && (
               <p className="mt-4 text-[14px] text-[#6B5A4A]">
-                <span className="font-semibold text-[#2A1A12]">{L("Source:", "स्रोत:")}</span> {isHindi ? vedaText : en?.veda || vedaText}
+                <span className="font-semibold text-[var(--veda-ink-900)]">{L("Source:", "स्रोत:")}</span> {isHindi ? vedaText : en?.veda || vedaText}
               </p>
             )}
           </div>
           {local?.shantiMantra && (
-            <div id="shanti" className="scroll-mt-32 lg:col-span-6 rounded-[16px] border-2 border-[#D9A441]/70 bg-gradient-to-br from-[#FFF6E0] to-[#F9E3C0] p-6 sm:p-8 text-center flex flex-col justify-center">
+            <div id="shanti" className="scroll-mt-32 lg:col-span-6 rounded-[16px] border-2 border-[var(--veda-gold-500)]/70 bg-gradient-to-br from-[var(--veda-cream-150)] to-[#F9E3C0] p-6 sm:p-8 text-center flex flex-col justify-center">
               <p className="text-[12.5px] font-bold uppercase tracking-wider text-[#8A5A00]">{L("Shanti Mantra", "शान्ति पाठ")}</p>
               <p className="mt-1 text-[#B8893A]" aria-hidden="true">॥ ॐ ॥</p>
-              <p className="mt-3 font-serif text-[20px] sm:text-[22px] font-bold text-[#7E0F15] leading-[1.7]" lang="sa">{local.shantiMantra}</p>
-              {local.shantiMeaning && <p className="mt-4 text-[14.5px] text-[#3A2A1E] leading-relaxed" lang="hi">{local.shantiMeaning}</p>}
+              <p className="mt-3 font-serif text-[20px] sm:text-[22px] font-bold text-[var(--veda-red-800)] leading-[1.7]" lang="sa">{local.shantiMantra}</p>
+              {local.shantiMeaning && <p className="mt-4 text-[14.5px] text-[var(--veda-ink-700)] leading-relaxed" lang="hi">{local.shantiMeaning}</p>}
             </div>
           )}
         </div>
@@ -245,11 +245,11 @@ export default function UpanishadSubjectView({ subject, isHindi = false }) {
             {teachings.map((t, i) => {
               const { sanskrit, gloss } = splitTeaching(t);
               return (
-                <li key={i} className="flex gap-4 rounded-[12px] border border-[#E3D3B3] bg-[#FFF9EF] p-4 sm:p-5">
-                  <span className="shrink-0 w-9 h-9 rounded-full bg-[#7E0F15] text-[#FFE9B0] font-serif font-bold flex items-center justify-center">{i + 1}</span>
+                <li key={i} className="flex gap-4 rounded-[12px] border border-[#E3D3B3] bg-[var(--veda-surface)] p-4 sm:p-5">
+                  <span className="shrink-0 w-9 h-9 rounded-full bg-[var(--veda-red-800)] text-[#FFE9B0] font-serif font-bold flex items-center justify-center">{i + 1}</span>
                   <div className="min-w-0">
-                    {sanskrit && <p className="font-serif text-[16.5px] font-bold text-[#7E0F15] leading-relaxed" lang="sa">{sanskrit}</p>}
-                    <p className="mt-1 text-[14.5px] text-[#3A2A1E] leading-relaxed" lang="hi">{gloss}</p>
+                    {sanskrit && <p className="font-serif text-[16.5px] font-bold text-[var(--veda-red-800)] leading-relaxed" lang="sa">{sanskrit}</p>}
+                    <p className="mt-1 text-[14.5px] text-[var(--veda-ink-700)] leading-relaxed" lang="hi">{gloss}</p>
                   </div>
                 </li>
               );
@@ -264,14 +264,14 @@ export default function UpanishadSubjectView({ subject, isHindi = false }) {
           <OrnateHeading id="verses" title={L("Begin Reading", "पाठ आरम्भ करें")} subtitle={firstChapter?.title} />
           <div className="space-y-4">
             {previewVerses.map((v) => (
-              <article key={v.number} className="rounded-[14px] border border-[#E3D3B3] bg-[#FFF9EF] overflow-hidden">
-                <div className="border-l-4 border-[#D9A441] px-5 sm:px-8 py-6 text-center">
+              <article key={v.number} className="rounded-[14px] border border-[#E3D3B3] bg-[var(--veda-surface)] overflow-hidden">
+                <div className="border-l-4 border-[var(--veda-gold-500)] px-5 sm:px-8 py-6 text-center">
                   <p className="text-[12px] font-bold uppercase tracking-wider text-[#8A5A00]">{L(`Mantra ${v.number}`, `मंत्र ${v.number}`)}</p>
-                  <p className="mt-2 font-serif text-[19px] sm:text-[22px] font-bold text-[#2A1A12] leading-[1.8] whitespace-pre-line" lang="sa">{v.devanagari}</p>
+                  <p className="mt-2 font-serif text-[19px] sm:text-[22px] font-bold text-[var(--veda-ink-900)] leading-[1.8] whitespace-pre-line" lang="sa">{v.devanagari}</p>
                   {v.transliteration && <p className="mt-2 text-[13.5px] italic text-[#6B5A4A] whitespace-pre-line">{v.transliteration}</p>}
                 </div>
-                <div className="px-5 sm:px-8 py-4 bg-[#FEF7E7]/70 border-t border-[#E3D3B3]">
-                  <p className="text-[14.5px] text-[#3A2A1E] leading-relaxed" lang={isHindi ? "hi" : "en"}>
+                <div className="px-5 sm:px-8 py-4 bg-[var(--veda-cream-100)]/70 border-t border-[#E3D3B3]">
+                  <p className="text-[14.5px] text-[var(--veda-ink-700)] leading-relaxed" lang={isHindi ? "hi" : "en"}>
                     {isHindi ? v.hindi || v.english : v.english || v.hindi}
                   </p>
                 </div>
@@ -293,8 +293,8 @@ export default function UpanishadSubjectView({ subject, isHindi = false }) {
 
       {mahavakya && (
         <SectionShell className="pt-0">
-          <div className="rounded-[16px] bg-[#7E0F15] text-white p-6 sm:p-10 flex flex-col md:flex-row gap-6 items-center">
-            <Quote className="w-10 h-10 text-[#D9A441] shrink-0" aria-hidden="true" />
+          <div className="rounded-[16px] bg-[var(--veda-red-800)] text-white p-6 sm:p-10 flex flex-col md:flex-row gap-6 items-center">
+            <Quote className="w-10 h-10 text-[var(--veda-gold-500)] shrink-0" aria-hidden="true" />
             <div className="flex-1 text-center md:text-left">
               <p className="text-[12.5px] font-bold uppercase tracking-wider text-[#F4C95D]">{L("Mahavakya", "महावाक्य")}</p>
               <p className="mt-1 font-serif text-[28px] font-bold text-[#FFE9B0]">
@@ -303,7 +303,7 @@ export default function UpanishadSubjectView({ subject, isHindi = false }) {
               <p className="mt-1 text-[14px] text-white/90">{mahavakya.meaning}</p>
               <p className="mt-2 text-[14.5px] text-white/90 leading-relaxed" lang="hi">{mahavakya.desc}</p>
             </div>
-            <Link to="/library/upanishad" className="shrink-0 inline-flex items-center min-h-[44px] px-5 rounded-full bg-[#D9A441] hover:bg-[#F4C95D] text-[#2A1A12] font-semibold text-[14px]">
+            <Link to="/library/upanishad" className="shrink-0 inline-flex items-center min-h-[44px] px-5 rounded-full bg-[var(--veda-gold-500)] hover:bg-[#F4C95D] text-[var(--veda-ink-900)] font-semibold text-[14px]">
               {L("All 4 Mahavakyas", "चारों महावाक्य")}
             </Link>
           </div>
@@ -318,9 +318,9 @@ export default function UpanishadSubjectView({ subject, isHindi = false }) {
             <li key={u.slug}>
               <Link
                 to={`/library/upanishad/${u.slug}`}
-                className="group block h-full rounded-[12px] border border-[#F1DDBB] bg-gradient-to-br from-[#FFF6E0] to-[#FDEFD3] hover:border-[#B8893A] p-3.5 transition-colors"
+                className="group block h-full rounded-[12px] border border-[var(--veda-cream-300)] bg-gradient-to-br from-[var(--veda-cream-150)] to-[#FDEFD3] hover:border-[#B8893A] p-3.5 transition-colors"
               >
-                <span className="block font-serif text-[16px] font-bold text-[#7E0F15] leading-snug">{isHindi ? u.name.split(" (")[0] : u.enName}</span>
+                <span className="block font-serif text-[16px] font-bold text-[var(--veda-red-800)] leading-snug">{isHindi ? u.name.split(" (")[0] : u.enName}</span>
                 <span className="mt-0.5 block text-[12.5px] text-[#6B5A4A] line-clamp-1">{isHindi ? u.enName : u.name.split(" (")[0]}</span>
                 <span className="mt-1 block text-[12px] text-[#8A5A00] line-clamp-1">{isHindi ? u.mantrasCount : EN_META[u.slug]?.count || u.mantrasCount}</span>
               </Link>

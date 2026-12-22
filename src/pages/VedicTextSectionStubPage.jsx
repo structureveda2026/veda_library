@@ -78,7 +78,7 @@ export default function VedicTextSectionStubPage({ sectionKey }) {
     : isHindi ? section.subtitleHi : section.subtitleEn;
 
   return (
-    <div className="min-h-screen bg-[#FEF7E7] text-[#3A2A1E] py-8 sm:py-12 px-4 sm:px-6">
+    <div className="min-h-screen bg-[var(--veda-cream-100)] text-[var(--veda-ink-700)] py-8 sm:py-12 px-4 sm:px-6">
       <SEO title={`${pageTitle} | Veda Library`} description={pageDesc} />
 
       <div className="max-w-[1000px] mx-auto">
@@ -92,13 +92,13 @@ export default function VedicTextSectionStubPage({ sectionKey }) {
           />
         </div>
 
-        <div className="rounded-[12px] border border-[#D9A441]/70 bg-[#FFF9EF] p-6 sm:p-8 shadow-[0_4px_16px_rgba(120,60,10,0.08)]">
+        <div className="rounded-[12px] border border-[var(--veda-gold-500)]/70 bg-[var(--veda-surface)] p-6 sm:p-8 shadow-[0_4px_16px_rgba(120,60,10,0.08)]">
           <div className="flex items-center gap-2 text-[#8A5A00] text-[13px] font-bold uppercase tracking-wider mb-2">
             {isDevata ? <Flame className="w-4 h-4" /> : <Scroll className="w-4 h-4" />}
             <span>{isDevata ? (isHindi ? "वैदिक देवता संकलन" : "Vedic Devata Collection") : (isHindi ? "शास्त्रीय संदर्भ" : "Source texts")}</span>
           </div>
 
-          <h1 className="font-serif text-2xl sm:text-3xl font-bold text-[#7E0F15]">
+          <h1 className="font-serif text-2xl sm:text-3xl font-bold text-[var(--veda-red-800)]">
             {pageTitle}
           </h1>
           <p className="mt-2 text-[15px] text-[#5A4634] leading-relaxed max-w-2xl">
@@ -109,7 +109,7 @@ export default function VedicTextSectionStubPage({ sectionKey }) {
             <div className="mt-6 flex flex-wrap gap-3">
               <Link
                 to={devata.mantraPath}
-                className="inline-flex items-center gap-2 min-h-[44px] px-5 py-2 rounded-full bg-[#7E0F15] hover:bg-[#5A0A0F] text-white text-[14px] font-semibold transition-colors"
+                className="inline-flex items-center gap-2 min-h-[44px] px-5 py-2 rounded-full bg-[var(--veda-red-800)] hover:bg-[var(--veda-red-900)] text-white text-[14px] font-semibold transition-colors"
               >
                 <BookOpen className="w-4 h-4" />
                 <span>{isHindi ? "संबंधित मंत्र पढ़ें" : "Read Related Mantras"}</span>
@@ -117,7 +117,7 @@ export default function VedicTextSectionStubPage({ sectionKey }) {
               </Link>
               <Link
                 to={`/search?q=${encodeURIComponent(slug || "agni")}`}
-                className="inline-flex items-center gap-2 min-h-[44px] px-5 py-2 rounded-full bg-[#FFF6E0] border border-[#D9A441] text-[#7E0F15] text-[14px] font-semibold hover:bg-[#F7E5B7] transition-colors"
+                className="inline-flex items-center gap-2 min-h-[44px] px-5 py-2 rounded-full bg-[var(--veda-cream-150)] border border-[var(--veda-gold-500)] text-[var(--veda-red-800)] text-[14px] font-semibold hover:bg-[#F7E5B7] transition-colors"
               >
                 <Sparkles className="w-4 h-4" />
                 <span>{isHindi ? "खोज परिणाम देखें" : "Search All References"}</span>
@@ -129,17 +129,17 @@ export default function VedicTextSectionStubPage({ sectionKey }) {
                 <Link
                   key={item.en}
                   to={item.path}
-                  className="group rounded-[10px] border border-[#F1DDBB] bg-[#FFFDF7] hover:border-[#D9A441] p-4 transition-all flex flex-col justify-between gap-2"
+                  className="group rounded-[10px] border border-[var(--veda-cream-300)] bg-[var(--veda-cream-50)] hover:border-[var(--veda-gold-500)] p-4 transition-[color,background-color,border-color,box-shadow,transform] flex flex-col justify-between gap-2"
                 >
                   <div>
-                    <h2 className="font-serif text-[17px] font-bold text-[#7E0F15]">
+                    <h2 className="font-serif text-[17px] font-bold text-[var(--veda-red-800)]">
                       {isHindi ? item.hi : item.en}
                     </h2>
                     <p className="text-[13.5px] text-[#5A4634] mt-1 leading-relaxed">
                       {isHindi ? item.descHi : item.descEn}
                     </p>
                   </div>
-                  <span className="inline-flex items-center gap-1 text-[13px] font-semibold text-[#7E0F15] mt-1">
+                  <span className="inline-flex items-center gap-1 text-[13px] font-semibold text-[var(--veda-red-800)] mt-1">
                     <span>{isHindi ? "अध्ययन करें" : "Explore"}</span>
                     <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
                   </span>

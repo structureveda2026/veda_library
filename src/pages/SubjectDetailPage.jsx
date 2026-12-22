@@ -2,6 +2,7 @@ import React, { useState, useEffect, useMemo } from "react";
 import { useParams, useNavigate, useSearchParams, useLocation, Link } from "react-router-dom";
 import SEO from "../components/common/SEO.jsx";
 import GlobalLoading from "../components/common/GlobalLoading.jsx";
+import Breadcrumb from "../components/library/Breadcrumb.jsx";
 import {
   ArrowRight,
   ArrowLeft,
@@ -26,10 +27,8 @@ import { useLanguage } from "../context/LanguageContext.jsx";
 import ScriptureReaderView from "../components/common/ScriptureReaderView.jsx";
 import VedicEntityImage from "../components/common/VedicEntityImage.jsx";
 import { getMantraById, ALL_VEDIC_MANTRAS } from "../data/vedicMantrasData.js";
-import {
-  SUBJECTS_DATA,
-  CATEGORIES_DATA,
-} from "../data/categoryTemplatesData.js";
+import { CATEGORIES_DATA } from "../data/templates/categoriesData.js";
+import { SUBJECTS_DATA } from "../data/templates/subjectsData.js";
 import { findNodeById } from "../data/vedaHierarchyTree.js";
 import { ALL_CATEGORY_HIERARCHY_TREES } from "../data/granthaHierarchyTree.js";
 import VedicLibraryService, {
@@ -1436,25 +1435,25 @@ export default function SubjectDetailPage({
 
   if (isVedaHierarchyCategory && !liveData?.isLive) {
     return (
-      <main className="grid min-h-[60vh] place-items-center bg-[#FEF7E7] px-4 py-12 text-[#2A1A12]">
-        <section className="max-w-lg rounded-2xl border border-[#E3D3B3] bg-[#FFF9EF] p-8 text-center shadow-xs" role={vedaLoading ? "status" : "alert"}>
-          <h1 className="font-serif text-2xl font-bold text-[#7E0F15]">
+      <div className="grid min-h-[60vh] place-items-center bg-[var(--veda-cream-100)] px-4 py-12 text-[var(--veda-ink-900)]">
+        <section className="max-w-lg rounded-2xl border border-[#E3D3B3] bg-[var(--veda-surface)] p-8 text-center shadow-xs" role={vedaLoading ? "status" : "alert"}>
+          <h1 className="font-serif text-2xl font-bold text-[var(--veda-red-800)]">
             {vedaLoading
               ? (isHindi ? "वेद डेटा लोड हो रहा है…" : "Loading Veda content…")
-              : (isHindi ? "वेद सामग्री उपलब्ध नहीं है" : "Content coming soon")}
+              : (isHindi ? "यह पाठ उपलब्ध नहीं है" : "This text is unavailable")}
           </h1>
           {!vedaLoading && (
             <p className="mt-2 text-sm leading-6 text-[#6B5A4A]">
               {isHindi
-                ? "यह पाठ अभी तैयार किया जा रहा है। कृपया बाद में पुनः प्रयास करें।"
-                : "This section is being prepared. Please check back soon."}
+                ? "वेदों की सूची से कोई दूसरा पाठ चुनें।"
+                : "Choose another text from the Veda catalogue."}
             </p>
           )}
-          <Link to="/library/veda" className="mt-5 min-h-[44px] inline-flex items-center justify-center rounded-lg bg-[#7E0F15] text-white px-5 py-2.5 text-sm font-bold hover:bg-[#5A0A0F] transition-colors">
+          <Link to="/library/veda" className="mt-5 min-h-[44px] inline-flex items-center justify-center rounded-lg bg-[var(--veda-red-800)] text-white px-5 py-2.5 text-sm font-bold hover:bg-[var(--veda-red-900)] transition-colors">
             {isHindi ? "सभी वेद देखें" : "Back to Vedas"}
           </Link>
         </section>
-      </main>
+      </div>
     );
   }
 
@@ -1466,35 +1465,35 @@ export default function SubjectDetailPage({
 
   if (isEmptyPuranaOrItihasa) {
     return (
-      <main className="grid min-h-[65vh] place-items-center bg-[#FEF7E7] px-4 py-12 text-[#2A1A12]">
-        <section className="max-w-lg rounded-2xl border border-[#E3D3B3] bg-[#FFF9EF] p-8 text-center shadow-xs space-y-4">
-          <div className="w-12 h-12 rounded-full bg-[#FEF7E7] border border-[#E3D3B3] text-[#7E0F15] flex items-center justify-center mx-auto">
+      <div className="grid min-h-[65vh] place-items-center bg-[var(--veda-cream-100)] px-4 py-12 text-[var(--veda-ink-900)]">
+        <section className="max-w-lg rounded-2xl border border-[#E3D3B3] bg-[var(--veda-surface)] p-8 text-center shadow-xs space-y-4">
+          <div className="w-12 h-12 rounded-full bg-[var(--veda-cream-100)] border border-[#E3D3B3] text-[var(--veda-red-800)] flex items-center justify-center mx-auto">
             <BookOpen className="w-6 h-6" aria-hidden="true" />
           </div>
-          <h1 className="font-serif text-2xl sm:text-3xl font-bold text-[#7E0F15]">
-            {isHindi ? "सामग्री शीघ्र आ रही है" : "Content coming soon"}
+          <h1 className="font-serif text-2xl sm:text-3xl font-bold text-[var(--veda-red-800)]">
+            {isHindi ? "यह पाठ उपलब्ध नहीं है" : "This text is unavailable"}
           </h1>
           <p className="text-sm leading-relaxed text-[#6B5A4A]">
             {isHindi
-              ? `${subjectData?.name || slug} का पाठ अभी तैयार किया जा रहा है।`
-              : `The text for ${subjectData?.enName || slug} is being prepared and will be added soon.`}
+              ? "पुराण और इतिहास की सूची से कोई दूसरा ग्रंथ चुनें।"
+              : "Choose another scripture from the Purana and Itihasa catalogue."}
           </p>
           <div className="pt-2">
             <Link
               to="/puranas"
-              className="min-h-[44px] inline-flex items-center justify-center gap-2 rounded-xl bg-[#7E0F15] hover:bg-[#5A0A0F] text-white px-5 py-2.5 text-sm font-bold transition-colors"
+              className="min-h-[44px] inline-flex items-center justify-center gap-2 rounded-xl bg-[var(--veda-red-800)] hover:bg-[var(--veda-red-900)] text-white px-5 py-2.5 text-sm font-bold transition-colors"
             >
               <ArrowLeft className="w-4 h-4" aria-hidden="true" />
               <span>{isHindi ? "पुराण एवं इतिहास पर लौटें" : "Back to Puranas & Epics"}</span>
             </Link>
           </div>
         </section>
-      </main>
+      </div>
     );
   }
 
   return (
-    <div className="bg-[#FEF7E7] min-h-screen text-[#2A1A12]">
+    <div className="bg-[var(--veda-cream-100)] min-h-screen text-[var(--veda-ink-900)]">
       <SEO
         title={seoTitle}
         description={seoDescription}
@@ -1514,7 +1513,7 @@ export default function SubjectDetailPage({
         ]}
       />
       {/* Breadcrumb + Image 2 Style Parchment Hero */}
-      <section className="relative overflow-hidden bg-[#FEF7E7] border-b border-[#E3D3B3]">
+      <section className="relative overflow-hidden bg-[var(--veda-cream-100)] border-b border-[#E3D3B3]">
         <div className="absolute inset-0 z-0 pointer-events-none">
           <img
             src={resolveSubjectBannerImage(subject, normalizedCategory, subjectData)}
@@ -1523,85 +1522,53 @@ export default function SubjectDetailPage({
             className="w-full h-full object-cover object-right"
           />
           <div
-            className="absolute inset-0"
+            className="hidden md:block absolute inset-0"
             style={{
               background:
                 "linear-gradient(90deg, #FEF7E7 0%, rgba(254,247,231,0.92) 28%, rgba(254,247,231,0) 50%)",
             }}
           />
-          {/* Mobile: image sits behind the text, so lighten it evenly for readability */}
-          <div className="absolute inset-0 bg-[#FEF7E7]/85 md:hidden" />
+          {/* Mobile: light dark scrim matching Home hero */}
+          <div className="absolute inset-0 bg-gradient-to-b from-black/52 via-black/42 to-black/58 md:hidden" />
         </div>
 
-        <div className="relative z-10 max-w-[1200px] mx-auto px-4 sm:px-6 py-6 sm:py-8">
-          {/* Breadcrumb */}
-          <div className="flex items-center gap-1.5 text-[13px] font-medium text-[#6B5A4A] flex-wrap mb-3">
-            <Link to="/" className="hover:text-[#7E0F15] transition-colors flex items-center gap-1">
-              <Home className="w-3.5 h-3.5 text-[#B8893A]" />
-              <span>{isHindi ? "होम" : "Home"}</span>
-            </Link>
-            <span className="text-[#B8893A]">›</span>
-            <Link to="/library" className="hover:text-[#7E0F15] transition-colors">
-              {isHindi ? "वेद लाइब्रेरी" : "Library"}
-            </Link>
-            <span className="text-[#B8893A]">›</span>
-            <Link to={`/library/${category}`} className="hover:text-[#7E0F15] transition-colors">
-              {isHindi ? catData.name : catData.enName}
-            </Link>
-            <span className="text-[#B8893A]">›</span>
-            {drillPath.length === 0 ? (
-              <span className="text-[#7E0F15] font-bold">
-                {isHindi ? subjectData.name : (subjectData.enName || subjectData.name)}
-              </span>
-            ) : (
-              <>
-                <button
-                  type="button"
-                  onClick={() => updateDrillPath([], { replace: true })}
-                  className="text-[#6B5A4A] hover:text-[#7E0F15] hover:underline cursor-pointer"
-                >
-                  {isHindi ? subjectData.name : (subjectData.enName || subjectData.name)}
-                </button>
-                {drillNodesPath.map((node, index) => {
-                  const isLast = index === drillNodesPath.length - 1;
-                  return (
-                    <React.Fragment key={node.id || index}>
-                      <span className="text-[#B8893A]">›</span>
-                      {isLast ? (
-                        <span className="text-[#7E0F15] font-bold">
-                          {isHindi ? node.name : (node.enName || node.name)}
-                        </span>
-                      ) : (
-                        <button
-                          type="button"
-                          onClick={() =>
-                            updateDrillPath(drillPath.slice(0, index + 1), { replace: true })
-                          }
-                          className="text-[#6B5A4A] hover:text-[#7E0F15] hover:underline cursor-pointer"
-                        >
-                          {isHindi ? node.name : (node.enName || node.name)}
-                        </button>
-                      )}
-                    </React.Fragment>
-                  );
-                })}
-              </>
-            )}
-          </div>
+        <div className="relative z-10 max-w-[1200px] mx-auto px-4 sm:px-6 py-4 md:py-8 min-h-[195px] md:min-h-0 flex flex-col justify-center">
+          <Breadcrumb
+            items={[
+              { label: isHindi ? "होम" : "Home", path: "/" },
+              { label: isHindi ? "वेद लाइब्रेरी" : "Library", path: "/library" },
+              { label: isHindi ? catData.name : catData.enName, path: `/library/${category}` },
+              ...(drillPath.length === 0
+                ? [{ label: isHindi ? subjectData.name : (subjectData.enName || subjectData.name) }]
+                : [
+                    {
+                      label: isHindi ? subjectData.name : (subjectData.enName || subjectData.name),
+                      onClick: () => updateDrillPath([], { replace: true }),
+                    },
+                    ...drillNodesPath.map((node, index) => ({
+                      label: isHindi ? node.name : (node.enName || node.name),
+                      onClick:
+                        index === drillNodesPath.length - 1
+                          ? undefined
+                          : () => updateDrillPath(drillPath.slice(0, index + 1), { replace: true }),
+                    })),
+                  ]),
+            ]}
+          />
 
           <div className="max-w-2xl">
-            <h1 className="font-serif text-[32px] sm:text-[42px] font-bold text-[#7E0F15] leading-[1.15]">
+            <h1 className="font-serif text-[26px] sm:text-[42px] font-bold text-[var(--veda-cream-50)] md:text-[var(--veda-red-800)] drop-shadow-[0_2px_6px_rgba(0,0,0,0.55)] md:drop-shadow-none leading-[1.2] md:leading-[1.15]">
               {isHindi ? subjectData.name : (subjectData.enName || subjectData.name)}
             </h1>
             {isHindi && subjectData.enName && (
-              <p className="font-serif text-[19px] sm:text-[22px] font-bold text-[#2A1A12] mt-1">
+              <p className="font-serif text-[16px] sm:text-[22px] font-bold text-[#FCE8B8] md:text-[var(--veda-ink-900)] drop-shadow-[0_1px_4px_rgba(0,0,0,0.55)] md:drop-shadow-none mt-1">
                 {subjectData.enName}
               </p>
             )}
             {(isHindi
               ? subjectData.intro || subjectData.overviewText
               : subjectData.enIntro || subjectData.enOverviewText) && (
-              <p className="text-[14px] sm:text-[15px] text-[#3A2A1E] mt-2 leading-relaxed line-clamp-2 max-w-xl">
+              <p className="text-[13.5px] sm:text-[15px] text-white/95 md:text-[var(--veda-ink-700)] drop-shadow-[0_1px_3px_rgba(0,0,0,0.6)] md:drop-shadow-none mt-1.5 md:mt-2 leading-snug md:leading-relaxed line-clamp-2 max-w-xl">
                 {isHindi
                   ? subjectData.intro || subjectData.overviewText
                   : subjectData.enIntro || subjectData.enOverviewText}
@@ -1609,11 +1576,11 @@ export default function SubjectDetailPage({
             )}
 
             {/* Real Stats Strip */}
-            <div className="mt-4 grid grid-cols-2 sm:inline-flex sm:flex-wrap items-stretch rounded-[12px] border border-[#E3D3B3] bg-[#FFF9EF]/95 shadow-[0_1px_2px_rgba(60,30,10,0.06)] sm:divide-x divide-[#E3D3B3]">
+            <div className="mt-4 grid grid-cols-2 sm:inline-flex sm:flex-wrap items-stretch rounded-[12px] border border-[#E3D3B3] bg-[var(--veda-surface)]/95 shadow-[0_1px_2px_rgba(60,30,10,0.06)] sm:divide-x divide-[#E3D3B3]">
               <div className="flex items-center gap-2.5 px-4 py-2.5">
                 <BookOpen className="w-4 h-4 text-[#B8893A] shrink-0" />
                 <div>
-                  <span className="block text-[14px] font-bold text-[#2A1A12] leading-tight">
+                  <span className="block text-[14px] font-bold text-[var(--veda-ink-900)] leading-tight">
                     {displayBranchCards.length || allCurrentCards.length || "—"}
                   </span>
                   <span className="block text-[12px] text-[#6B5A4A]">
@@ -1624,7 +1591,7 @@ export default function SubjectDetailPage({
               <div className="border-l border-[#E3D3B3] sm:border-l-0 flex items-center gap-2.5 px-4 py-2.5">
                 <Layers className="w-4 h-4 text-[#B8893A] shrink-0" />
                 <div>
-                  <span className="block text-[14px] font-bold text-[#2A1A12] leading-tight">
+                  <span className="block text-[14px] font-bold text-[var(--veda-ink-900)] leading-tight">
                     {totalMantraSectionCount || displayAvailableTexts.length || "—"}
                   </span>
                   <span className="block text-[12px] text-[#6B5A4A]">
@@ -1635,7 +1602,7 @@ export default function SubjectDetailPage({
               <div className="col-span-2 border-t border-[#E3D3B3] sm:border-t-0 flex items-center gap-2.5 px-4 py-2.5">
                 <User className="w-4 h-4 text-[#B8893A] shrink-0" />
                 <div>
-                  <span className="block text-[14px] font-bold text-[#2A1A12] leading-tight truncate max-w-[240px] sm:max-w-[140px]">
+                  <span className="block text-[14px] font-bold text-[var(--veda-ink-900)] leading-tight truncate max-w-[240px] sm:max-w-[140px]">
                     {pillars.rishi || "—"}
                   </span>
                   <span className="block text-[12px] text-[#6B5A4A]">
@@ -1649,18 +1616,18 @@ export default function SubjectDetailPage({
       </section>
 
       {/* Subject 5-Pillar Canonical Metadata Strip (Veda, Shakha, Rishi, Chhandas, Devata) */}
-      <div className="bg-[#FEF7E7] border-b border-[#E3D3B3] py-4 px-4 sm:px-6 lg:px-8 shadow-xs">
+      <div className="bg-[var(--veda-cream-100)] border-b border-[#E3D3B3] py-4 px-4 sm:px-6 lg:px-8 shadow-xs">
         <div className="max-w-7xl mx-auto grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3.5 text-xs">
           {/* Pillar 1: Veda */}
-          <div className="p-3.5 rounded-2xl bg-[#FFF9EF] border border-[#E3D3B3] hover:border-[#D9A441] shadow-2xs transition-all duration-200 flex flex-col justify-between group">
+          <div className="p-3.5 rounded-2xl bg-[var(--veda-surface)] border border-[#E3D3B3] hover:border-[var(--veda-gold-500)] shadow-2xs transition-[color,background-color,border-color,box-shadow,transform] duration-200 flex flex-col justify-between group">
             <div>
               <div className="flex items-center justify-between mb-1">
                 <span className="text-[13px] font-bold uppercase tracking-wider text-[#6B5A4A]">
                   {isHindi ? "१. वेद • Veda" : "1. Veda • Shruti"}
                 </span>
-                <BookOpen className="w-3.5 h-3.5 text-[#D9A441] group-hover:scale-110 transition-transform" />
+                <BookOpen className="w-3.5 h-3.5 text-[var(--veda-gold-500)] group-hover:scale-110 transition-transform" />
               </div>
-              <span className="font-bold text-[#2A1A12] text-xs sm:text-sm block leading-snug">
+              <span className="font-bold text-[var(--veda-ink-900)] text-xs sm:text-sm block leading-snug">
                 {pillars.veda}
               </span>
             </div>
@@ -1670,15 +1637,15 @@ export default function SubjectDetailPage({
           </div>
 
           {/* Pillar 2: Shakha */}
-          <div className="p-3.5 rounded-2xl bg-[#FFF9EF] border border-[#E3D3B3] hover:border-[#D9A441] shadow-2xs transition-all duration-200 flex flex-col justify-between group">
+          <div className="p-3.5 rounded-2xl bg-[var(--veda-surface)] border border-[#E3D3B3] hover:border-[var(--veda-gold-500)] shadow-2xs transition-[color,background-color,border-color,box-shadow,transform] duration-200 flex flex-col justify-between group">
             <div>
               <div className="flex items-center justify-between mb-1">
                 <span className="text-[13px] font-bold uppercase tracking-wider text-[#6B5A4A]">
                   {isHindi ? "२. शाखा • Shakha" : "2. Shakha • Recension"}
                 </span>
-                <Layers className="w-3.5 h-3.5 text-[#D9A441] group-hover:scale-110 transition-transform" />
+                <Layers className="w-3.5 h-3.5 text-[var(--veda-gold-500)] group-hover:scale-110 transition-transform" />
               </div>
-              <span className="font-bold text-[#2A1A12] text-xs sm:text-sm block leading-snug truncate" title={pillars.shakha}>
+              <span className="font-bold text-[var(--veda-ink-900)] text-xs sm:text-sm block leading-snug truncate" title={pillars.shakha}>
                 {pillars.shakha}
               </span>
             </div>
@@ -1688,15 +1655,15 @@ export default function SubjectDetailPage({
           </div>
 
           {/* Pillar 3: Rishi */}
-          <div className="p-3.5 rounded-2xl bg-[#FFF9EF] border border-[#E3D3B3] hover:border-[#D9A441] shadow-2xs transition-all duration-200 flex flex-col justify-between group">
+          <div className="p-3.5 rounded-2xl bg-[var(--veda-surface)] border border-[#E3D3B3] hover:border-[var(--veda-gold-500)] shadow-2xs transition-[color,background-color,border-color,box-shadow,transform] duration-200 flex flex-col justify-between group">
             <div>
               <div className="flex items-center justify-between mb-1">
                 <span className="text-[13px] font-bold uppercase tracking-wider text-[#6B5A4A]">
                   {isHindi ? "३. ऋषि • Rishi" : "3. Rishi • Seer-Sage"}
                 </span>
-                <User className="w-3.5 h-3.5 text-[#D9A441] group-hover:scale-110 transition-transform" />
+                <User className="w-3.5 h-3.5 text-[var(--veda-gold-500)] group-hover:scale-110 transition-transform" />
               </div>
-              <span className="font-bold text-[#2A1A12] text-xs sm:text-sm block leading-snug truncate" title={pillars.rishi}>
+              <span className="font-bold text-[var(--veda-ink-900)] text-xs sm:text-sm block leading-snug truncate" title={pillars.rishi}>
                 {pillars.rishi}
               </span>
             </div>
@@ -1706,15 +1673,15 @@ export default function SubjectDetailPage({
           </div>
 
           {/* Pillar 4: Chhandas */}
-          <div className="p-3.5 rounded-2xl bg-[#FFF9EF] border border-[#E3D3B3] hover:border-[#D9A441] shadow-2xs transition-all duration-200 flex flex-col justify-between group">
+          <div className="p-3.5 rounded-2xl bg-[var(--veda-surface)] border border-[#E3D3B3] hover:border-[var(--veda-gold-500)] shadow-2xs transition-[color,background-color,border-color,box-shadow,transform] duration-200 flex flex-col justify-between group">
             <div>
               <div className="flex items-center justify-between mb-1">
                 <span className="text-[13px] font-bold uppercase tracking-wider text-[#6B5A4A]">
                   {isHindi ? "४. छन्द • Chhandas" : "4. Chhandas • Metre"}
                 </span>
-                <Feather className="w-3.5 h-3.5 text-[#D9A441] group-hover:scale-110 transition-transform" />
+                <Feather className="w-3.5 h-3.5 text-[var(--veda-gold-500)] group-hover:scale-110 transition-transform" />
               </div>
-              <span className="font-bold text-[#2A1A12] text-xs sm:text-sm block leading-snug truncate" title={pillars.chhandas}>
+              <span className="font-bold text-[var(--veda-ink-900)] text-xs sm:text-sm block leading-snug truncate" title={pillars.chhandas}>
                 {pillars.chhandas}
               </span>
             </div>
@@ -1724,15 +1691,15 @@ export default function SubjectDetailPage({
           </div>
 
           {/* Pillar 5: Devata */}
-          <div className="p-3.5 rounded-2xl bg-[#FFF9EF] border border-[#E3D3B3] hover:border-[#D9A441] shadow-2xs transition-all duration-200 flex flex-col justify-between group col-span-2 sm:col-span-1">
+          <div className="p-3.5 rounded-2xl bg-[var(--veda-surface)] border border-[#E3D3B3] hover:border-[var(--veda-gold-500)] shadow-2xs transition-[color,background-color,border-color,box-shadow,transform] duration-200 flex flex-col justify-between group col-span-2 sm:col-span-1">
             <div>
               <div className="flex items-center justify-between mb-1">
                 <span className="text-[13px] font-bold uppercase tracking-wider text-[#6B5A4A]">
                   {isHindi ? "५. देवता • Devata" : "5. Devata • Presiding Deity"}
                 </span>
-                <Sun className="w-3.5 h-3.5 text-[#D9A441] group-hover:scale-110 transition-transform" />
+                <Sun className="w-3.5 h-3.5 text-[var(--veda-gold-500)] group-hover:scale-110 transition-transform" />
               </div>
-              <span className="font-bold text-[#2A1A12] text-xs sm:text-sm block leading-snug truncate" title={pillars.devata}>
+              <span className="font-bold text-[var(--veda-ink-900)] text-xs sm:text-sm block leading-snug truncate" title={pillars.devata}>
                 {pillars.devata}
               </span>
             </div>
@@ -1744,7 +1711,7 @@ export default function SubjectDetailPage({
       </div>
 
       {/* Sticky Sub-Navigation */}
-      <div className="sticky top-[56px] z-30 bg-[#FFF9EF]/95 backdrop-blur-md border-b border-[#E3D3B3] px-4 sm:px-6 py-2 overflow-x-auto scrollbar-none touch-pan-x">
+      <div className="sticky top-[56px] z-30 bg-[var(--veda-surface)]/95 backdrop-blur-md border-b border-[#E3D3B3] px-4 sm:px-6 py-2 overflow-x-auto scrollbar-none touch-pan-x">
         <div className="max-w-[1200px] mx-auto flex items-center gap-2 text-xs font-semibold">
           {[
             { id: "overview", en: "Overview", hi: "अवलोकन" },
@@ -1778,13 +1745,13 @@ export default function SubjectDetailPage({
               href={`#${tab.id}`}
               className={`min-h-[38px] px-3.5 py-1.5 rounded-lg whitespace-nowrap transition-colors flex items-center justify-center ${
                 tab.id === "key-mantras"
-                  ? "text-white bg-[#7E0F15] font-bold border border-[#7E0F15] inline-flex items-center gap-1.5"
-                  : "text-[#6B5A4A] hover:text-[#7E0F15] hover:bg-[#FEF7E7]"
+                  ? "text-white bg-[var(--veda-red-800)] font-bold border border-[var(--veda-red-800)] inline-flex items-center gap-1.5"
+                  : "text-[#6B5A4A] hover:text-[var(--veda-red-800)] hover:bg-[var(--veda-cream-100)]"
               }`}
             >
               {tab.id === "key-mantras" ? (
                 <>
-                  <Sparkles className="w-3.5 h-3.5 text-[#D9A441] inline" />
+                  <Sparkles className="w-3.5 h-3.5 text-[var(--veda-gold-500)] inline" />
                   <span>
                     {isHindi
                       ? `${tab.hi} (${totalMantraSectionCount})`
@@ -1803,9 +1770,9 @@ export default function SubjectDetailPage({
         {/* 6. Overview (Section 6) */}
         <section
           id="overview"
-          className="bg-[#FFF9EF] px-3.5 sm:px-8 py-5 sm:py-8 rounded-xl sm:rounded-2xl border border-[#E3D3B3] shadow-xs"
+          className="bg-[var(--veda-surface)] px-3.5 sm:px-8 py-5 sm:py-8 rounded-xl sm:rounded-2xl border border-[#E3D3B3] shadow-xs"
         >
-          <h2 className="font-serif text-2xl font-bold text-[#2A1A12] mb-3">
+          <h2 className="font-serif text-2xl font-bold text-[var(--veda-ink-900)] mb-3">
             {isHindi ? `${subjectData.name} के बारे में` : `About ${subjectData.enName || subjectData.name}`}
           </h2>
           <p className="text-sm text-[#6B5A4A] font-devanagari leading-relaxed">
@@ -1818,7 +1785,7 @@ export default function SubjectDetailPage({
           <section id="structure" className="scroll-mt-24">
             <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
               <div>
-                <h2 className="font-serif text-2xl font-bold text-[#2A1A12]">
+                <h2 className="font-serif text-2xl font-bold text-[var(--veda-ink-900)]">
                   {drillPath.length === 0
                     ? (isHindi
                         ? `${subjectData.name} के प्रमुख प्रकार, शाखाएँ एवं वांग्मय`
@@ -1841,7 +1808,7 @@ export default function SubjectDetailPage({
                   <button
                     type="button"
                     onClick={() => updateDrillPath([], { replace: true })}
-                    className="text-xs font-bold text-[#2A1A12] hover:text-[#7E0F15] underline cursor-pointer"
+                    className="text-xs font-bold text-[var(--veda-ink-900)] hover:text-[var(--veda-red-800)] underline cursor-pointer"
                   >
                     {isHindi ? "मूल प्रकारों पर लौटें" : "Reset to main branches"}
                   </button>
@@ -1851,7 +1818,7 @@ export default function SubjectDetailPage({
 
             {/* Breadcrumb / Back Bar when drilled down */}
             {drillPath.length > 0 && (
-              <div className="mb-6 p-4 rounded-2xl bg-[#FFF6E0] border border-[#E3D3B3] flex flex-wrap items-center justify-between gap-3 shadow-xs">
+              <div className="mb-6 p-4 rounded-2xl bg-[var(--veda-cream-150)] border border-[#E3D3B3] flex flex-wrap items-center justify-between gap-3 shadow-xs">
                 <div className="flex flex-wrap items-center gap-2 text-xs">
                   <button
                     type="button"
@@ -1860,9 +1827,9 @@ export default function SubjectDetailPage({
                         replace: true,
                       })
                     }
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#FFF9EF] hover:bg-stone-100 text-[#2A1A12] font-bold text-xs border border-[#E3D3B3] shadow-xs transition-colors cursor-pointer"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[var(--veda-surface)] hover:bg-stone-100 text-[var(--veda-ink-900)] font-bold text-xs border border-[#E3D3B3] shadow-xs transition-colors cursor-pointer"
                   >
-                    <ArrowLeft className="w-3.5 h-3.5 text-[#D9A441]" />
+                    <ArrowLeft className="w-3.5 h-3.5 text-[var(--veda-gold-500)]" />
                     <span>{isHindi ? "पीछे जाएं" : "Back"}</span>
                   </button>
 
@@ -1871,7 +1838,7 @@ export default function SubjectDetailPage({
                   <button
                     type="button"
                     onClick={() => updateDrillPath([], { replace: true })}
-                    className="font-bold text-[#2A1A12] hover:text-[#7E0F15] hover:underline cursor-pointer"
+                    className="font-bold text-[var(--veda-ink-900)] hover:text-[var(--veda-red-800)] hover:underline cursor-pointer"
                   >
                     {isHindi ? `${currentVedaNode.name} (मुख्य प्रकार)` : `${currentVedaNode.enName || currentVedaNode.name} (Main Types)`}
                   </button>
@@ -1880,9 +1847,9 @@ export default function SubjectDetailPage({
                     const isLast = index === drillNodesPath.length - 1;
                     return (
                       <React.Fragment key={node.id || index}>
-                        <span className="text-[#D9A441]">›</span>
+                        <span className="text-[var(--veda-gold-500)]">›</span>
                         {isLast ? (
-                          <span className="font-bold text-[#2A1A12] bg-[#7E0F15] text-white px-2.5 py-0.5 rounded-md border border-[#7E0F15]">
+                          <span className="font-bold text-[var(--veda-ink-900)] bg-[var(--veda-red-800)] text-white px-2.5 py-0.5 rounded-md border border-[var(--veda-red-800)]">
                             {isHindi ? node.name : (node.enName || node.name)}
                           </span>
                         ) : (
@@ -1893,7 +1860,7 @@ export default function SubjectDetailPage({
                                 replace: true,
                               })
                             }
-                            className="text-[#6B5A4A] hover:text-[#2A1A12] hover:underline cursor-pointer"
+                            className="text-[#6B5A4A] hover:text-[var(--veda-ink-900)] hover:underline cursor-pointer"
                           >
                             {isHindi ? node.name : (node.enName || node.name)}
                           </button>
@@ -1915,11 +1882,11 @@ export default function SubjectDetailPage({
 
             {/* Dynamic Filter & Search Toolbar */}
             {allCurrentCards.length > 1 && (
-              <div className="mb-6 p-3 sm:p-4 rounded-2xl bg-[#FFF9EF] border border-[#E3D3B3] shadow-xs flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3">
+              <div className="mb-6 p-3 sm:p-4 rounded-2xl bg-[var(--veda-surface)] border border-[#E3D3B3] shadow-xs flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3">
                 {/* Type Filter Chips */}
                 <div className="flex items-center gap-1.5 overflow-x-auto pb-1 md:pb-0 scrollbar-none text-xs">
                   <span className="text-[#6B5A4A] mr-1 flex items-center gap-1 text-[13px] font-semibold">
-                    <Filter className="w-3.5 h-3.5 text-[#D9A441]" />
+                    <Filter className="w-3.5 h-3.5 text-[var(--veda-gold-500)]" />
                     <span>{isHindi ? "फ़िल्टर:" : "Filter:"}</span>
                   </span>
                   <button
@@ -1927,8 +1894,8 @@ export default function SubjectDetailPage({
                     onClick={() => setFilterType("all")}
                     className={`px-3 py-1.5 rounded-full text-xs transition-colors cursor-pointer whitespace-nowrap ${
                       filterType === "all"
-                        ? "bg-[#7E0F15] text-white font-bold shadow-xs border border-[#7E0F15]"
-                        : "bg-[#FFF6E0] text-[#6B5A4A] hover:bg-stone-100 border border-[#E3D3B3]"
+                        ? "bg-[var(--veda-red-800)] text-white font-bold shadow-xs border border-[var(--veda-red-800)]"
+                        : "bg-[var(--veda-cream-150)] text-[#6B5A4A] hover:bg-stone-100 border border-[#E3D3B3]"
                     }`}
                   >
                     {isHindi ? `सभी (${allCurrentCards.length})` : `All (${allCurrentCards.length})`}
@@ -1940,8 +1907,8 @@ export default function SubjectDetailPage({
                       onClick={() => setFilterType(t)}
                       className={`px-3 py-1.5 rounded-full text-xs transition-colors cursor-pointer whitespace-nowrap ${
                         filterType === t
-                          ? "bg-[#7E0F15] text-white font-bold shadow-xs border border-[#7E0F15]"
-                          : "bg-[#FFF6E0] text-[#6B5A4A] hover:bg-stone-100 border border-[#E3D3B3]"
+                          ? "bg-[var(--veda-red-800)] text-white font-bold shadow-xs border border-[var(--veda-red-800)]"
+                          : "bg-[var(--veda-cream-150)] text-[#6B5A4A] hover:bg-stone-100 border border-[#E3D3B3]"
                       }`}
                     >
                       {TYPE_TRANSLATIONS[t]
@@ -1953,19 +1920,19 @@ export default function SubjectDetailPage({
 
                 {/* Local Quick Search */}
                 <div className="relative min-w-[200px] sm:min-w-[240px]">
-                  <Search className="w-3.5 h-3.5 text-[#D9A441] absolute left-3 top-1/2 -translate-y-1/2" />
+                  <Search className="w-3.5 h-3.5 text-[var(--veda-gold-500)] absolute left-3 top-1/2 -translate-y-1/2" />
                   <input
                     type="text"
                     value={localSearch}
                     onChange={(e) => setLocalSearch(e.target.value)}
                     placeholder={isHindi ? "इस स्तर में खोजें..." : "Search in this level..."}
-                    className="w-full pl-8 pr-7 py-1.5 rounded-xl text-xs bg-[#FFF9EF] border border-[#E3D3B3] focus:border-[#D9A441] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7E0F15]/25 placeholder:text-[#6B5A4A]/60 font-devanagari text-[#2A1A12]"
+                    className="w-full pl-8 pr-7 py-1.5 rounded-xl text-xs bg-[var(--veda-surface)] border border-[#E3D3B3] focus:border-[var(--veda-gold-500)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--veda-red-800)]/25 placeholder:text-[#6B5A4A]/60 font-devanagari text-[var(--veda-ink-900)]"
                   />
                   {localSearch && (
                     <button
                       type="button"
                       onClick={() => setLocalSearch("")}
-                      className="p-1 text-[#6B5A4A] hover:text-[#2A1A12] absolute right-2 top-1/2 -translate-y-1/2 cursor-pointer"
+                      className="p-1 text-[#6B5A4A] hover:text-[var(--veda-ink-900)] absolute right-2 top-1/2 -translate-y-1/2 cursor-pointer"
                     >
                       <X className="w-3.5 h-3.5" />
                     </button>
@@ -1976,8 +1943,8 @@ export default function SubjectDetailPage({
 
             {/* If zero results matched the filter */}
             {displayBranchCards.length === 0 ? (
-              <div className="p-6 sm:p-8 text-center bg-[#FFF9EF] rounded-[12px] border border-[#E3D3B3] shadow-xs space-y-3">
-                <p className="font-serif text-lg font-bold text-[#2A1A12]">
+              <div className="p-6 sm:p-8 text-center bg-[var(--veda-surface)] rounded-[12px] border border-[#E3D3B3] shadow-xs space-y-3">
+                <p className="font-serif text-lg font-bold text-[var(--veda-ink-900)]">
                   {isHindi
                     ? "चयनित फ़िल्टर के अनुसार कोई ग्रंथ या मंत्र नहीं मिला।"
                     : "No scripture or text found matching the selected filter."}
@@ -1993,7 +1960,7 @@ export default function SubjectDetailPage({
                     setFilterType("all");
                     setLocalSearch("");
                   }}
-                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#7E0F15] text-white text-xs font-bold shadow-xs hover:bg-[#5A0A0F] transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[var(--veda-red-800)] text-white text-xs font-bold shadow-xs hover:bg-[var(--veda-red-900)] transition-colors cursor-pointer"
                 >
                   {isHindi ? "फ़िल्टर रीसेट करें" : "Reset Filter"}
                 </button>
@@ -2035,10 +2002,10 @@ export default function SubjectDetailPage({
                       key={branch.id || idx}
                       onClick={isInfoCard ? undefined : () => handleBranchCardClick(branch)}
                       aria-disabled={isInfoCard || undefined}
-                      className={`group flex flex-col bg-[#FFF9EF] rounded-[12px] border border-[#E3D3B3] shadow-xs transition-all duration-300 overflow-hidden ${
+                      className={`group flex flex-col bg-[var(--veda-surface)] rounded-[12px] border border-[#E3D3B3] shadow-xs transition-[color,background-color,border-color,box-shadow,transform] duration-300 overflow-hidden ${
                         isInfoCard
                           ? "cursor-default"
-                          : "hover:shadow-sm hover:border-[#D9A441] cursor-pointer"
+                          : "hover:shadow-sm hover:border-[var(--veda-gold-500)] cursor-pointer"
                       }`}
                     >
                       <div className="relative aspect-16/9 overflow-hidden bg-stone-900">
@@ -2055,15 +2022,15 @@ export default function SubjectDetailPage({
                           </span>
                         )}
                         {branch.badge ? (
-                          <span className="absolute top-2.5 right-2.5 text-[13px] font-bold bg-[#7E0F15] text-white border border-[#7E0F15] px-2 py-0.5 rounded-full shadow-xs flex items-center gap-1">
+                          <span className="absolute top-2.5 right-2.5 text-[13px] font-bold bg-[var(--veda-red-800)] text-white border border-[var(--veda-red-800)] px-2 py-0.5 rounded-full shadow-xs flex items-center gap-1">
                             <span>{displayBadge}</span>
                             {hasChildren && (
                               <span>({branch.children.length})</span>
                             )}
                           </span>
                         ) : hasChildren ? (
-                          <span className="absolute top-2.5 right-2.5 text-[13px] font-bold bg-[#7E0F15] text-white border border-[#7E0F15] px-2 py-0.5 rounded-full shadow-xs flex items-center gap-1">
-                            <Layers className="w-3 h-3 text-[#2A1A12]" />
+                          <span className="absolute top-2.5 right-2.5 text-[13px] font-bold bg-[var(--veda-red-800)] text-white border border-[var(--veda-red-800)] px-2 py-0.5 rounded-full shadow-xs flex items-center gap-1">
+                            <Layers className="w-3 h-3 text-[var(--veda-ink-900)]" />
                             <span>
                               {isHindi
                                 ? `${branch.children.length} उप-प्रकार / शाखाएँ`
@@ -2075,11 +2042,11 @@ export default function SubjectDetailPage({
                       <div className="p-4 flex-1 flex flex-col justify-between">
                         <div>
                           <div className="flex items-start justify-between gap-2">
-                            <h3 className="font-serif text-base sm:text-lg font-bold text-[#2A1A12] group-hover:text-[#7E0F15] transition-colors leading-snug">
+                            <h3 className="font-serif text-base sm:text-lg font-bold text-[var(--veda-ink-900)] group-hover:text-[var(--veda-red-800)] transition-colors leading-snug">
                               {displayName}
                             </h3>
                             {branch.enName && isHindi && !branch.name.toLowerCase().includes(branch.enName.toLowerCase()) && (
-                              <span className="text-[13px] font-semibold px-2 py-0.5 rounded bg-[#FFF6E0] text-[#6B5A4A] border border-[#E3D3B3] shrink-0 max-w-[130px] truncate text-right">
+                              <span className="text-[13px] font-semibold px-2 py-0.5 rounded bg-[var(--veda-cream-150)] text-[#6B5A4A] border border-[#E3D3B3] shrink-0 max-w-[130px] truncate text-right">
                                 {branch.enName}
                               </span>
                             )}
@@ -2096,7 +2063,7 @@ export default function SubjectDetailPage({
                           )}
                         </div>
 
-                        <div className={`mt-4 pt-2.5 border-t border-[#E3D3B3] flex items-center justify-between text-xs font-bold text-[#2A1A12] ${isInfoCard ? "" : "group-hover:text-[#7E0F15]"}`}>
+                        <div className={`mt-4 pt-2.5 border-t border-[#E3D3B3] flex items-center justify-between text-xs font-bold text-[var(--veda-ink-900)] ${isInfoCard ? "" : "group-hover:text-[var(--veda-red-800)]"}`}>
                           <span>
                             {isInfoCard
                               ? (isHindi ? "केवल जानकारी" : "Information only")
@@ -2111,7 +2078,7 @@ export default function SubjectDetailPage({
                                     : `Explore ${branch.enName || localFallback?.enName || branch.name || "Text"}`)}
                           </span>
                           {!isInfoCard && (
-                            <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5 text-[#D9A441]" />
+                            <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5 text-[var(--veda-gold-500)]" />
                           )}
                         </div>
                       </div>
@@ -2124,7 +2091,7 @@ export default function SubjectDetailPage({
         ) : (
           subjectData.structureCards && (
             <section id="structure">
-              <h2 className="font-serif text-2xl font-bold text-[#2A1A12] mb-4">
+              <h2 className="font-serif text-2xl font-bold text-[var(--veda-ink-900)] mb-4">
                 {isHindi ? `${subjectData.name} की संरचना एवं मुख्य विभाजन` : `Structure and main divisions of ${subjectData.enName || subjectData.name}`}
               </h2>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
@@ -2134,31 +2101,31 @@ export default function SubjectDetailPage({
                       key={idx}
                       href={idx === 2 ? "#scripture-reader" : "#browse-texts"}
                       aria-label={`${isHindi ? st.title : (st.enTitle || st.title)}: ${isHindi ? st.desc : (st.enDesc || st.desc)}`}
-                      className="group rounded-2xl border border-[#E3D3B3] bg-[#FFF9EF] p-5 text-center shadow-xs transition-all hover:-translate-y-0.5 hover:border-[#D9A441] hover:shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D9A441] focus-visible:ring-offset-2"
+                      className="group rounded-2xl border border-[#E3D3B3] bg-[var(--veda-surface)] p-5 text-center shadow-xs transition-[color,background-color,border-color,box-shadow,transform] hover:-translate-y-0.5 hover:border-[var(--veda-gold-500)] hover:shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--veda-gold-500)] focus-visible:ring-offset-2"
                     >
                       <span className="mb-1 block font-serif text-3xl font-bold text-[#8A5A00]">
                         {isHindi ? st.num : (st.enNum || st.num)}
                       </span>
-                      <h3 className="font-serif text-lg font-bold text-[#2A1A12] group-hover:text-[#7E0F15]">
+                      <h3 className="font-serif text-lg font-bold text-[var(--veda-ink-900)] group-hover:text-[var(--veda-red-800)]">
                         {isHindi ? st.title : (st.enTitle || st.title)}
                       </h3>
                       <p className="mt-1 font-devanagari text-xs text-[#6B5A4A]">
                         {isHindi ? st.desc : (st.enDesc || st.desc)}
                       </p>
-                      <span className="mt-3 inline-flex items-center gap-1 text-[13px] font-bold text-[#2A1A12] group-hover:text-[#7E0F15]">
+                      <span className="mt-3 inline-flex items-center gap-1 text-[13px] font-bold text-[var(--veda-ink-900)] group-hover:text-[var(--veda-red-800)]">
                         {isHindi ? "विवरण देखें" : "View Details"}{" "}
-                        <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 text-[#D9A441]" />
+                        <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 text-[var(--veda-gold-500)]" />
                       </span>
                     </a>
                   ) : (
                     <div
                       key={idx}
-                      className="rounded-2xl border border-[#E3D3B3] bg-[#FFF9EF] p-5 text-center shadow-xs"
+                      className="rounded-2xl border border-[#E3D3B3] bg-[var(--veda-surface)] p-5 text-center shadow-xs"
                     >
                       <span className="mb-1 block font-serif text-3xl font-bold text-[#8A5A00]">
                         {isHindi ? st.num : (st.enNum || st.num)}
                       </span>
-                      <h3 className="font-serif text-lg font-bold text-[#2A1A12]">
+                      <h3 className="font-serif text-lg font-bold text-[var(--veda-ink-900)]">
                         {isHindi ? st.title : (st.enTitle || st.title)}
                       </h3>
                       <p className="mt-1 font-devanagari text-xs text-[#6B5A4A]">
@@ -2184,8 +2151,8 @@ export default function SubjectDetailPage({
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
                   <div>
                     <div className="flex items-center gap-2 mb-1">
-                      <span className="inline-flex items-center gap-1 text-[13px] font-bold uppercase tracking-wider text-[#2A1A12] bg-[#7E0F15] text-white border border-[#7E0F15] px-2.5 py-0.5 rounded-full shadow-xs">
-                        <BookOpen className="w-3 h-3 text-[#2A1A12]" />
+                      <span className="inline-flex items-center gap-1 text-[13px] font-bold uppercase tracking-wider text-[var(--veda-ink-900)] bg-[var(--veda-red-800)] text-white border border-[var(--veda-red-800)] px-2.5 py-0.5 rounded-full shadow-xs">
+                        <BookOpen className="w-3 h-3 text-[var(--veda-ink-900)]" />
                         <span>Scripture Reader</span>
                       </span>
                       <span className="text-xs font-semibold text-[#6B5A4A]">
@@ -2194,7 +2161,7 @@ export default function SubjectDetailPage({
                           : scriptureReader.enLabel || subjectData.enName || scriptureReader.label}
                       </span>
                     </div>
-                    <h2 className="font-serif text-2xl sm:text-3xl font-bold text-[#2A1A12]">
+                    <h2 className="font-serif text-2xl sm:text-3xl font-bold text-[var(--veda-ink-900)]">
                       {isHindi
                         ? isMultiPage
                           ? "ग्रंथ पाठ-पठन • क्रमबद्ध पृष्ठीय वाचन"
@@ -2205,7 +2172,7 @@ export default function SubjectDetailPage({
                     </h2>
                     <p className="text-xs sm:text-sm text-[#6B5A4A] font-devanagari mt-1 max-w-2xl leading-relaxed">
                       {isHindi ? "पारंपरिक परिमाण: " : "Traditional corpus: "}
-                      <span className="font-semibold text-[#2A1A12]">
+                      <span className="font-semibold text-[var(--veda-ink-900)]">
                         {isHindi
                           ? scriptureReader.sourceTotal
                           : scriptureReader.enSourceTotal || scriptureReader.sourceTotal}
@@ -2237,8 +2204,8 @@ export default function SubjectDetailPage({
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div>
                 <div className="flex items-center gap-2 mb-1">
-                  <span className="inline-flex items-center gap-1 text-[13px] font-bold uppercase tracking-wider text-[#2A1A12] bg-[#7E0F15] text-white border border-[#7E0F15] px-2.5 py-0.5 rounded-full shadow-xs">
-                    <Flame className="w-3 h-3 text-[#2A1A12]" />
+                  <span className="inline-flex items-center gap-1 text-[13px] font-bold uppercase tracking-wider text-[var(--veda-ink-900)] bg-[var(--veda-red-800)] text-white border border-[var(--veda-red-800)] px-2.5 py-0.5 rounded-full shadow-xs">
+                    <Flame className="w-3 h-3 text-[var(--veda-ink-900)]" />
                     <span>
                       {isMantraStotraBranchCategory
                         ? (isHindi ? "शाखा के मंत्र एवं स्तोत्र" : "Branch Mantras & Stotras")
@@ -2251,7 +2218,7 @@ export default function SubjectDetailPage({
                       : `${totalMantraSectionCount} Sacred Texts Available`}
                   </span>
                 </div>
-                <h2 className="font-serif text-2xl sm:text-3xl font-bold text-[#2A1A12]">
+                <h2 className="font-serif text-2xl sm:text-3xl font-bold text-[var(--veda-ink-900)]">
                   {isMantraStotraBranchCategory
                     ? (isHindi ? `${subjectData.name} — मंत्र एवं स्तोत्र संग्रह` : `${subjectData.enName || subjectData.name} — Mantras & Stotras`)
                     : (isHindi ? "प्रमुख मंत्र व श्लोक" : "Key Mantras & Verses")}
@@ -2264,8 +2231,8 @@ export default function SubjectDetailPage({
               </div>
 
               <div className="flex items-center gap-2">
-                <span className="text-xs font-semibold text-[#2A1A12] bg-[#FFF6E0] border border-[#E3D3B3] px-3 py-1.5 rounded-xl shadow-xs inline-flex items-center gap-1.5">
-                  <Sparkles className="w-3.5 h-3.5 text-[#D9A441]" />
+                <span className="text-xs font-semibold text-[var(--veda-ink-900)] bg-[var(--veda-cream-150)] border border-[#E3D3B3] px-3 py-1.5 rounded-xl shadow-xs inline-flex items-center gap-1.5">
+                  <Sparkles className="w-3.5 h-3.5 text-[var(--veda-gold-500)]" />
                   <span>{isHindi ? "शुद्ध देवनागरी पाठ" : "Pure Devanagari Text"}</span>
                 </span>
               </div>
@@ -2276,11 +2243,11 @@ export default function SubjectDetailPage({
                 {[1, 2, 3].map((sk) => (
                   <div
                     key={sk}
-                    className="p-5 rounded-2xl bg-[#FFF9EF] border border-[#E3D3B3] animate-pulse space-y-3"
+                    className="p-5 rounded-2xl bg-[var(--veda-surface)] border border-[#E3D3B3] animate-pulse space-y-3"
                   >
                     <div className="h-36 rounded-xl bg-stone-100" />
                     <div className="h-4 w-2/3 rounded bg-stone-100" />
-                    <div className="h-16 rounded-xl bg-[#FFF6E0]" />
+                    <div className="h-16 rounded-xl bg-[var(--veda-cream-150)]" />
                   </div>
                 ))}
               </div>
@@ -2319,7 +2286,7 @@ export default function SubjectDetailPage({
                     <div role="button" tabIndex={0} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); e.currentTarget.click(); } }}
                       key={item.id || item.slug || idx}
                       onClick={() => navigate(`/library/mantra-stotra/item/${item.slug}`)}
-                      className="rounded-2xl bg-[#FFF9EF] border border-[#E3D3B3] hover:border-[#D9A441] shadow-xs hover:shadow-sm transition-all duration-300 flex flex-col justify-between group cursor-pointer overflow-hidden"
+                      className="rounded-2xl bg-[var(--veda-surface)] border border-[#E3D3B3] hover:border-[var(--veda-gold-500)] shadow-xs hover:shadow-sm transition-[color,background-color,border-color,box-shadow,transform] duration-300 flex flex-col justify-between group cursor-pointer overflow-hidden"
                     >
                       <div>
                         <div className="relative aspect-16/9 overflow-hidden bg-stone-900">
@@ -2331,7 +2298,7 @@ export default function SubjectDetailPage({
                             className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
                           />
                           <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent" />
-                          <span className="absolute top-2.5 left-2.5 text-[13px] font-bold text-[#2A1A12] bg-[#7E0F15] text-white border border-[#7E0F15] px-2.5 py-0.5 rounded-full">
+                          <span className="absolute top-2.5 left-2.5 text-[13px] font-bold text-[var(--veda-ink-900)] bg-[var(--veda-red-800)] text-white border border-[var(--veda-red-800)] px-2.5 py-0.5 rounded-full">
                             {isHindi
                               ? item.categoryLabel?.hi || (item.type === "stotra" ? "स्तोत्र संग्रह" : "वैदिक महामंत्र")
                               : item.categoryLabel?.en || (item.type === "stotra" ? "Stotra" : "Mantra")}
@@ -2342,14 +2309,14 @@ export default function SubjectDetailPage({
                             </span>
                           )}
                           {(item.deity?.hi || item.deity?.en) && (
-                            <span className="absolute bottom-2 left-2.5 text-[13px] font-semibold text-[#D9A441] bg-black/70 px-2 py-0.5 rounded backdrop-blur-xs truncate max-w-[85%]">
+                            <span className="absolute bottom-2 left-2.5 text-[13px] font-semibold text-[var(--veda-gold-500)] bg-black/70 px-2 py-0.5 rounded backdrop-blur-xs truncate max-w-[85%]">
                               {isHindi ? item.deity?.hi || item.deity?.en : item.deity?.en || item.deity?.hi}
                             </span>
                           )}
                         </div>
 
                         <div className="p-5 pb-0">
-                          <h3 className="font-serif text-base sm:text-lg font-bold text-[#2A1A12] group-hover:text-[#7E0F15] transition-colors leading-snug">
+                          <h3 className="font-serif text-base sm:text-lg font-bold text-[var(--veda-ink-900)] group-hover:text-[var(--veda-red-800)] transition-colors leading-snug">
                             {displayTitle}
                           </h3>
                           {showSecondary && (
@@ -2364,8 +2331,8 @@ export default function SubjectDetailPage({
                           )}
 
                           {/* Pure Devanagari Sanskrit verse preview */}
-                          <div className="my-3 p-3.5 rounded-xl bg-[#FFF6E0] border border-[#E3D3B3] group-hover:border-[#D9A441] transition-colors">
-                            <p className="font-devanagari font-bold text-[#2A1A12] text-sm sm:text-base leading-relaxed line-clamp-3 select-text">
+                          <div className="my-3 p-3.5 rounded-xl bg-[var(--veda-cream-150)] border border-[#E3D3B3] group-hover:border-[var(--veda-gold-500)] transition-colors">
+                            <p className="font-devanagari font-bold text-[var(--veda-ink-900)] text-sm sm:text-base leading-relaxed line-clamp-3 select-text">
                               {item.keyVerse?.sanskrit || item.sanskrit}
                             </p>
                           </div>
@@ -2385,14 +2352,14 @@ export default function SubjectDetailPage({
                         <Link
                           to={`/library/mantra-stotra/item/${item.slug}`}
                           onClick={(e) => e.stopPropagation()}
-                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-[#7E0F15] hover:bg-[#5A0A0F] text-white shadow-xs transition-colors cursor-pointer border border-[#7E0F15]"
+                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-[var(--veda-red-800)] hover:bg-[var(--veda-red-900)] text-white shadow-xs transition-colors cursor-pointer border border-[var(--veda-red-800)]"
                         >
                           <BookOpen className="w-3.5 h-3.5" />
                           <span>{isHindi ? "पूर्ण पाठ पढ़ें" : "Read Full Text"}</span>
                         </Link>
-                        <span className="text-xs font-bold text-[#2A1A12] group-hover:text-[#7E0F15] flex items-center gap-1">
+                        <span className="text-xs font-bold text-[var(--veda-ink-900)] group-hover:text-[var(--veda-red-800)] flex items-center gap-1">
                           <span>{isHindi ? "विस्तार" : "Details"}</span>
-                          <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform text-[#D9A441]" />
+                          <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform text-[var(--veda-gold-500)]" />
                         </span>
                       </div>
                     </div>
@@ -2408,12 +2375,12 @@ export default function SubjectDetailPage({
                   <div role="button" tabIndex={0} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); e.currentTarget.click(); } }}
                     key={m.id || mIdx}
                     onClick={() => navigate(`/library/mantra/${m.id}`)}
-                    className="p-5 rounded-2xl bg-[#FFF9EF] border border-[#E3D3B3] hover:border-[#D9A441] shadow-xs hover:shadow-sm transition-all duration-300 flex flex-col justify-between group cursor-pointer"
+                    className="p-5 rounded-2xl bg-[var(--veda-surface)] border border-[#E3D3B3] hover:border-[var(--veda-gold-500)] shadow-xs hover:shadow-sm transition-[color,background-color,border-color,box-shadow,transform] duration-300 flex flex-col justify-between group cursor-pointer"
                   >
                     <div>
                       {/* Top reference tags */}
                       <div className="flex items-center justify-between gap-2 mb-3">
-                        <span className="text-[13px] font-bold text-[#2A1A12] bg-[#7E0F15] text-white border border-[#7E0F15] px-2.5 py-0.5 rounded-full">
+                        <span className="text-[13px] font-bold text-[var(--veda-ink-900)] bg-[var(--veda-red-800)] text-white border border-[var(--veda-red-800)] px-2.5 py-0.5 rounded-full">
                           {m.textName ? m.textName.split(" ")[0] : (isHindi ? "वेदमंत्र" : "Veda Mantra")} •{" "}
                           {m.mantraNumber || m.sectionRef}
                         </span>
@@ -2425,8 +2392,8 @@ export default function SubjectDetailPage({
                       </div>
 
                       {/* Sacred Devanagari verse box */}
-                      <div className="my-2 p-3.5 rounded-xl bg-[#FFF6E0] border border-[#E3D3B3] group-hover:border-[#D9A441] transition-colors">
-                        <p className="font-devanagari font-bold text-[#2A1A12] text-sm sm:text-base leading-relaxed line-clamp-3 select-text">
+                      <div className="my-2 p-3.5 rounded-xl bg-[var(--veda-cream-150)] border border-[#E3D3B3] group-hover:border-[var(--veda-gold-500)] transition-colors">
+                        <p className="font-devanagari font-bold text-[var(--veda-ink-900)] text-sm sm:text-base leading-relaxed line-clamp-3 select-text">
                           {m.sanskrit}
                         </p>
                       </div>
@@ -2450,15 +2417,15 @@ export default function SubjectDetailPage({
                           e.stopPropagation();
                           navigate(`/library/mantra/${m.id}`);
                         }}
-                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-[#7E0F15] hover:bg-[#5A0A0F] text-white shadow-xs transition-colors cursor-pointer border border-[#7E0F15]"
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-[var(--veda-red-800)] hover:bg-[var(--veda-red-900)] text-white shadow-xs transition-colors cursor-pointer border border-[var(--veda-red-800)]"
                       >
                         <BookOpen className="w-3.5 h-3.5" />
                         <span>{isHindi ? "मंत्र पढ़ें" : "Read Mantra"}</span>
                       </button>
 
-                      <span className="text-xs font-bold text-[#2A1A12] group-hover:text-[#7E0F15] flex items-center gap-1">
+                      <span className="text-xs font-bold text-[var(--veda-ink-900)] group-hover:text-[var(--veda-red-800)] flex items-center gap-1">
                         <span>{isHindi ? "विस्तार" : "Details"}</span>
-                        <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform text-[#D9A441]" />
+                        <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform text-[var(--veda-gold-500)]" />
                       </span>
                     </div>
                   </div>
@@ -2471,9 +2438,9 @@ export default function SubjectDetailPage({
               !branchLoading &&
               liveBranchItems.length === 0 &&
               associatedMantras.length === 0 && (
-                <div className="p-8 rounded-2xl bg-[#FFF9EF] border border-[#E3D3B3] text-center space-y-3 shadow-xs">
-                  <BookOpen className="w-10 h-10 text-[#D9A441] mx-auto opacity-75" />
-                  <h3 className="font-serif text-lg font-bold text-[#2A1A12]">
+                <div className="p-8 rounded-2xl bg-[var(--veda-surface)] border border-[#E3D3B3] text-center space-y-3 shadow-xs">
+                  <BookOpen className="w-10 h-10 text-[var(--veda-gold-500)] mx-auto opacity-75" />
+                  <h3 className="font-serif text-lg font-bold text-[var(--veda-ink-900)]">
                     {isHindi
                       ? "इस शाखा में अभी पाठ संकलित किए जा रहे हैं"
                       : "Texts for this branch are being added"}
@@ -2486,16 +2453,16 @@ export default function SubjectDetailPage({
                   <div className="flex flex-wrap items-center justify-center gap-3 pt-1">
                     <Link
                       to="/library/mantra-stotra"
-                      className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#7E0F15] hover:bg-[#5A0A0F] text-white text-xs font-bold border border-[#7E0F15] shadow-xs"
+                      className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[var(--veda-red-800)] hover:bg-[var(--veda-red-900)] text-white text-xs font-bold border border-[var(--veda-red-800)] shadow-xs"
                     >
                       <span>{isHindi ? "सम्पूर्ण मंत्र व स्तोत्र संग्रह" : "Browse All Mantras & Stotras"}</span>
                       <ArrowRight className="w-3.5 h-3.5" />
                     </Link>
                     <Link
                       to={`/library/${category}`}
-                      className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#FFF9EF] hover:bg-[#FFF6E0] text-[#2A1A12] text-xs font-bold border border-[#E3D3B3]"
+                      className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[var(--veda-surface)] hover:bg-[var(--veda-cream-150)] text-[var(--veda-ink-900)] text-xs font-bold border border-[#E3D3B3]"
                     >
-                      <ArrowLeft className="w-3.5 h-3.5 text-[#D9A441]" />
+                      <ArrowLeft className="w-3.5 h-3.5 text-[var(--veda-gold-500)]" />
                       <span>{isHindi ? "शाखा सूची पर लौटें" : "Back to Branches"}</span>
                     </Link>
                   </div>
@@ -2509,7 +2476,7 @@ export default function SubjectDetailPage({
           <section id="browse-texts">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
               <div>
-                <h2 className="font-serif text-2xl font-bold text-[#2A1A12]">
+                <h2 className="font-serif text-2xl font-bold text-[var(--veda-ink-900)]">
                   {isHindi ? `${subjectData.name} के प्रमुख ग्रंथ व सूक्त` : `Browse ${subjectData.enName || subjectData.name} Texts`}
                 </h2>
                 <p className="text-xs text-[#6B5A4A] font-devanagari mt-0.5">
@@ -2519,19 +2486,19 @@ export default function SubjectDetailPage({
 
               {allAvailableTexts.length > 3 && (
                 <div className="relative min-w-[200px] sm:min-w-[240px]">
-                  <Search className="w-3.5 h-3.5 text-[#D9A441] absolute left-3 top-1/2 -translate-y-1/2" />
+                  <Search className="w-3.5 h-3.5 text-[var(--veda-gold-500)] absolute left-3 top-1/2 -translate-y-1/2" />
                   <input
                     type="text"
                     value={textSearch}
                     onChange={(e) => setTextSearch(e.target.value)}
                     placeholder={isHindi ? "सूक्त या पाठ खोजें..." : "Search suktas or texts..."}
-                    className="w-full pl-8 pr-7 py-1.5 rounded-xl text-xs bg-[#FFF9EF] border border-[#E3D3B3] focus:border-[#D9A441] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7E0F15]/25 placeholder:text-[#6B5A4A]/60 font-devanagari shadow-xs text-[#2A1A12]"
+                    className="w-full pl-8 pr-7 py-1.5 rounded-xl text-xs bg-[var(--veda-surface)] border border-[#E3D3B3] focus:border-[var(--veda-gold-500)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--veda-red-800)]/25 placeholder:text-[#6B5A4A]/60 font-devanagari shadow-xs text-[var(--veda-ink-900)]"
                   />
                   {textSearch && (
                     <button
                       type="button"
                       onClick={() => setTextSearch("")}
-                      className="p-1 text-[#6B5A4A] hover:text-[#2A1A12] absolute right-2 top-1/2 -translate-y-1/2 cursor-pointer"
+                      className="p-1 text-[#6B5A4A] hover:text-[var(--veda-ink-900)] absolute right-2 top-1/2 -translate-y-1/2 cursor-pointer"
                     >
                       <X className="w-3.5 h-3.5" />
                     </button>
@@ -2541,14 +2508,14 @@ export default function SubjectDetailPage({
             </div>
 
             {displayAvailableTexts.length === 0 ? (
-              <div className="p-8 text-center bg-[#FFF9EF] rounded-[12px] border border-[#E3D3B3] shadow-xs space-y-2">
+              <div className="p-8 text-center bg-[var(--veda-surface)] rounded-[12px] border border-[#E3D3B3] shadow-xs space-y-2">
                 <p className="text-sm font-semibold text-[#6B5A4A]">
                   {isHindi ? "कोई सूक्त नहीं मिला।" : "No text found."}
                 </p>
                 <button
                   type="button"
                   onClick={() => setTextSearch("")}
-                  className="text-xs text-[#2A1A12] hover:text-[#7E0F15] underline font-bold cursor-pointer"
+                  className="text-xs text-[var(--veda-ink-900)] hover:text-[var(--veda-red-800)] underline font-bold cursor-pointer"
                 >
                   {isHindi ? "खोज साफ़ करें" : "Clear Search"}
                 </button>
@@ -2569,17 +2536,17 @@ export default function SubjectDetailPage({
                         navigate(`/library/${category}/${subject}/agnisukta`);
                       }
                     }}
-                    className="p-4 rounded-xl bg-[#FFF9EF] border border-[#E3D3B3] hover:border-[#D9A441] shadow-xs hover:shadow-sm transition-all cursor-pointer flex items-center justify-between group"
+                    className="p-4 rounded-xl bg-[var(--veda-surface)] border border-[#E3D3B3] hover:border-[var(--veda-gold-500)] shadow-xs hover:shadow-sm transition-[color,background-color,border-color,box-shadow,transform] cursor-pointer flex items-center justify-between group"
                   >
                     <div>
-                      <h4 className="font-serif text-base font-bold text-[#2A1A12] group-hover:text-[#7E0F15] transition-colors">
+                      <h4 className="font-serif text-base font-bold text-[var(--veda-ink-900)] group-hover:text-[var(--veda-red-800)] transition-colors">
                         {isHindi ? text.title : (text.enTitle || text.title)}
                       </h4>
                       <p className="text-xs text-[#6B5A4A] font-devanagari mt-0.5 leading-relaxed">
                         {isHindi ? text.desc : (text.enDesc || text.desc)}
                       </p>
                     </div>
-                    <ArrowRight className="w-4 h-4 text-[#D9A441] flex-shrink-0 ml-2 group-hover:translate-x-0.5 transition-transform" />
+                    <ArrowRight className="w-4 h-4 text-[var(--veda-gold-500)] flex-shrink-0 ml-2 group-hover:translate-x-0.5 transition-transform" />
                   </div>
                 ))}
               </div>
@@ -2594,8 +2561,8 @@ export default function SubjectDetailPage({
             className="grid grid-cols-1 md:grid-cols-2 gap-6"
           >
             {subjectData.rishis && subjectData.rishis.length > 0 && (
-              <div className="bg-[#FFF9EF] px-3.5 sm:px-6 py-5 sm:py-6 rounded-2xl border border-[#E3D3B3] shadow-xs">
-                <h3 className="font-serif text-xl font-bold text-[#2A1A12] mb-3 flex items-center gap-2">
+              <div className="bg-[var(--veda-surface)] px-3.5 sm:px-6 py-5 sm:py-6 rounded-2xl border border-[#E3D3B3] shadow-xs">
+                <h3 className="font-serif text-xl font-bold text-[var(--veda-ink-900)] mb-3 flex items-center gap-2">
                   <User className="w-5 h-5 text-emerald-700" />
                   <span>{isHindi ? "प्रमुख ऋषि" : "Vedic Rishis"}</span>
                 </h3>
@@ -2610,7 +2577,7 @@ export default function SubjectDetailPage({
                     return (
                        <div
                          key={isObj ? `${r.name || idx}-${idx}` : `${r}-${idx}`}
-                         className="min-w-0 rounded-xl bg-[#FFF6E0] border border-[#E3D3B3] p-2.5 text-[#2A1A12] flex items-center gap-2.5"
+                         className="min-w-0 rounded-xl bg-[var(--veda-cream-150)] border border-[#E3D3B3] p-2.5 text-[var(--veda-ink-900)] flex items-center gap-2.5"
                        >
                          <VedicEntityImage name={name} type="rishi" className="w-12 h-12" />
                          <div className="min-w-0">
@@ -2629,9 +2596,9 @@ export default function SubjectDetailPage({
             )}
 
             {(subjectData.devatas || subjectData.deities) && (
-              <div className="bg-[#FFF9EF] p-6 rounded-2xl border border-[#E3D3B3] shadow-xs">
-                <h3 className="font-serif text-xl font-bold text-[#2A1A12] mb-3 flex items-center gap-2">
-                  <Sun className="w-5 h-5 text-[#D9A441]" />
+              <div className="bg-[var(--veda-surface)] p-6 rounded-2xl border border-[#E3D3B3] shadow-xs">
+                <h3 className="font-serif text-xl font-bold text-[var(--veda-ink-900)] mb-3 flex items-center gap-2">
+                  <Sun className="w-5 h-5 text-[var(--veda-gold-500)]" />
                   <span>{isHindi ? "उपास्य देवता" : "Vedic Devatas"}</span>
                 </h3>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
@@ -2645,7 +2612,7 @@ export default function SubjectDetailPage({
                      return (
                        <div
                          key={isObj ? `${name || idx}-${idx}` : `${d}-${idx}`}
-                         className="min-w-0 rounded-xl bg-[#FFF6E0] border border-[#E3D3B3] p-2.5 text-[#2A1A12] flex items-center gap-2.5"
+                         className="min-w-0 rounded-xl bg-[var(--veda-cream-150)] border border-[#E3D3B3] p-2.5 text-[var(--veda-ink-900)] flex items-center gap-2.5"
                        >
                          <VedicEntityImage name={name} type="devata" className="w-12 h-12" />
                          <div className="min-w-0">
@@ -2668,7 +2635,7 @@ export default function SubjectDetailPage({
         {/* 13. Articles (Section 13) */}
         {subjectData.articles && (
           <section id="articles">
-            <h2 className="font-serif text-2xl font-bold text-[#2A1A12] mb-4">
+            <h2 className="font-serif text-2xl font-bold text-[var(--veda-ink-900)] mb-4">
               {isHindi ? `${subjectData.name} के विषय में आलेख` : `Learn More About ${subjectData.enName || subjectData.name}`}
             </h2>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
@@ -2678,19 +2645,19 @@ export default function SubjectDetailPage({
                   onClick={() =>
                     navigate(`/library/${category}/${subject}/${art.slug}`)
                   }
-                  className="p-5 rounded-2xl bg-[#FFF9EF] border border-[#E3D3B3] shadow-xs hover:shadow-sm hover:border-[#D9A441] transition-all cursor-pointer flex flex-col justify-between"
+                  className="p-5 rounded-2xl bg-[var(--veda-surface)] border border-[#E3D3B3] shadow-xs hover:shadow-sm hover:border-[var(--veda-gold-500)] transition-[color,background-color,border-color,box-shadow,transform] cursor-pointer flex flex-col justify-between"
                 >
                   <div>
-                    <h3 className="font-serif text-lg font-bold text-[#2A1A12] group-hover:text-[#7E0F15]">
+                    <h3 className="font-serif text-lg font-bold text-[var(--veda-ink-900)] group-hover:text-[var(--veda-red-800)]">
                       {isHindi ? art.title : (art.enTitle || art.title)}
                     </h3>
                     <p className="text-xs text-[#6B5A4A] font-devanagari mt-2 leading-relaxed">
                       {isHindi ? art.desc : (art.enDesc || art.desc)}
                     </p>
                   </div>
-                  <div className="mt-4 pt-2.5 border-t border-[#E3D3B3] text-xs font-bold text-[#2A1A12] group-hover:text-[#7E0F15] flex items-center justify-between">
+                  <div className="mt-4 pt-2.5 border-t border-[#E3D3B3] text-xs font-bold text-[var(--veda-ink-900)] group-hover:text-[var(--veda-red-800)] flex items-center justify-between">
                     <span>{isHindi ? "आलेख पढ़ें" : "Read Article"}</span>
-                    <ArrowRight className="w-3.5 h-3.5 text-[#D9A441]" />
+                    <ArrowRight className="w-3.5 h-3.5 text-[var(--veda-gold-500)]" />
                   </div>
                 </div>
               ))}
@@ -2702,11 +2669,11 @@ export default function SubjectDetailPage({
         {allRelatedGranthas.length > 0 && (
           <section
             id="related-grantha"
-            className="bg-[#FFF9EF] px-3 sm:px-8 py-5 sm:py-8 rounded-xl sm:rounded-2xl border border-[#E3D3B3] shadow-xs"
+            className="bg-[var(--veda-surface)] px-3 sm:px-8 py-5 sm:py-8 rounded-xl sm:rounded-2xl border border-[#E3D3B3] shadow-xs"
           >
             <div className="flex items-center justify-between flex-wrap gap-2 mb-4 px-3 sm:px-0">
               <div>
-                <h2 className="font-serif text-2xl font-bold text-[#2A1A12]">
+                <h2 className="font-serif text-2xl font-bold text-[var(--veda-ink-900)]">
                   {isHindi ? "सम्बद्ध ग्रंथ एवं भाष्य" : "Related Grantha & Commentaries"}
                 </h2>
                 <p className="text-xs text-[#6B5A4A] font-devanagari mt-0.5">
@@ -2715,7 +2682,7 @@ export default function SubjectDetailPage({
                     : `Samhitas, Brahmanas, Aranyakas, Upanishads & commentaries related to ${subjectData.enName || subjectData.name}`}
                 </p>
               </div>
-              <span className="text-xs font-semibold text-[#2A1A12] bg-[#7E0F15] text-white border border-[#7E0F15] px-3 py-1 rounded-full">
+              <span className="text-xs font-semibold text-[var(--veda-ink-900)] bg-[var(--veda-red-800)] text-white border border-[var(--veda-red-800)] px-3 py-1 rounded-full">
                 {isHindi
                   ? `${displayRelatedGranthas.length} / ${allRelatedGranthas.length} उपलब्ध ग्रंथ`
                   : `${displayRelatedGranthas.length} / ${allRelatedGranthas.length} available texts`}
@@ -2724,7 +2691,7 @@ export default function SubjectDetailPage({
 
             {/* Grantha Filter & Search Toolbar */}
             {allRelatedGranthas.length > 2 && (
-              <div className="mb-5 p-3 rounded-xl bg-[#FFF6E0] border border-[#E3D3B3] shadow-xs flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+              <div className="mb-5 p-3 rounded-xl bg-[var(--veda-cream-150)] border border-[#E3D3B3] shadow-xs flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
                 {/* Grantha Type Filter Chips */}
                 <div className="flex items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0 scrollbar-none text-xs">
                   <button
@@ -2732,8 +2699,8 @@ export default function SubjectDetailPage({
                     onClick={() => setGranthaFilterType("all")}
                     className={`px-3 py-1 rounded-full text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap ${
                       granthaFilterType === "all"
-                        ? "bg-[#7E0F15] text-white font-bold shadow-xs border border-[#7E0F15]"
-                        : "bg-[#FFF9EF] text-[#6B5A4A] hover:text-[#2A1A12] border border-[#E3D3B3]"
+                        ? "bg-[var(--veda-red-800)] text-white font-bold shadow-xs border border-[var(--veda-red-800)]"
+                        : "bg-[var(--veda-surface)] text-[#6B5A4A] hover:text-[var(--veda-ink-900)] border border-[#E3D3B3]"
                     }`}
                   >
                     {isHindi ? `सभी (${allRelatedGranthas.length})` : `All (${allRelatedGranthas.length})`}
@@ -2745,8 +2712,8 @@ export default function SubjectDetailPage({
                       onClick={() => setGranthaFilterType(gt)}
                       className={`px-3 py-1 rounded-full text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap ${
                         granthaFilterType === gt
-                          ? "bg-[#7E0F15] text-white font-bold shadow-xs border border-[#7E0F15]"
-                          : "bg-[#FFF9EF] text-[#6B5A4A] hover:text-[#2A1A12] border border-[#E3D3B3]"
+                          ? "bg-[var(--veda-red-800)] text-white font-bold shadow-xs border border-[var(--veda-red-800)]"
+                          : "bg-[var(--veda-surface)] text-[#6B5A4A] hover:text-[var(--veda-ink-900)] border border-[#E3D3B3]"
                       }`}
                     >
                       {TYPE_TRANSLATIONS[gt]
@@ -2758,19 +2725,19 @@ export default function SubjectDetailPage({
 
                 {/* Grantha Search Input */}
                 <div className="relative min-w-[180px] sm:min-w-[220px]">
-                  <Search className="w-3.5 h-3.5 text-[#D9A441] absolute left-3 top-1/2 -translate-y-1/2" />
+                  <Search className="w-3.5 h-3.5 text-[var(--veda-gold-500)] absolute left-3 top-1/2 -translate-y-1/2" />
                   <input
                     type="text"
                     value={granthaSearch}
                     onChange={(e) => setGranthaSearch(e.target.value)}
                     placeholder={isHindi ? "ग्रंथ या भाष्य खोजें..." : "Search text or commentary..."}
-                    className="w-full pl-8 pr-7 py-1 rounded-lg text-xs bg-[#FFF9EF] border border-[#E3D3B3] focus:border-[#D9A441] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7E0F15]/25 placeholder:text-[#6B5A4A]/60 font-devanagari text-[#2A1A12]"
+                    className="w-full pl-8 pr-7 py-1 rounded-lg text-xs bg-[var(--veda-surface)] border border-[#E3D3B3] focus:border-[var(--veda-gold-500)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--veda-red-800)]/25 placeholder:text-[#6B5A4A]/60 font-devanagari text-[var(--veda-ink-900)]"
                   />
                   {granthaSearch && (
                     <button
                       type="button"
                       onClick={() => setGranthaSearch("")}
-                      className="p-1 text-[#6B5A4A] hover:text-[#2A1A12] absolute right-2 top-1/2 -translate-y-1/2 cursor-pointer"
+                      className="p-1 text-[#6B5A4A] hover:text-[var(--veda-ink-900)] absolute right-2 top-1/2 -translate-y-1/2 cursor-pointer"
                     >
                       <X className="w-3.5 h-3.5" />
                     </button>
@@ -2780,7 +2747,7 @@ export default function SubjectDetailPage({
             )}
 
             {displayRelatedGranthas.length === 0 ? (
-              <div className="p-8 text-center bg-[#FFF9EF] rounded-[12px] border border-[#E3D3B3] shadow-xs space-y-2">
+              <div className="p-8 text-center bg-[var(--veda-surface)] rounded-[12px] border border-[#E3D3B3] shadow-xs space-y-2">
                 <p className="text-sm font-semibold text-[#6B5A4A]">
                   {isHindi ? "चयनित फ़िल्टर के अनुसार कोई ग्रंथ नहीं मिला।" : "No text found matching the selected filter."}
                 </p>
@@ -2790,7 +2757,7 @@ export default function SubjectDetailPage({
                     setGranthaFilterType("all");
                     setGranthaSearch("");
                   }}
-                  className="text-xs text-[#2A1A12] hover:text-[#7E0F15] underline font-bold cursor-pointer"
+                  className="text-xs text-[var(--veda-ink-900)] hover:text-[var(--veda-red-800)] underline font-bold cursor-pointer"
                 >
                   {isHindi ? "फ़िल्टर रीसेट करें" : "Reset Filter"}
                 </button>
@@ -2811,16 +2778,16 @@ export default function SubjectDetailPage({
                         );
                       }
                     }}
-                    className="p-4 rounded-2xl bg-[#FFF9EF] border border-[#E3D3B3] hover:border-[#D9A441] shadow-xs hover:shadow-sm transition-all duration-300 cursor-pointer group flex flex-col justify-between"
+                    className="p-4 rounded-2xl bg-[var(--veda-surface)] border border-[#E3D3B3] hover:border-[var(--veda-gold-500)] shadow-xs hover:shadow-sm transition-[color,background-color,border-color,box-shadow,transform] duration-300 cursor-pointer group flex flex-col justify-between"
                   >
                     <div>
                       <div className="flex items-center justify-between gap-2">
-                        <span className="text-[13px] font-bold text-[#2A1A12] uppercase px-2.5 py-0.5 rounded-full bg-[#7E0F15] text-white border border-[#7E0F15]">
+                        <span className="text-[13px] font-bold text-[var(--veda-ink-900)] uppercase px-2.5 py-0.5 rounded-full bg-[var(--veda-red-800)] text-white border border-[var(--veda-red-800)]">
                           {isHindi ? g.type : (BADGE_MAP[g.type] || g.enType || g.type)}
                         </span>
-                        <ArrowRight className="w-3.5 h-3.5 text-[#D9A441] group-hover:translate-x-0.5 transition-all" />
+                        <ArrowRight className="w-3.5 h-3.5 text-[var(--veda-gold-500)] group-hover:translate-x-0.5 transition-[color,background-color,border-color,box-shadow,transform]" />
                       </div>
-                      <h4 className="font-serif text-base font-bold text-[#2A1A12] group-hover:text-[#7E0F15] transition-colors mt-2 leading-snug">
+                      <h4 className="font-serif text-base font-bold text-[var(--veda-ink-900)] group-hover:text-[var(--veda-red-800)] transition-colors mt-2 leading-snug">
                         {isHindi ? g.name : (g.enName || g.name)}
                       </h4>
                       <p className="text-xs text-[#6B5A4A] font-devanagari mt-1">
@@ -2829,7 +2796,7 @@ export default function SubjectDetailPage({
                           : (isHindi ? (g.desc || "वैदिक परंपरा") : (g.enDesc || g.desc || "Vedic tradition"))}
                       </p>
                     </div>
-                    <div className="mt-3.5 pt-2 border-t border-[#E3D3B3] flex items-center justify-between text-xs font-bold text-[#2A1A12] group-hover:text-[#7E0F15]">
+                    <div className="mt-3.5 pt-2 border-t border-[#E3D3B3] flex items-center justify-between text-xs font-bold text-[var(--veda-ink-900)] group-hover:text-[var(--veda-red-800)]">
                       <span>{isHindi ? "ग्रंथ का अध्ययन करें" : "Explore Text"}</span>
                       <span>→</span>
                     </div>

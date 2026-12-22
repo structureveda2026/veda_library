@@ -1,4 +1,4 @@
-﻿import React, { useState, useMemo, useEffect } from "react";
+import React, { useState, useMemo, useEffect } from "react";
 import { useParams, useNavigate, Link } from "react-router-dom";
 import { useLanguage } from "../../context/LanguageContext.jsx";
 import SEO from "../common/SEO.jsx";
@@ -32,7 +32,9 @@ import {
   Minimize2,
   BookMarked
 } from "lucide-react";
-import { ARTICLES_DATA, CATEGORIES_DATA, SUBJECTS_DATA } from "../../data/categoryTemplatesData.js";
+import { CATEGORIES_DATA } from "../../data/templates/categoriesData.js";
+import { SUBJECTS_DATA } from "../../data/templates/subjectsData.js";
+import { ARTICLES_DATA } from "../../data/templates/articlesData.js";
 import { COMPREHENSIVE_ARTICLES_DATA } from "../../data/vedicArticlesData.js";
 import { findNodeById } from "../../data/vedaHierarchyTree.js";
 import VedicLibraryService from "../../services/vedicLibraryService.js";
@@ -655,7 +657,7 @@ export default function ArticleDetailPage({ onNavigateHome, onNavigateKnowledge 
       : "The portal does not provide a separate detailed entry for this text. No author, chapter structure, mantras, or additional bibliographic claims are inferred here.";
 
     return (
-      <main className="min-h-screen bg-[#FFF9EF] px-4 py-6 text-[#2A1A12] sm:px-6 lg:px-8">
+      <div className="min-h-screen bg-[var(--veda-surface)] px-4 py-6 text-[var(--veda-ink-900)] sm:px-6 lg:px-8">
         <SEO
           title={`${isHindi ? hindiTitle : title} | Veda Library`}
           description={description}
@@ -676,15 +678,15 @@ export default function ArticleDetailPage({ onNavigateHome, onNavigateKnowledge 
         />
         <div className="mx-auto max-w-5xl">
           <nav aria-label={isHindi ? "पृष्ठ नेविगेशन" : "Breadcrumb"} className="mb-6 flex flex-wrap items-center gap-2 text-sm text-[#6B5A4A]">
-            <Link to="/" className="hover:text-[#2A1A12]">{isHindi ? "होम" : "Home"}</Link>
+            <Link to="/" className="hover:text-[var(--veda-ink-900)]">{isHindi ? "होम" : "Home"}</Link>
             <span aria-hidden="true">›</span>
-            <Link to="/library" className="hover:text-[#2A1A12]">{isHindi ? "वेद लाइब्रेरी" : "Veda Library"}</Link>
+            <Link to="/library" className="hover:text-[var(--veda-ink-900)]">{isHindi ? "वेद लाइब्रेरी" : "Veda Library"}</Link>
             <span aria-hidden="true">›</span>
-            <Link to="/library/veda" className="hover:text-[#2A1A12]">{isHindi ? "वेद" : "The Vedas"}</Link>
+            <Link to="/library/veda" className="hover:text-[var(--veda-ink-900)]">{isHindi ? "वेद" : "The Vedas"}</Link>
             <span aria-hidden="true">›</span>
-            <Link to="/library/veda/rigveda" className="hover:text-[#2A1A12]">{isHindi ? "ऋग्वेद" : "Rigveda"}</Link>
+            <Link to="/library/veda/rigveda" className="hover:text-[var(--veda-ink-900)]">{isHindi ? "ऋग्वेद" : "Rigveda"}</Link>
             <span aria-hidden="true">›</span>
-            <span aria-current="page" className="font-semibold text-[#2A1A12]">{isHindi ? hindiTitle : title}</span>
+            <span aria-current="page" className="font-semibold text-[var(--veda-ink-900)]">{isHindi ? hindiTitle : title}</span>
           </nav>
 
           <header className="mb-8 border-b border-[#E3D3B3] pb-6">
@@ -696,14 +698,14 @@ export default function ArticleDetailPage({ onNavigateHome, onNavigateKnowledge 
             </h1>
           </header>
 
-          <section className="rounded-2xl border border-[#E3D3B3] bg-[#FFF9EF] p-5 shadow-xs sm:p-8">
+          <section className="rounded-2xl border border-[#E3D3B3] bg-[var(--veda-surface)] p-5 shadow-xs sm:p-8">
             <h2 className="font-serif text-xl font-bold sm:text-2xl">
               {isHindi ? "शिक्षा वेदांग में प्रातिशाख्य" : "Pratishakhya in the Vedanga of Shiksha"}
             </h2>
             <p className="mt-4 text-sm leading-7 text-[#333333] sm:text-base">
               {description}
             </p>
-            <div className="mt-6 rounded-xl bg-[#FFF6E0] p-4">
+            <div className="mt-6 rounded-xl bg-[var(--veda-cream-150)] p-4">
               <h3 className="font-semibold">
                 {isHindi ? "स्रोत-सीमा" : "Source scope"}
               </h3>
@@ -713,14 +715,14 @@ export default function ArticleDetailPage({ onNavigateHome, onNavigateKnowledge 
               href={sourceUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-6 inline-flex min-h-11 items-center gap-2 rounded-lg bg-[#7E0F15] text-white px-4 py-2 text-sm font-bold hover:bg-[#5A0A0F] transition-colors"
+              className="mt-6 inline-flex min-h-11 items-center gap-2 rounded-lg bg-[var(--veda-red-800)] text-white px-4 py-2 text-sm font-bold hover:bg-[var(--veda-red-900)] transition-colors"
             >
               {isHindi ? "Vedic Heritage का आधिकारिक स्रोत देखें" : "View the official Vedic Heritage source"}
               <ExternalLink className="h-4 w-4" />
             </a>
           </section>
         </div>
-      </main>
+      </div>
     );
   }
 
@@ -729,25 +731,25 @@ export default function ArticleDetailPage({ onNavigateHome, onNavigateKnowledge 
     const textNode = liveVedaNode;
     if (!textNode) {
       return (
-        <main className="grid min-h-[60vh] place-items-center bg-[#FFF9EF] px-4 py-12 text-[#2A1A12]">
+        <div className="grid min-h-[60vh] place-items-center bg-[var(--veda-surface)] px-4 py-12 text-[var(--veda-ink-900)]">
           <section className="max-w-lg text-center" role={liveVedaLoading ? "status" : "alert"}>
             <h1 className="font-serif text-2xl font-bold">
               {liveVedaLoading
                 ? (isHindi ? "वेद पाठ लोड हो रहा है…" : "Loading Veda text…")
-                : (isHindi ? "वेद पाठ उपलब्ध नहीं है" : "Veda text not found")}
+                : (isHindi ? "यह पाठ उपलब्ध नहीं है" : "This text is unavailable")}
             </h1>
             {!liveVedaLoading && (
               <p className="mt-2 text-sm leading-6 text-[#6B5A4A]">
                 {isHindi
-                  ? "यह पाठ लाइब्रेरी API में नहीं मिला। उपलब्ध वेद संरचना से दूसरा पाठ चुनें।"
-                  : "This text was not found in the library API. Choose another text from the available Veda structure."}
+                  ? "इस वेद की पाठ सूची से कोई दूसरा पाठ चुनें।"
+                  : "Choose another text from this Veda's index."}
               </p>
             )}
-            <Link to={`/library/veda/${subject}`} className="mt-5 inline-flex rounded-lg bg-[#7E0F15] text-white px-4 py-2 text-sm font-bold hover:bg-[#5A0A0F] transition-colors">
-              {isHindi ? "वेद संरचना पर लौटें" : "Back to Veda structure"}
+            <Link to={`/library/veda/${subject}`} className="mt-5 inline-flex rounded-lg bg-[var(--veda-red-800)] text-white px-4 py-2 text-sm font-bold hover:bg-[var(--veda-red-900)] transition-colors">
+              {isHindi ? "वेद की पाठ सूची देखें" : "Browse this Veda"}
             </Link>
           </section>
-        </main>
+        </div>
       );
     }
     const linkedVerses = linkedVedaMantras.flatMap((mantra) => {
@@ -801,7 +803,7 @@ export default function ArticleDetailPage({ onNavigateHome, onNavigateKnowledge 
     const childNodes = Array.isArray(textNode?.children) ? textNode.children : [];
 
     return (
-      <main className="min-h-screen bg-[#FFF9EF] px-4 py-6 text-[#2A1A12] sm:px-6 lg:px-8">
+      <div className="min-h-screen bg-[var(--veda-surface)] px-4 py-6 text-[var(--veda-ink-900)] sm:px-6 lg:px-8">
         <SEO
           title={`${isHindi ? pageHindiTitle : pageTitle}${exactReference ? ` • ${exactReference}` : ""} | Veda Library`}
           description={textNode?.enDesc || textNode?.desc || "Veda Library text reader"}
@@ -813,7 +815,7 @@ export default function ArticleDetailPage({ onNavigateHome, onNavigateKnowledge 
             <Link to="/library">Veda Library</Link><span aria-hidden="true">›</span>
             <Link to="/library/veda">The Vedas</Link><span aria-hidden="true">›</span>
             <Link to={`/library/veda/${subject}`}>{subjectData?.enName || subject}</Link><span aria-hidden="true">›</span>
-            <span aria-current="page" className="font-semibold text-[#2A1A12]">{isHindi ? pageHindiTitle : pageTitle}</span>
+            <span aria-current="page" className="font-semibold text-[var(--veda-ink-900)]">{isHindi ? pageHindiTitle : pageTitle}</span>
           </nav>
 
           <header className="mb-6 border-b border-[#E3D3B3] pb-5">
@@ -835,7 +837,7 @@ export default function ArticleDetailPage({ onNavigateHome, onNavigateKnowledge 
           {verses.length > 0 ? (
             <section aria-label={isHindi ? "उपलब्ध मंत्र" : "Available verses"} className="space-y-3">
               {verses.map((verse, index) => (
-                <article key={verse.id || `${verse.number || "verse"}-${index}`} className="rounded-xl border border-[#E3D3B3] bg-[#FFF9EF] p-4 sm:p-6">
+                <article key={verse.id || `${verse.number || "verse"}-${index}`} className="rounded-xl border border-[#E3D3B3] bg-[var(--veda-surface)] p-4 sm:p-6">
                   <p className="whitespace-pre-line text-xl leading-relaxed sm:text-2xl" lang="sa">
                     {verse.sanskrit}
                   </p>
@@ -857,7 +859,7 @@ export default function ArticleDetailPage({ onNavigateHome, onNavigateKnowledge 
           ) : childNodes.length > 0 ? (
             <section aria-label={isHindi ? "उप-विभाग" : "Subdivisions"} className="grid gap-3 sm:grid-cols-2">
               {childNodes.map((child) => (
-                <Link key={child.id} to={`/library/${category}/${subject}/${child.slug || child.id}`} className="rounded-xl border border-[#E3D3B3] p-4 transition hover:border-[#D9A441] hover:bg-amber-50/30">
+                <Link key={child.id} to={`/library/${category}/${subject}/${child.slug || child.id}`} className="rounded-xl border border-[#E3D3B3] p-4 transition hover:border-[var(--veda-gold-500)] hover:bg-amber-50/30">
                   <span className="font-semibold">{isHindi ? child.name : child.enName || child.name}</span>
                   {(isHindi ? child.desc : child.enDesc || child.desc) && (
                     <span className="mt-1 block text-sm text-[#6B5A4A]">{isHindi ? child.desc : child.enDesc || child.desc}</span>
@@ -866,17 +868,17 @@ export default function ArticleDetailPage({ onNavigateHome, onNavigateKnowledge 
               ))}
             </section>
           ) : (
-            <p className="rounded-xl border border-[#E3D3B3] bg-[#FFF6E0] p-4 text-sm text-[#6B5A4A]">
+            <p className="rounded-xl border border-[#E3D3B3] bg-[var(--veda-cream-150)] p-4 text-sm text-[#6B5A4A]">
               {isHindi ? "इस पाठ का मंत्र-पाठ अभी लाइब्रेरी में उपलब्ध नहीं है।" : "Mantra text for this item is not available in the library yet."}
             </p>
           )}
         </div>
-      </main>
+      </div>
     );
   }
 
   return (
-    <div className="bg-[#FEF7E7] min-h-screen pb-20 lg:pb-12 text-[#2A1A12] overflow-x-hidden">
+    <div className="bg-[var(--veda-cream-100)] min-h-screen pb-20 lg:pb-12 text-[var(--veda-ink-900)] overflow-x-hidden">
       <SEO
         title={seoTitle}
         description={seoDescription}
@@ -901,43 +903,43 @@ export default function ArticleDetailPage({ onNavigateHome, onNavigateKnowledge 
         aria-valuemax="100"
       >
         <div
-          className="h-full bg-[#7E0F15] text-white transition-all duration-150 ease-out shadow-xs"
+          className="h-full bg-[var(--veda-red-800)] text-white transition-[color,background-color,border-color,box-shadow,transform] duration-150 ease-out shadow-xs"
           style={{ width: `${scrollProgress}%` }}
         />
       </div>
 
       {/* Top Breadcrumb & Article Header */}
-      <div className="bg-[#FFF9EF] border-b border-[#E3D3B3] py-4 sm:py-5 px-3 sm:px-6 lg:px-8">
+      <div className="bg-[var(--veda-surface)] border-b border-[#E3D3B3] py-4 sm:py-5 px-3 sm:px-6 lg:px-8">
         <div className="max-w-7xl mx-auto">
           {/* Breadcrumbs */}
           <div className="flex items-center gap-1.5 sm:gap-2 text-[13px] sm:text-xs font-medium text-[#6B5A4A] mb-3 flex-wrap leading-tight">
             <Link
               to="/"
-              className="hover:text-[#2A1A12] transition-colors flex items-center gap-1 cursor-pointer"
+              className="hover:text-[var(--veda-ink-900)] transition-colors flex items-center gap-1 cursor-pointer"
             >
-              <Home className="w-3.5 h-3.5 text-[#D9A441]" />
+              <Home className="w-3.5 h-3.5 text-[var(--veda-gold-500)]" />
               <span>{isHindi ? "होम" : "Home"}</span>
             </Link>
-            <span className="text-[#D9A441]">›</span>
+            <span className="text-[var(--veda-gold-500)]">›</span>
             <Link
               to="/library"
-              className="hover:text-[#2A1A12] transition-colors cursor-pointer"
+              className="hover:text-[var(--veda-ink-900)] transition-colors cursor-pointer"
             >
               {isHindi ? "वेद लाइब्रेरी" : "Veda Library"}
             </Link>
-            <span className="text-[#D9A441]">›</span>
+            <span className="text-[var(--veda-gold-500)]">›</span>
             <Link
               to={`/library/${effectiveCategory}`}
-              className="hover:text-[#2A1A12] transition-colors cursor-pointer"
+              className="hover:text-[var(--veda-ink-900)] transition-colors cursor-pointer"
             >
               {isHindi ? effectiveCatData.name : (effectiveCatData.enName || effectiveCatData.name)}
             </Link>
             {effectiveSubject && (
               <>
-                <span className="text-[#D9A441]">›</span>
+                <span className="text-[var(--veda-gold-500)]">›</span>
                 <Link
                   to={`/library/${effectiveCategory}/${effectiveSubject}`}
-                  className="hover:text-[#2A1A12] transition-colors cursor-pointer truncate max-w-[120px] sm:max-w-none"
+                  className="hover:text-[var(--veda-ink-900)] transition-colors cursor-pointer truncate max-w-[120px] sm:max-w-none"
                 >
                   {effectiveSubjectData
                     ? isHindi
@@ -949,12 +951,12 @@ export default function ArticleDetailPage({ onNavigateHome, onNavigateKnowledge 
             )}
             {branchAncestors.map((branch) => (
               <React.Fragment key={branch.id}>
-                <span className="text-[#D9A441]">›</span>
+                <span className="text-[var(--veda-gold-500)]">›</span>
                 <span className="text-[#6B5A4A] font-medium truncate max-w-[100px] sm:max-w-none">{isHindi ? branch.name : branch.enName || branch.name}</span>
               </React.Fragment>
             ))}
-            <span className="text-[#D9A441]">›</span>
-            <span className="text-[#2A1A12] font-semibold truncate max-w-[150px] sm:max-w-none">
+            <span className="text-[var(--veda-gold-500)]">›</span>
+            <span className="text-[var(--veda-ink-900)] font-semibold truncate max-w-[150px] sm:max-w-none">
               {isHindi ? articleData.hindiTitle || articleData.title : articleData.title}
             </span>
           </div>
@@ -963,7 +965,7 @@ export default function ArticleDetailPage({ onNavigateHome, onNavigateKnowledge 
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
             <div className="space-y-1">
               <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-                <h1 className="font-serif text-2xl sm:text-3xl lg:text-4xl font-bold text-[#2A1A12] break-words">
+                <h1 className="font-serif text-2xl sm:text-3xl lg:text-4xl font-bold text-[var(--veda-ink-900)] break-words">
                   {isHindi ? articleData.hindiTitle || articleData.title : articleData.title}
                 </h1>
                 {isHindi && articleData.title !== articleData.hindiTitle && (
@@ -982,8 +984,8 @@ export default function ArticleDetailPage({ onNavigateHome, onNavigateKnowledge 
                       key={t}
                       className={`text-[13px] sm:text-xs font-bold px-2.5 py-0.5 rounded-full shadow-2xs ${
                         spiritual
-                          ? "bg-[#7E0F15] text-white"
-                          : "bg-[#7E0F15] text-white"
+                          ? "bg-[var(--veda-red-800)] text-white"
+                          : "bg-[var(--veda-red-800)] text-white"
                       }`}
                     >
                       {t}
@@ -1002,7 +1004,7 @@ export default function ArticleDetailPage({ onNavigateHome, onNavigateKnowledge 
               <span className="inline-flex items-center gap-1 text-[13px] font-medium px-2 py-1 rounded-full bg-stone-100 text-[#6B5A4A] border border-[#E3D3B3]">
                 • Collected
               </span>
-              <span className="inline-flex items-center gap-1 text-[13px] font-semibold px-2 py-1 rounded-full bg-[#FFF6E0] text-[#2A1A12] border border-[#D9A441]">
+              <span className="inline-flex items-center gap-1 text-[13px] font-semibold px-2 py-1 rounded-full bg-[var(--veda-cream-150)] text-[var(--veda-ink-900)] border border-[var(--veda-gold-500)]">
                 • Under Review
               </span>
               <span className="inline-flex items-center gap-1 text-[13px] font-medium px-2 py-1 rounded-full bg-stone-100 text-[#6B5A4A] border border-[#E3D3B3]">
@@ -1024,10 +1026,10 @@ export default function ArticleDetailPage({ onNavigateHome, onNavigateKnowledge 
             {hasAllMantras && (
               <button
                 type="button" onClick={() => setViewMode("hymns")}
-                className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition-all cursor-pointer ${
+                className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition-[color,background-color,border-color,box-shadow,transform] cursor-pointer ${
                   viewMode === "hymns"
-                    ? "bg-[#7E0F15] text-white border border-[#D9A441] shadow-xs"
-                    : "bg-[#FFF9EF] text-[#6B5A4A] border border-[#E3D3B3] hover:border-[#D9A441] hover:text-[#2A1A12]"
+                    ? "bg-[var(--veda-red-800)] text-white border border-[var(--veda-gold-500)] shadow-xs"
+                    : "bg-[var(--veda-surface)] text-[#6B5A4A] border border-[#E3D3B3] hover:border-[var(--veda-gold-500)] hover:text-[var(--veda-ink-900)]"
                 }`}
               >
                 <BookOpen className="w-3.5 h-3.5" />
@@ -1037,10 +1039,10 @@ export default function ArticleDetailPage({ onNavigateHome, onNavigateKnowledge 
 
             <button
               type="button" onClick={() => setViewMode("analysis")}
-              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition-all cursor-pointer ${
+              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition-[color,background-color,border-color,box-shadow,transform] cursor-pointer ${
                 viewMode === "analysis"
-                  ? "bg-[#7E0F15] text-white border border-[#D9A441] shadow-xs"
-                  : "bg-[#FFF9EF] text-[#6B5A4A] border border-[#E3D3B3] hover:border-[#D9A441] hover:text-[#2A1A12]"
+                  ? "bg-[var(--veda-red-800)] text-white border border-[var(--veda-gold-500)] shadow-xs"
+                  : "bg-[var(--veda-surface)] text-[#6B5A4A] border border-[#E3D3B3] hover:border-[var(--veda-gold-500)] hover:text-[var(--veda-ink-900)]"
               }`}
             >
               <FileText className="w-3.5 h-3.5" />
@@ -1049,10 +1051,10 @@ export default function ArticleDetailPage({ onNavigateHome, onNavigateKnowledge 
 
             <button
               type="button" onClick={() => setViewMode("classic")}
-              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition-all cursor-pointer ${
+              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition-[color,background-color,border-color,box-shadow,transform] cursor-pointer ${
                 viewMode === "classic"
-                  ? "bg-[#7E0F15] text-white border border-[#D9A441] shadow-xs"
-                  : "bg-[#FFF9EF] text-[#6B5A4A] border border-[#E3D3B3] hover:border-[#D9A441] hover:text-[#2A1A12]"
+                  ? "bg-[var(--veda-red-800)] text-white border border-[var(--veda-gold-500)] shadow-xs"
+                  : "bg-[var(--veda-surface)] text-[#6B5A4A] border border-[#E3D3B3] hover:border-[var(--veda-gold-500)] hover:text-[var(--veda-ink-900)]"
               }`}
             >
               <Layers className="w-3.5 h-3.5" />
@@ -1066,12 +1068,12 @@ export default function ArticleDetailPage({ onNavigateHome, onNavigateKnowledge 
             <button
               type="button"
               onClick={() => setIsTocDrawerOpen(true)}
-              className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#FFF9EF] hover:bg-[#FFF6E0] text-[#2A1A12] font-bold text-xs border border-[#E3D3B3] hover:border-[#D9A441] transition-colors cursor-pointer shadow-xs"
+              className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[var(--veda-surface)] hover:bg-[var(--veda-cream-150)] text-[var(--veda-ink-900)] font-bold text-xs border border-[#E3D3B3] hover:border-[var(--veda-gold-500)] transition-colors cursor-pointer shadow-xs"
               title={isHindi ? "अनुक्रमणिका" : "Table of Contents"}
             >
-              <Menu className="w-3.5 h-3.5 text-[#D9A441]" />
+              <Menu className="w-3.5 h-3.5 text-[var(--veda-gold-500)]" />
               <span>{isHindi ? "अनुक्रमणिका" : "Contents"}</span>
-              <span className="text-[13px] bg-[#7E0F15] text-white px-1.5 py-0.2 rounded-full font-sans font-bold">10</span>
+              <span className="text-[13px] bg-[var(--veda-red-800)] text-white px-1.5 py-0.2 rounded-full font-sans font-bold">10</span>
             </button>
 
             {/* Wide Reading / Focus Mode Toggle (Desktop) */}
@@ -1080,8 +1082,8 @@ export default function ArticleDetailPage({ onNavigateHome, onNavigateKnowledge 
               onClick={() => setIsWideReadingMode(!isWideReadingMode)}
               className={`hidden md:flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-bold transition-colors cursor-pointer border ${
                 isWideReadingMode
-                  ? "bg-[#7E0F15] text-white border-[#D9A441] shadow-xs"
-                  : "bg-[#FFF9EF] text-[#6B5A4A] border-[#E3D3B3] hover:border-[#D9A441] hover:text-[#2A1A12]"
+                  ? "bg-[var(--veda-red-800)] text-white border-[var(--veda-gold-500)] shadow-xs"
+                  : "bg-[var(--veda-surface)] text-[#6B5A4A] border-[#E3D3B3] hover:border-[var(--veda-gold-500)] hover:text-[var(--veda-ink-900)]"
               }`}
               title={isHindi
                 ? isWideReadingMode ? "सामान्य दृश्य" : "विस्तृत वाचन मोड"
@@ -1101,14 +1103,14 @@ export default function ArticleDetailPage({ onNavigateHome, onNavigateKnowledge 
             </button>
 
             {/* Unified 3-Language Selector: हिंदी / English / Hinglish */}
-            <div className="flex items-center gap-1 bg-[#FFF6E0] p-0.5 rounded-lg border border-[#E3D3B3] text-[13px] font-bold text-[#6B5A4A]">
+            <div className="flex items-center gap-1 bg-[var(--veda-cream-150)] p-0.5 rounded-lg border border-[#E3D3B3] text-[13px] font-bold text-[#6B5A4A]">
               <button
                 type="button"
                 onClick={() => setSelectedLanguage("hindi")}
                 className={`px-2.5 py-1 rounded-md transition-colors cursor-pointer ${
                   selectedLanguage === "hindi"
-                    ? "bg-[#7E0F15] text-white shadow-xs font-bold"
-                    : "text-[#6B5A4A] hover:text-[#2A1A12]"
+                    ? "bg-[var(--veda-red-800)] text-white shadow-xs font-bold"
+                    : "text-[#6B5A4A] hover:text-[var(--veda-ink-900)]"
                 }`}
               >
                 हिंदी
@@ -1118,8 +1120,8 @@ export default function ArticleDetailPage({ onNavigateHome, onNavigateKnowledge 
                 onClick={() => setSelectedLanguage("english")}
                 className={`px-2.5 py-1 rounded-md transition-colors cursor-pointer ${
                   selectedLanguage === "english"
-                    ? "bg-[#7E0F15] text-white shadow-xs font-bold"
-                    : "text-[#6B5A4A] hover:text-[#2A1A12]"
+                    ? "bg-[var(--veda-red-800)] text-white shadow-xs font-bold"
+                    : "text-[#6B5A4A] hover:text-[var(--veda-ink-900)]"
                 }`}
               >
                 English
@@ -1129,8 +1131,8 @@ export default function ArticleDetailPage({ onNavigateHome, onNavigateKnowledge 
                 onClick={() => setSelectedLanguage("hinglish")}
                 className={`px-2.5 py-1 rounded-md transition-colors cursor-pointer ${
                   selectedLanguage === "hinglish"
-                    ? "bg-[#7E0F15] text-white shadow-xs font-bold"
-                    : "text-[#6B5A4A] hover:text-[#2A1A12]"
+                    ? "bg-[var(--veda-red-800)] text-white shadow-xs font-bold"
+                    : "text-[#6B5A4A] hover:text-[var(--veda-ink-900)]"
                 }`}
               >
                 Hinglish
@@ -1138,11 +1140,11 @@ export default function ArticleDetailPage({ onNavigateHome, onNavigateKnowledge 
             </div>
 
             {/* Font Size Adjuster */}
-            <div className="flex items-center gap-1 bg-[#FFF6E0] p-0.5 rounded-lg border border-[#E3D3B3] text-[13px] font-bold text-[#6B5A4A]">
+            <div className="flex items-center gap-1 bg-[var(--veda-cream-150)] p-0.5 rounded-lg border border-[#E3D3B3] text-[13px] font-bold text-[#6B5A4A]">
               <button
                 type="button" onClick={() => setFontSize("sm")}
                 className={`px-2 py-0.5 rounded-md transition-colors cursor-pointer ${
-                  fontSize === "sm" ? "bg-[#7E0F15] text-white shadow-xs font-extrabold" : "hover:text-[#2A1A12]"
+                  fontSize === "sm" ? "bg-[var(--veda-red-800)] text-white shadow-xs font-extrabold" : "hover:text-[var(--veda-ink-900)]"
                 }`}
                 title="Small text"
               >
@@ -1151,7 +1153,7 @@ export default function ArticleDetailPage({ onNavigateHome, onNavigateKnowledge 
               <button
                 type="button" onClick={() => setFontSize("md")}
                 className={`px-2 py-0.5 rounded-md transition-colors cursor-pointer ${
-                  fontSize === "md" ? "bg-[#7E0F15] text-white shadow-xs font-extrabold" : "hover:text-[#2A1A12]"
+                  fontSize === "md" ? "bg-[var(--veda-red-800)] text-white shadow-xs font-extrabold" : "hover:text-[var(--veda-ink-900)]"
                 }`}
                 title="Normal text"
               >
@@ -1160,7 +1162,7 @@ export default function ArticleDetailPage({ onNavigateHome, onNavigateKnowledge 
               <button
                 type="button" onClick={() => setFontSize("lg")}
                 className={`px-2 py-0.5 rounded-md transition-colors cursor-pointer ${
-                  fontSize === "lg" ? "bg-[#7E0F15] text-white shadow-xs font-extrabold" : "hover:text-[#2A1A12]"
+                  fontSize === "lg" ? "bg-[var(--veda-red-800)] text-white shadow-xs font-extrabold" : "hover:text-[var(--veda-ink-900)]"
                 }`}
                 title="Large text"
               >
@@ -1172,27 +1174,27 @@ export default function ArticleDetailPage({ onNavigateHome, onNavigateKnowledge 
 
         {/* Quick Horizontal Jump Bar (Quick Section Pills across Desktop & Mobile) */}
         {viewMode !== "hymns" && (
-          <div className="border-t border-[#E3D3B3] bg-[#FFF9EF] px-3 sm:px-6 lg:px-8 py-1.5 overflow-x-auto scrollbar-thin">
+          <div className="border-t border-[#E3D3B3] bg-[var(--veda-surface)] px-3 sm:px-6 lg:px-8 py-1.5 overflow-x-auto scrollbar-thin">
             <div className="max-w-7xl mx-auto flex items-center gap-1.5 min-w-max">
               <span className="text-[13px] font-bold text-[#888888] uppercase tracking-wider flex items-center gap-1 mr-1">
-                <BookMarked className="w-3 h-3 text-[#D9A441]" />
+                <BookMarked className="w-3 h-3 text-[var(--veda-gold-500)]" />
                 अनुभाग:
               </span>
               {contentsList.map((item) => (
                 <button
                   type="button" key={item.id}
                   onClick={() => scrollToSection(item.id)}
-                  className={`px-2.5 py-1 rounded-lg text-[13px] font-bold whitespace-nowrap transition-all cursor-pointer font-devanagari flex items-center gap-1 ${
+                  className={`px-2.5 py-1 rounded-lg text-[13px] font-bold whitespace-nowrap transition-[color,background-color,border-color,box-shadow,transform] cursor-pointer font-devanagari flex items-center gap-1 ${
                     activeTab === item.id
-                      ? "bg-[#7E0F15] text-white border border-[#D9A441] shadow-xs"
-                      : "bg-[#FFF9EF] text-[#6B5A4A] border border-[#E3D3B3] hover:border-[#D9A441] hover:text-[#2A1A12]"
+                      ? "bg-[var(--veda-red-800)] text-white border border-[var(--veda-gold-500)] shadow-xs"
+                      : "bg-[var(--veda-surface)] text-[#6B5A4A] border border-[#E3D3B3] hover:border-[var(--veda-gold-500)] hover:text-[var(--veda-ink-900)]"
                   }`}
                 >
                   <span>{item.shortTitle || item.title}</span>
                   {item.badge && (
                     <span
                       className={`text-[9px] px-1.5 py-0.2 rounded-full font-bold ${
-                        activeTab === item.id ? "bg-white/80 text-[#2A1A12]" : "bg-[#F9F9F9] text-[#6B5A4A] border border-[#E3D3B3]"
+                        activeTab === item.id ? "bg-white/80 text-[var(--veda-ink-900)]" : "bg-[#F9F9F9] text-[#6B5A4A] border border-[#E3D3B3]"
                       }`}
                     >
                       {item.badge}
@@ -1213,12 +1215,12 @@ export default function ArticleDetailPage({ onNavigateHome, onNavigateKnowledge 
           } gap-6 lg:gap-8 items-start`}
         >
           {/* Main Reading Canvas (Expanded Width) */}
-          <main
+          <div
             className={`${
               isWideReadingMode || viewMode === "hymns"
                 ? "max-w-5xl mx-auto w-full"
                 : "lg:col-span-8 xl:col-span-9"
-            } bg-[#FFF9EF] p-4 sm:p-7 lg:p-9 rounded-xl sm:rounded-3xl border border-stone-200/90 shadow-2xs space-y-6 sm:space-y-8 w-full overflow-hidden`}
+            } bg-[var(--veda-surface)] p-4 sm:p-7 lg:p-9 rounded-xl sm:rounded-3xl border border-stone-200/90 shadow-2xs space-y-6 sm:space-y-8 w-full overflow-hidden`}
           >
             {/* Hero Image in Article - Clearly visible (0.80 - 0.85 opacity with subtle luminous overlay) */}
             <div className="relative aspect-16/9 rounded-xl sm:rounded-2xl overflow-hidden shadow-xs bg-stone-900 border border-[#E3D3B3]">
@@ -1233,7 +1235,7 @@ export default function ArticleDetailPage({ onNavigateHome, onNavigateKnowledge 
                   {articleData.hindiTitle} — मूल शास्त्रीय संदर्भ एवं विशद व्याख्या
                 </span>
                 {hasAllMantras && (
-                  <span className="shrink-0 text-[13px] sm:text-xs font-bold text-[#2A1A12] bg-[#7E0F15] text-white px-2 py-0.5 rounded border border-[#D9A441]">
+                  <span className="shrink-0 text-[13px] sm:text-xs font-bold text-[var(--veda-ink-900)] bg-[var(--veda-red-800)] text-white px-2 py-0.5 rounded border border-[var(--veda-gold-500)]">
                     {articleData.allMantras.length} ऋचाएँ
                   </span>
                 )}
@@ -1242,10 +1244,10 @@ export default function ArticleDetailPage({ onNavigateHome, onNavigateKnowledge 
 
             {/* Quick Hymn Reader Showcase / Fast Jump Pill on Classic/Analysis Mode */}
             {hasAllMantras && viewMode !== "hymns" && (
-              <div className="p-3 sm:p-4 rounded-xl bg-[#FFF6E0] border border-[#E3D3B3] hover:border-[#D9A441] transition-colors flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 shadow-2xs">
+              <div className="p-3 sm:p-4 rounded-xl bg-[var(--veda-cream-150)] border border-[#E3D3B3] hover:border-[var(--veda-gold-500)] transition-colors flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 shadow-2xs">
                 <div className="space-y-0.5">
-                  <div className="flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[#2A1A12]">
-                    <BookOpen className="w-4 h-4 text-[#D9A441]" />
+                  <div className="flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[var(--veda-ink-900)]">
+                    <BookOpen className="w-4 h-4 text-[var(--veda-gold-500)]" />
                     <span>{isHindi ? `समस्त ${articleData.allMantras.length} ऋचाओं का पावन पाठ उपलब्ध` : `Full text of all ${articleData.allMantras.length} verses is available`}</span>
                   </div>
                   <p className="text-[13px] sm:text-xs text-[#6B5A4A] font-devanagari">
@@ -1255,14 +1257,14 @@ export default function ArticleDetailPage({ onNavigateHome, onNavigateKnowledge 
                 <div className="flex items-center gap-2 shrink-0">
                   <button
                     type="button" onClick={() => setViewMode("hymns")}
-                    className="flex-1 sm:flex-none px-3.5 py-1.5 rounded-lg bg-[#7E0F15] text-white hover:bg-[#5A0A0F] font-bold text-xs shadow-2xs transition-colors flex items-center justify-center gap-1.5 cursor-pointer border border-[#D9A441]"
+                    className="flex-1 sm:flex-none px-3.5 py-1.5 rounded-lg bg-[var(--veda-red-800)] text-white hover:bg-[var(--veda-red-900)] font-bold text-xs shadow-2xs transition-colors flex items-center justify-center gap-1.5 cursor-pointer border border-[var(--veda-gold-500)]"
                   >
                     <span>{isHindi ? "📜 ऋचाएँ पढ़ें" : "📜 Read verses"}</span>
                     <ArrowRight className="w-3.5 h-3.5" />
                   </button>
                   <button
                     type="button" onClick={() => scrollToSection("content-5")}
-                    className="px-3 py-1.5 rounded-lg bg-[#FFF9EF] hover:bg-stone-100 text-[#2A1A12] border border-[#E3D3B3] hover:border-[#D9A441] font-semibold text-xs transition-colors cursor-pointer"
+                    className="px-3 py-1.5 rounded-lg bg-[var(--veda-surface)] hover:bg-stone-100 text-[var(--veda-ink-900)] border border-[#E3D3B3] hover:border-[var(--veda-gold-500)] font-semibold text-xs transition-colors cursor-pointer"
                   >
                     अनुभाग ५ देखें ↓
                   </button>
@@ -1274,11 +1276,11 @@ export default function ArticleDetailPage({ onNavigateHome, onNavigateKnowledge 
             {(viewMode === "hymns" || viewMode === "classic") && (
               <div id="content-5" className="space-y-4 pt-2">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between border-b border-[#E3D3B3] pb-2.5 gap-2">
-                  <h2 className="font-serif text-lg sm:text-xl font-bold text-[#2A1A12] flex items-center gap-2">
-                    <BookOpen className="w-5 h-5 text-[#D9A441]" />
+                  <h2 className="font-serif text-lg sm:text-xl font-bold text-[var(--veda-ink-900)] flex items-center gap-2">
+                    <BookOpen className="w-5 h-5 text-[var(--veda-gold-500)]" />
                     <span>{isHindi ? "५. संबंधित मंत्र एवं ऋचाएँ" : "5. Related Mantras & Verses"}</span>
                     {hasAllMantras && (
-                      <span className="text-xs bg-[#7E0F15] text-white font-bold px-2.5 py-0.5 rounded-full border border-[#D9A441]">
+                      <span className="text-xs bg-[var(--veda-red-800)] text-white font-bold px-2.5 py-0.5 rounded-full border border-[var(--veda-gold-500)]">
                         समस्त {articleData.allMantras.length} ऋचाएँ
                       </span>
                     )}
@@ -1288,7 +1290,7 @@ export default function ArticleDetailPage({ onNavigateHome, onNavigateKnowledge 
                     <div className="flex items-center gap-2">
                       <button
                         type="button" onClick={() => setShowAllMantrasView(!showAllMantrasView)}
-                        className="text-xs font-semibold px-3 py-1.5 rounded-lg bg-[#FFF9EF] text-[#2A1A12] border border-[#E3D3B3] hover:border-[#D9A441] transition-colors cursor-pointer"
+                        className="text-xs font-semibold px-3 py-1.5 rounded-lg bg-[var(--veda-surface)] text-[var(--veda-ink-900)] border border-[#E3D3B3] hover:border-[var(--veda-gold-500)] transition-colors cursor-pointer"
                       >
                         {showAllMantrasView ? "एकल ऋचा वाचन" : "समग्र पाठ (Show All)"}
                       </button>
@@ -1300,7 +1302,7 @@ export default function ArticleDetailPage({ onNavigateHome, onNavigateKnowledge 
                 {hasAllMantras ? (
                   <div className="space-y-4">
                     {/* Verse Search Bar */}
-                    <div className="p-2.5 sm:p-3 rounded-xl bg-[#FFF6E0] border border-[#E3D3B3] flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2 shadow-2xs">
+                    <div className="p-2.5 sm:p-3 rounded-xl bg-[var(--veda-cream-150)] border border-[#E3D3B3] flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2 shadow-2xs">
                       <div className="relative flex-1">
                         <Search className="w-3.5 h-3.5 text-stone-400 absolute left-3 top-1/2 -translate-y-1/2" />
                         <input
@@ -1311,7 +1313,7 @@ export default function ArticleDetailPage({ onNavigateHome, onNavigateKnowledge 
                             setSelectedMantraIdx(0);
                           }}
                           placeholder="ऋचा में खोजें (संस्कृत पद, भावार्थ या संख्या)..."
-                          className="w-full pl-8 pr-7 py-1.5 rounded-lg text-xs bg-[#FFF9EF] border border-[#E3D3B3] focus:border-[#D9A441] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7E0F15]/25 placeholder:text-stone-400 font-devanagari text-[#2A1A12]"
+                          className="w-full pl-8 pr-7 py-1.5 rounded-lg text-xs bg-[var(--veda-surface)] border border-[#E3D3B3] focus:border-[var(--veda-gold-500)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--veda-red-800)]/25 placeholder:text-stone-400 font-devanagari text-[var(--veda-ink-900)]"
                         />
                         {verseSearch && (
                           <button
@@ -1327,12 +1329,12 @@ export default function ArticleDetailPage({ onNavigateHome, onNavigateKnowledge 
                         )}
                       </div>
                       <div className="text-[13px] font-semibold text-[#6B5A4A] shrink-0 text-right">
-                        <span className="text-[#2A1A12] font-bold">{filteredAllMantras.length}</span> / {articleData.allMantras.length} {isHindi ? "ऋचाएँ" : "verses"}
+                        <span className="text-[var(--veda-ink-900)] font-bold">{filteredAllMantras.length}</span> / {articleData.allMantras.length} {isHindi ? "ऋचाएँ" : "verses"}
                       </div>
                     </div>
 
                     {filteredAllMantras.length === 0 ? (
-                      <div className="p-8 text-center bg-[#FFF9EF] rounded-2xl border border-stone-200 shadow-2xs space-y-2">
+                      <div className="p-8 text-center bg-[var(--veda-surface)] rounded-2xl border border-stone-200 shadow-2xs space-y-2">
                         <p className="text-sm font-semibold text-stone-700 font-devanagari">
                           खोजे गए शब्द के अनुसार कोई ऋचा नहीं मिली।
                         </p>
@@ -1356,10 +1358,10 @@ export default function ArticleDetailPage({ onNavigateHome, onNavigateKnowledge 
                               <button
                                 type="button" key={idx}
                                 onClick={() => setSelectedMantraIdx(idx)}
-                                className={`px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition-all shrink-0 cursor-pointer ${
+                                className={`px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition-[color,background-color,border-color,box-shadow,transform] shrink-0 cursor-pointer ${
                                   selectedMantraIdx === idx
-                                    ? "bg-[#7E0F15] text-white border border-[#D9A441] shadow-xs scale-105"
-                                    : "bg-[#FFF9EF] text-[#6B5A4A] border border-[#E3D3B3] hover:border-[#D9A441] hover:text-[#2A1A12]"
+                                    ? "bg-[var(--veda-red-800)] text-white border border-[var(--veda-gold-500)] shadow-xs scale-105"
+                                    : "bg-[var(--veda-surface)] text-[#6B5A4A] border border-[#E3D3B3] hover:border-[var(--veda-gold-500)] hover:text-[var(--veda-ink-900)]"
                                 }`}
                               >
                                 ऋचा {m.number || idx + 1}
@@ -1374,17 +1376,17 @@ export default function ArticleDetailPage({ onNavigateHome, onNavigateKnowledge 
                           return (
                             <div
                               key={actualIdx}
-                              className="p-4 sm:p-6 rounded-2xl bg-[#FFF9EF] border border-[#E3D3B3] hover:border-[#D9A441] shadow-xs space-y-4 transition-all w-full overflow-hidden"
+                              className="p-4 sm:p-6 rounded-2xl bg-[var(--veda-surface)] border border-[#E3D3B3] hover:border-[var(--veda-gold-500)] shadow-xs space-y-4 transition-[color,background-color,border-color,box-shadow,transform] w-full overflow-hidden"
                             >
                               {/* Top Header of the Mantra Card */}
                               <div className="flex items-center justify-between border-b border-[#E3D3B3] pb-2.5 flex-wrap gap-2">
-                                <span className="text-xs font-bold text-[#2A1A12] bg-[#7E0F15] text-white px-2.5 py-1 rounded-md border border-[#D9A441] font-devanagari">
+                                <span className="text-xs font-bold text-[var(--veda-ink-900)] bg-[var(--veda-red-800)] text-white px-2.5 py-1 rounded-md border border-[var(--veda-gold-500)] font-devanagari">
                                   {isHindi ? "ऋचा" : "Verse"} {m.number || actualIdx + 1}
                                 </span>
                                 <div className="flex items-center gap-2">
                                   <button
                                     type="button" onClick={() => handleCopyMantraText(m.sanskrit, actualIdx)}
-                                    className="inline-flex items-center gap-1 text-[13px] font-semibold text-[#2A1A12] bg-[#FFF9EF] hover:bg-[#FFF6E0] px-2.5 py-1 rounded border border-[#E3D3B3] hover:border-[#D9A441] transition-colors cursor-pointer"
+                                    className="inline-flex items-center gap-1 text-[13px] font-semibold text-[var(--veda-ink-900)] bg-[var(--veda-surface)] hover:bg-[var(--veda-cream-150)] px-2.5 py-1 rounded border border-[#E3D3B3] hover:border-[var(--veda-gold-500)] transition-colors cursor-pointer"
                                     title={isHindi ? "मंत्र कॉपी करें" : "Copy mantra"}
                                   >
                                     {copiedMantraIndex === actualIdx ? (
@@ -1402,7 +1404,7 @@ export default function ArticleDetailPage({ onNavigateHome, onNavigateKnowledge 
                                   {m.readerId && (
                                     <Link
                                       to={`/library/mantra/${m.readerId}`}
-                                      className="inline-flex items-center gap-1 text-[13px] font-bold text-[#2A1A12] bg-[#7E0F15] text-white hover:bg-[#D9A441] px-2.5 py-1 rounded border border-[#D9A441] transition-colors cursor-pointer"
+                                      className="inline-flex items-center gap-1 text-[13px] font-bold text-[var(--veda-ink-900)] bg-[var(--veda-red-800)] text-white hover:bg-[var(--veda-gold-500)] px-2.5 py-1 rounded border border-[var(--veda-gold-500)] transition-colors cursor-pointer"
                                     >
                                       <BookOpen className="w-3 h-3" />
                                       <span>{isHindi ? "मंत्र पाठक" : "Mantra reader"}</span>
@@ -1415,7 +1417,7 @@ export default function ArticleDetailPage({ onNavigateHome, onNavigateKnowledge 
                               {/* Sanskrit Svara Accent Text (Fully Responsive with word break) */}
                               <div className="text-center py-2 px-1">
                                 <p
-                                  className={`font-devanagari font-bold text-[#2A1A12] leading-[1.75] tracking-wide break-words whitespace-pre-wrap ${getSanskritFontSize()}`}
+                                  className={`font-devanagari font-bold text-[var(--veda-ink-900)] leading-[1.75] tracking-wide break-words whitespace-pre-wrap ${getSanskritFontSize()}`}
                                   style={{ overflowWrap: "anywhere" }}
                                 >
                                   {m.sanskrit}
@@ -1425,16 +1427,16 @@ export default function ArticleDetailPage({ onNavigateHome, onNavigateKnowledge 
                               {/* Padapatha Badges Grid (Responsive Grid) */}
                               {m.padapathaBadges && m.padapathaBadges.length > 0 && (
                                 <div className="pt-2 border-t border-[#E3D3B3]">
-                                  <span className="text-[13px] sm:text-xs font-bold text-[#2A1A12] block mb-1.5 font-devanagari">
+                                  <span className="text-[13px] sm:text-xs font-bold text-[var(--veda-ink-900)] block mb-1.5 font-devanagari">
                                     {selectedLanguage === "english" ? "Word-by-Word Analysis:" : "पदच्छेद एवं पदार्थ (Word Meanings):"}
                                   </span>
                                   <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
                                     {m.padapathaBadges.map((p, pIdx) => (
                                       <div
                                         key={pIdx}
-                                        className="p-1.5 bg-[#FFF9EF] border border-[#E3D3B3] rounded-lg shadow-xs text-[13px] font-devanagari flex flex-col justify-between"
+                                        className="p-1.5 bg-[var(--veda-surface)] border border-[#E3D3B3] rounded-lg shadow-xs text-[13px] font-devanagari flex flex-col justify-between"
                                       >
-                                        <strong className="text-[#2A1A12] font-bold break-words">{p.word}:</strong>
+                                        <strong className="text-[var(--veda-ink-900)] font-bold break-words">{p.word}:</strong>
                                         <span className="text-[#6B5A4A] break-words">{p.meaning}</span>
                                       </div>
                                     ))}
@@ -1445,30 +1447,30 @@ export default function ArticleDetailPage({ onNavigateHome, onNavigateKnowledge 
                               {/* Hindi Translation (shown for hindi & hinglish) */}
                               {(selectedLanguage === "hindi" || selectedLanguage === "hinglish") && (m.hindiTranslation || m.translation) && (
                                 <div className="pt-2 border-t border-[#E3D3B3] text-xs sm:text-sm font-devanagari text-[#6B5A4A] leading-relaxed">
-                                  <strong className="text-[#2A1A12]">{isHindi ? "भावार्थ: " : "Meaning: "}</strong>
+                                  <strong className="text-[var(--veda-ink-900)]">{isHindi ? "भावार्थ: " : "Meaning: "}</strong>
                                   <span className="break-words">{m.hindiTranslation || m.translation}</span>
                                 </div>
                               )}
 
                               {/* English Translation (shown for english & hinglish) */}
                               {(selectedLanguage === "english" || selectedLanguage === "hinglish") && (m.englishTranslation || m.english) && (
-                                <div className="text-[13px] sm:text-xs text-[#6B5A4A] leading-relaxed font-sans bg-[#FFF9EF] p-2.5 rounded-lg border border-[#E3D3B3]">
-                                  <strong className="text-[#2A1A12] font-bold">English Meaning: </strong>
+                                <div className="text-[13px] sm:text-xs text-[#6B5A4A] leading-relaxed font-sans bg-[var(--veda-surface)] p-2.5 rounded-lg border border-[#E3D3B3]">
+                                  <strong className="text-[var(--veda-ink-900)] font-bold">English Meaning: </strong>
                                   <span className="break-words">{m.englishTranslation || m.english}</span>
                                 </div>
                               )}
 
                               {/* Hinglish Translation (shown for hinglish) */}
                               {selectedLanguage === "hinglish" && (m.hinglishTranslation || m.hinglish) && (
-                                <div className="text-[13px] sm:text-xs text-[#6B5A4A] leading-relaxed font-sans bg-[#FFF9EF] p-2.5 rounded-lg border border-[#E3D3B3]">
-                                  <strong className="text-[#2A1A12] font-bold">{isHindi ? "सरल हिंग्लिश: " : "Hinglish: "}</strong>
+                                <div className="text-[13px] sm:text-xs text-[#6B5A4A] leading-relaxed font-sans bg-[var(--veda-surface)] p-2.5 rounded-lg border border-[#E3D3B3]">
+                                  <strong className="text-[var(--veda-ink-900)] font-bold">{isHindi ? "सरल हिंग्लिश: " : "Hinglish: "}</strong>
                                   <span className="break-words">{m.hinglishTranslation || m.hinglish}</span>
                                 </div>
                               )}
 
                               {/* Sayana Bhashya */}
                               {m.sayanaBhashya && (
-                                <div className="text-[13px] sm:text-xs font-devanagari text-[#2A1A12] bg-[#FFF9EF] p-2.5 rounded-lg border border-[#E3D3B3] leading-relaxed">
+                                <div className="text-[13px] sm:text-xs font-devanagari text-[var(--veda-ink-900)] bg-[var(--veda-surface)] p-2.5 rounded-lg border border-[#E3D3B3] leading-relaxed">
                                   <strong className="text-[#8A5A00]">
                                     {selectedLanguage === "english" ? "Shastric Commentary: " : "शास्त्रीय भाष्य / सायण रहस्य: "}
                                   </strong>
@@ -1485,17 +1487,17 @@ export default function ArticleDetailPage({ onNavigateHome, onNavigateKnowledge 
                             <button
                               type="button" disabled={selectedMantraIdx === 0}
                               onClick={() => setSelectedMantraIdx(Math.max(0, selectedMantraIdx - 1))}
-                              className="px-3 py-1.5 rounded-lg text-xs font-bold bg-[#FFF9EF] text-[#6B5A4A] border border-[#E3D3B3] hover:border-[#D9A441] hover:text-[#2A1A12] disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
+                              className="px-3 py-1.5 rounded-lg text-xs font-bold bg-[var(--veda-surface)] text-[#6B5A4A] border border-[#E3D3B3] hover:border-[var(--veda-gold-500)] hover:text-[var(--veda-ink-900)] disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
                             >
                               {isHindi ? "← पिछली ऋचा" : "← Previous verse"}
                             </button>
-                            <span className="text-xs font-bold text-[#2A1A12] font-devanagari">
+                            <span className="text-xs font-bold text-[var(--veda-ink-900)] font-devanagari">
                               {isHindi ? "ऋचा" : "Verse"} {selectedMantraIdx + 1} / {filteredAllMantras.length}
                             </span>
                             <button
                               type="button" disabled={selectedMantraIdx >= filteredAllMantras.length - 1}
                               onClick={() => setSelectedMantraIdx(Math.min(filteredAllMantras.length - 1, selectedMantraIdx + 1))}
-                              className="px-3 py-1.5 rounded-lg text-xs font-bold bg-[#7E0F15] text-white hover:bg-[#5A0A0F] border border-[#D9A441] disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer transition-colors"
+                              className="px-3 py-1.5 rounded-lg text-xs font-bold bg-[var(--veda-red-800)] text-white hover:bg-[var(--veda-red-900)] border border-[var(--veda-gold-500)] disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer transition-colors"
                             >
                               {isHindi ? "अगली ऋचा →" : "Next verse →"}
                             </button>
@@ -1505,9 +1507,9 @@ export default function ArticleDetailPage({ onNavigateHome, onNavigateKnowledge 
                     )}
                   </div>
                 ) : articleData.primaryMantra ? (
-                  <div className="p-4 sm:p-5 rounded-2xl bg-[#FFF9EF] border-l-4 border-[#D9A441] border-y border-r border-[#E3D3B3] text-center space-y-2 shadow-xs">
+                  <div className="p-4 sm:p-5 rounded-2xl bg-[var(--veda-surface)] border-l-4 border-[var(--veda-gold-500)] border-y border-r border-[#E3D3B3] text-center space-y-2 shadow-xs">
                     <p
-                      className={`font-devanagari font-bold text-[#2A1A12] leading-relaxed whitespace-pre-wrap break-words ${getSanskritFontSize()}`}
+                      className={`font-devanagari font-bold text-[var(--veda-ink-900)] leading-relaxed whitespace-pre-wrap break-words ${getSanskritFontSize()}`}
                       style={{ overflowWrap: "anywhere" }}
                     >
                       {articleData.primaryMantra.sanskrit}
@@ -1516,7 +1518,7 @@ export default function ArticleDetailPage({ onNavigateHome, onNavigateKnowledge 
                       — {articleData.primaryMantra.ref}
                     </p>
                     {articleData.primaryMantra.translation && (
-                      <p className="text-xs sm:text-sm text-[#2A1A12] font-devanagari pt-2 border-t border-[#E3D3B3] leading-relaxed break-words">
+                      <p className="text-xs sm:text-sm text-[var(--veda-ink-900)] font-devanagari pt-2 border-t border-[#E3D3B3] leading-relaxed break-words">
                         <strong className="text-[#8A5A00]">{isHindi ? "भावार्थ:" : "Meaning:"}</strong> {articleData.primaryMantra.translation}
                       </p>
                     )}
@@ -1530,32 +1532,32 @@ export default function ArticleDetailPage({ onNavigateHome, onNavigateKnowledge 
               <>
                 {/* Section 1: विषय परिचय */}
                 <div id="content-1" className="space-y-3 pt-2">
-                  <h2 className="font-serif text-lg sm:text-xl font-bold text-[#2A1A12] border-b border-[#E3D3B3] pb-2 flex items-center justify-between">
+                  <h2 className="font-serif text-lg sm:text-xl font-bold text-[var(--veda-ink-900)] border-b border-[#E3D3B3] pb-2 flex items-center justify-between">
                     <span>{isHindi ? "१. विषय परिचय" : "1. Introduction"}</span>
                     <span className="text-[13px] font-normal text-[#6B5A4A]">Introduction</span>
                   </h2>
-                  <p className="text-xs sm:text-sm text-[#2A1A12] font-devanagari leading-[1.75] break-words whitespace-pre-wrap">
+                  <p className="text-xs sm:text-sm text-[var(--veda-ink-900)] font-devanagari leading-[1.75] break-words whitespace-pre-wrap">
                     {articleData.intro}
                   </p>
                 </div>
 
                 {/* Section 2: शब्द का अर्थ एवं व्युत्पत्ति */}
                 <div id="content-2" className="space-y-3">
-                  <h2 className="font-serif text-lg sm:text-xl font-bold text-[#2A1A12] border-b border-[#E3D3B3] pb-2 flex items-center justify-between">
+                  <h2 className="font-serif text-lg sm:text-xl font-bold text-[var(--veda-ink-900)] border-b border-[#E3D3B3] pb-2 flex items-center justify-between">
                     <span>{isHindi ? "२. शब्द का अर्थ एवं व्युत्पत्ति" : "2. Meaning & Etymology"}</span>
                     <span className="text-[13px] font-normal text-[#6B5A4A]">Etymology</span>
                   </h2>
-                  <div className="p-3.5 sm:p-4 rounded-xl bg-[#FFF6E0] border border-[#E3D3B3] text-xs sm:text-sm font-devanagari space-y-2.5 text-[#2A1A12]">
+                  <div className="p-3.5 sm:p-4 rounded-xl bg-[var(--veda-cream-150)] border border-[#E3D3B3] text-xs sm:text-sm font-devanagari space-y-2.5 text-[var(--veda-ink-900)]">
                     {articleData.etymology && articleData.etymology.length > 0 ? (
                       articleData.etymology.map((et, idx) => (
                         <div
                           key={idx}
                           className="flex flex-col sm:flex-row sm:items-start gap-1.5 sm:gap-2.5 pb-2 border-b border-[#E3D3B3] last:border-0 last:pb-0"
                         >
-                          <span className="font-bold text-[#2A1A12] bg-[#7E0F15] text-white px-2 py-0.5 rounded text-xs shrink-0 self-start border border-[#D9A441]">
+                          <span className="font-bold text-[var(--veda-ink-900)] bg-[var(--veda-red-800)] text-white px-2 py-0.5 rounded text-xs shrink-0 self-start border border-[var(--veda-gold-500)]">
                             {et.term}
                           </span>
-                          <span className="text-[#2A1A12] leading-[1.75] break-words">
+                          <span className="text-[var(--veda-ink-900)] leading-[1.75] break-words">
                             {et.meaning}
                           </span>
                         </div>
@@ -1570,67 +1572,67 @@ export default function ArticleDetailPage({ onNavigateHome, onNavigateKnowledge 
 
                 {/* Section 3: शास्त्रीय आधार */}
                 <div id="content-3" className="space-y-3">
-                  <h2 className="font-serif text-lg sm:text-xl font-bold text-[#2A1A12] border-b border-[#E3D3B3] pb-2 flex items-center justify-between">
+                  <h2 className="font-serif text-lg sm:text-xl font-bold text-[var(--veda-ink-900)] border-b border-[#E3D3B3] pb-2 flex items-center justify-between">
                     <span>{isHindi ? "३. शास्त्रीय आधार" : "3. Shastric Basis"}</span>
                     <span className="text-[13px] font-normal text-[#6B5A4A]">Shastric Basis</span>
                   </h2>
-                  <p className="text-xs sm:text-sm text-[#2A1A12] font-devanagari leading-[1.75] break-words">
+                  <p className="text-xs sm:text-sm text-[var(--veda-ink-900)] font-devanagari leading-[1.75] break-words">
                     {articleData.shastricBase || "प्रामाणिक वैदिक संहिताओं, ब्राह्मण ग्रंथों और उपनिषदों में विशद व्याख्या।"}
                   </p>
                 </div>
 
                 {/* Section 4: मूल स्रोत (Source & Bibliographic Metadata Card) */}
                 <div id="content-4" className="space-y-3">
-                  <h2 className="font-serif text-lg sm:text-xl font-bold text-[#2A1A12] border-b border-[#E3D3B3] pb-2 flex items-center justify-between">
+                  <h2 className="font-serif text-lg sm:text-xl font-bold text-[var(--veda-ink-900)] border-b border-[#E3D3B3] pb-2 flex items-center justify-between">
                     <span>{isHindi ? "४. मूल स्रोत एवं संदर्भ" : "4. Sources & References"}</span>
                     <span className="text-[13px] font-normal text-[#888888]">Original sources</span>
                   </h2>
-                  <div className="border border-[#E3D3B3] rounded-xl overflow-x-auto shadow-xs bg-[#FFF9EF]">
+                  <div className="border border-[#E3D3B3] rounded-xl overflow-x-auto shadow-xs bg-[var(--veda-surface)]">
                     <table className="w-full text-xs font-devanagari divide-y divide-[#E3D3B3] min-w-[280px]">
                       <tbody className="divide-y divide-[#E3D3B3]">
                         <tr className="bg-[#F9F9F9]">
                           <td className="px-3.5 py-2.5 font-bold text-[#6B5A4A] w-1/3 shrink-0">{isHindi ? "मूल ग्रंथ / शीर्षक" : "Text / Title"}</td>
-                          <td className="px-3.5 py-2.5 text-[#2A1A12] font-bold break-words">
+                          <td className="px-3.5 py-2.5 text-[var(--veda-ink-900)] font-bold break-words">
                             {articleData.sourceMeta?.grantha || articleData.title || "वैदिक संहिता"}
                           </td>
                         </tr>
                         <tr>
                           <td className="px-3.5 py-2.5 font-bold text-[#6B5A4A]">{isHindi ? "शाखा / संस्करण" : "Recension / Edition"}</td>
-                          <td className="px-3.5 py-2.5 text-[#2A1A12] break-words">
+                          <td className="px-3.5 py-2.5 text-[var(--veda-ink-900)] break-words">
                             {articleData.sourceMeta?.shakha || "प्रामाणिक वैदिक शाखा परंपरा"}
                           </td>
                         </tr>
                         <tr className="bg-[#F9F9F9]">
                           <td className="px-3.5 py-2.5 font-bold text-[#6B5A4A]">{isHindi ? "काण्ड / मण्डल / अध्याय" : "Book / Mandala / Chapter"}</td>
-                          <td className="px-3.5 py-2.5 text-[#2A1A12] break-words">
+                          <td className="px-3.5 py-2.5 text-[var(--veda-ink-900)] break-words">
                             {articleData.sourceMeta?.kanda || "काण्ड / मण्डल संदर्भ"}
                           </td>
                         </tr>
                         {articleData.sourceMeta?.anuvaka && (
                           <tr>
                             <td className="px-3.5 py-2.5 font-bold text-[#6B5A4A]">{isHindi ? "अनुवाक / सूक्त / मंत्र संख्या" : "Anuvaka / Sukta / Verse"}</td>
-                            <td className="px-3.5 py-2.5 text-[#2A1A12] break-words">
+                            <td className="px-3.5 py-2.5 text-[var(--veda-ink-900)] break-words">
                               {articleData.sourceMeta.anuvaka}
                             </td>
                           </tr>
                         )}
                         <tr className="bg-[#F9F9F9]">
                           <td className="px-3.5 py-2.5 font-bold text-[#6B5A4A]">{isHindi ? "ऋषि व देवता" : "Seer & Deity"}</td>
-                          <td className="px-3.5 py-2.5 text-[#2A1A12] break-words">
+                          <td className="px-3.5 py-2.5 text-[var(--veda-ink-900)] break-words">
                             {articleData.sourceMeta?.rishi || "ऋषि परंपरा"} • {articleData.sourceMeta?.devata || "देवता"}
                           </td>
                         </tr>
                         {articleData.sourceMeta?.chandas && (
                           <tr>
                             <td className="px-3.5 py-2.5 font-bold text-[#6B5A4A]">{isHindi ? "वैदिक छंद विधान" : "Vedic Metre"}</td>
-                            <td className="px-3.5 py-2.5 text-[#D9A441] font-bold break-words">
+                            <td className="px-3.5 py-2.5 text-[var(--veda-gold-500)] font-bold break-words">
                               {articleData.sourceMeta.chandas}
                             </td>
                           </tr>
                         )}
                         <tr className="bg-[#F9F9F9]">
                           <td className="px-3.5 py-2.5 font-bold text-[#6B5A4A]">{isHindi ? "समीक्षक एवं संपादन" : "Review & Editing"}</td>
-                          <td className="px-3.5 py-2.5 text-[#2A1A12] font-semibold break-words flex items-center gap-1.5">
+                          <td className="px-3.5 py-2.5 text-[var(--veda-ink-900)] font-semibold break-words flex items-center gap-1.5">
                             <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
                             <span>{isHindi ? "Veda Library Editorial Board (विद्वत परिषद द्वारा सत्यापित)" : "Veda Library Editorial Board"}</span>
                           </td>
@@ -1644,10 +1646,10 @@ export default function ArticleDetailPage({ onNavigateHome, onNavigateKnowledge 
                 {foundNode?.children && foundNode.children.length > 0 && (
                   <div id="content-subtexts" className="space-y-4 pt-2">
                     <div className="flex items-center justify-between flex-wrap gap-2 border-b border-[#E3D3B3] pb-2">
-                      <h2 className="font-serif text-lg sm:text-xl font-bold text-[#2A1A12]">
+                      <h2 className="font-serif text-lg sm:text-xl font-bold text-[var(--veda-ink-900)]">
                         {isHindi ? `संबंधित उप-ग्रंथ, शाखाएँ एवं प्रभाग (${foundNode.children.length})` : `Related sub-texts, branches & divisions (${foundNode.children.length})`}
                       </h2>
-                      <span className="text-xs text-[#2A1A12] font-semibold bg-stone-100 px-2.5 py-1 rounded-full border border-[#E3D3B3]">
+                      <span className="text-xs text-[var(--veda-ink-900)] font-semibold bg-stone-100 px-2.5 py-1 rounded-full border border-[#E3D3B3]">
                         {isHindi ? "शोध-संदर्भ कार्ड" : "Research references"}
                       </span>
                     </div>
@@ -1656,15 +1658,15 @@ export default function ArticleDetailPage({ onNavigateHome, onNavigateKnowledge 
                         <div role="button" tabIndex={0} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); e.currentTarget.click(); } }}
                           key={child.id || cIdx}
                           onClick={() => navigate(`/library/${category}/${subject}/${child.slug || child.id}`)}
-                          className="group p-3.5 sm:p-4 rounded-2xl bg-[#FFF9EF] border border-[#E3D3B3] hover:border-[#D9A441] hover:shadow-md transition-all duration-300 cursor-pointer flex flex-col justify-between space-y-2.5"
+                          className="group p-3.5 sm:p-4 rounded-2xl bg-[var(--veda-surface)] border border-[#E3D3B3] hover:border-[var(--veda-gold-500)] hover:shadow-md transition-[color,background-color,border-color,box-shadow,transform] duration-300 cursor-pointer flex flex-col justify-between space-y-2.5"
                         >
                           <div>
                             <div className="flex items-center justify-between gap-2">
-                              <h3 className="font-serif font-bold text-[#2A1A12] group-hover:text-[#7E0F15] transition-colors text-xs sm:text-sm">
+                              <h3 className="font-serif font-bold text-[var(--veda-ink-900)] group-hover:text-[var(--veda-red-800)] transition-colors text-xs sm:text-sm">
                                 {child.name}
                               </h3>
                               {child.stats && (
-                                <span className="text-[13px] font-semibold text-[#2A1A12] bg-[#FFF6E0] px-2 py-0.5 rounded border border-[#E3D3B3] shrink-0">
+                                <span className="text-[13px] font-semibold text-[var(--veda-ink-900)] bg-[var(--veda-cream-150)] px-2 py-0.5 rounded border border-[#E3D3B3] shrink-0">
                                   {child.stats}
                                 </span>
                               )}
@@ -1678,7 +1680,7 @@ export default function ArticleDetailPage({ onNavigateHome, onNavigateKnowledge 
                               {child.desc}
                             </p>
                           </div>
-                          <div className="pt-2 border-t border-[#E3D3B3] flex items-center justify-between text-xs font-bold text-[#2A1A12] group-hover:text-[#7E0F15]">
+                          <div className="pt-2 border-t border-[#E3D3B3] flex items-center justify-between text-xs font-bold text-[var(--veda-ink-900)] group-hover:text-[var(--veda-red-800)]">
                             <span>{isHindi ? "अध्ययन करें" : "Explore"}</span>
                             <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
                           </div>
@@ -1710,7 +1712,7 @@ export default function ArticleDetailPage({ onNavigateHome, onNavigateKnowledge 
                     <span>{isHindi ? "७. परंपरा, शाखा एवं भौगोलिक संदर्भ" : "7. Tradition, Recension & Geography"}</span>
                     <span className="text-[13px] font-normal text-stone-400">Tradition & Geography</span>
                   </h2>
-                  <div className="p-3.5 sm:p-4 rounded-xl bg-[#FFF6E0] border border-stone-200 text-xs sm:text-sm font-devanagari space-y-2 text-stone-800 leading-relaxed">
+                  <div className="p-3.5 sm:p-4 rounded-xl bg-[var(--veda-cream-150)] border border-stone-200 text-xs sm:text-sm font-devanagari space-y-2 text-stone-800 leading-relaxed">
                     <p className="break-words">
                       <strong>{isHindi ? "पाठ परंपरा:" : "Recitation tradition:"}</strong> {articleData.sourceMeta?.shakha || (isHindi ? "प्रामाणिक वैदिक शाखा परंपरा" : "Vedic recension tradition")}
                     </p>
@@ -1743,7 +1745,7 @@ export default function ArticleDetailPage({ onNavigateHome, onNavigateKnowledge 
                         {articleData.vidhiSteps.map((step, sIdx) => (
                           <div
                             key={sIdx}
-                            className="p-3 bg-[#FFF9EF] rounded-xl border border-amber-200/80 shadow-2xs text-xs font-devanagari space-y-1.5"
+                            className="p-3 bg-[var(--veda-surface)] rounded-xl border border-amber-200/80 shadow-2xs text-xs font-devanagari space-y-1.5"
                           >
                             <div className="flex items-center gap-2 border-b border-amber-100 pb-1">
                               <span className="w-5 h-5 rounded-full bg-amber-800 text-white flex items-center justify-center font-bold text-[13px] shrink-0">
@@ -1774,7 +1776,7 @@ export default function ArticleDetailPage({ onNavigateHome, onNavigateKnowledge 
                         {articleData.abhishekaDravyas.map((d, dIdx) => (
                           <div
                             key={dIdx}
-                            className="p-3 bg-[#FFF9EF] rounded-xl border border-amber-200/80 shadow-2xs space-y-1 font-devanagari text-xs"
+                            className="p-3 bg-[var(--veda-surface)] rounded-xl border border-amber-200/80 shadow-2xs space-y-1 font-devanagari text-xs"
                           >
                             <p className="font-bold text-amber-950 border-b border-amber-100 pb-1">
                               {d.dravya}
@@ -1804,7 +1806,7 @@ export default function ArticleDetailPage({ onNavigateHome, onNavigateKnowledge 
                         {articleData.rudradhyayiAdhyayas.map((a, aIdx) => (
                           <div
                             key={aIdx}
-                            className="p-2.5 bg-[#FFF6E0] rounded-xl border border-stone-200 text-xs font-devanagari flex items-start gap-2"
+                            className="p-2.5 bg-[var(--veda-cream-150)] rounded-xl border border-stone-200 text-xs font-devanagari flex items-start gap-2"
                           >
                             <span className="w-5 h-5 rounded-full bg-amber-800 text-white flex items-center justify-center font-bold text-[13px] shrink-0 mt-0.5">
                               {a.adhyaya}
@@ -1890,10 +1892,10 @@ export default function ArticleDetailPage({ onNavigateHome, onNavigateKnowledge 
                               key={cat.id}
                               type="button"
                               onClick={() => setAdhyayaCategory(cat.id)}
-                              className={`px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition-all cursor-pointer font-devanagari ${
+                              className={`px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition-[color,background-color,border-color,box-shadow,transform] cursor-pointer font-devanagari ${
                                 adhyayaCategory === cat.id
                                   ? "bg-amber-800 text-white shadow-xs scale-102"
-                                  : "bg-[#FFF9EF] text-stone-700 border border-stone-200/90 hover:bg-amber-100 hover:text-amber-950"
+                                  : "bg-[var(--veda-surface)] text-stone-700 border border-stone-200/90 hover:bg-amber-100 hover:text-amber-950"
                               }`}
                             >
                               {cat.label}
@@ -1911,7 +1913,7 @@ export default function ArticleDetailPage({ onNavigateHome, onNavigateKnowledge 
                               value={adhyayaSearch}
                               onChange={(e) => setAdhyayaSearch(e.target.value)}
                               placeholder="अध्याय में खोजें (उदा. रुद्र, अग्निहोत्र, सोम, प्रायश्चित्त, सुब्रह्मण्या)..."
-                              className="w-full pl-8 pr-7 py-1.5 rounded-lg text-xs bg-[#FFF9EF] border border-stone-200 focus:border-amber-400 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7E0F15]/25 placeholder:text-stone-400 font-devanagari"
+                              className="w-full pl-8 pr-7 py-1.5 rounded-lg text-xs bg-[var(--veda-surface)] border border-stone-200 focus:border-amber-400 focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--veda-red-800)]/25 placeholder:text-stone-400 font-devanagari"
                             />
                             {adhyayaSearch && (
                               <button
@@ -1936,13 +1938,13 @@ export default function ArticleDetailPage({ onNavigateHome, onNavigateKnowledge 
                                   setExpandedAdhyayaNum("all");
                                 }
                               }}
-                              className="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-[#FFF9EF] hover:bg-amber-100 text-amber-900 border border-amber-200 transition-colors cursor-pointer"
+                              className="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-[var(--veda-surface)] hover:bg-amber-100 text-amber-900 border border-amber-200 transition-colors cursor-pointer"
                             >
                               {expandedAdhyayaNum === "all" ? "सभी समेटें" : "सभी विवरण खोलें"}
                             </button>
 
                             {/* View Style (Grid vs List) */}
-                            <div className="flex items-center bg-[#FFF9EF] p-0.5 rounded-lg border border-stone-200">
+                            <div className="flex items-center bg-[var(--veda-surface)] p-0.5 rounded-lg border border-stone-200">
                               <button
                                 type="button"
                                 onClick={() => setAdhyayaViewLayout("grid")}
@@ -1974,7 +1976,7 @@ export default function ArticleDetailPage({ onNavigateHome, onNavigateKnowledge 
 
                       {/* Filtered Adhyayas Expansive Display (NO restrictive nested max-h scroll!) */}
                       {filteredAdhyayas.length === 0 ? (
-                        <div className="p-8 text-center bg-[#FFF9EF] rounded-2xl border border-stone-200 shadow-2xs space-y-2">
+                        <div className="p-8 text-center bg-[var(--veda-surface)] rounded-2xl border border-stone-200 shadow-2xs space-y-2">
                           <p className="text-sm font-semibold text-stone-700 font-devanagari">
                             खोजे गए शब्द के अनुसार कोई अध्याय नहीं मिला।
                           </p>
@@ -2008,10 +2010,10 @@ export default function ArticleDetailPage({ onNavigateHome, onNavigateKnowledge 
                                     expandedAdhyayaNum === adh.num ? null : adh.num
                                   )
                                 }
-                                className={`p-3.5 sm:p-4 rounded-2xl border transition-all duration-200 cursor-pointer font-devanagari flex flex-col justify-between ${
+                                className={`p-3.5 sm:p-4 rounded-2xl border transition-[color,background-color,border-color,box-shadow,transform] duration-200 cursor-pointer font-devanagari flex flex-col justify-between ${
                                   isExpanded
-                                    ? "bg-gradient-to-br from-[#fffdf7] to-[#fff8ea] border-amber-400 shadow-sm ring-1 ring-amber-300/60"
-                                    : "bg-[#FFF9EF] border-stone-200/90 hover:border-amber-300 hover:bg-amber-50/30 hover:shadow-2xs"
+                                    ? "bg-gradient-to-br from-[var(--veda-cream-50)] to-[#fff8ea] border-amber-400 shadow-sm ring-1 ring-amber-300/60"
+                                    : "bg-[var(--veda-surface)] border-stone-200/90 hover:border-amber-300 hover:bg-amber-50/30 hover:shadow-2xs"
                                 }`}
                               >
                                 <div className="space-y-2.5">
@@ -2112,7 +2114,7 @@ export default function ArticleDetailPage({ onNavigateHome, onNavigateKnowledge 
                         {articleData.rudra8Names.map((r, rIdx) => (
                           <div
                             key={rIdx}
-                            className="p-3 bg-[#FFF9EF] rounded-xl border border-amber-200/80 shadow-2xs font-devanagari text-xs space-y-1"
+                            className="p-3 bg-[var(--veda-surface)] rounded-xl border border-amber-200/80 shadow-2xs font-devanagari text-xs space-y-1"
                           >
                             <div className="flex items-center justify-between border-b border-amber-100 pb-1">
                               <strong className="text-amber-950 font-bold">{r.name}</strong>
@@ -2146,7 +2148,7 @@ export default function ArticleDetailPage({ onNavigateHome, onNavigateKnowledge 
                               <th className="px-2 py-1.5 text-left">{isHindi ? "मुद्रा" : "Mudra"}</th>
                             </tr>
                           </thead>
-                          <tbody className="divide-y divide-stone-100 bg-[#FFF9EF]">
+                          <tbody className="divide-y divide-stone-100 bg-[var(--veda-surface)]">
                             {articleData.gayatriDetails.syllables24.map((s) => (
                               <tr key={s.num} className="hover:bg-amber-50/50">
                                 <td className="px-2 py-1 font-bold text-stone-500">{s.num}</td>
@@ -2174,7 +2176,7 @@ export default function ArticleDetailPage({ onNavigateHome, onNavigateKnowledge 
                         {articleData.esoteric4Fold.map((p, pIdx) => (
                           <div
                             key={pIdx}
-                            className="p-3 bg-[#FFF9EF] rounded-xl border border-amber-200/80 shadow-2xs font-devanagari text-xs space-y-1"
+                            className="p-3 bg-[var(--veda-surface)] rounded-xl border border-amber-200/80 shadow-2xs font-devanagari text-xs space-y-1"
                           >
                             <p className="font-bold text-amber-950">{p.plane}</p>
                             <p className="text-stone-700">{p.meaning}</p>
@@ -2191,7 +2193,7 @@ export default function ArticleDetailPage({ onNavigateHome, onNavigateKnowledge 
                     <span>{isHindi ? "९. विभिन्न परंपराओं एवं शाखाओं में तुलनात्मक दृष्टिकोण" : "9. Comparative Perspectives"}</span>
                     <span className="text-[13px] font-normal text-stone-400">Comparative Analysis</span>
                   </h2>
-                  <div className="p-3.5 sm:p-4 rounded-xl bg-[#FFF6E0] border border-stone-200 text-xs sm:text-sm font-devanagari space-y-2 text-stone-800 leading-relaxed">
+                  <div className="p-3.5 sm:p-4 rounded-xl bg-[var(--veda-cream-150)] border border-stone-200 text-xs sm:text-sm font-devanagari space-y-2 text-stone-800 leading-relaxed">
                     <p className="break-words whitespace-pre-wrap">
                       {articleData.traditionsDifferences || "ऋग्वेद की शाकल और बाष्कल शाखाओं में तथा शुक्ल व कृष्ण यजुर्वेद में सूक्ष्म पाठ भेद प्राप्त होते हैं।"}
                     </p>
@@ -2199,7 +2201,7 @@ export default function ArticleDetailPage({ onNavigateHome, onNavigateKnowledge 
                   {articleData.traditionsComparison && articleData.traditionsComparison.length > 0 && (
                     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 pt-1">
                       {articleData.traditionsComparison.map((tc, tcIdx) => (
-                        <div key={tcIdx} className="p-3 bg-[#FFF9EF] rounded-xl border border-stone-200 shadow-2xs font-devanagari text-xs space-y-1">
+                        <div key={tcIdx} className="p-3 bg-[var(--veda-surface)] rounded-xl border border-stone-200 shadow-2xs font-devanagari text-xs space-y-1">
                           <strong className="text-amber-900 font-bold block border-b border-stone-100 pb-1">{tc.tradition}</strong>
                           <p className="text-stone-700 text-[13px] leading-relaxed">{tc.text}</p>
                         </div>
@@ -2222,7 +2224,7 @@ export default function ArticleDetailPage({ onNavigateHome, onNavigateKnowledge 
                   {articleData.historyResearchDetails && articleData.historyResearchDetails.length > 0 && (
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
                       {articleData.historyResearchDetails.map((hr, hrIdx) => (
-                        <div key={hrIdx} className="p-3 bg-[#FFF9EF] rounded-xl border border-amber-200/80 shadow-2xs font-devanagari text-xs space-y-1">
+                        <div key={hrIdx} className="p-3 bg-[var(--veda-surface)] rounded-xl border border-amber-200/80 shadow-2xs font-devanagari text-xs space-y-1">
                           <strong className="text-amber-950 font-bold block border-b border-amber-100 pb-1">{hr.title}</strong>
                           <p className="text-stone-700 text-[13px] leading-relaxed">{hr.desc}</p>
                         </div>
@@ -2232,13 +2234,13 @@ export default function ArticleDetailPage({ onNavigateHome, onNavigateKnowledge 
                 </div>
               </>
             )}
-          </main>
+          </div>
 
           {/* Right Column: Related Articles & Topics (Hidden in Wide Reading Mode or Hymns Mode) */}
           {!isWideReadingMode && viewMode !== "hymns" && (
             <aside className="lg:col-span-4 xl:col-span-3 space-y-6">
               {/* Table of Contents Quick Summary Card in Right Rail */}
-              <div className="bg-[#FFF9EF] p-4 rounded-2xl border border-stone-200/90 shadow-2xs space-y-3">
+              <div className="bg-[var(--veda-surface)] p-4 rounded-2xl border border-stone-200/90 shadow-2xs space-y-3">
                 <div className="flex items-center justify-between border-b border-amber-100 pb-2">
                   <h3 className="text-xs font-bold uppercase tracking-widest text-amber-900 flex items-center gap-1.5">
                     <BookMarked className="w-3.5 h-3.5 text-amber-700" />
@@ -2257,7 +2259,7 @@ export default function ArticleDetailPage({ onNavigateHome, onNavigateKnowledge 
                     <button
                       type="button" key={item.id}
                       onClick={() => scrollToSection(item.id)}
-                      className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition-all cursor-pointer flex items-center justify-between ${
+                      className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition-[color,background-color,border-color,box-shadow,transform] cursor-pointer flex items-center justify-between ${
                         activeTab === item.id
                           ? "bg-amber-100/90 text-amber-950 font-bold border-l-2 border-amber-700"
                           : "text-stone-600 hover:bg-amber-50 hover:text-stone-900"
@@ -2283,7 +2285,7 @@ export default function ArticleDetailPage({ onNavigateHome, onNavigateKnowledge 
               </div>
 
               {/* Related Articles */}
-              <div className="bg-[#FFF9EF] p-4 rounded-2xl border border-stone-200/90 shadow-2xs space-y-3">
+              <div className="bg-[var(--veda-surface)] p-4 rounded-2xl border border-stone-200/90 shadow-2xs space-y-3">
                 <h3 className="text-xs font-bold uppercase tracking-widest text-amber-900 border-b border-amber-100 pb-2">
                   Related Articles
                 </h3>
@@ -2296,7 +2298,7 @@ export default function ArticleDetailPage({ onNavigateHome, onNavigateKnowledge 
                           navigate(`/library/${category}/${subject}/${art.slug}`);
                         }
                       }}
-                      className="p-2.5 rounded-xl border border-stone-100 hover:border-amber-300 hover:bg-amber-50/40 transition-all cursor-pointer group flex items-center justify-between"
+                      className="p-2.5 rounded-xl border border-stone-100 hover:border-amber-300 hover:bg-amber-50/40 transition-[color,background-color,border-color,box-shadow,transform] cursor-pointer group flex items-center justify-between"
                     >
                       <div>
                         <h4 className="text-xs font-bold text-stone-800 group-hover:text-amber-900 transition-colors">
@@ -2306,7 +2308,7 @@ export default function ArticleDetailPage({ onNavigateHome, onNavigateKnowledge 
                           {art.tag}
                         </span>
                       </div>
-                      <ArrowRight className="w-3.5 h-3.5 text-stone-400 group-hover:text-amber-800 group-hover:translate-x-0.5 transition-all" />
+                      <ArrowRight className="w-3.5 h-3.5 text-stone-400 group-hover:text-amber-800 group-hover:translate-x-0.5 transition-[color,background-color,border-color,box-shadow,transform]" />
                     </div>
                   ))}
                 </div>
@@ -2342,7 +2344,7 @@ export default function ArticleDetailPage({ onNavigateHome, onNavigateKnowledge 
 
               {/* Related Topics / Tags */}
               {articleData.relatedTopics && (
-                <div className="bg-[#FFF9EF] p-4 rounded-2xl border border-stone-200/90 shadow-2xs space-y-3">
+                <div className="bg-[var(--veda-surface)] p-4 rounded-2xl border border-stone-200/90 shadow-2xs space-y-3">
                   <h3 className="text-xs font-bold uppercase tracking-widest text-amber-900 border-b border-amber-100 pb-2">
                     Related Topics
                   </h3>
@@ -2416,7 +2418,7 @@ export default function ArticleDetailPage({ onNavigateHome, onNavigateKnowledge 
           onClick={() => setIsTocDrawerOpen(false)}
         >
           <div role="button" tabIndex={0} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); e.currentTarget.click(); } }}
-            className="bg-[#FFF9EF] w-full max-w-lg rounded-t-3xl sm:rounded-3xl border border-amber-200 shadow-2xl p-5 space-y-4 max-h-[85vh] overflow-y-auto animate-in slide-in-from-bottom duration-200"
+            className="bg-[var(--veda-surface)] w-full max-w-lg rounded-t-3xl sm:rounded-3xl border border-amber-200 shadow-2xl p-5 space-y-4 max-h-[85vh] overflow-y-auto animate-in slide-in-from-bottom duration-200"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center justify-between border-b border-amber-100 pb-3">
@@ -2445,10 +2447,10 @@ export default function ArticleDetailPage({ onNavigateHome, onNavigateKnowledge 
                 <button
                   type="button" key={item.id}
                   onClick={() => scrollToSection(item.id)}
-                  className={`w-full text-left px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-medium transition-all cursor-pointer flex items-center justify-between ${
+                  className={`w-full text-left px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-medium transition-[color,background-color,border-color,box-shadow,transform] cursor-pointer flex items-center justify-between ${
                     activeTab === item.id
                       ? "bg-amber-100 text-amber-950 font-bold border-l-4 border-amber-700 shadow-2xs"
-                      : "bg-[#FFF6E0] hover:bg-amber-50 text-stone-700 hover:text-stone-900"
+                      : "bg-[var(--veda-cream-150)] hover:bg-amber-50 text-stone-700 hover:text-stone-900"
                   }`}
                 >
                   <span className="truncate">{item.title}</span>

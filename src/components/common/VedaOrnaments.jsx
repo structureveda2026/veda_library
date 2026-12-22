@@ -99,22 +99,22 @@ export function OrnamentalSectionHeading({ title, className = "" }) {
     <div className={`flex items-center justify-center gap-3 sm:gap-3.5 mt-6 mb-4 ${className}`}>
       {/* Left gold line + small lotus */}
       <div className="flex items-center gap-2">
-        <span className="hidden sm:block w-16 md:w-28 h-[1px] bg-gradient-to-l from-[#D9A441] to-transparent" />
-        <svg viewBox="0 0 28 18" className="w-6 h-3.5 text-[#D9A441]" fill="currentColor" aria-hidden="true">
+        <span className="hidden sm:block w-16 md:w-28 h-[1px] bg-gradient-to-l from-[var(--veda-gold-500)] to-transparent" />
+        <svg viewBox="0 0 28 18" className="w-6 h-3.5 text-[var(--veda-gold-500)]" fill="currentColor" aria-hidden="true">
           <path d="M14 2c-2 4-3.5 7.5-3.5 10.5 0 2 1.5 3.5 3.5 3.5s3.5-1.5 3.5-3.5C17.5 9.5 16 6 14 2zm-6.5 4.5c-2.5 2-4.5 4.5-4.5 7 2.5 0 5-1 6.5-3-1-1.5-1.5-2.8-2-4zm13 0c-.5 1.2-1 2.5-2 4 1.5 2 4 3 6.5 3 0-2.5-2-5-4.5-7z" />
         </svg>
       </div>
 
-      <h2 className="font-serif text-[20px] sm:text-[22px] font-bold text-[#7E0F15] tracking-tight text-center leading-snug">
+      <h2 className="font-serif text-[20px] sm:text-[22px] font-bold text-[var(--veda-red-800)] tracking-tight text-center leading-snug">
         {title}
       </h2>
 
       {/* Right small lotus + gold line */}
       <div className="flex items-center gap-2">
-        <svg viewBox="0 0 28 18" className="w-6 h-3.5 text-[#D9A441]" fill="currentColor" aria-hidden="true">
+        <svg viewBox="0 0 28 18" className="w-6 h-3.5 text-[var(--veda-gold-500)]" fill="currentColor" aria-hidden="true">
           <path d="M14 2c-2 4-3.5 7.5-3.5 10.5 0 2 1.5 3.5 3.5 3.5s3.5-1.5 3.5-3.5C17.5 9.5 16 6 14 2zm-6.5 4.5c-2.5 2-4.5 4.5-4.5 7 2.5 0 5-1 6.5-3-1-1.5-1.5-2.8-2-4zm13 0c-.5 1.2-1 2.5-2 4 1.5 2 4 3 6.5 3 0-2.5-2-5-4.5-7z" />
         </svg>
-        <span className="hidden sm:block w-16 md:w-28 h-[1px] bg-gradient-to-r from-[#D9A441] to-transparent" />
+        <span className="hidden sm:block w-16 md:w-28 h-[1px] bg-gradient-to-r from-[var(--veda-gold-500)] to-transparent" />
       </div>
     </div>
   );

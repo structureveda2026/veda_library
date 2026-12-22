@@ -137,8 +137,8 @@ function childrenOf(node) {
   return Array.isArray(node?.children) ? node.children : [];
 }
 
-const BTN_ACTIVE = "bg-[#7E0F15] border-[#7E0F15] text-white font-semibold";
-const BTN_IDLE = "bg-[#FFFDF7] border-[#E3D3B3] text-[#7E0F15] hover:border-[#B8893A]";
+const BTN_ACTIVE = "bg-[var(--veda-red-800)] border-[var(--veda-red-800)] text-white font-semibold";
+const BTN_IDLE = "bg-[var(--veda-cream-50)] border-[#E3D3B3] text-[var(--veda-red-800)] hover:border-[#B8893A]";
 
 export default function VedaSubjectView({ subject, isHindi = false }) {
   const navigate = useNavigate();
@@ -266,7 +266,7 @@ export default function VedaSubjectView({ subject, isHindi = false }) {
   ].filter(Boolean);
 
   return (
-    <div className="bg-[#FEF7E7] text-[#2A1A12] min-h-screen">
+    <div className="bg-[var(--veda-cream-100)] text-[var(--veda-ink-900)] min-h-screen">
       <SEO title={`${titleEn} (${titleHi}) | Veda Library`} description={isHindi ? meta.taglineHi : meta.taglineEn} />
 
       {/* HERO — matching Mockup 3 Middle-Left (Rigveda) */}
@@ -283,39 +283,35 @@ export default function VedaSubjectView({ subject, isHindi = false }) {
         >
           <img src={meta.banner} alt="" loading="eager" fetchPriority="high" decoding="sync" className="w-full h-full object-cover object-center" />
         </div>
-        <div
-          className="md:hidden absolute top-0 right-0 w-[42%] h-[160px] pointer-events-none"
-          style={{
-            maskImage: "radial-gradient(ellipse at 78% 42%, rgba(0,0,0,0.95) 28%, rgba(0,0,0,0) 74%)",
-            WebkitMaskImage: "radial-gradient(ellipse at 78% 42%, rgba(0,0,0,0.95) 28%, rgba(0,0,0,0) 74%)",
-          }}
-          aria-hidden="true"
-        >
+        {/* Mobile full-bleed artwork with light dark scrim matching Home hero */}
+        <div className="md:hidden absolute inset-0 pointer-events-none" aria-hidden="true">
           <img src={meta.banner} alt="" loading="eager" fetchPriority="high" decoding="sync" className="w-full h-full object-cover object-center" />
+          <div className="absolute inset-0 bg-gradient-to-b from-black/52 via-black/42 to-black/58" />
         </div>
-        <div className="relative max-w-[1200px] mx-auto px-4 sm:px-6 pt-3.5 pb-6 sm:pt-5 sm:pb-8">
+        <div className="relative max-w-[1200px] mx-auto px-4 sm:px-6 pt-3 pb-5 md:pt-5 md:pb-8 min-h-[195px] md:min-h-0 flex flex-col justify-center">
           <Breadcrumb
+            onDarkMobile
             items={[
               { label: L("Home", "होम"), path: "/" },
               { label: L("The Vedas", "वेद"), path: "/library/veda" },
               { label: isHindi ? titleHi : titleEn },
             ]}
           />
-          <div className="mt-2.5 sm:mt-3.5">
-            <div className="max-w-[60%] sm:max-w-[58%] md:max-w-[440px] lg:max-w-[500px]">
-              <h1 className="font-serif text-[28px] sm:text-[38px] font-bold text-[#7E0F15] leading-[1.2]">
+          <div className="mt-2 md:mt-3.5">
+            <div className="max-w-full md:max-w-[440px] lg:max-w-[500px]">
+              <h1 className="font-serif text-[26px] sm:text-[38px] font-bold text-[var(--veda-cream-50)] md:text-[var(--veda-red-800)] drop-shadow-[0_2px_6px_rgba(0,0,0,0.55)] md:drop-shadow-none leading-[1.2]">
                 {isHindi ? titleHi : titleEn}
               </h1>
-              <p className="mt-1.5 font-serif text-[16px] sm:text-[20px] font-semibold text-[#8E1B1B]">
+              <p className="mt-1 md:mt-1.5 font-serif text-[15px] sm:text-[20px] font-semibold text-[#FCE8B8] md:text-[#8E1B1B] drop-shadow-[0_1px_4px_rgba(0,0,0,0.55)] md:drop-shadow-none">
                 {isHindi ? titleEn : L("The Hymns of Wisdom", "ज्ञान के पावन सूक्त")}
               </p>
-              <p className="mt-2 text-[13.5px] sm:text-[15px] text-[#3A2A1E] leading-relaxed">
+              <p className="mt-1.5 md:mt-2 text-[13.5px] sm:text-[15px] text-white/95 md:text-[var(--veda-ink-700)] drop-shadow-[0_1px_3px_rgba(0,0,0,0.6)] md:drop-shadow-none leading-snug md:leading-relaxed">
                 {isHindi ? meta.taglineHi : meta.taglineEn}
               </p>
-              {statsLine && <p className="mt-1.5 text-[12.5px] sm:text-[13px] font-semibold text-[#6B5A4A]">{statsLine}</p>}
+              {statsLine && <p className="mt-1.5 text-[12.5px] sm:text-[13px] font-semibold text-[#FCE8B8] md:text-[#6B5A4A] drop-shadow-[0_1px_2px_rgba(0,0,0,0.55)] md:drop-shadow-none">{statsLine}</p>}
             </div>
             {readTo && (
-              <div className="mt-4">
+              <div className="mt-3 md:mt-4">
                 <PrimaryButton to={readTo}>{L("Start Reading", "पाठ आरम्भ करें")}</PrimaryButton>
               </div>
             )}
@@ -325,15 +321,15 @@ export default function VedaSubjectView({ subject, isHindi = false }) {
 
       {/* MANDALA / DIVISION TABS */}
       {rootChildren.length > 0 && (
-        <div className="max-w-[1060px] mx-auto px-4 sm:px-6 -mt-7 relative z-10">
+        <div className="max-w-[1060px] mx-auto px-4 sm:px-6 mt-4 md:-mt-7 relative z-10">
           <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-5 gap-2.5">
             <button
               type="button"
               onClick={() => { setPath([]); setLevelFilter(""); }}
-              className={`min-h-[46px] px-3 py-2.5 rounded-[10px] border text-[13.5px] font-bold transition-all cursor-pointer truncate ${
+              className={`min-h-[46px] px-3 py-2.5 rounded-[10px] border text-[13.5px] font-bold transition-[color,background-color,border-color,box-shadow,transform] cursor-pointer truncate ${
                 path.length === 0
-                  ? "bg-[#7E0F15] border-[#7E0F15] text-white shadow-[0_6px_16px_rgba(126,15,21,0.22)]"
-                  : "bg-[#FFF9EF] border-[#E3D3B3] text-[#7E0F15] hover:border-[#D9A441]"
+                  ? "bg-[var(--veda-red-800)] border-[var(--veda-red-800)] text-white shadow-[0_6px_16px_rgba(126,15,21,0.22)]"
+                  : "bg-[var(--veda-surface)] border-[#E3D3B3] text-[var(--veda-red-800)] hover:border-[var(--veda-gold-500)]"
               }`}
             >
               {L("All Divisions", "सभी विभाग")}
@@ -345,10 +341,10 @@ export default function VedaSubjectView({ subject, isHindi = false }) {
                   key={node.id}
                   type="button"
                   onClick={() => { setPath([node]); setLevelFilter(""); }}
-                  className={`min-h-[46px] px-3 py-2.5 rounded-[10px] border text-[13.5px] font-bold transition-all cursor-pointer truncate ${
+                  className={`min-h-[46px] px-3 py-2.5 rounded-[10px] border text-[13.5px] font-bold transition-[color,background-color,border-color,box-shadow,transform] cursor-pointer truncate ${
                     active
-                      ? "bg-[#7E0F15] border-[#7E0F15] text-white shadow-[0_6px_16px_rgba(126,15,21,0.22)]"
-                      : "bg-[#FFF9EF] border-[#E3D3B3] text-[#7E0F15] hover:border-[#D9A441]"
+                      ? "bg-[var(--veda-red-800)] border-[var(--veda-red-800)] text-white shadow-[0_6px_16px_rgba(126,15,21,0.22)]"
+                      : "bg-[var(--veda-surface)] border-[#E3D3B3] text-[var(--veda-red-800)] hover:border-[var(--veda-gold-500)]"
                   }`}
                 >
                   {isHindi ? node.name || node.enName : node.enName || node.name}
@@ -365,9 +361,9 @@ export default function VedaSubjectView({ subject, isHindi = false }) {
           {/* LEFT SIDEBAR: Filter by (always visible on desktop, compact toggle on mobile) */}
           <aside
             id="veda-filters-panel"
-            className={`${mobileFiltersOpen ? "block" : "hidden"} lg:block lg:col-span-3 rounded-[14px] border border-[#E3D3B3] bg-[#FFF9EF] p-5 shadow-[0_2px_8px_rgba(120,60,10,0.06)] space-y-4`}
+            className={`${mobileFiltersOpen ? "block" : "hidden"} lg:block lg:col-span-3 rounded-[14px] border border-[#E3D3B3] bg-[var(--veda-surface)] p-5 shadow-[0_2px_8px_rgba(120,60,10,0.06)] space-y-4`}
           >
-            <h2 className="font-serif text-[19px] font-bold text-[#7E0F15] border-b border-[#EFE3CB] pb-2.5">
+            <h2 className="font-serif text-[19px] font-bold text-[var(--veda-red-800)] border-b border-[#EFE3CB] pb-2.5">
               {L("Filter by", "फ़िल्टर")}
             </h2>
             <div>
@@ -382,7 +378,7 @@ export default function VedaSubjectView({ subject, isHindi = false }) {
                   value={levelFilter}
                   onChange={(e) => setLevelFilter(e.target.value)}
                   placeholder={L("Search…", "खोजें…")}
-                  className="w-full min-h-[40px] pl-9 pr-3 rounded-[8px] border border-[#E3D3B3] bg-[#FFFDF8] text-[13.5px] focus:outline-none focus:ring-2 focus:ring-[#D9A441]"
+                  className="w-full min-h-[40px] pl-9 pr-3 rounded-[8px] border border-[#E3D3B3] bg-[#FFFDF8] text-[13.5px] focus:outline-none focus:ring-2 focus:ring-[var(--veda-gold-500)]"
                 />
               </div>
             </div>
@@ -396,7 +392,7 @@ export default function VedaSubjectView({ subject, isHindi = false }) {
                   id="veda-rishi-select"
                   onChange={(e) => setLevelFilter(e.target.value)}
                   value={rishis.some((r) => r.name === levelFilter) ? levelFilter : ""}
-                  className="w-full min-h-[40px] px-3 rounded-[8px] border border-[#E3D3B3] bg-[#FFFDF8] text-[13.5px] text-[#2A1A12] focus:outline-none focus:ring-2 focus:ring-[#D9A441]"
+                  className="w-full min-h-[40px] px-3 rounded-[8px] border border-[#E3D3B3] bg-[#FFFDF8] text-[13.5px] text-[var(--veda-ink-900)] focus:outline-none focus:ring-2 focus:ring-[var(--veda-gold-500)]"
                 >
                   <option value="">{L("All Rishis", "सभी ऋषि")}</option>
                   {rishis.map((r, i) => (
@@ -415,7 +411,7 @@ export default function VedaSubjectView({ subject, isHindi = false }) {
                   id="veda-devata-select"
                   onChange={(e) => setLevelFilter(e.target.value)}
                   value={devatas.some((d) => d.name === levelFilter) ? levelFilter : ""}
-                  className="w-full min-h-[40px] px-3 rounded-[8px] border border-[#E3D3B3] bg-[#FFFDF8] text-[13.5px] text-[#2A1A12] focus:outline-none focus:ring-2 focus:ring-[#D9A441]"
+                  className="w-full min-h-[40px] px-3 rounded-[8px] border border-[#E3D3B3] bg-[#FFFDF8] text-[13.5px] text-[var(--veda-ink-900)] focus:outline-none focus:ring-2 focus:ring-[var(--veda-gold-500)]"
                 >
                   <option value="">{L("All Devatas", "सभी देवता")}</option>
                   {devatas.map((d, i) => (
@@ -429,14 +425,14 @@ export default function VedaSubjectView({ subject, isHindi = false }) {
               <button
                 type="button"
                 onClick={() => document.getElementById("veda-divisions-list")?.scrollIntoView({ behavior: "smooth" })}
-                className="w-full min-h-[40px] rounded-[8px] bg-[#7E0F15] hover:bg-[#5A0A0F] text-white text-[13.5px] font-semibold transition-colors cursor-pointer"
+                className="w-full min-h-[40px] rounded-[8px] bg-[var(--veda-red-800)] hover:bg-[var(--veda-red-900)] text-white text-[13.5px] font-semibold transition-colors cursor-pointer"
               >
                 {L("Apply Filter", "फ़िल्टर लागू करें")}
               </button>
               <button
                 type="button"
                 onClick={() => { setLevelFilter(""); setPath([]); }}
-                className="w-full min-h-[38px] rounded-[8px] border border-[#E3D3B3] bg-[#FFF6E0] hover:border-[#D9A441] text-[#7E0F15] text-[13.5px] font-semibold transition-colors cursor-pointer"
+                className="w-full min-h-[38px] rounded-[8px] border border-[#E3D3B3] bg-[var(--veda-cream-150)] hover:border-[var(--veda-gold-500)] text-[var(--veda-red-800)] text-[13.5px] font-semibold transition-colors cursor-pointer"
               >
                 {L("Reset", "रीसेट")}
               </button>
@@ -450,7 +446,7 @@ export default function VedaSubjectView({ subject, isHindi = false }) {
                 <button
                   type="button"
                   onClick={() => setPath([])}
-                  className={`font-serif text-[20px] sm:text-[22px] font-bold cursor-pointer ${path.length === 0 ? "text-[#7E0F15]" : "text-[#6B5A4A] hover:text-[#7E0F15]"}`}
+                  className={`font-serif text-[20px] sm:text-[22px] font-bold cursor-pointer ${path.length === 0 ? "text-[var(--veda-red-800)]" : "text-[#6B5A4A] hover:text-[var(--veda-red-800)]"}`}
                 >
                   {isHindi ? titleHi : titleEn}
                 </button>
@@ -461,7 +457,7 @@ export default function VedaSubjectView({ subject, isHindi = false }) {
                       type="button"
                       onClick={() => setPath((p) => p.slice(0, idx + 1))}
                       className={`font-serif text-[18px] sm:text-[20px] font-bold cursor-pointer max-w-[240px] truncate ${
-                        idx === path.length - 1 ? "text-[#7E0F15]" : "text-[#6B5A4A] hover:text-[#7E0F15]"
+                        idx === path.length - 1 ? "text-[var(--veda-red-800)]" : "text-[#6B5A4A] hover:text-[var(--veda-red-800)]"
                       }`}
                     >
                       {isHindi ? node.name || node.enName : node.enName || node.name}
@@ -477,14 +473,14 @@ export default function VedaSubjectView({ subject, isHindi = false }) {
                   onClick={() => setMobileFiltersOpen((v) => !v)}
                   className={`lg:hidden inline-flex items-center gap-1.5 min-h-[38px] px-3.5 rounded-[10px] border text-[13px] font-semibold transition-colors cursor-pointer ${
                     mobileFiltersOpen || activeFilterCount > 0
-                      ? "bg-[#7E0F15] border-[#7E0F15] text-white"
-                      : "bg-[#FFF9EF] border-[#E3D3B3] text-[#7E0F15] hover:border-[#D9A441]"
+                      ? "bg-[var(--veda-red-800)] border-[var(--veda-red-800)] text-white"
+                      : "bg-[var(--veda-surface)] border-[#E3D3B3] text-[var(--veda-red-800)] hover:border-[var(--veda-gold-500)]"
                   }`}
                 >
                   <SlidersHorizontal className="w-3.5 h-3.5" aria-hidden="true" />
                   <span>{L("Filters", "फ़िल्टर")}</span>
                   {activeFilterCount > 0 && (
-                    <span className="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-white text-[#7E0F15] text-[12px] font-bold">
+                    <span className="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-white text-[var(--veda-red-800)] text-[12px] font-bold">
                       {activeFilterCount}
                     </span>
                   )}
@@ -496,7 +492,7 @@ export default function VedaSubjectView({ subject, isHindi = false }) {
             </div>
 
             {currentNode?.desc && (
-              <p className="text-[14.5px] text-[#3A2A1E] leading-relaxed">
+              <p className="text-[14.5px] text-[var(--veda-ink-700)] leading-relaxed">
                 {isHindi ? currentNode.desc : currentNode.enDesc || currentNode.desc}
               </p>
             )}
@@ -505,13 +501,13 @@ export default function VedaSubjectView({ subject, isHindi = false }) {
               <LoadingSkeleton rows={4} />
             ) : filteredLevel.length === 0 ? (
               <EmptyState
-                title={L("Divisions coming soon", "विभाग शीघ्र उपलब्ध")}
+                title={L("No divisions available", "कोई विभाग उपलब्ध नहीं है")}
                 message={
                   levelFilter
                     ? L("No division matches your filter.", "आपकी खोज से कोई विभाग नहीं मिला।")
                     : L(
-                        "This level is being digitised. Meanwhile, read the featured suktas below.",
-                        "यह स्तर डिजिटाइज़ किया जा रहा है। तब तक नीचे दिए प्रमुख सूक्त पढ़ें।",
+                        "Browse the featured suktas below.",
+                        "नीचे दिए गए प्रमुख सूक्त पढ़ें।",
                       )
                 }
                 actionLabel={path.length ? L("Go back", "पीछे जाएँ") : undefined}
@@ -533,14 +529,14 @@ export default function VedaSubjectView({ subject, isHindi = false }) {
                         type="button"
                         onClick={() => openNode(node)}
                         disabled={loadingNodeId === node.id}
-                        className="group w-full flex items-center gap-4 rounded-[14px] border border-[#E3D3B3] bg-[#FFF9EF] hover:border-[#D9A441] hover:bg-[#FFFDF8] hover:shadow-[0_4px_14px_rgba(120,60,10,0.08)] p-3.5 sm:p-4 text-left transition-all cursor-pointer disabled:opacity-60"
+                        className="group w-full flex items-center gap-4 rounded-[14px] border border-[#E3D3B3] bg-[var(--veda-surface)] hover:border-[var(--veda-gold-500)] hover:bg-[#FFFDF8] hover:shadow-[0_4px_14px_rgba(120,60,10,0.08)] p-3.5 sm:p-4 text-left transition-[color,background-color,border-color,box-shadow,transform] cursor-pointer disabled:opacity-60"
                       >
-                        <span className="w-9 h-9 rounded-full bg-[#FFE9B0] border border-[#D9A441] text-[#7E0F15] font-serif text-[15px] font-bold inline-flex items-center justify-center shrink-0">
+                        <span className="w-9 h-9 rounded-full bg-[#FFE9B0] border border-[var(--veda-gold-500)] text-[var(--veda-red-800)] font-serif text-[15px] font-bold inline-flex items-center justify-center shrink-0">
                           {idx + 1}
                         </span>
                         <div className="min-w-0 flex-1">
                           <div className="flex flex-wrap items-center gap-2">
-                            <h3 className="font-serif text-[17px] sm:text-[18px] font-bold text-[#7E0F15] leading-snug group-hover:underline underline-offset-4">
+                            <h3 className="font-serif text-[17px] sm:text-[18px] font-bold text-[var(--veda-red-800)] leading-snug group-hover:underline underline-offset-4">
                               {name}
                             </h3>
                             {altName && altName !== name && (
@@ -553,7 +549,7 @@ export default function VedaSubjectView({ subject, isHindi = false }) {
                             </p>
                           )}
                         </div>
-                        <span className="w-9 h-9 rounded-full bg-[#7E0F15] group-hover:bg-[#5A0A0F] text-white inline-flex items-center justify-center shrink-0 transition-colors">
+                        <span className="w-9 h-9 rounded-full bg-[var(--veda-red-800)] group-hover:bg-[var(--veda-red-900)] text-white inline-flex items-center justify-center shrink-0 transition-colors">
                           {loadingNodeId === node.id ? (
                             <span className="w-3.5 h-3.5 border-2 border-white border-t-transparent rounded-full animate-spin" />
                           ) : isLeaf ? (
@@ -574,16 +570,16 @@ export default function VedaSubjectView({ subject, isHindi = false }) {
 
       {/* OVERVIEW */}
       <SectionShell className="pt-0">
-        <div id="overview" className="scroll-mt-32 rounded-[16px] border border-[#E3D3B3] bg-[#FFF9EF] p-6 sm:p-8 shadow-[0_1px_2px_rgba(60,30,10,0.06)]">
+        <div id="overview" className="scroll-mt-32 rounded-[16px] border border-[#E3D3B3] bg-[var(--veda-surface)] p-6 sm:p-8 shadow-[0_1px_2px_rgba(60,30,10,0.06)]">
           <p className="text-[12.5px] font-bold uppercase tracking-wider text-[#8A5A00]">
             {isHindi && subjectData.eyebrow ? subjectData.eyebrow : L("About this Veda", "वेद परिचय")}
           </p>
-          <h2 className="mt-1 font-serif text-[26px] sm:text-[30px] font-bold text-[#7E0F15]">
+          <h2 className="mt-1 font-serif text-[26px] sm:text-[30px] font-bold text-[var(--veda-red-800)]">
             {L(`About ${titleEn}`, `${titleHi} परिचय`)}
           </h2>
-          <p className="mt-3 text-[15.5px] text-[#3A2A1E] leading-[1.8]">{overview}</p>
+          <p className="mt-3 text-[15.5px] text-[var(--veda-ink-700)] leading-[1.8]">{overview}</p>
           <p className="mt-4 text-[14px] text-[#6B5A4A]">
-            <span className="font-semibold text-[#2A1A12]">{L("Recited by:", "पाठकर्ता ऋत्विज:")}</span>{" "}
+            <span className="font-semibold text-[var(--veda-ink-900)]">{L("Recited by:", "पाठकर्ता ऋत्विज:")}</span>{" "}
             {isHindi ? treeNode?.priest || quickInfo.chiefPriest || meta.priestEn : meta.priestEn}
           </p>
         </div>
@@ -606,18 +602,18 @@ export default function VedaSubjectView({ subject, isHindi = false }) {
               const body = (
                 <>
                   <span className="flex items-start gap-3">
-                    <span className="shrink-0 w-10 h-10 rounded-full bg-[#7E0F15] text-[#FFE9B0] font-serif font-bold text-[16px] flex items-center justify-center">
+                    <span className="shrink-0 w-10 h-10 rounded-full bg-[var(--veda-red-800)] text-[#FFE9B0] font-serif font-bold text-[16px] flex items-center justify-center">
                       {idx + 1}
                     </span>
                     <span className="min-w-0">
-                      <span className="block font-serif text-[17px] font-bold text-[#2A1A12] group-hover:text-[#7E0F15] leading-snug">
+                      <span className="block font-serif text-[17px] font-bold text-[var(--veda-ink-900)] group-hover:text-[var(--veda-red-800)] leading-snug">
                         {cleanTitle(t.title)}
                       </span>
                       {t.desc && <span className="mt-1 block text-[13.5px] text-[#5C4938] leading-relaxed">{t.desc}</span>}
                     </span>
                   </span>
                   {to && (
-                    <span className="mt-3 inline-flex items-center gap-1 text-[13.5px] font-bold text-[#7E0F15]">
+                    <span className="mt-3 inline-flex items-center gap-1 text-[13.5px] font-bold text-[var(--veda-red-800)]">
                       <Music2 className="w-4 h-4" aria-hidden="true" /> {L("Read & Listen", "पढ़ें व सुनें")}
                       <ChevronRight className="w-4 h-4" aria-hidden="true" />
                     </span>
@@ -625,7 +621,7 @@ export default function VedaSubjectView({ subject, isHindi = false }) {
                 </>
               );
               const cls =
-                "group block h-full rounded-[12px] border border-[#E3D3B3] bg-[#FFF9EF] hover:border-[#B8893A] hover:shadow-[0_6px_18px_rgba(120,60,10,0.10)] p-4 sm:p-5 transition-all";
+                "group block h-full rounded-[12px] border border-[#E3D3B3] bg-[var(--veda-surface)] hover:border-[#B8893A] hover:shadow-[0_6px_18px_rgba(120,60,10,0.10)] p-4 sm:p-5 transition-[color,background-color,border-color,box-shadow,transform]";
               return (
                 <li key={t.mantraId || idx}>
                   {to ? <Link to={to} className={cls}>{body}</Link> : <div className={cls}>{body}</div>}
@@ -646,8 +642,8 @@ export default function VedaSubjectView({ subject, isHindi = false }) {
           />
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
             {rishis.length > 0 && (
-              <div className="rounded-[16px] border border-[#E3D3B3] bg-[#FFF9EF] p-5 sm:p-6">
-                <h3 className="font-serif text-[20px] font-bold text-[#7E0F15] mb-4">{L("Seer Rishis", "द्रष्टा ऋषि")}</h3>
+              <div className="rounded-[16px] border border-[#E3D3B3] bg-[var(--veda-surface)] p-5 sm:p-6">
+                <h3 className="font-serif text-[20px] font-bold text-[var(--veda-red-800)] mb-4">{L("Seer Rishis", "द्रष्टा ऋषि")}</h3>
                 <div className="flex gap-4 overflow-x-auto snap-x pb-2 [scrollbar-width:thin]">
                   {rishis.map((r, i) => (
                     <SageAvatar key={`${r.name}-${i}`} image={pickImage(r.name, "rishi")} name={r.name} sub={r.role} />
@@ -656,8 +652,8 @@ export default function VedaSubjectView({ subject, isHindi = false }) {
               </div>
             )}
             {devatas.length > 0 && (
-              <div className="rounded-[16px] border border-[#E3D3B3] bg-[#FFF9EF] p-5 sm:p-6">
-                <h3 className="font-serif text-[20px] font-bold text-[#7E0F15] mb-4">{L("Presiding Devatas", "अधिष्ठाता देवता")}</h3>
+              <div className="rounded-[16px] border border-[#E3D3B3] bg-[var(--veda-surface)] p-5 sm:p-6">
+                <h3 className="font-serif text-[20px] font-bold text-[var(--veda-red-800)] mb-4">{L("Presiding Devatas", "अधिष्ठाता देवता")}</h3>
                 <div className="flex gap-4 overflow-x-auto snap-x pb-2 [scrollbar-width:thin]">
                   {devatas.map((d, i) => (
                     <SageAvatar key={`${d.name}-${i}`} image={pickImage(d.name, "devata")} name={d.name} sub={d.title || d.role} />
@@ -687,7 +683,7 @@ export default function VedaSubjectView({ subject, isHindi = false }) {
                   aria-selected={granthaType === type}
                   onClick={() => setGranthaType(type)}
                   className={`min-h-[40px] px-4 rounded-full border text-[14px] font-semibold transition-colors cursor-pointer ${
-                    granthaType === type ? "bg-[#7E0F15] border-[#7E0F15] text-white" : "bg-[#FFF9EF] border-[#E3D3B3] text-[#7E0F15] hover:border-[#B8893A]"
+                    granthaType === type ? "bg-[var(--veda-red-800)] border-[var(--veda-red-800)] text-white" : "bg-[var(--veda-surface)] border-[#E3D3B3] text-[var(--veda-red-800)] hover:border-[#B8893A]"
                   }`}
                 >
                   {type === "all" ? L(`All (${granthas.length})`, `सभी (${granthas.length})`) : type}
@@ -700,10 +696,10 @@ export default function VedaSubjectView({ subject, isHindi = false }) {
               <li key={`${g.name}-${i}`}>
                 <Link
                   to={granthaRoute(g.type)}
-                  className="group flex flex-col h-full rounded-[12px] border border-[#E3D3B3] bg-[#FFF9EF] hover:border-[#B8893A] p-4 transition-colors"
+                  className="group flex flex-col h-full rounded-[12px] border border-[#E3D3B3] bg-[var(--veda-surface)] hover:border-[#B8893A] p-4 transition-colors"
                 >
-                  <span className="inline-flex self-start px-2.5 py-0.5 rounded-full bg-[#FFE9B0]/70 text-[12px] font-bold text-[#7E0F15]">{g.type}</span>
-                  <span className="mt-2 font-serif text-[17px] font-bold text-[#2A1A12] group-hover:text-[#7E0F15]">{g.name}</span>
+                  <span className="inline-flex self-start px-2.5 py-0.5 rounded-full bg-[#FFE9B0]/70 text-[12px] font-bold text-[var(--veda-red-800)]">{g.type}</span>
+                  <span className="mt-2 font-serif text-[17px] font-bold text-[var(--veda-ink-900)] group-hover:text-[var(--veda-red-800)]">{g.name}</span>
                   {g.desc && <span className="mt-1 text-[13.5px] text-[#5C4938] leading-relaxed">{g.desc}</span>}
                   {g.author && <span className="mt-auto pt-3 text-[12.5px] text-[#6B5A4A]">{g.author}</span>}
                 </Link>
@@ -723,12 +719,12 @@ export default function VedaSubjectView({ subject, isHindi = false }) {
               <li key={slug}>
                 <Link
                   to={`/library/veda/${slug}`}
-                  className="group flex items-center gap-4 rounded-[12px] border border-[#F1DDBB] bg-gradient-to-br from-[#FFF6E0] to-[#F9E3C0] hover:border-[#B8893A] p-3 transition-colors"
+                  className="group flex items-center gap-4 rounded-[12px] border border-[var(--veda-cream-300)] bg-gradient-to-br from-[var(--veda-cream-150)] to-[#F9E3C0] hover:border-[#B8893A] p-3 transition-colors"
                 >
                   <img src={m.card} alt="" loading="lazy" className="w-20 h-20 rounded-[10px] object-cover shrink-0" />
                   <span className="min-w-0">
-                    <span className="block font-serif text-[19px] font-bold text-[#7E0F15]">{isHindi ? m.hi : m.en}</span>
-                    <span className="block text-[13.5px] font-semibold text-[#2A1A12]">{isHindi ? m.en : m.hi}</span>
+                    <span className="block font-serif text-[19px] font-bold text-[var(--veda-red-800)]">{isHindi ? m.hi : m.en}</span>
+                    <span className="block text-[13.5px] font-semibold text-[var(--veda-ink-900)]">{isHindi ? m.en : m.hi}</span>
                     <span className="mt-1 block text-[12.5px] text-[#6B5A4A] line-clamp-2">{isHindi ? m.taglineHi : m.taglineEn}</span>
                   </span>
                 </Link>

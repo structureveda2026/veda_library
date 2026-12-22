@@ -223,11 +223,11 @@ export default function DailyShlokaSection() {
 
   return (
     <section className="mt-8 px-4 sm:px-6 max-w-[1200px] mx-auto">
-      <div className="rounded-[10px] border border-[#D9A441]/75 p-1 bg-[#FFF9EF] shadow-[0_2px_8px_rgba(120,60,10,0.08)]">
-        <div className="rounded-[8px] border border-[#F1DDBB] bg-[#FFF9EF] p-4 sm:p-5">
+      <div className="rounded-[10px] border border-[var(--veda-gold-500)]/75 p-1 bg-[var(--veda-surface)] shadow-[0_2px_8px_rgba(120,60,10,0.08)]">
+        <div className="rounded-[8px] border border-[var(--veda-cream-300)] bg-[var(--veda-surface)] p-4 sm:p-5">
           <div className="flex flex-col lg:flex-row gap-5 items-stretch">
             {/* LEFT: Manuscript & Diya Image with fixed aspect-ratio placeholder */}
-            <div className="lg:w-[28%] shrink-0 rounded-[8px] overflow-hidden border border-[#D9A441]/80 p-0.5 bg-[#F5E8CE] aspect-[16/10] lg:aspect-auto min-h-[180px]">
+            <div className="lg:w-[28%] shrink-0 rounded-[8px] overflow-hidden border border-[var(--veda-gold-500)]/80 p-0.5 bg-[var(--veda-cream-200)] aspect-[16/10] lg:aspect-auto min-h-[180px]">
               <img
                 src={featuredMantraDiya}
                 alt={isHindi ? "प्राचीन वैदिक पांडुलिपि और प्रज्वलित दीपक" : "Ancient Rigveda Manuscript with Lit Brass Diya"}
@@ -242,16 +242,16 @@ export default function DailyShlokaSection() {
               <div className="grid grid-cols-1 xl:grid-cols-[1.45fr_1fr] gap-4 items-start">
                 <div>
                   <div className="flex items-center gap-2 flex-wrap">
-                    <span className="inline-block px-3 py-1 rounded-full bg-[#F7E5B7] border border-[#D9A441]/70 text-[#7E0F15] text-[13px] font-bold">
+                    <span className="inline-block px-3 py-1 rounded-full bg-[#F7E5B7] border border-[var(--veda-gold-500)]/70 text-[var(--veda-red-800)] text-[13px] font-bold">
                       {t("home.featuredMantraBadge")}
                     </span>
-                    <h2 className="font-serif text-[20px] sm:text-[22px] font-bold text-[#7E0F15] leading-snug">
+                    <h2 className="font-serif text-[20px] sm:text-[22px] font-bold text-[var(--veda-red-800)] leading-snug">
                       {t("home.featuredMantraHeading")}
                     </h2>
                   </div>
 
                   {/* Devanagari Verse (always Devanagari) */}
-                  <p className="mt-2.5 font-shloka text-[21px] sm:text-[24px] font-semibold text-[#3A2A1E] leading-[1.6]">
+                  <p className="mt-2.5 font-shloka text-[21px] sm:text-[24px] font-semibold text-[var(--veda-ink-700)] leading-[1.6]">
                     {mantra.sanskritLine1}
                     <br />
                     {mantra.sanskritLine2}
@@ -265,20 +265,20 @@ export default function DailyShlokaSection() {
                   )}
 
                   {/* Meaning */}
-                  <p className="mt-2 text-[14px] text-[#3A2A1E] leading-relaxed">
+                  <p className="mt-2 text-[14px] text-[var(--veda-ink-700)] leading-relaxed">
                     {isHindi ? mantra.meaningHi : mantra.meaningEn}
                   </p>
                 </div>
 
                 {/* Audio Player + Metadata Pills */}
                 <div className="flex flex-col gap-3">
-                  <div className="rounded-[10px] border border-[#F1DDBB] bg-[#FFF6E0] p-2.5 shadow-xs">
+                  <div className="rounded-[10px] border border-[var(--veda-cream-300)] bg-[var(--veda-cream-150)] p-2.5 shadow-xs">
                     <div className="flex items-center gap-2.5">
                       <button
                         type="button"
                         onClick={handleTogglePlay}
                         aria-label={isPlaying ? t("home.pauseLabel") : t("home.audioLabel")}
-                        className="min-w-[44px] min-h-[44px] rounded-full bg-[#7E0F15] hover:bg-[#5A0A0F] text-white flex items-center justify-center shrink-0 transition-colors cursor-pointer shadow-xs"
+                        className="min-w-[44px] min-h-[44px] rounded-full bg-[var(--veda-red-800)] hover:bg-[var(--veda-red-900)] text-white flex items-center justify-center shrink-0 transition-colors cursor-pointer shadow-xs"
                       >
                         {isPlaying ? (
                           <Pause className="w-4 h-4 fill-current" />
@@ -287,13 +287,13 @@ export default function DailyShlokaSection() {
                         )}
                       </button>
 
-                      <span className="text-[13px] font-medium text-[#3A2A1E] tabular-nums shrink-0">
+                      <span className="text-[13px] font-medium text-[var(--veda-ink-700)] tabular-nums shrink-0">
                         {formatTime(elapsedSeconds)} / {formatTime(totalSeconds)}
                       </span>
 
-                      <div className="flex-1 h-2 bg-[#F1DDBB] rounded-full overflow-hidden">
+                      <div className="flex-1 h-2 bg-[var(--veda-cream-300)] rounded-full overflow-hidden">
                         <div
-                          className="h-full bg-[#7E0F15] rounded-full transition-all duration-300"
+                          className="h-full bg-[var(--veda-red-800)] rounded-full transition-[width] duration-300"
                           style={{ width: `${progressPct}%` }}
                         />
                       </div>
@@ -307,9 +307,9 @@ export default function DailyShlokaSection() {
                     {mantra.metadata.map(({ hi, en, Icon }) => (
                       <div
                         key={en}
-                        className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-[6px] border border-[#F1DDBB] bg-[#FFF6E0]/75 text-[13px] font-medium text-[#3A2A1E]"
+                        className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-[6px] border border-[var(--veda-cream-300)] bg-[var(--veda-cream-150)]/75 text-[13px] font-medium text-[var(--veda-ink-700)]"
                       >
-                        <Icon className="w-3.5 h-3.5 text-[#7E0F15] shrink-0" aria-hidden="true" />
+                        <Icon className="w-3.5 h-3.5 text-[var(--veda-red-800)] shrink-0" aria-hidden="true" />
                         <span className="truncate">{isHindi ? hi : en}</span>
                       </div>
                     ))}
@@ -318,15 +318,15 @@ export default function DailyShlokaSection() {
               </div>
 
               {/* Action Bar (>=44px tap targets) */}
-              <div className="pt-2.5 border-t border-[#F1DDBB] flex flex-wrap items-center justify-between gap-2.5">
+              <div className="pt-2.5 border-t border-[var(--veda-cream-300)] flex flex-wrap items-center justify-between gap-2.5">
                 <div className="flex flex-wrap items-center gap-2">
                   <button
                     type="button"
                     onClick={handleTogglePlay}
                     className={`min-h-[44px] inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-[13px] font-semibold border transition-colors cursor-pointer ${
                       isPlaying
-                        ? "bg-[#7E0F15] text-white border-[#7E0F15]"
-                        : "bg-[#FFF6E0] text-[#7E0F15] border-[#F1DDBB] hover:border-[#D9A441]"
+                        ? "bg-[var(--veda-red-800)] text-white border-[var(--veda-red-800)]"
+                        : "bg-[var(--veda-cream-150)] text-[var(--veda-red-800)] border-[var(--veda-cream-300)] hover:border-[var(--veda-gold-500)]"
                     }`}
                   >
                     <Headphones className="w-4 h-4" aria-hidden="true" />
@@ -336,7 +336,7 @@ export default function DailyShlokaSection() {
                   <button
                     type="button"
                     onClick={handleCopy}
-                    className="min-h-[44px] inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-[13px] font-medium bg-[#FFF6E0] text-[#3A2A1E] border border-[#F1DDBB] hover:border-[#D9A441] transition-colors cursor-pointer"
+                    className="min-h-[44px] inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-[13px] font-medium bg-[var(--veda-cream-150)] text-[var(--veda-ink-700)] border border-[var(--veda-cream-300)] hover:border-[var(--veda-gold-500)] transition-colors cursor-pointer"
                   >
                     {copied ? <Check className="w-4 h-4 text-emerald-700" /> : <Copy className="w-4 h-4" />}
                     <span>{copied ? t("home.copiedLabel") : t("home.copyLabel")}</span>
@@ -345,7 +345,7 @@ export default function DailyShlokaSection() {
                   <button
                     type="button"
                     onClick={handleShare}
-                    className="min-h-[44px] inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-[13px] font-medium bg-[#FFF6E0] text-[#3A2A1E] border border-[#F1DDBB] hover:border-[#D9A441] transition-colors cursor-pointer"
+                    className="min-h-[44px] inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-[13px] font-medium bg-[var(--veda-cream-150)] text-[var(--veda-ink-700)] border border-[var(--veda-cream-300)] hover:border-[var(--veda-gold-500)] transition-colors cursor-pointer"
                   >
                     <Share2 className="w-4 h-4" aria-hidden="true" />
                     <span>{t("home.shareLabel")}</span>
@@ -357,11 +357,11 @@ export default function DailyShlokaSection() {
                     aria-pressed={saved}
                     className={`min-h-[44px] inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-[13px] font-medium border transition-colors cursor-pointer ${
                       saved
-                        ? "bg-[#7E0F15]/10 text-[#7E0F15] border-[#7E0F15]/40"
-                        : "bg-[#FFF6E0] text-[#3A2A1E] border-[#F1DDBB] hover:border-[#D9A441]"
+                        ? "bg-[var(--veda-red-800)]/10 text-[var(--veda-red-800)] border-[var(--veda-red-800)]/40"
+                        : "bg-[var(--veda-cream-150)] text-[var(--veda-ink-700)] border-[var(--veda-cream-300)] hover:border-[var(--veda-gold-500)]"
                     }`}
                   >
-                    <Bookmark className={`w-4 h-4 ${saved ? "fill-[#7E0F15] text-[#7E0F15]" : ""}`} aria-hidden="true" />
+                    <Bookmark className={`w-4 h-4 ${saved ? "fill-[var(--veda-red-800)] text-[var(--veda-red-800)]" : ""}`} aria-hidden="true" />
                     <span>{saved ? t("actions.saved") : t("actions.save")}</span>
                   </button>
                 </div>
@@ -369,7 +369,7 @@ export default function DailyShlokaSection() {
                 <button
                   type="button"
                   onClick={() => navigate(mantra.path)}
-                  className="min-h-[44px] inline-flex items-center gap-1.5 px-5 py-2 rounded-full bg-[#7E0F15] hover:bg-[#5A0A0F] text-white text-[13px] font-semibold shadow-xs transition-colors cursor-pointer"
+                  className="min-h-[44px] inline-flex items-center gap-1.5 px-5 py-2 rounded-full bg-[var(--veda-red-800)] hover:bg-[var(--veda-red-900)] text-white text-[13px] font-semibold shadow-xs transition-colors cursor-pointer"
                 >
                   <span>{t("home.readMoreBtn")}</span>
                   <ArrowRight className="w-4 h-4" aria-hidden="true" />

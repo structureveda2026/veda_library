@@ -53,32 +53,26 @@ function Hero({ crumbs, eyebrow, title, subtitle, children, side }) {
       >
         <img src={bannerJyotisha} alt="" loading="eager" fetchPriority="high" decoding="sync" className="w-full h-full object-cover object-center" />
       </div>
-      {/* Mobile soft vignette artwork in top-right corner */}
-      <div
-        className="md:hidden absolute top-0 right-0 w-[42%] h-[160px] pointer-events-none"
-        style={{
-          maskImage: "radial-gradient(ellipse at 78% 42%, rgba(0,0,0,0.95) 28%, rgba(0,0,0,0) 74%)",
-          WebkitMaskImage: "radial-gradient(ellipse at 78% 42%, rgba(0,0,0,0.95) 28%, rgba(0,0,0,0) 74%)",
-        }}
-        aria-hidden="true"
-      >
+      {/* Mobile full-bleed artwork with light dark scrim matching Home hero */}
+      <div className="md:hidden absolute inset-0 pointer-events-none" aria-hidden="true">
         <img src={bannerJyotisha} alt="" loading="eager" fetchPriority="high" decoding="sync" className="w-full h-full object-cover object-center" />
+        <div className="absolute inset-0 bg-gradient-to-b from-black/52 via-black/42 to-black/58" />
       </div>
-      <div className="relative max-w-[1200px] mx-auto px-4 sm:px-6 pt-3.5 pb-6 sm:pt-5 sm:pb-8">
-        <Breadcrumb items={crumbs} />
-        <div className="mt-2.5 sm:mt-3.5 flex flex-col md:flex-row md:items-end gap-5">
+      <div className="relative max-w-[1200px] mx-auto px-4 sm:px-6 pt-3 pb-4 md:pt-5 md:pb-8 min-h-[195px] md:min-h-0 flex flex-col justify-center">
+        <Breadcrumb items={crumbs} onDarkMobile />
+        <div className="mt-2 md:mt-3.5 flex flex-col md:flex-row md:items-end gap-5">
           <div className="flex-1 min-w-0">
-            <div className="max-w-[60%] sm:max-w-[58%] md:max-w-[440px] lg:max-w-[500px]">
+            <div className="max-w-full md:max-w-[440px] lg:max-w-[500px]">
               {eyebrow && (
-                <span className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-0.5 mb-2 rounded-full bg-[#FFE9B0]/90 border border-[#D9A441] text-[#7E0F15] text-[12px] font-bold">
+                <span className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-0.5 mb-2 rounded-full bg-[#FFE9B0]/90 border border-[var(--veda-gold-500)] text-[var(--veda-red-800)] text-[12px] font-bold">
                   <Sparkles className="w-3 h-3" aria-hidden="true" />
                   {eyebrow}
                 </span>
               )}
-              <h1 className="font-serif text-[28px] sm:text-[38px] font-bold text-[#7E0F15] leading-[1.2]">{title}</h1>
-              {subtitle && <p className="mt-2 text-[13.5px] sm:text-[15.5px] text-[#3A2A1E] leading-relaxed">{subtitle}</p>}
+              <h1 className="font-serif text-[26px] sm:text-[38px] font-bold text-[var(--veda-cream-50)] md:text-[var(--veda-red-800)] drop-shadow-[0_2px_6px_rgba(0,0,0,0.55)] md:drop-shadow-none leading-[1.2]">{title}</h1>
+              {subtitle && <p className="mt-1.5 md:mt-2 text-[13.5px] sm:text-[15.5px] text-white/95 md:text-[var(--veda-ink-700)] drop-shadow-[0_1px_3px_rgba(0,0,0,0.6)] md:drop-shadow-none leading-snug md:leading-relaxed">{subtitle}</p>}
             </div>
-            <div className="mt-4 max-w-[500px]">{children}</div>
+            <div className="mt-3 md:mt-4 max-w-[500px]">{children}</div>
           </div>
           {side}
         </div>
@@ -98,7 +92,7 @@ function Section({ id, children, className = "" }) {
 function GrahaToken({ graha, size = 48 }) {
   return (
     <span
-      className="inline-flex items-center justify-center rounded-full text-white shadow-[0_3px_10px_rgba(120,60,10,0.2)] ring-2 ring-[#FFF9EF] shrink-0"
+      className="inline-flex items-center justify-center rounded-full text-white shadow-[0_3px_10px_rgba(120,60,10,0.2)] ring-2 ring-[var(--veda-surface)] shrink-0"
       style={{ width: size, height: size, background: `radial-gradient(circle at 30% 30%, ${graha.color}cc, ${graha.color})`, fontSize: size * 0.48 }}
       aria-hidden="true"
     >
@@ -108,8 +102,8 @@ function GrahaToken({ graha, size = 48 }) {
 }
 
 function Card({ children, className = "", to }) {
-  const cls = `block rounded-[16px] border border-[#E3D3B3] bg-[#FFF9EF] shadow-[0_2px_10px_rgba(120,60,10,0.06)] ${
-    to ? "hover:border-[#D9A441] hover:shadow-[0_8px_22px_rgba(120,60,10,0.12)] transition-all" : ""
+  const cls = `block rounded-[16px] border border-[#E3D3B3] bg-[var(--veda-surface)] shadow-[0_2px_10px_rgba(120,60,10,0.06)] ${
+    to ? "hover:border-[var(--veda-gold-500)] hover:shadow-[0_8px_22px_rgba(120,60,10,0.12)] transition-[color,background-color,border-color,box-shadow,transform]" : ""
   } ${className}`;
   if (to) return <Link to={to} className={cls}>{children}</Link>;
   return <div className={cls}>{children}</div>;
@@ -122,7 +116,7 @@ function Chip({ active, onClick, children }) {
       aria-pressed={active}
       onClick={onClick}
       className={`shrink-0 inline-flex items-center gap-1.5 min-h-[38px] px-4 rounded-full border text-[13.5px] font-semibold transition-colors cursor-pointer ${
-        active ? "bg-[#7E0F15] border-[#7E0F15] text-white" : "bg-[#FFF9EF] border-[#E3D3B3] text-[#7E0F15] hover:border-[#D9A441]"
+        active ? "bg-[var(--veda-red-800)] border-[var(--veda-red-800)] text-white" : "bg-[var(--veda-surface)] border-[#E3D3B3] text-[var(--veda-red-800)] hover:border-[var(--veda-gold-500)]"
       }`}
     >
       {children}
@@ -132,7 +126,7 @@ function Chip({ active, onClick, children }) {
 
 function Note({ children }) {
   return (
-    <p className="mt-6 text-[13.5px] text-[#6B5A4A] leading-relaxed border-l-2 border-[#D9A441] pl-3">{children}</p>
+    <p className="mt-6 text-[13.5px] text-[#6B5A4A] leading-relaxed border-l-2 border-[var(--veda-gold-500)] pl-3">{children}</p>
   );
 }
 
@@ -155,8 +149,8 @@ function RelatedArticles() {
       />
       <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {blogs.map((b) => (
-          <Link key={b.slug || b.id} to={articleHref(b)} className="group rounded-[16px] overflow-hidden border border-[#E3D3B3] bg-[#FFF9EF] hover:border-[#D9A441] hover:shadow-[0_8px_22px_rgba(120,60,10,0.12)] transition-all">
-            <span className="block h-[170px] overflow-hidden bg-[#2A1A12]">
+          <Link key={b.slug || b.id} to={articleHref(b)} className="group rounded-[16px] overflow-hidden border border-[#E3D3B3] bg-[var(--veda-surface)] hover:border-[var(--veda-gold-500)] hover:shadow-[0_8px_22px_rgba(120,60,10,0.12)] transition-[color,background-color,border-color,box-shadow,transform]">
+            <span className="block h-[170px] overflow-hidden bg-[var(--veda-ink-900)]">
               <img
                 src={b.featuredImage || topicImage(b.category)}
                 onError={(e) => { e.currentTarget.src = topicImage(b.category); }}
@@ -166,8 +160,8 @@ function RelatedArticles() {
               />
             </span>
             <span className="block p-5">
-              <span className="block font-serif text-[18px] font-bold text-[#7E0F15] leading-snug line-clamp-2">{pickField(b, "title", lang)}</span>
-              <span className="mt-3 inline-flex items-center gap-1 text-[14px] font-semibold text-[#7E0F15]">
+              <span className="block font-serif text-[18px] font-bold text-[var(--veda-red-800)] leading-snug line-clamp-2">{pickField(b, "title", lang)}</span>
+              <span className="mt-3 inline-flex items-center gap-1 text-[14px] font-semibold text-[var(--veda-red-800)]">
                 {L("Read", "पढ़ें", "Padhen")} <ArrowRight className="w-4 h-4" aria-hidden="true" />
               </span>
             </span>
@@ -186,11 +180,11 @@ function TopicSwitcher({ current }) {
   return (
     <div id="jyotisha-topics" className="max-w-[1200px] mx-auto px-4 sm:px-6 pt-6">
       <div className="flex items-center justify-between gap-3 mb-3">
-        <h2 className="font-serif text-[18px] sm:text-[20px] font-bold text-[#7E0F15]">
+        <h2 className="font-serif text-[18px] sm:text-[20px] font-bold text-[var(--veda-red-800)]">
           {L("Jyotisha Topics", "ज्योतिष विषय", "Jyotish Vishay")}
         </h2>
         {current && (
-          <Link to={BASE} className="inline-flex items-center gap-1 text-[13px] font-semibold text-[#7E0F15] hover:underline">
+          <Link to={BASE} className="inline-flex items-center gap-1 text-[13px] font-semibold text-[var(--veda-red-800)] hover:underline">
             {L("All Topics", "सभी विषय", "Sabhi Vishay")} <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
           </Link>
         )}
@@ -203,21 +197,21 @@ function TopicSwitcher({ current }) {
               key={tp.slug}
               to={`${BASE}/${tp.slug}`}
               aria-current={active ? "page" : undefined}
-              className={`group w-full flex items-center gap-2.5 px-3 py-2.5 rounded-[12px] border transition-all ${
+              className={`group w-full flex items-center gap-2.5 px-3 py-2.5 rounded-[12px] border transition-[color,background-color,border-color,box-shadow,transform] ${
                 active
-                  ? "bg-[#7E0F15] border-[#7E0F15] text-white shadow-[0_8px_18px_rgba(126,15,21,0.22)]"
-                  : "bg-[#FFFDF8] border-[#E3D3B3] hover:border-[#D9A441] hover:-translate-y-0.5 shadow-[0_2px_10px_rgba(120,60,10,0.06)]"
+                  ? "bg-[var(--veda-red-800)] border-[var(--veda-red-800)] text-white shadow-[0_8px_18px_rgba(126,15,21,0.22)]"
+                  : "bg-[#FFFDF8] border-[#E3D3B3] hover:border-[var(--veda-gold-500)] hover:-translate-y-0.5 shadow-[0_2px_10px_rgba(120,60,10,0.06)]"
               }`}
             >
               <span
-                className={`w-9 h-9 shrink-0 inline-flex items-center justify-center rounded-full text-[17px] ${active ? "bg-white/15 text-[#FFD88A]" : "bg-[#FFE9B0] text-[#7E0F15]"}`}
+                className={`w-9 h-9 shrink-0 inline-flex items-center justify-center rounded-full text-[17px] ${active ? "bg-white/15 text-[#FFD88A]" : "bg-[#FFE9B0] text-[var(--veda-red-800)]"}`}
                 aria-hidden="true"
               >
                 {glyph(tp.glyph)}
               </span>
               <span className="min-w-0 text-left">
-                <span className={`block font-serif text-[13.5px] font-bold leading-tight truncate ${active ? "text-white" : "text-[#7E0F15]"}`}>{t(tp.name)}</span>
-                <span className={`block text-[12px] leading-tight truncate ${active ? "text-white/80" : "text-[#6B5A4A]"}`}>{t(tp.sub)}</span>
+                <span className={`block font-serif text-[13.5px] font-bold leading-tight max-sm:[overflow-wrap:anywhere] sm:truncate ${active ? "text-white" : "text-[var(--veda-red-800)]"}`}>{t(tp.name)}</span>
+                <span className={`block text-[12px] leading-tight max-sm:[overflow-wrap:anywhere] sm:truncate ${active ? "text-white/80" : "text-[#6B5A4A]"}`}>{t(tp.sub)}</span>
               </span>
             </Link>
           );
@@ -231,7 +225,7 @@ function FactRow({ label, value }) {
   return (
     <div className="flex justify-between gap-4 py-2.5 border-b border-[#EFE3CB] last:border-0">
       <dt className="text-[13.5px] text-[#6B5A4A]">{label}</dt>
-      <dd className="text-[14px] font-semibold text-[#2A1A12] text-right">{value}</dd>
+      <dd className="text-[14px] font-semibold text-[var(--veda-ink-900)] text-right">{value}</dd>
     </div>
   );
 }
@@ -269,15 +263,15 @@ export function JyotishaHubPage() {
   );
 
   return (
-    <div className="bg-[#FEF7E7] min-h-screen text-[#2A1A12]">
+    <div className="bg-[var(--veda-cream-100)] min-h-screen text-[var(--veda-ink-900)]">
       <SEO title={`${title} | Veda Library`} description={subtitle} canonical={BASE} />
       <Hero
         crumbs={[{ label: L("Library", "पुस्तकालय", "Library"), path: "/library" }, { label: title }]}
         title={title}
         subtitle={subtitle}
       >
-        <p className="mt-4 font-devanagari text-[17px] text-[#7E0F15] font-semibold">ज्योतिषामयनं चक्षुः</p>
-        <div className="mt-5 relative flex items-center gap-2">
+        <p className="mt-2.5 md:mt-4 font-devanagari text-[16px] md:text-[17px] text-[#FCE8B8] md:text-[var(--veda-red-800)] drop-shadow-[0_1px_4px_rgba(0,0,0,0.6)] md:drop-shadow-none font-semibold">ज्योतिषामयनं चक्षुः</p>
+        <div className="hidden md:flex mt-5 relative items-center gap-2">
           <div className="relative flex-1">
             <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-[#B8893A] pointer-events-none" aria-hidden="true" />
             <input
@@ -286,10 +280,10 @@ export function JyotishaHubPage() {
               onChange={(e) => setQ(e.target.value)}
               aria-label={L("Search grahas, rashis, nakshatras", "ग्रह, राशि, नक्षत्र खोजें", "Graha, rashi, nakshatra khojen")}
               placeholder={L("Search Jyotisha topics…", "ज्योतिष विषय खोजें…", "Jyotish vishay khojen…")}
-              className="w-full min-h-[48px] pl-12 pr-10 rounded-[10px] bg-[#FFFDF8] border border-[#E3D3B3] text-[15px] placeholder:text-[#8B7A68] shadow-[0_4px_14px_rgba(120,60,10,0.08)] focus:outline-none focus:ring-2 focus:ring-[#D9A441] font-devanagari [&::-webkit-search-cancel-button]:hidden"
+              className="w-full min-h-[48px] pl-12 pr-10 rounded-[10px] bg-[#FFFDF8] border border-[#E3D3B3] text-[15px] placeholder:text-[#8B7A68] shadow-[0_4px_14px_rgba(120,60,10,0.08)] focus:outline-none focus:ring-2 focus:ring-[var(--veda-gold-500)] font-devanagari [&::-webkit-search-cancel-button]:hidden"
             />
             {q && (
-              <button type="button" onClick={() => setQ("")} aria-label={L("Clear", "साफ़ करें", "Saaf karen")} className="absolute right-3 top-1/2 -translate-y-1/2 w-8 h-8 inline-flex items-center justify-center rounded-full text-[#8B7A68] hover:text-[#2A1A12] cursor-pointer">
+              <button type="button" onClick={() => setQ("")} aria-label={L("Clear", "साफ़ करें", "Saaf karen")} className="absolute right-3 top-1/2 -translate-y-1/2 w-8 h-8 inline-flex items-center justify-center rounded-full text-[#8B7A68] hover:text-[var(--veda-ink-900)] cursor-pointer">
                 <X className="w-4 h-4" aria-hidden="true" />
               </button>
             )}
@@ -297,7 +291,7 @@ export function JyotishaHubPage() {
           <button
             type="button"
             onClick={() => { if (results[0]) navigate(results[0].to); }}
-            className="min-h-[48px] px-6 rounded-[10px] bg-[#7E0F15] hover:bg-[#5A0A0F] text-white text-[14.5px] font-semibold shadow-xs transition-colors cursor-pointer shrink-0"
+            className="min-h-[48px] px-6 rounded-[10px] bg-[var(--veda-red-800)] hover:bg-[var(--veda-red-900)] text-white text-[14.5px] font-semibold shadow-xs transition-colors cursor-pointer shrink-0"
           >
             {L("Search", "खोजें", "Khojen")}
           </button>
@@ -309,8 +303,8 @@ export function JyotishaHubPage() {
                 <ul>
                   {results.map((r) => (
                     <li key={r.key}>
-                      <Link to={r.to} className="flex items-center justify-between gap-3 px-5 py-3 hover:bg-[#FFF6E0] border-b border-[#F3E8D3] last:border-0">
-                        <span className="text-[15px] font-semibold text-[#2A1A12]">{r.label}</span>
+                      <Link to={r.to} className="flex items-center justify-between gap-3 px-5 py-3 hover:bg-[var(--veda-cream-150)] border-b border-[#F3E8D3] last:border-0">
+                        <span className="text-[15px] font-semibold text-[var(--veda-ink-900)]">{r.label}</span>
                         <span className="text-[12px] font-bold uppercase tracking-wide text-[#B8893A]">{r.kind}</span>
                       </Link>
                     </li>
@@ -321,6 +315,53 @@ export function JyotishaHubPage() {
           )}
         </div>
       </Hero>
+
+      {/* Mobile-only Jyotisha search bar placed below the hero banner */}
+      <div className="md:hidden bg-[var(--veda-surface)] border-b border-[#E3D3B3] px-4 py-3">
+        <div className="relative flex items-center gap-2">
+          <div className="relative flex-1">
+            <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4.5 h-4.5 text-[#B8893A] pointer-events-none" aria-hidden="true" />
+            <input
+              type="search"
+              value={q}
+              onChange={(e) => setQ(e.target.value)}
+              aria-label={L("Search grahas, rashis, nakshatras", "ग्रह, राशि, नक्षत्र खोजें", "Graha, rashi, nakshatra khojen")}
+              placeholder={L("Search Jyotisha topics…", "ज्योतिष विषय खोजें…", "Jyotish vishay khojen…")}
+              className="w-full min-h-[44px] pl-10 pr-9 rounded-[10px] bg-[#FFFDF8] border border-[#E3D3B3] text-[14.5px] placeholder:text-[#8B7A68] shadow-[0_2px_8px_rgba(120,60,10,0.06)] focus:outline-none focus:ring-2 focus:ring-[var(--veda-gold-500)] font-devanagari [&::-webkit-search-cancel-button]:hidden"
+            />
+            {q && (
+              <button type="button" onClick={() => setQ("")} aria-label={L("Clear", "साफ़ करें", "Saaf karen")} className="absolute right-2.5 top-1/2 -translate-y-1/2 w-8 h-8 inline-flex items-center justify-center rounded-full text-[#8B7A68] hover:text-[var(--veda-ink-900)] cursor-pointer">
+                <X className="w-4 h-4" aria-hidden="true" />
+              </button>
+            )}
+          </div>
+          <button
+            type="button"
+            onClick={() => { if (results[0]) navigate(results[0].to); }}
+            className="min-h-[44px] px-4 rounded-[10px] bg-[var(--veda-red-800)] hover:bg-[var(--veda-red-900)] text-white text-[14px] font-semibold shadow-xs transition-colors cursor-pointer shrink-0"
+          >
+            {L("Search", "खोजें", "Khojen")}
+          </button>
+          {q.trim() && (
+            <div className="absolute z-20 left-0 right-0 top-full mt-2 rounded-[16px] border border-[#E3D3B3] bg-white shadow-[0_12px_30px_rgba(120,60,10,0.16)] overflow-hidden">
+              {results.length === 0 ? (
+                <p className="px-4 py-3 text-[13.5px] text-[#6B5A4A]">{L("No match. Try “Shani”, “Rohini” or “Mesha”.", "कोई परिणाम नहीं। “शनि”, “रोहिणी” या “मेष” खोजें।", "Koi result nahi. “Shani”, “Rohini” ya “Mesha” try karen.")}</p>
+              ) : (
+                <ul>
+                  {results.map((r) => (
+                    <li key={r.key}>
+                      <Link to={r.to} className="flex items-center justify-between gap-3 px-4 py-2.5 hover:bg-[var(--veda-cream-150)] border-b border-[#F3E8D3] last:border-0">
+                        <span className="text-[14px] font-semibold text-[var(--veda-ink-900)]">{r.label}</span>
+                        <span className="text-[12px] font-bold uppercase tracking-wide text-[#B8893A]">{r.kind}</span>
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
+          )}
+        </div>
+      </div>
 
       <TopicSwitcher current={null} />
 
@@ -336,14 +377,14 @@ export function JyotishaHubPage() {
             { to: `${BASE}/panchang`, img: imgDiya, title: L("Panchang", "पञ्चांग", "Panchang"), text: L("Tithi, vara, nakshatra, yoga and karana.", "तिथि, वार, नक्षत्र, योग और करण।", "Tithi, vaar, nakshatra, yoga aur karan.") },
             { to: `${BASE}/muhurta`, img: imgYagya, title: L("Muhurta", "मुहूर्त", "Muhurta"), text: L("Choosing the right time for samskaras and new work.", "संस्कार और शुभ कार्य के लिए सही समय।", "Sanskar aur shubh karya ke liye sahi samay.") },
           ].map((c) => (
-            <Link key={c.to} to={c.to} className="group flex flex-col rounded-[16px] overflow-hidden border border-[#E3D3B3] bg-[#FFF9EF] hover:border-[#D9A441] hover:-translate-y-0.5 hover:shadow-[0_12px_26px_rgba(120,60,10,0.14)] transition-all">
-              <span className="block aspect-[16/10] overflow-hidden bg-[#2A1A12]">
+            <Link key={c.to} to={c.to} className="group flex flex-col rounded-[16px] overflow-hidden border border-[#E3D3B3] bg-[var(--veda-surface)] hover:border-[var(--veda-gold-500)] hover:-translate-y-0.5 hover:shadow-[0_12px_26px_rgba(120,60,10,0.14)] transition-[color,background-color,border-color,box-shadow,transform]">
+              <span className="block aspect-[16/10] overflow-hidden bg-[var(--veda-ink-900)]">
                 <img src={c.img} alt="" loading="lazy" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
               </span>
               <span className="flex flex-col flex-1 p-4">
-                <span className="font-serif text-[18px] font-bold text-[#7E0F15] leading-snug">{c.title}</span>
-                <span className="mt-1 text-[13.5px] text-[#3A2A1E] leading-relaxed">{c.text}</span>
-                <span className="mt-auto pt-3 inline-flex items-center gap-1 text-[13.5px] font-semibold text-[#7E0F15]">
+                <span className="font-serif text-[18px] font-bold text-[var(--veda-red-800)] leading-snug">{c.title}</span>
+                <span className="mt-1 text-[13.5px] text-[var(--veda-ink-700)] leading-relaxed">{c.text}</span>
+                <span className="mt-auto pt-3 inline-flex items-center gap-1 text-[13.5px] font-semibold text-[var(--veda-red-800)]">
                   {L("Explore", "देखें", "Dekhen")} <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" aria-hidden="true" />
                 </span>
               </span>
@@ -352,7 +393,7 @@ export function JyotishaHubPage() {
         </div>
       </Section>
 
-      <div className="bg-[#FFF6E0] border-y border-[#E3D3B3]">
+      <div className="bg-[var(--veda-cream-150)] border-y border-[#E3D3B3]">
         <Section id="navagraha">
           <OrnateHeading
             title={L("Navagraha", "नवग्रह", "Navagraha")}
@@ -360,9 +401,9 @@ export function JyotishaHubPage() {
           />
           <div className="grid grid-cols-3 sm:grid-cols-5 lg:grid-cols-9 gap-3">
             {GRAHAS.map((g) => (
-              <Link key={g.slug} to={`${BASE}/graha/${g.slug}`} className="group flex flex-col items-center text-center p-3 rounded-[14px] hover:bg-[#FFF9EF] transition-colors">
+              <Link key={g.slug} to={`${BASE}/graha/${g.slug}`} className="group flex flex-col items-center text-center p-3 rounded-[14px] hover:bg-[var(--veda-surface)] transition-colors">
                 <GrahaToken graha={g} size={56} />
-                <span className="mt-2 text-[14.5px] font-bold text-[#2A1A12] group-hover:text-[#7E0F15] leading-tight">{lang === "hi" ? g.name.hi : g.name.en.split(" ")[0]}</span>
+                <span className="mt-2 text-[14.5px] font-bold text-[var(--veda-ink-900)] group-hover:text-[var(--veda-red-800)] leading-tight">{lang === "hi" ? g.name.hi : g.name.en.split(" ")[0]}</span>
                 <span className="text-[12px] text-[#6B5A4A]">{lang === "hi" ? g.weekday.hi.replace(/^—.*/, "छाया ग्रह") : g.english}</span>
               </Link>
             ))}
@@ -380,10 +421,10 @@ export function JyotishaHubPage() {
         />
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
           {RASHIS.map((r) => (
-            <Link key={r.n} to={`${BASE}/rashi/${RASHI_SLUGS[r.n - 1]}`} className="flex items-center gap-3 p-3 rounded-[14px] border border-[#E3D3B3] bg-[#FFF9EF] hover:border-[#D9A441] hover:bg-[#FFF6E0] transition-colors">
-              <span className="text-[26px] text-[#7E0F15] w-8 text-center" aria-hidden="true">{glyph(r.glyph)}</span>
+            <Link key={r.n} to={`${BASE}/rashi/${RASHI_SLUGS[r.n - 1]}`} className="flex items-center gap-3 p-3 rounded-[14px] border border-[#E3D3B3] bg-[var(--veda-surface)] hover:border-[var(--veda-gold-500)] hover:bg-[var(--veda-cream-150)] transition-colors">
+              <span className="text-[26px] text-[var(--veda-red-800)] w-8 text-center" aria-hidden="true">{glyph(r.glyph)}</span>
               <span className="min-w-0">
-                <span className="block text-[14.5px] font-bold text-[#2A1A12] leading-tight">{lang === "hi" ? r.name.hi : r.name.en}</span>
+                <span className="block text-[14.5px] font-bold text-[var(--veda-ink-900)] leading-tight">{lang === "hi" ? r.name.hi : r.name.en}</span>
                 <span className="block text-[12px] text-[#6B5A4A] truncate">{lang === "hi" ? `स्वामी: ${grahaName(r.lord, "hi")}` : r.english}</span>
               </span>
             </Link>
@@ -410,20 +451,20 @@ export function JyotishaHubPage() {
             <Link
               key={chip.to}
               to={chip.to}
-              className="inline-flex items-center px-4 py-2 rounded-full border border-[#E3D3B3] bg-[#FFF9EF] text-[13.5px] font-semibold text-[#7E0F15] hover:border-[#D9A441] hover:bg-[#FFF6E0] transition-colors"
+              className="inline-flex items-center px-4 py-2 rounded-full border border-[#E3D3B3] bg-[var(--veda-surface)] text-[13.5px] font-semibold text-[var(--veda-red-800)] hover:border-[var(--veda-gold-500)] hover:bg-[var(--veda-cream-150)] transition-colors"
             >
               {chip.label}
             </Link>
           ))}
         </div>
 
-        <div className="mt-10 rounded-[16px] border border-[#E3D3B3] bg-[#FFF6E0] p-5 sm:p-6 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-[0_2px_10px_rgba(120,60,10,0.06)]">
+        <div className="mt-10 rounded-[16px] border border-[#E3D3B3] bg-[var(--veda-cream-150)] p-5 sm:p-6 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-[0_2px_10px_rgba(120,60,10,0.06)]">
           <div className="flex items-center gap-4">
-            <span className="w-12 h-12 rounded-full bg-[#FFE9B0] border border-[#D9A441] text-[#7E0F15] inline-flex items-center justify-center shrink-0">
+            <span className="w-12 h-12 rounded-full bg-[#FFE9B0] border border-[var(--veda-gold-500)] text-[var(--veda-red-800)] inline-flex items-center justify-center shrink-0">
               <Sparkles className="w-6 h-6" aria-hidden="true" />
             </span>
             <div>
-              <h3 className="font-serif text-[19px] sm:text-[21px] font-bold text-[#7E0F15]">
+              <h3 className="font-serif text-[19px] sm:text-[21px] font-bold text-[var(--veda-red-800)]">
                 {L("Ancient Knowledge for a Harmonious Life", "सामंजस्यपूर्ण जीवन के लिए प्राचीन ज्ञान")}
               </h3>
               <p className="text-[13.5px] sm:text-[14px] text-[#5A4636]">
@@ -433,7 +474,7 @@ export function JyotishaHubPage() {
           </div>
           <Link
             to="/library"
-            className="inline-flex items-center gap-2 min-h-[44px] px-6 rounded-[10px] bg-[#7E0F15] hover:bg-[#5A0A0F] text-white text-[14px] font-semibold transition-colors shrink-0"
+            className="inline-flex items-center gap-2 min-h-[44px] px-6 rounded-[10px] bg-[var(--veda-red-800)] hover:bg-[var(--veda-red-900)] text-white text-[14px] font-semibold transition-colors shrink-0"
           >
             {L("Explore Library", "पुस्तकालय देखें")}
             <ArrowRight className="w-4 h-4" aria-hidden="true" />
@@ -441,7 +482,7 @@ export function JyotishaHubPage() {
         </div>
       </Section>
 
-      <div className="bg-[#FFF6E0] border-y border-[#E3D3B3]">
+      <div className="bg-[var(--veda-cream-150)] border-y border-[#E3D3B3]">
       <Section id="branches">
         <OrnateHeading
           title={L("The three branches of Jyotisha", "ज्योतिष के तीन स्कन्ध", "Jyotish ke teen skandha")}
@@ -450,12 +491,12 @@ export function JyotishaHubPage() {
         <div className="grid gap-5 md:grid-cols-3">
           {SKANDHAS.map((s, i) => (
             <Card key={s.key} className="p-6">
-              <span className="inline-flex w-9 h-9 items-center justify-center rounded-full bg-[#7E0F15] text-white font-bold">{i + 1}</span>
-              <h3 className="mt-4 font-serif text-[22px] font-bold text-[#7E0F15]">{t(s.name)}</h3>
-              <p className="mt-2 text-[14.5px] text-[#3A2A1E] leading-relaxed">{t(s.about)}</p>
+              <span className="inline-flex w-9 h-9 items-center justify-center rounded-full bg-[var(--veda-red-800)] text-white font-bold">{i + 1}</span>
+              <h3 className="mt-4 font-serif text-[22px] font-bold text-[var(--veda-red-800)]">{t(s.name)}</h3>
+              <p className="mt-2 text-[14.5px] text-[var(--veda-ink-700)] leading-relaxed">{t(s.about)}</p>
               <p className="mt-4 pt-3 border-t border-[#EFE3CB] text-[13px] text-[#6B5A4A]">
                 <BookOpen className="inline w-4 h-4 mr-1.5 -mt-0.5 text-[#B8893A]" aria-hidden="true" />
-                {L("Key text", "प्रमुख ग्रंथ", "Pramukh granth")}: <span className="font-semibold text-[#2A1A12]">{t(s.text)}</span>
+                {L("Key text", "प्रमुख ग्रंथ", "Pramukh granth")}: <span className="font-semibold text-[var(--veda-ink-900)]">{t(s.text)}</span>
               </p>
             </Card>
           ))}
@@ -470,18 +511,18 @@ export function JyotishaHubPage() {
         <OrnateHeading title={L("Common questions", "सामान्य प्रश्न", "Aam sawal")} />
         <div className="max-w-[820px] mx-auto space-y-3">
           {JYOTISHA_FAQS.map((f, i) => (
-            <details key={i} className="group rounded-[14px] border border-[#E3D3B3] bg-[#FFF9EF] open:border-[#D9A441]">
-              <summary className="list-none cursor-pointer flex items-center justify-between gap-4 px-5 py-4 font-semibold text-[15.5px] text-[#2A1A12] [&::-webkit-details-marker]:hidden">
+            <details key={i} className="group rounded-[14px] border border-[#E3D3B3] bg-[var(--veda-surface)] open:border-[var(--veda-gold-500)]">
+              <summary className="list-none cursor-pointer flex items-center justify-between gap-4 px-5 py-4 font-semibold text-[15.5px] text-[var(--veda-ink-900)] [&::-webkit-details-marker]:hidden">
                 {t(f.q)}
                 <ChevronDown className="w-5 h-5 text-[#B8893A] shrink-0 group-open:rotate-180 transition-transform" aria-hidden="true" />
               </summary>
-              <p className="px-5 pb-5 text-[14.5px] text-[#3A2A1E] leading-relaxed">{t(f.a)}</p>
+              <p className="px-5 pb-5 text-[14.5px] text-[var(--veda-ink-700)] leading-relaxed">{t(f.a)}</p>
             </details>
           ))}
         </div>
       </Section>
 
-      <div className="border-t border-[#E3D3B3] bg-[#FFF6E0]">
+      <div className="border-t border-[#E3D3B3] bg-[var(--veda-cream-150)]">
         <Section id="related">
           <OrnateHeading title={L("Continue exploring", "आगे पढ़ें", "Aage padhen")} />
           <div className="grid gap-4 grid-cols-2 lg:grid-cols-4">
@@ -491,11 +532,11 @@ export function JyotishaHubPage() {
               { to: "/library/mantra-stotra/all?q=navagraha", img: cardMantra, label: L("Mantras & Stotras", "मंत्र व स्तोत्र", "Mantra aur Stotra") },
               { to: "/library/articles?category=Vedic%20Astrology", img: cardArticles, label: L("Astrology articles", "ज्योतिष लेख", "Jyotish lekh") },
             ].map((c) => (
-              <Link key={c.to} to={c.to} className="group rounded-[14px] overflow-hidden border border-[#E3D3B3] bg-[#FFF9EF] hover:border-[#D9A441] transition-colors">
-                <span className="block h-[110px] overflow-hidden bg-[#2A1A12]">
+              <Link key={c.to} to={c.to} className="group rounded-[14px] overflow-hidden border border-[#E3D3B3] bg-[var(--veda-surface)] hover:border-[var(--veda-gold-500)] transition-colors">
+                <span className="block h-[110px] overflow-hidden bg-[var(--veda-ink-900)]">
                   <img src={c.img} alt="" loading="lazy" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
                 </span>
-                <span className="flex items-center justify-between gap-2 px-4 py-3 text-[14px] font-semibold text-[#7E0F15]">
+                <span className="flex items-center justify-between gap-2 px-4 py-3 text-[14px] font-semibold text-[var(--veda-red-800)]">
                   {c.label} <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
                 </span>
               </Link>
@@ -519,8 +560,8 @@ function useHashScroll() {
       if (!el) return;
       el.scrollIntoView({ behavior: "smooth", block: "center" });
       const box = el.closest("tr, .rounded-\\[16px\\]") || el;
-      box.classList.add("ring-2", "ring-[#D9A441]");
-      setTimeout(() => box.classList.remove("ring-2", "ring-[#D9A441]"), 2400);
+      box.classList.add("ring-2", "ring-[var(--veda-gold-500)]");
+      setTimeout(() => box.classList.remove("ring-2", "ring-[var(--veda-gold-500)]"), 2400);
     }, 350);
     return () => clearTimeout(timer);
   }, [hash]);
@@ -530,7 +571,7 @@ function TopicShell({ slug, title, subtitle, children }) {
   const { L } = useJ();
   useHashScroll();
   return (
-    <div className="bg-[#FEF7E7] min-h-screen text-[#2A1A12]">
+    <div className="bg-[var(--veda-cream-100)] min-h-screen text-[var(--veda-ink-900)]">
       <SEO title={`${title} | ${L("Jyotisha", "ज्योतिष", "Jyotish")} | Veda Library`} description={subtitle} canonical={`${BASE}/${slug}`} />
       <Hero
         crumbs={[
@@ -567,17 +608,17 @@ function GrahaListPage() {
               <div className="flex items-center gap-4">
                 <GrahaToken graha={g} size={52} />
                 <div className="min-w-0">
-                  <h2 className="font-serif text-[20px] font-bold text-[#7E0F15] leading-tight">{t(g.name)}</h2>
+                  <h2 className="font-serif text-[20px] font-bold text-[var(--veda-red-800)] leading-tight">{t(g.name)}</h2>
                   <p className="text-[13px] text-[#6B5A4A]">{g.english}</p>
                 </div>
               </div>
-              <p className="mt-3 text-[14px] text-[#3A2A1E] leading-relaxed line-clamp-2">{t(g.karaka)}</p>
+              <p className="mt-3 text-[14px] text-[var(--veda-ink-700)] leading-relaxed line-clamp-2">{t(g.karaka)}</p>
               <dl className="mt-3">
                 <FactRow label={L("Own sign", "स्वराशि", "Swarashi")} value={t(g.own)} />
                 <FactRow label={L("Exalted in", "उच्च", "Uchcha")} value={t(g.exalted)} />
                 <FactRow label={L("Mahadasha", "महादशा", "Mahadasha")} value={`${g.dasha} ${L("years", "वर्ष", "varsh")}`} />
               </dl>
-              <span className="mt-3 inline-flex items-center gap-1 text-[14px] font-semibold text-[#7E0F15]">
+              <span className="mt-3 inline-flex items-center gap-1 text-[14px] font-semibold text-[var(--veda-red-800)]">
                 {L("Full profile", "पूरा परिचय", "Poora parichay")} <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" aria-hidden="true" />
               </span>
             </Card>
@@ -585,7 +626,7 @@ function GrahaListPage() {
         </div>
       </Section>
 
-      <div className="bg-[#FFF6E0] border-y border-[#E3D3B3]">
+      <div className="bg-[var(--veda-cream-150)] border-y border-[#E3D3B3]">
         <Section>
           <OrnateHeading
             title={L("Vimshottari dasha — 120 years", "विंशोत्तरी दशा — १२० वर्ष", "Vimshottari dasha — 120 varsh")}
@@ -649,17 +690,17 @@ function RashiListPage() {
                 key={r.n}
                 id={`rashi-${r.n}`}
                 to={`${BASE}/rashi/${p.slug}`}
-                className="group scroll-mt-36 flex flex-col items-center text-center rounded-[16px] border border-[#E3D3B3] bg-[#FFF9EF] px-3 py-5 sm:p-6 shadow-[0_2px_10px_rgba(120,60,10,0.06)] hover:border-[#D9A441] hover:-translate-y-0.5 hover:shadow-[0_12px_26px_rgba(120,60,10,0.14)] transition-all"
+                className="group scroll-mt-36 flex flex-col items-center text-center rounded-[16px] border border-[#E3D3B3] bg-[var(--veda-surface)] px-3 py-5 sm:p-6 shadow-[0_2px_10px_rgba(120,60,10,0.06)] hover:border-[var(--veda-gold-500)] hover:-translate-y-0.5 hover:shadow-[0_12px_26px_rgba(120,60,10,0.14)] transition-[color,background-color,border-color,box-shadow,transform]"
               >
-                <span className="w-16 h-16 sm:w-20 sm:h-20 inline-flex items-center justify-center rounded-full bg-[radial-gradient(circle_at_35%_30%,#FFF3D1,#F5D488)] ring-1 ring-[#D9A441] text-[#7E0F15] text-[32px] sm:text-[40px] shadow-[inset_0_-4px_10px_rgba(184,137,58,0.25)]" aria-hidden="true">
+                <span className="w-16 h-16 sm:w-20 sm:h-20 inline-flex items-center justify-center rounded-full bg-[radial-gradient(circle_at_35%_30%,#FFF3D1,#F5D488)] ring-1 ring-[var(--veda-gold-500)] text-[var(--veda-red-800)] text-[32px] sm:text-[40px] shadow-[inset_0_-4px_10px_rgba(184,137,58,0.25)]" aria-hidden="true">
                   {glyph(r.glyph)}
                 </span>
-                <h2 className="mt-3 font-serif text-[19px] sm:text-[21px] font-bold text-[#7E0F15] leading-tight">{t(r.name)}</h2>
+                <h2 className="mt-3 font-serif text-[19px] sm:text-[21px] font-bold text-[var(--veda-red-800)] leading-tight">{t(r.name)}</h2>
                 <p className="text-[13px] text-[#6B5A4A]">{lang === "hi" ? r.english : `${r.name.hi} · ${r.english}`}</p>
                 <p className="mt-2 text-[12.5px] font-semibold text-[#8A5A00]">{t(p.sunTransit)}</p>
-                <div className="mt-3 pt-3 w-full border-t border-[#EFE3CB] flex items-center justify-center gap-2 text-[12.5px] text-[#3A2A1E]">
+                <div className="mt-3 pt-3 w-full border-t border-[#EFE3CB] flex items-center justify-center gap-2 text-[12.5px] text-[var(--veda-ink-700)]">
                   <span>{t(lord.name).split(" ")[0]}</span>
-                  <span className="text-[#D9A441]" aria-hidden="true">•</span>
+                  <span className="text-[var(--veda-gold-500)]" aria-hidden="true">•</span>
                   <span>{t(ELEMENTS[r.element]).split(" ")[0]}</span>
                 </div>
               </Link>
@@ -702,7 +743,7 @@ function NakshatraListPage() {
               onChange={(e) => setQ(e.target.value)}
               aria-label={L("Search nakshatras", "नक्षत्र खोजें", "Nakshatra khojen")}
               placeholder={L("Search nakshatra…", "नक्षत्र खोजें…", "Nakshatra khojen…")}
-              className="w-full min-h-[42px] pl-10 pr-4 rounded-full bg-white border border-[#E3D3B3] text-[14.5px] focus:outline-none focus:ring-2 focus:ring-[#D9A441] font-devanagari"
+              className="w-full min-h-[42px] pl-10 pr-4 rounded-full bg-white border border-[#E3D3B3] text-[14.5px] focus:outline-none focus:ring-2 focus:ring-[var(--veda-gold-500)] font-devanagari"
             />
           </div>
           <div className="flex gap-2 overflow-x-auto pb-1 [scrollbar-width:none]">
@@ -716,7 +757,7 @@ function NakshatraListPage() {
         {list.length === 0 ? (
           <Card className="p-8 text-center">
             <p className="text-[15px] text-[#6B5A4A]">{L("No nakshatra matches.", "कोई नक्षत्र नहीं मिला।", "Koi nakshatra nahi mila.")}</p>
-            <button type="button" onClick={() => { setQ(""); setLord("all"); }} className="mt-3 text-[14px] font-semibold text-[#7E0F15] underline cursor-pointer">{L("Clear filters", "फ़िल्टर हटाएँ", "Filter hataen")}</button>
+            <button type="button" onClick={() => { setQ(""); setLord("all"); }} className="mt-3 text-[14px] font-semibold text-[var(--veda-red-800)] underline cursor-pointer">{L("Clear filters", "फ़िल्टर हटाएँ", "Filter hataen")}</button>
           </Card>
         ) : (
           <div className="grid gap-3 sm:gap-4 grid-cols-2 sm:grid-cols-3 lg:grid-cols-4">
@@ -726,18 +767,18 @@ function NakshatraListPage() {
                 <div
                   id={`nakshatra-${n.n}`}
                   key={n.n}
-                  className="scroll-mt-36 rounded-[16px] border border-[#E3D3B3] bg-[#FFF9EF] p-4 shadow-[0_2px_10px_rgba(120,60,10,0.05)] flex flex-col"
+                  className="scroll-mt-36 rounded-[16px] border border-[#E3D3B3] bg-[var(--veda-surface)] p-4 shadow-[0_2px_10px_rgba(120,60,10,0.05)] flex flex-col"
                 >
                   <div className="flex items-start justify-between gap-2">
-                    <span className="inline-flex w-8 h-8 items-center justify-center rounded-full bg-[#7E0F15] text-white text-[13px] font-bold">{n.n}</span>
-                    <span className="text-[#D9A441] text-[18px]" aria-hidden="true">✦</span>
+                    <span className="inline-flex w-8 h-8 items-center justify-center rounded-full bg-[var(--veda-red-800)] text-white text-[13px] font-bold">{n.n}</span>
+                    <span className="text-[var(--veda-gold-500)] text-[18px]" aria-hidden="true">✦</span>
                   </div>
-                  <h2 className="mt-3 font-serif text-[18px] font-bold text-[#7E0F15] leading-tight">{t(n.name)}</h2>
+                  <h2 className="mt-3 font-serif text-[18px] font-bold text-[var(--veda-red-800)] leading-tight">{t(n.name)}</h2>
                   {lang !== "hi" && <p className="font-devanagari text-[14px] text-[#6B5A4A]">{n.name.hi}</p>}
-                  <p className="mt-2 text-[12.5px] text-[#3A2A1E] leading-snug">{sign(n.startSign)} {n.startDeg} – {sign(n.endSign)} {n.endDeg}</p>
+                  <p className="mt-2 text-[12.5px] text-[var(--veda-ink-700)] leading-snug">{sign(n.startSign)} {n.startDeg} – {sign(n.endSign)} {n.endDeg}</p>
                   <Link
                     to={`${BASE}/graha/${g.slug}`}
-                    className="mt-auto pt-3 inline-flex items-center gap-1.5 text-[13px] font-semibold text-[#7E0F15] hover:underline"
+                    className="mt-auto pt-3 inline-flex items-center gap-1.5 text-[13px] font-semibold text-[var(--veda-red-800)] hover:underline"
                   >
                     <span className="w-2.5 h-2.5 rounded-full" style={{ background: g.color }} aria-hidden="true" />
                     {L("Lord", "स्वामी", "Swami")}: {t(g.name).split(" ")[0]}
@@ -786,14 +827,14 @@ function BhavaListPage() {
             return (
               <Card key={b.n} className={`p-5 transition-opacity ${dim ? "opacity-35" : ""}`}>
                 <div id={`bhava-${b.n}`} className="scroll-mt-36 flex items-center gap-4">
-                  <span className="w-12 h-12 inline-flex items-center justify-center rounded-full bg-[#7E0F15] text-white font-serif text-[20px] font-bold">{b.n}</span>
-                  <h2 className="font-serif text-[20px] font-bold text-[#7E0F15] leading-tight">{t(b.name)}</h2>
+                  <span className="w-12 h-12 inline-flex items-center justify-center rounded-full bg-[var(--veda-red-800)] text-white font-serif text-[20px] font-bold">{b.n}</span>
+                  <h2 className="font-serif text-[20px] font-bold text-[var(--veda-red-800)] leading-tight">{t(b.name)}</h2>
                 </div>
-                <p className="mt-3 text-[14.5px] text-[#3A2A1E] leading-relaxed">{t(b.about)}</p>
+                <p className="mt-3 text-[14.5px] text-[var(--veda-ink-700)] leading-relaxed">{t(b.about)}</p>
                 {tags.length > 0 && (
                   <div className="mt-3 flex flex-wrap gap-1.5">
                     {tags.map((x) => (
-                      <span key={x.key} className="px-2.5 py-0.5 rounded-full bg-[#FFF1D6] border border-[#E3D3B3] text-[12px] font-semibold text-[#7E0F15]">{x.name}</span>
+                      <span key={x.key} className="px-2.5 py-0.5 rounded-full bg-[#FFF1D6] border border-[#E3D3B3] text-[12px] font-semibold text-[var(--veda-red-800)]">{x.name}</span>
                     ))}
                   </div>
                 )}
@@ -827,7 +868,7 @@ function GrahaDetailPage({ graha }) {
   };
 
   return (
-    <div className="bg-[#FEF7E7] min-h-screen text-[#2A1A12]">
+    <div className="bg-[var(--veda-cream-100)] min-h-screen text-[var(--veda-ink-900)]">
       <SEO title={`${title} (${graha.english}) | ${L("Jyotisha", "ज्योतिष", "Jyotish")} | Veda Library`} description={t(graha.about)} canonical={`${BASE}/graha/${graha.slug}`} />
       <Hero
         crumbs={[
@@ -842,7 +883,7 @@ function GrahaDetailPage({ graha }) {
       >
         <div className="mt-5 flex flex-wrap items-center gap-3">
           <GrahaToken graha={graha} size={52} />
-          <button type="button" onClick={copy} className="inline-flex items-center gap-2 min-h-[44px] px-5 rounded-full bg-white border border-[#E3D3B3] text-[#7E0F15] font-semibold hover:border-[#D9A441] cursor-pointer">
+          <button type="button" onClick={copy} className="inline-flex items-center gap-2 min-h-[44px] px-5 rounded-full bg-white border border-[#E3D3B3] text-[var(--veda-red-800)] font-semibold hover:border-[var(--veda-gold-500)] cursor-pointer">
             <span className="font-devanagari text-[16px]">{graha.mantra}</span>
             {copied ? <Check className="w-4 h-4 text-green-700" aria-hidden="true" /> : <Copy className="w-4 h-4" aria-hidden="true" />}
             <span className="sr-only">{L("Copy mantra", "मंत्र कॉपी करें", "Mantra copy karen")}</span>
@@ -855,21 +896,21 @@ function GrahaDetailPage({ graha }) {
         <div className="grid gap-6 lg:grid-cols-[1fr_360px]">
           <div className="space-y-6">
             <Card className="p-6">
-              <h2 className="font-serif text-[22px] font-bold text-[#7E0F15]">{L("Significations (karakatva)", "कारकत्व", "Karakatva")}</h2>
+              <h2 className="font-serif text-[22px] font-bold text-[var(--veda-red-800)]">{L("Significations (karakatva)", "कारकत्व", "Karakatva")}</h2>
               <div className="mt-3 flex flex-wrap gap-2">
                 {t(graha.karaka).split(/,\s*/).map((k) => k.charAt(0).toUpperCase() + k.slice(1)).map((k) => (
-                  <span key={k} className="px-3 py-1 rounded-full bg-[#FFF1D6] border border-[#E3D3B3] text-[14px] font-semibold text-[#2A1A12]">{k}</span>
+                  <span key={k} className="px-3 py-1 rounded-full bg-[#FFF1D6] border border-[#E3D3B3] text-[14px] font-semibold text-[var(--veda-ink-900)]">{k}</span>
                 ))}
               </div>
             </Card>
 
             <Card className="p-6">
-              <h2 className="font-serif text-[22px] font-bold text-[#7E0F15]">{L("Signs ruled", "स्वामित्व वाली राशियाँ", "Swamitva ki rashiyan")}</h2>
+              <h2 className="font-serif text-[22px] font-bold text-[var(--veda-red-800)]">{L("Signs ruled", "स्वामित्व वाली राशियाँ", "Swamitva ki rashiyan")}</h2>
               {ruled.length ? (
                 <div className="mt-4 grid gap-3 sm:grid-cols-2">
                   {ruled.map((r) => (
-                    <Link key={r.n} to={`${BASE}/rashi/${RASHI_SLUGS[r.n - 1]}`} className="flex items-center gap-3 p-3 rounded-[12px] border border-[#E3D3B3] hover:border-[#D9A441] bg-white/60">
-                      <span className="text-[26px] text-[#7E0F15]" aria-hidden="true">{glyph(r.glyph)}</span>
+                    <Link key={r.n} to={`${BASE}/rashi/${RASHI_SLUGS[r.n - 1]}`} className="flex items-center gap-3 p-3 rounded-[12px] border border-[#E3D3B3] hover:border-[var(--veda-gold-500)] bg-white/60">
+                      <span className="text-[26px] text-[var(--veda-red-800)]" aria-hidden="true">{glyph(r.glyph)}</span>
                       <span>
                         <span className="block font-bold">{t(r.name)}</span>
                         <span className="block text-[12.5px] text-[#6B5A4A]">{r.english} · {t(ELEMENTS[r.element])}</span>
@@ -878,16 +919,16 @@ function GrahaDetailPage({ graha }) {
                   ))}
                 </div>
               ) : (
-                <p className="mt-2 text-[14.5px] text-[#3A2A1E]">{L("As a shadow graha it has no sign of its own in most Parashari texts; some authorities assign co-rulership.", "छाया ग्रह होने से अधिकांश पाराशरी ग्रंथों में इसकी अपनी राशि नहीं है; कुछ आचार्य सह-स्वामित्व मानते हैं।", "Chhaya graha hone se iski apni rashi nahi maani jaati; kuch acharya sah-swamitva maante hain.")}</p>
+                <p className="mt-2 text-[14.5px] text-[var(--veda-ink-700)]">{L("As a shadow graha it has no sign of its own in most Parashari texts; some authorities assign co-rulership.", "छाया ग्रह होने से अधिकांश पाराशरी ग्रंथों में इसकी अपनी राशि नहीं है; कुछ आचार्य सह-स्वामित्व मानते हैं।", "Chhaya graha hone se iski apni rashi nahi maani jaati; kuch acharya sah-swamitva maante hain.")}</p>
               )}
             </Card>
 
             <Card className="p-6">
-              <h2 className="font-serif text-[22px] font-bold text-[#7E0F15]">{L("Nakshatras ruled", "स्वामित्व वाले नक्षत्र", "Swamitva ke nakshatra")}</h2>
+              <h2 className="font-serif text-[22px] font-bold text-[var(--veda-red-800)]">{L("Nakshatras ruled", "स्वामित्व वाले नक्षत्र", "Swamitva ke nakshatra")}</h2>
               <p className="mt-1 text-[13.5px] text-[#6B5A4A]">{L("A birth Moon in one of these starts life in this graha's mahadasha.", "जन्म चन्द्र इनमें से किसी में हो तो जीवन इसी ग्रह की महादशा से आरंभ होता है।", "Janm chandra inmein ho to pehli mahadasha isi graha ki hoti hai.")}</p>
               <div className="mt-4 grid gap-3 sm:grid-cols-3">
                 {naks.map((n) => (
-                  <Link key={n.n} to={`${BASE}/nakshatra#nakshatra-${n.n}`} className="p-3 rounded-[12px] border border-[#E3D3B3] hover:border-[#D9A441] bg-white/60">
+                  <Link key={n.n} to={`${BASE}/nakshatra#nakshatra-${n.n}`} className="p-3 rounded-[12px] border border-[#E3D3B3] hover:border-[var(--veda-gold-500)] bg-white/60">
                     <span className="block text-[12px] font-bold text-[#B8893A]">{n.n}</span>
                     <span className="block font-bold">{t(n.name)}</span>
                     <span className="block text-[12.5px] text-[#6B5A4A]">{t(RASHIS[n.startSign].name)} {n.startDeg}</span>
@@ -899,7 +940,7 @@ function GrahaDetailPage({ graha }) {
 
           <aside className="lg:sticky lg:top-[88px] self-start">
             <Card className="p-6">
-              <h2 className="font-serif text-[20px] font-bold text-[#7E0F15]">{L("At a glance", "संक्षेप में", "Ek nazar mein")}</h2>
+              <h2 className="font-serif text-[20px] font-bold text-[var(--veda-red-800)]">{L("At a glance", "संक्षेप में", "Ek nazar mein")}</h2>
               <dl className="mt-2">
                 <FactRow label={L("Weekday", "वार", "Vaar")} value={t(graha.weekday)} />
                 <FactRow label={L("Own sign", "स्वराशि", "Swarashi")} value={t(graha.own)} />
@@ -921,21 +962,21 @@ function GrahaDetailPage({ graha }) {
         )}</Note>
 
         <nav aria-label={L("More grahas", "अन्य ग्रह", "Anya graha")} className="mt-8 grid grid-cols-2 gap-3">
-          <Link to={`${BASE}/graha/${prev.slug}`} className="flex items-center gap-3 p-4 rounded-[14px] border border-[#E3D3B3] bg-[#FFF9EF] hover:border-[#D9A441]">
-            <ArrowLeft className="w-5 h-5 text-[#7E0F15] shrink-0" aria-hidden="true" />
+          <Link to={`${BASE}/graha/${prev.slug}`} className="flex items-center gap-3 p-4 rounded-[14px] border border-[#E3D3B3] bg-[var(--veda-surface)] hover:border-[var(--veda-gold-500)]">
+            <ArrowLeft className="w-5 h-5 text-[var(--veda-red-800)] shrink-0" aria-hidden="true" />
             <GrahaToken graha={prev} size={36} />
             <span className="min-w-0">
               <span className="block text-[12px] text-[#6B5A4A]">{L("Previous", "पिछला", "Pichhla")}</span>
-              <span className="block font-bold text-[#2A1A12] truncate">{t(prev.name)}</span>
+              <span className="block font-bold text-[var(--veda-ink-900)] truncate">{t(prev.name)}</span>
             </span>
           </Link>
-          <Link to={`${BASE}/graha/${next.slug}`} className="flex items-center justify-end gap-3 p-4 rounded-[14px] border border-[#E3D3B3] bg-[#FFF9EF] hover:border-[#D9A441] text-right">
+          <Link to={`${BASE}/graha/${next.slug}`} className="flex items-center justify-end gap-3 p-4 rounded-[14px] border border-[#E3D3B3] bg-[var(--veda-surface)] hover:border-[var(--veda-gold-500)] text-right">
             <span className="min-w-0">
               <span className="block text-[12px] text-[#6B5A4A]">{L("Next", "अगला", "Agla")}</span>
-              <span className="block font-bold text-[#2A1A12] truncate">{t(next.name)}</span>
+              <span className="block font-bold text-[var(--veda-ink-900)] truncate">{t(next.name)}</span>
             </span>
             <GrahaToken graha={next} size={36} />
-            <ArrowRight className="w-5 h-5 text-[#7E0F15] shrink-0" aria-hidden="true" />
+            <ArrowRight className="w-5 h-5 text-[var(--veda-red-800)] shrink-0" aria-hidden="true" />
           </Link>
         </nav>
       </Section>
@@ -950,8 +991,8 @@ function GrahaDetailPage({ graha }) {
 
 function MaroonPanel({ title, children, className = "" }) {
   return (
-    <div className={`rounded-[14px] border border-[#E3D3B3] bg-[#FFF9EF] overflow-hidden shadow-[0_2px_10px_rgba(120,60,10,0.06)] ${className}`}>
-      <div className="bg-[#7E0F15] px-4 py-3 text-white font-serif text-[16.5px] font-bold">{title}</div>
+    <div className={`rounded-[14px] border border-[#E3D3B3] bg-[var(--veda-surface)] overflow-hidden shadow-[0_2px_10px_rgba(120,60,10,0.06)] ${className}`}>
+      <div className="bg-[var(--veda-red-800)] px-4 py-3 text-white font-serif text-[16.5px] font-bold">{title}</div>
       {children}
     </div>
   );
@@ -963,8 +1004,8 @@ function ContentsPanel({ items, title }) {
       <ol className="py-1.5">
         {items.map((it, i) => (
           <li key={it.id}>
-            <a href={`#${it.id}`} className="flex items-center gap-3 px-4 py-2 text-[14px] text-[#3A2A1E] hover:bg-[#FFF6E0] hover:text-[#7E0F15]">
-              <span className="w-6 h-6 shrink-0 inline-flex items-center justify-center rounded-full bg-[#FFE9B0] text-[#7E0F15] text-[11.5px] font-bold">{i + 1}</span>
+            <a href={`#${it.id}`} className="flex items-center gap-3 px-4 py-2 text-[14px] text-[var(--veda-ink-700)] hover:bg-[var(--veda-cream-150)] hover:text-[var(--veda-red-800)]">
+              <span className="w-6 h-6 shrink-0 inline-flex items-center justify-center rounded-full bg-[#FFE9B0] text-[var(--veda-red-800)] text-[11.5px] font-bold">{i + 1}</span>
               {it.label}
             </a>
           </li>
@@ -976,9 +1017,9 @@ function ContentsPanel({ items, title }) {
 
 function NumberedBlock({ id, n, title, children }) {
   return (
-    <section id={id} className="scroll-mt-32 rounded-[16px] border border-[#E3D3B3] bg-[#FFF9EF] p-5 sm:p-6 shadow-[0_2px_10px_rgba(120,60,10,0.05)]">
-      <h2 className="flex items-center gap-3 font-serif text-[20px] sm:text-[22px] font-bold text-[#7E0F15]">
-        <span className="w-8 h-8 shrink-0 inline-flex items-center justify-center rounded-full bg-[#7E0F15] text-white text-[14px] font-sans">{n}</span>
+    <section id={id} className="scroll-mt-32 rounded-[16px] border border-[#E3D3B3] bg-[var(--veda-surface)] p-5 sm:p-6 shadow-[0_2px_10px_rgba(120,60,10,0.05)]">
+      <h2 className="flex items-center gap-3 font-serif text-[20px] sm:text-[22px] font-bold text-[var(--veda-red-800)]">
+        <span className="w-8 h-8 shrink-0 inline-flex items-center justify-center rounded-full bg-[var(--veda-red-800)] text-white text-[14px] font-sans">{n}</span>
         {title}
       </h2>
       <div className="mt-3">{children}</div>
@@ -988,15 +1029,15 @@ function NumberedBlock({ id, n, title, children }) {
 
 function CtaBand({ title, text, to, label }) {
   return (
-    <div className="rounded-[16px] border border-[#D9A441]/60 bg-[linear-gradient(100deg,#FFF1D6_0%,#FFF9EF_55%,#FBE7BE_100%)] p-5 sm:p-6 flex flex-col sm:flex-row items-start sm:items-center gap-4 shadow-[0_4px_16px_rgba(120,60,10,0.08)]">
-      <span className="w-12 h-12 rounded-full bg-[#FFE9B0] border border-[#D9A441] text-[#7E0F15] inline-flex items-center justify-center shrink-0">
+    <div className="rounded-[16px] border border-[var(--veda-gold-500)]/60 bg-[linear-gradient(100deg,#FFF1D6_0%,#FFF9EF_55%,#FBE7BE_100%)] p-5 sm:p-6 flex flex-col sm:flex-row items-start sm:items-center gap-4 shadow-[0_4px_16px_rgba(120,60,10,0.08)]">
+      <span className="w-12 h-12 rounded-full bg-[#FFE9B0] border border-[var(--veda-gold-500)] text-[var(--veda-red-800)] inline-flex items-center justify-center shrink-0">
         <Sparkles className="w-6 h-6" aria-hidden="true" />
       </span>
       <div className="flex-1">
-        <h3 className="font-serif text-[19px] sm:text-[21px] font-bold text-[#7E0F15]">{title}</h3>
+        <h3 className="font-serif text-[19px] sm:text-[21px] font-bold text-[var(--veda-red-800)]">{title}</h3>
         <p className="text-[13.5px] sm:text-[14px] text-[#5A4636]">{text}</p>
       </div>
-      <Link to={to} className="inline-flex items-center gap-2 min-h-[44px] px-6 rounded-[10px] bg-[#7E0F15] hover:bg-[#5A0A0F] text-white text-[14px] font-semibold transition-colors shrink-0">
+      <Link to={to} className="inline-flex items-center gap-2 min-h-[44px] px-6 rounded-[10px] bg-[var(--veda-red-800)] hover:bg-[var(--veda-red-900)] text-white text-[14px] font-semibold transition-colors shrink-0">
         {label} <ArrowRight className="w-4 h-4" aria-hidden="true" />
       </Link>
     </div>
@@ -1032,7 +1073,7 @@ function RashiDetailPage({ rashi }) {
   ];
 
   return (
-    <div className="bg-[#FEF7E7] min-h-screen text-[#2A1A12]">
+    <div className="bg-[var(--veda-cream-100)] min-h-screen text-[var(--veda-ink-900)]">
       <SEO
         title={`${title} ${L("Rashi", "राशि", "Rashi")} (${rashi.english}) | ${L("Jyotisha", "ज्योतिष", "Jyotish")} | Veda Library`}
         description={t(rashi.nature)}
@@ -1050,7 +1091,7 @@ function RashiDetailPage({ rashi }) {
         subtitle={t(rashi.nature)}
         side={
           <span
-            className="hidden md:inline-flex w-[150px] h-[150px] shrink-0 items-center justify-center rounded-full bg-[radial-gradient(circle_at_35%_30%,#FFF6DA,#F2CC74)] ring-4 ring-[#FFF9EF] shadow-[0_14px_34px_rgba(120,60,10,0.28)] text-[#7E0F15] text-[76px]"
+            className="hidden md:inline-flex w-[150px] h-[150px] shrink-0 items-center justify-center rounded-full bg-[radial-gradient(circle_at_35%_30%,#FFF6DA,#F2CC74)] ring-4 ring-[var(--veda-surface)] shadow-[0_14px_34px_rgba(120,60,10,0.28)] text-[var(--veda-red-800)] text-[76px]"
             aria-hidden="true"
           >
             {glyph(rashi.glyph)}
@@ -1059,7 +1100,7 @@ function RashiDetailPage({ rashi }) {
       >
         <div className="mt-5 flex flex-wrap gap-2">
           {[t(rashi.sunTransit), rashi.degrees, t(ELEMENTS[rashi.element])].map((x) => (
-            <span key={x} className="px-3 py-1.5 rounded-full bg-[#FFF9EF]/95 border border-[#E3D3B3] text-[13px] font-semibold text-[#7E0F15]">{x}</span>
+            <span key={x} className="px-3 py-1.5 rounded-full bg-[var(--veda-surface)]/95 border border-[#E3D3B3] text-[13px] font-semibold text-[var(--veda-red-800)]">{x}</span>
           ))}
         </div>
       </Hero>
@@ -1072,7 +1113,7 @@ function RashiDetailPage({ rashi }) {
 
           <div className="space-y-5 min-w-0">
             <NumberedBlock id="overview" n={1} title={L("Overview", "परिचय", "Parichay")}>
-              <p className="text-[15px] text-[#3A2A1E] leading-relaxed">
+              <p className="text-[15px] text-[var(--veda-ink-700)] leading-relaxed">
                 {L(
                   `${rashi.name.en} is the ${rashi.n}${["st", "nd", "rd"][rashi.n - 1] || "th"} sign of the sidereal zodiac, spanning ${rashi.degrees}. Its symbol is the ${rashi.symbol.en.toLowerCase()}, it is a ${rashi.modality.en.toLowerCase()} ${ELEMENTS[rashi.element].en.toLowerCase()} sign, and it is ruled by ${lord.name.en}.`,
                   `${rashi.name.hi} निरयण राशिचक्र की ${rashi.n}वीं राशि है, जिसका विस्तार ${rashi.degrees} है। इसका प्रतीक ${rashi.symbol.hi} है, यह ${rashi.modality.hi} स्वभाव की ${ELEMENTS[rashi.element].hi} राशि है और इसके स्वामी ${lord.name.hi} हैं।`,
@@ -1080,34 +1121,34 @@ function RashiDetailPage({ rashi }) {
                 )}
               </p>
               <p className="mt-2 text-[14px] text-[#6B5A4A]">
-                {L("In the Kalapurusha (cosmic body) it represents the", "कालपुरुष में यह इस अंग का प्रतिनिधित्व करती है:", "Kalapurusha mein yeh is ang ko darshati hai:")} <strong className="text-[#2A1A12]">{t(rashi.body)}</strong>.
+                {L("In the Kalapurusha (cosmic body) it represents the", "कालपुरुष में यह इस अंग का प्रतिनिधित्व करती है:", "Kalapurusha mein yeh is ang ko darshati hai:")} <strong className="text-[var(--veda-ink-900)]">{t(rashi.body)}</strong>.
               </p>
             </NumberedBlock>
 
             <NumberedBlock id="nature" n={2} title={L("Nature & traits", "स्वभाव", "Swabhav")}>
-              <p className="text-[15px] text-[#3A2A1E] leading-relaxed">{t(rashi.nature)}</p>
+              <p className="text-[15px] text-[var(--veda-ink-700)] leading-relaxed">{t(rashi.nature)}</p>
               <p className="mt-2 text-[13.5px] text-[#6B5A4A]">
                 {L("A sign describes tendencies only. The full chart — lagna, Moon, aspects and dasha — decides how they show up.", "राशि केवल प्रवृत्ति बताती है। वास्तविक फल पूरी कुंडली — लग्न, चन्द्र, दृष्टि और दशा — से तय होता है।", "Rashi sirf pravritti batati hai; asli phal poori kundali se tay hota hai.")}
               </p>
             </NumberedBlock>
 
             <NumberedBlock id="lord" n={3} title={L("Ruling graha", "स्वामी ग्रह", "Swami graha")}>
-              <Link to={`${BASE}/graha/${lord.slug}`} className="flex items-center gap-4 p-3 rounded-[12px] border border-[#E3D3B3] bg-white/60 hover:border-[#D9A441]">
+              <Link to={`${BASE}/graha/${lord.slug}`} className="flex items-center gap-4 p-3 rounded-[12px] border border-[#E3D3B3] bg-white/60 hover:border-[var(--veda-gold-500)]">
                 <GrahaToken graha={lord} size={48} />
                 <span className="min-w-0 flex-1">
-                  <span className="block font-serif text-[18px] font-bold text-[#7E0F15]">{t(lord.name)} · {lord.english}</span>
-                  <span className="block text-[13.5px] text-[#3A2A1E] line-clamp-2">{t(lord.karaka)}</span>
+                  <span className="block font-serif text-[18px] font-bold text-[var(--veda-red-800)]">{t(lord.name)} · {lord.english}</span>
+                  <span className="block text-[13.5px] text-[var(--veda-ink-700)] line-clamp-2">{t(lord.karaka)}</span>
                 </span>
-                <ArrowRight className="w-5 h-5 text-[#7E0F15] shrink-0" aria-hidden="true" />
+                <ArrowRight className="w-5 h-5 text-[var(--veda-red-800)] shrink-0" aria-hidden="true" />
               </Link>
             </NumberedBlock>
 
             <NumberedBlock id="nakshatras" n={4} title={L("Nakshatras in this sign", "इस राशि के नक्षत्र", "Is rashi ke nakshatra")}>
               <div className="grid gap-3 sm:grid-cols-3">
                 {naks.map((n) => (
-                  <Link key={n.n} to={`${BASE}/nakshatra#nakshatra-${n.n}`} className="p-3 rounded-[12px] border border-[#E3D3B3] bg-white/60 hover:border-[#D9A441]">
+                  <Link key={n.n} to={`${BASE}/nakshatra#nakshatra-${n.n}`} className="p-3 rounded-[12px] border border-[#E3D3B3] bg-white/60 hover:border-[var(--veda-gold-500)]">
                     <span className="block text-[12px] font-bold text-[#B8893A]">{n.n}</span>
-                    <span className="block font-bold text-[#2A1A12]">{t(n.name)}</span>
+                    <span className="block font-bold text-[var(--veda-ink-900)]">{t(n.name)}</span>
                     <span className="block text-[12.5px] text-[#6B5A4A]">{t(RASHIS[n.startSign].name)} {n.startDeg} – {t(RASHIS[n.endSign].name)} {n.endDeg}</span>
                   </Link>
                 ))}
@@ -1116,12 +1157,12 @@ function RashiDetailPage({ rashi }) {
 
             <NumberedBlock id="dignity" n={5} title={L("Exaltation & debility", "उच्च व नीच", "Uchcha aur neech")}>
               {ex || deb ? (
-                <ul className="space-y-2 text-[15px] text-[#3A2A1E]">
-                  {ex && <li><strong className="text-[#7E0F15]">{t(ex.name)}</strong> {L("is exalted (uchcha) here.", "यहाँ उच्च का होता है।", "yahan uchcha ka hota hai.")}</li>}
-                  {deb && <li><strong className="text-[#7E0F15]">{t(deb.name)}</strong> {L("is debilitated (neecha) here.", "यहाँ नीच का होता है।", "yahan neech ka hota hai.")}</li>}
+                <ul className="space-y-2 text-[15px] text-[var(--veda-ink-700)]">
+                  {ex && <li><strong className="text-[var(--veda-red-800)]">{t(ex.name)}</strong> {L("is exalted (uchcha) here.", "यहाँ उच्च का होता है।", "yahan uchcha ka hota hai.")}</li>}
+                  {deb && <li><strong className="text-[var(--veda-red-800)]">{t(deb.name)}</strong> {L("is debilitated (neecha) here.", "यहाँ नीच का होता है।", "yahan neech ka hota hai.")}</li>}
                 </ul>
               ) : (
-                <p className="text-[15px] text-[#3A2A1E]">{L("No graha is exalted or debilitated in this sign in the Parashari scheme (Rahu and Ketu are assigned differently by different texts).", "पाराशरी मत में इस राशि में कोई ग्रह उच्च या नीच नहीं होता (राहु-केतु के विषय में ग्रंथों में मतभेद है)।", "Parashari mat mein is rashi mein koi graha uchcha ya neech nahi hota.")}</p>
+                <p className="text-[15px] text-[var(--veda-ink-700)]">{L("No graha is exalted or debilitated in this sign in the Parashari scheme (Rahu and Ketu are assigned differently by different texts).", "पाराशरी मत में इस राशि में कोई ग्रह उच्च या नीच नहीं होता (राहु-केतु के विषय में ग्रंथों में मतभेद है)।", "Parashari mat mein is rashi mein koi graha uchcha ya neech nahi hota.")}</p>
               )}
             </NumberedBlock>
           </div>
@@ -1138,29 +1179,29 @@ function RashiDetailPage({ rashi }) {
                 <FactRow label={L("Sun transit", "सूर्य गोचर", "Surya gochar")} value={t(rashi.sunTransit)} />
               </dl>
             </MaroonPanel>
-            <div className="rounded-[14px] border border-[#E3D3B3] bg-[#FFF6E0] p-4 text-center">
+            <div className="rounded-[14px] border border-[#E3D3B3] bg-[var(--veda-cream-150)] p-4 text-center">
               <p className="text-[12px] font-bold uppercase tracking-wide text-[#B8893A]">{L("Mantra of the lord", "स्वामी ग्रह मंत्र", "Swami graha mantra")}</p>
-              <p className="mt-1 font-devanagari text-[18px] font-semibold text-[#7E0F15]">{lord.mantra}</p>
+              <p className="mt-1 font-devanagari text-[18px] font-semibold text-[var(--veda-red-800)]">{lord.mantra}</p>
             </div>
           </aside>
         </div>
 
         <nav aria-label={L("More rashis", "अन्य राशियाँ", "Anya rashiyan")} className="mt-8 grid grid-cols-2 gap-3">
-          <Link to={`${BASE}/rashi/${prev.slug}`} className="flex items-center gap-3 p-4 rounded-[14px] border border-[#E3D3B3] bg-[#FFF9EF] hover:border-[#D9A441]">
-            <ChevronLeft className="w-5 h-5 text-[#7E0F15] shrink-0" aria-hidden="true" />
-            <span className="text-[26px] text-[#7E0F15]" aria-hidden="true">{glyph(prev.glyph)}</span>
+          <Link to={`${BASE}/rashi/${prev.slug}`} className="flex items-center gap-3 p-4 rounded-[14px] border border-[#E3D3B3] bg-[var(--veda-surface)] hover:border-[var(--veda-gold-500)]">
+            <ChevronLeft className="w-5 h-5 text-[var(--veda-red-800)] shrink-0" aria-hidden="true" />
+            <span className="text-[26px] text-[var(--veda-red-800)]" aria-hidden="true">{glyph(prev.glyph)}</span>
             <span className="min-w-0">
               <span className="block text-[12px] text-[#6B5A4A]">{L("Previous", "पिछली", "Pichhli")}</span>
-              <span className="block font-bold text-[#2A1A12] truncate">{t(prev.name)}</span>
+              <span className="block font-bold text-[var(--veda-ink-900)] truncate">{t(prev.name)}</span>
             </span>
           </Link>
-          <Link to={`${BASE}/rashi/${next.slug}`} className="flex items-center justify-end gap-3 p-4 rounded-[14px] border border-[#E3D3B3] bg-[#FFF9EF] hover:border-[#D9A441] text-right">
+          <Link to={`${BASE}/rashi/${next.slug}`} className="flex items-center justify-end gap-3 p-4 rounded-[14px] border border-[#E3D3B3] bg-[var(--veda-surface)] hover:border-[var(--veda-gold-500)] text-right">
             <span className="min-w-0">
               <span className="block text-[12px] text-[#6B5A4A]">{L("Next", "अगली", "Agli")}</span>
-              <span className="block font-bold text-[#2A1A12] truncate">{t(next.name)}</span>
+              <span className="block font-bold text-[var(--veda-ink-900)] truncate">{t(next.name)}</span>
             </span>
-            <span className="text-[26px] text-[#7E0F15]" aria-hidden="true">{glyph(next.glyph)}</span>
-            <ChevronRight className="w-5 h-5 text-[#7E0F15] shrink-0" aria-hidden="true" />
+            <span className="text-[26px] text-[var(--veda-red-800)]" aria-hidden="true">{glyph(next.glyph)}</span>
+            <ChevronRight className="w-5 h-5 text-[var(--veda-red-800)] shrink-0" aria-hidden="true" />
           </Link>
         </nav>
       </Section>
@@ -1188,8 +1229,8 @@ function PanchangPage() {
     >
       <Section>
         <div className="grid gap-5 lg:grid-cols-[1fr_340px] items-start">
-          <div className="rounded-[16px] border border-[#D9A441]/60 bg-[#FFF9EF] overflow-hidden shadow-[0_6px_20px_rgba(120,60,10,0.08)]">
-            <div className="flex flex-wrap items-center justify-between gap-3 bg-[#7E0F15] text-white px-5 py-4">
+          <div className="rounded-[16px] border border-[var(--veda-gold-500)]/60 bg-[var(--veda-surface)] overflow-hidden shadow-[0_6px_20px_rgba(120,60,10,0.08)]">
+            <div className="flex flex-wrap items-center justify-between gap-3 bg-[var(--veda-red-800)] text-white px-5 py-4">
               <div>
                 <p className="text-[12px] uppercase tracking-wider text-[#FFD88A] font-bold">{L("Today", "आज", "Aaj")}</p>
                 <p className="font-serif text-[19px] font-bold text-white">{dateLabel}</p>
@@ -1200,9 +1241,9 @@ function PanchangPage() {
             </div>
             <div className="grid sm:grid-cols-5 divide-y sm:divide-y-0 sm:divide-x divide-[#EFE3CB]">
               {PANCHANGA_ANGAS.map((a) => (
-                <a key={a.key} href={`#${a.key}`} className="flex sm:flex-col items-center gap-3 sm:gap-1.5 px-4 py-4 sm:text-center hover:bg-[#FFF6E0]">
-                  <span className="w-10 h-10 shrink-0 inline-flex items-center justify-center rounded-full bg-[#FFE9B0] text-[#7E0F15] text-[19px]" aria-hidden="true">{glyph(a.glyph)}</span>
-                  <span className="font-serif text-[16px] font-bold text-[#7E0F15]">{t(a.name)}</span>
+                <a key={a.key} href={`#${a.key}`} className="flex sm:flex-col items-center gap-3 sm:gap-1.5 px-4 py-4 sm:text-center hover:bg-[var(--veda-cream-150)]">
+                  <span className="w-10 h-10 shrink-0 inline-flex items-center justify-center rounded-full bg-[#FFE9B0] text-[var(--veda-red-800)] text-[19px]" aria-hidden="true">{glyph(a.glyph)}</span>
+                  <span className="font-serif text-[16px] font-bold text-[var(--veda-red-800)]">{t(a.name)}</span>
                   <span className="ml-auto sm:ml-0 text-[12.5px] text-[#6B5A4A]">{a.count}</span>
                 </a>
               ))}
@@ -1228,14 +1269,14 @@ function PanchangPage() {
         <div className="mt-8 grid gap-5">
           {PANCHANGA_ANGAS.map((a, i) => (
             <NumberedBlock key={a.key} id={a.key} n={i + 1} title={`${t(a.name)}${lang === "hi" ? "" : ` · ${a.name.hi}`}`}>
-              <p className="text-[15px] text-[#3A2A1E] leading-relaxed">{t(a.about)}</p>
+              <p className="text-[15px] text-[var(--veda-ink-700)] leading-relaxed">{t(a.about)}</p>
               {a.key === "tithi" && (
                 <div className="mt-4 grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-2">
                   {TITHIS.map((x) => (
                     <span key={x.n} className="px-3 py-2 rounded-[10px] border border-[#E3D3B3] bg-white/60 text-[13px]"><span className="text-[#B8893A] font-bold mr-1">{x.n}</span>{t(x.name)}</span>
                   ))}
-                  <span className="px-3 py-2 rounded-[10px] border border-[#D9A441] bg-[#FFF1D6] text-[13px] font-semibold">15 {L("Purnima", "पूर्णिमा", "Purnima")}</span>
-                  <span className="px-3 py-2 rounded-[10px] border border-[#D9A441] bg-[#FFF1D6] text-[13px] font-semibold">30 {L("Amavasya", "अमावस्या", "Amavasya")}</span>
+                  <span className="px-3 py-2 rounded-[10px] border border-[var(--veda-gold-500)] bg-[#FFF1D6] text-[13px] font-semibold">15 {L("Purnima", "पूर्णिमा", "Purnima")}</span>
+                  <span className="px-3 py-2 rounded-[10px] border border-[var(--veda-gold-500)] bg-[#FFF1D6] text-[13px] font-semibold">30 {L("Amavasya", "अमावस्या", "Amavasya")}</span>
                 </div>
               )}
               {a.key === "vara" && (
@@ -1243,9 +1284,9 @@ function PanchangPage() {
                   {VARAS.map((v, vi) => {
                     const g = findGraha(v.lord);
                     return (
-                      <Link key={v.english} to={`${BASE}/graha/${g.slug}`} className={`p-3 rounded-[12px] border text-center hover:border-[#D9A441] ${vi === today.getDay() ? "border-[#7E0F15] bg-[#FFF1D6]" : "border-[#E3D3B3] bg-white/60"}`}>
+                      <Link key={v.english} to={`${BASE}/graha/${g.slug}`} className={`p-3 rounded-[12px] border text-center hover:border-[var(--veda-gold-500)] ${vi === today.getDay() ? "border-[var(--veda-red-800)] bg-[#FFF1D6]" : "border-[#E3D3B3] bg-white/60"}`}>
                         <GrahaToken graha={g} size={34} />
-                        <span className="block mt-1.5 text-[13.5px] font-bold text-[#2A1A12]">{t(v.name)}</span>
+                        <span className="block mt-1.5 text-[13.5px] font-bold text-[var(--veda-ink-900)]">{t(v.name)}</span>
                         <span className="block text-[12px] text-[#6B5A4A]">{v.english}</span>
                       </Link>
                     );
@@ -1253,7 +1294,7 @@ function PanchangPage() {
                 </div>
               )}
               {a.key === "nakshatra" && (
-                <Link to={`${BASE}/nakshatra`} className="mt-3 inline-flex items-center gap-1 text-[14px] font-semibold text-[#7E0F15] hover:underline">
+                <Link to={`${BASE}/nakshatra`} className="mt-3 inline-flex items-center gap-1 text-[14px] font-semibold text-[var(--veda-red-800)] hover:underline">
                   {L("See all 27 nakshatras", "सभी २७ नक्षत्र देखें", "Sabhi 27 nakshatra dekhen")} <ArrowRight className="w-4 h-4" aria-hidden="true" />
                 </Link>
               )}
@@ -1312,7 +1353,7 @@ function TimingTabs({ current }) {
           aria-selected={tb.slug === current}
           to={`${BASE}/${tb.slug}`}
           className={`min-h-[40px] inline-flex items-center px-5 rounded-[9px] text-[14px] font-semibold transition-colors ${
-            tb.slug === current ? "bg-[#7E0F15] text-white shadow-xs" : "text-[#7E0F15] hover:bg-[#FFE9B0]"
+            tb.slug === current ? "bg-[var(--veda-red-800)] text-white shadow-xs" : "text-[var(--veda-red-800)] hover:bg-[#FFE9B0]"
           }`}
         >
           {tb.label}
@@ -1341,11 +1382,11 @@ function MuhurtaPage() {
           {MUHURTAS.map((m) => (
             <Card key={m.key} className="p-5">
               <div className="flex items-center gap-3">
-                <span className="w-10 h-10 inline-flex items-center justify-center rounded-full bg-[#FFE9B0] text-[#7E0F15]"><Clock className="w-5 h-5" aria-hidden="true" /></span>
-                <h2 className="font-serif text-[19px] font-bold text-[#7E0F15]">{t(m.name)}</h2>
+                <span className="w-10 h-10 inline-flex items-center justify-center rounded-full bg-[#FFE9B0] text-[var(--veda-red-800)]"><Clock className="w-5 h-5" aria-hidden="true" /></span>
+                <h2 className="font-serif text-[19px] font-bold text-[var(--veda-red-800)]">{t(m.name)}</h2>
               </div>
-              <p className="mt-3 text-[14.5px] text-[#2A1A12] font-semibold">{t(m.when)}</p>
-              <p className="mt-1 text-[14px] text-[#3A2A1E] leading-relaxed">{t(m.use)}</p>
+              <p className="mt-3 text-[14.5px] text-[var(--veda-ink-900)] font-semibold">{t(m.when)}</p>
+              <p className="mt-1 text-[14px] text-[var(--veda-ink-700)] leading-relaxed">{t(m.use)}</p>
             </Card>
           ))}
         </div>
@@ -1355,9 +1396,9 @@ function MuhurtaPage() {
             title={L("Rahu Kaal, Yamaganda & Gulika", "राहुकाल, यमगण्ड व गुलिक", "Rahu Kaal, Yamaganda aur Gulika")}
             subtitle={L("Periods traditionally avoided for new beginnings. Times assume a 6:00 sunrise.", "नए कार्य के आरम्भ में परम्परागत रूप से वर्जित काल। समय ६:०० सूर्योदय मानकर।", "Naye kaam ke liye varjit kaal. Samay 6:00 suryoday maan kar.")}
           />
-          <div className="rounded-[16px] border border-[#E3D3B3] bg-[#FFF9EF] overflow-x-auto">
+          <div className="rounded-[16px] border border-[#E3D3B3] bg-[var(--veda-surface)] overflow-x-auto">
             <table className="w-full min-w-[560px] text-left text-[14px]">
-              <thead className="bg-[#7E0F15] text-white text-[13px]">
+              <thead className="bg-[var(--veda-red-800)] text-white text-[13px]">
                 <tr>
                   <th className="px-4 py-3">{L("Day", "वार", "Vaar")}</th>
                   <th className="px-4 py-3">{L("Rahu Kaal", "राहुकाल", "Rahu Kaal")}</th>
@@ -1368,7 +1409,7 @@ function MuhurtaPage() {
               <tbody>
                 {VARAS.map((v, i) => (
                   <tr key={v.english} className={`border-t border-[#EFE3CB] ${i === todayIdx ? "bg-[#FFF1D6] font-semibold" : ""}`}>
-                    <td className="px-4 py-3 text-[#7E0F15] font-semibold">{t(v.name)}{i === todayIdx && <span className="ml-2 text-[11px] uppercase tracking-wide text-[#B8893A]">{L("Today", "आज", "Aaj")}</span>}</td>
+                    <td className="px-4 py-3 text-[var(--veda-red-800)] font-semibold">{t(v.name)}{i === todayIdx && <span className="ml-2 text-[12px] uppercase tracking-wide text-[#B8893A]">{L("Today", "आज", "Aaj")}</span>}</td>
                     <td className="px-4 py-3">{periodRange(DAY_PERIODS.rahu[i])}</td>
                     <td className="px-4 py-3">{periodRange(DAY_PERIODS.yamaganda[i])}</td>
                     <td className="px-4 py-3">{periodRange(DAY_PERIODS.gulika[i])}</td>
@@ -1387,7 +1428,7 @@ function MuhurtaPage() {
           <div className="grid gap-4 sm:grid-cols-2">
             {EVENT_MUHURTA.map((e, i) => (
               <NumberedBlock key={e.key} id={`event-${e.key}`} n={i + 1} title={t(e.name)}>
-                <p className="text-[14.5px] text-[#3A2A1E] leading-relaxed">{t(e.checks)}</p>
+                <p className="text-[14.5px] text-[var(--veda-ink-700)] leading-relaxed">{t(e.checks)}</p>
               </NumberedBlock>
             ))}
           </div>
@@ -1422,32 +1463,32 @@ function YogaDoshaPage() {
         <TimingTabs current="yoga-dosha" />
         <div className="grid gap-8 lg:grid-cols-2">
           <div>
-            <h2 className="font-serif text-[24px] font-bold text-[#7E0F15] mb-4 flex items-center gap-2">
+            <h2 className="font-serif text-[24px] font-bold text-[var(--veda-red-800)] mb-4 flex items-center gap-2">
               <span className="w-2.5 h-2.5 rounded-full bg-[#2F7D32]" aria-hidden="true" /> {L("Auspicious yogas", "शुभ योग", "Shubh yoga")}
             </h2>
             <div className="space-y-3">
               {YOGAS_CHART.map((y) => (
                 <Card key={y.key} className="p-5">
                   <div id={y.key} className="scroll-mt-32">
-                    <h3 className="font-serif text-[18px] font-bold text-[#7E0F15]">{t(y.name)}</h3>
-                    <p className="mt-1.5 text-[14px] text-[#2A1A12]"><span className="font-semibold">{L("Formed by", "निर्माण", "Nirmaan")}:</span> {t(y.rule)}</p>
-                    <p className="mt-1 text-[14px] text-[#3A2A1E]"><span className="font-semibold">{L("Result", "फल", "Phal")}:</span> {t(y.effect)}</p>
+                    <h3 className="font-serif text-[18px] font-bold text-[var(--veda-red-800)]">{t(y.name)}</h3>
+                    <p className="mt-1.5 text-[14px] text-[var(--veda-ink-900)]"><span className="font-semibold">{L("Formed by", "निर्माण", "Nirmaan")}:</span> {t(y.rule)}</p>
+                    <p className="mt-1 text-[14px] text-[var(--veda-ink-700)]"><span className="font-semibold">{L("Result", "फल", "Phal")}:</span> {t(y.effect)}</p>
                   </div>
                 </Card>
               ))}
             </div>
           </div>
           <div>
-            <h2 className="font-serif text-[24px] font-bold text-[#7E0F15] mb-4 flex items-center gap-2">
+            <h2 className="font-serif text-[24px] font-bold text-[var(--veda-red-800)] mb-4 flex items-center gap-2">
               <span className="w-2.5 h-2.5 rounded-full bg-[#B91C1C]" aria-hidden="true" /> {L("Common doshas", "प्रमुख दोष", "Pramukh dosha")}
             </h2>
             <div className="space-y-3">
               {DOSHAS.map((d) => (
                 <Card key={d.key} className="p-5">
                   <div id={d.key} className="scroll-mt-32">
-                    <h3 className="font-serif text-[18px] font-bold text-[#7E0F15]">{t(d.name)}</h3>
-                    <p className="mt-1.5 text-[14px] text-[#2A1A12]"><span className="font-semibold">{L("When", "कब", "Kab")}:</span> {t(d.rule)}</p>
-                    <p className="mt-1 text-[14px] text-[#3A2A1E]">{t(d.note)}</p>
+                    <h3 className="font-serif text-[18px] font-bold text-[var(--veda-red-800)]">{t(d.name)}</h3>
+                    <p className="mt-1.5 text-[14px] text-[var(--veda-ink-900)]"><span className="font-semibold">{L("When", "कब", "Kab")}:</span> {t(d.rule)}</p>
+                    <p className="mt-1 text-[14px] text-[var(--veda-ink-700)]">{t(d.note)}</p>
                   </div>
                 </Card>
               ))}
@@ -1498,14 +1539,14 @@ export function JyotishaGrahaRoute() {
 function GrahaNotFound() {
   const { L, t } = useJ();
   return (
-    <div className="bg-[#FEF7E7] min-h-[70vh] text-[#2A1A12]">
+    <div className="bg-[var(--veda-cream-100)] min-h-[70vh] text-[var(--veda-ink-900)]">
       <Section>
         <Card className="p-8 sm:p-10 text-center max-w-[720px] mx-auto">
-          <h1 className="font-serif text-[28px] font-bold text-[#7E0F15]">{L("Graha not found", "ग्रह नहीं मिला", "Graha nahi mila")}</h1>
+          <h1 className="font-serif text-[28px] font-bold text-[var(--veda-red-800)]">{L("Graha not found", "ग्रह नहीं मिला", "Graha nahi mila")}</h1>
           <p className="mt-2 text-[15px] text-[#6B5A4A]">{L("Choose one of the nine:", "नौ में से कोई चुनें:", "Nau mein se koi chunen:")}</p>
           <div className="mt-5 flex flex-wrap justify-center gap-2">
             {GRAHAS.map((g) => (
-              <Link key={g.slug} to={`${BASE}/graha/${g.slug}`} className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-[#E3D3B3] bg-white hover:border-[#D9A441] text-[14px] font-semibold text-[#7E0F15]">
+              <Link key={g.slug} to={`${BASE}/graha/${g.slug}`} className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-[#E3D3B3] bg-white hover:border-[var(--veda-gold-500)] text-[14px] font-semibold text-[var(--veda-red-800)]">
                 <span style={{ color: g.color }} aria-hidden="true">{glyph(g.glyph)}</span>{t(g.name).split(" ")[0]}
               </Link>
             ))}
@@ -1519,14 +1560,14 @@ function GrahaNotFound() {
 function RashiNotFound() {
   const { L, t } = useJ();
   return (
-    <div className="bg-[#FEF7E7] min-h-[70vh] text-[#2A1A12]">
+    <div className="bg-[var(--veda-cream-100)] min-h-[70vh] text-[var(--veda-ink-900)]">
       <Section>
         <Card className="p-8 sm:p-10 text-center max-w-[720px] mx-auto">
-          <h1 className="font-serif text-[28px] font-bold text-[#7E0F15]">{L("Rashi not found", "राशि नहीं मिली", "Rashi nahi mili")}</h1>
+          <h1 className="font-serif text-[28px] font-bold text-[var(--veda-red-800)]">{L("Rashi not found", "राशि नहीं मिली", "Rashi nahi mili")}</h1>
           <p className="mt-2 text-[15px] text-[#6B5A4A]">{L("Choose one of the twelve:", "बारह में से कोई चुनें:", "Baarah mein se koi chunen:")}</p>
           <div className="mt-5 flex flex-wrap justify-center gap-2">
             {RASHIS.map((r) => (
-              <Link key={r.n} to={`${BASE}/rashi/${RASHI_SLUGS[r.n - 1]}`} className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-[#E3D3B3] bg-white hover:border-[#D9A441] text-[14px] font-semibold text-[#7E0F15]">
+              <Link key={r.n} to={`${BASE}/rashi/${RASHI_SLUGS[r.n - 1]}`} className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-[#E3D3B3] bg-white hover:border-[var(--veda-gold-500)] text-[14px] font-semibold text-[var(--veda-red-800)]">
                 <span aria-hidden="true">{glyph(r.glyph)}</span>{t(r.name)}
               </Link>
             ))}

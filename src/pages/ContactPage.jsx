@@ -1,4 +1,4 @@
-﻿import React, { useState } from "react";
+import React, { useState } from "react";
 import { Link } from "react-router-dom";
 import { PageHero } from "../components/legal/PolicyLayout.jsx";
 import SEO from "../components/common/SEO.jsx";
@@ -61,6 +61,7 @@ export default function ContactPage() {
     }
     if (Object.keys(nextErrors).length > 0) {
       setErrors(nextErrors);
+      e.currentTarget.elements.namedItem(Object.keys(nextErrors)[0])?.focus();
       return;
     }
     setErrors({});
@@ -137,7 +138,7 @@ export default function ContactPage() {
   ];
 
   return (
-    <div className="min-h-screen bg-[#FEF7E7] text-[#2A1A12]">
+    <div className="min-h-screen bg-[var(--veda-cream-100)] text-[var(--veda-ink-900)]">
       <SEO
         title={
           isHindi
@@ -168,14 +169,14 @@ export default function ContactPage() {
         <div className="mt-5 flex flex-wrap items-center gap-3">
           <a
             href="#contact-form"
-            className="inline-flex items-center gap-2 min-h-[44px] px-5 rounded-[10px] bg-[#7E0F15] hover:bg-[#5A0A0F] text-white text-[14px] font-semibold shadow-xs transition-colors"
+            className="inline-flex items-center gap-2 min-h-[44px] px-5 rounded-[10px] bg-[var(--veda-red-800)] hover:bg-[var(--veda-red-900)] text-white text-[14px] font-semibold shadow-xs transition-colors"
           >
-            <span>{isHindi ? "संदेश भेजें" : "Get in Touch"}</span>
+            <span>{isHindi ? "संपर्क फ़ॉर्म पर जाएँ" : "Go to contact form"}</span>
             <ChevronRight className="w-4 h-4" aria-hidden="true" />
           </a>
           <a
             href="mailto:support@vedastructure.com"
-            className="inline-flex items-center gap-2 min-h-[44px] px-4 rounded-[10px] border border-[#E3D3B3] bg-[#FFF9EF]/95 hover:border-[#D9A441] text-[#7E0F15] text-[13.5px] font-semibold transition-colors"
+            className="inline-flex items-center gap-2 min-h-[44px] px-4 rounded-[10px] border border-[#E3D3B3] bg-[var(--veda-surface)]/95 hover:border-[var(--veda-gold-500)] text-[var(--veda-red-800)] text-[13.5px] font-semibold transition-colors"
           >
             <Mail className="w-4 h-4" aria-hidden="true" />
             <span>support@vedastructure.com</span>
@@ -183,10 +184,10 @@ export default function ContactPage() {
         </div>
       </PageHero>
 
-      <main className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6 sm:space-y-8">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6 sm:space-y-8">
         {/* Get in touch */}
         <section aria-labelledby="get-in-touch">
-          <h2 id="get-in-touch" className="font-serif text-[22px] sm:text-2xl font-bold text-[#7E0F15] mb-3">
+          <h2 id="get-in-touch" className="font-serif text-[22px] sm:text-2xl font-bold text-[var(--veda-red-800)] mb-3">
             {isHindi ? "संपर्क सूत्र" : "Get in Touch"}
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4">
@@ -197,16 +198,16 @@ export default function ContactPage() {
             ].map(({ icon: Icon, label, value, href }) => {
               const body = (
                 <>
-                  <span className="mx-auto flex h-10 w-10 items-center justify-center rounded-full bg-[#FFF6E0] text-[#7E0F15]">
+                  <span className="mx-auto flex h-10 w-10 items-center justify-center rounded-full bg-[var(--veda-cream-150)] text-[var(--veda-red-800)]">
                     <Icon className="h-5 w-5" aria-hidden="true" />
                   </span>
-                  <span className="mt-2 block font-serif text-base font-bold text-[#2A1A12]">{label}</span>
+                  <span className="mt-2 block font-serif text-base font-bold text-[var(--veda-ink-900)]">{label}</span>
                   <span className="mt-0.5 block break-all text-sm text-[#6B5A4A]">{value}</span>
                 </>
               );
-              const cls = "block rounded-2xl border border-[#E3D3B3] bg-[#FFF9EF] p-4 text-center shadow-xs transition-colors";
+              const cls = "block rounded-2xl border border-[#E3D3B3] bg-[var(--veda-surface)] p-4 text-center shadow-xs transition-colors";
               return href ? (
-                <a key={label} href={href} className={`${cls} hover:border-[#D9A441] hover:bg-[#FFF6E0] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D9A441]`}>{body}</a>
+                <a key={label} href={href} className={`${cls} hover:border-[var(--veda-gold-500)] hover:bg-[var(--veda-cream-150)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--veda-gold-500)]`}>{body}</a>
               ) : (
                 <div key={label} className={cls}>{body}</div>
               );
@@ -216,8 +217,8 @@ export default function ContactPage() {
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8">
           <div className="lg:col-span-7">
-            <div id="contact-form" className="bg-[#FFF9EF] border border-[#E3D3B3] rounded-2xl p-4 sm:p-6 shadow-xs scroll-mt-24">
-              <h2 className="text-xl font-serif font-bold text-[#7E0F15] mb-1">
+            <div id="contact-form" className="bg-[var(--veda-surface)] border border-[#E3D3B3] rounded-2xl p-4 sm:p-6 shadow-xs scroll-mt-24">
+              <h2 className="text-xl font-serif font-bold text-[var(--veda-red-800)] mb-1">
                 {isHindi ? "संदेश भेजें" : "Send Us a Message"}
               </h2>
               <p className="text-sm text-[#6B5A4A] mb-4">
@@ -227,25 +228,25 @@ export default function ContactPage() {
               </p>
 
               {submitted ? (
-                <div className="p-8 rounded-xl bg-[#FAF7F2] border border-[#D9A441] text-center space-y-3 shadow-xs">
-                  <div className="w-12 h-12 rounded-full bg-[#7E0F15] text-white flex items-center justify-center mx-auto shadow-xs">
+                <div className="p-8 rounded-xl bg-[#FAF7F2] border border-[var(--veda-gold-500)] text-center space-y-3 shadow-xs">
+                  <div className="w-12 h-12 rounded-full bg-[var(--veda-red-800)] text-white flex items-center justify-center mx-auto shadow-xs">
                     <CheckCircle2 className="w-6 h-6 text-white" />
                   </div>
-                  <h3 className="font-serif font-bold text-lg text-[#2A1A12]">
-                    {isHindi ? "आपका ईमेल ऐप खुल गया है" : "Your email app is ready"}
+                  <h3 className="font-serif font-bold text-lg text-[var(--veda-ink-900)]">
+                    {isHindi ? "आपका ईमेल मसौदा तैयार है" : "Your email draft is ready"}
                   </h3>
                   <p className="text-xs text-[#6B5A4A] max-w-md mx-auto">
                     {isHindi
-                      ? "हमने आपका संदेश ईमेल में भर दिया है। कृपया उसे वहाँ से भेजें — हम सामान्यतः 24–48 घंटे में उत्तर देते हैं। ऐप न खुले तो ऊपर दिए पते पर सीधे लिखें।"
-                      : "We filled your message into a new email. Please send it from there — we usually reply within 24–48 hours. If nothing opened, write to the address on the right."}
+                      ? "अपने ईमेल ऐप में मसौदा खोलें, उसकी समीक्षा करें और भेजें। ऐप न खुले तो ऊपर दिए पते पर सीधे लिखें।"
+                      : "Review and send the draft in your email app. If the app doesn't open, email the address in the contact section."}
                   </p>
                   <div className="mt-3 flex flex-wrap items-center justify-center gap-3">
                     <a
                       href={getMailtoHref()}
-                      className="min-h-[44px] inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#FFF6E0] text-[#7E0F15] border border-[#E3D3B3] hover:border-[#7E0F15] text-xs font-bold transition-colors"
+                      className="min-h-[44px] inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[var(--veda-cream-150)] text-[var(--veda-red-800)] border border-[#E3D3B3] hover:border-[var(--veda-red-800)] text-xs font-bold transition-colors"
                     >
                       <Mail className="w-3.5 h-3.5" />
-                      <span>{isHindi ? "ईमेल ऐप में खोलें" : "Open in Email App"}</span>
+                      <span>{isHindi ? "ईमेल ऐप में जारी रखें" : "Continue in your email app"}</span>
                     </a>
                     <button
                       type="button"
@@ -254,62 +255,71 @@ export default function ContactPage() {
                         setErrors({});
                         setFormData({ name: "", email: "", inquiryType: "general", subject: "", message: "" });
                       }}
-                      className="min-h-[44px] inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#7E0F15] text-white text-xs font-bold hover:bg-[#5A0A0F] transition-colors cursor-pointer"
+                      className="min-h-[44px] inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[var(--veda-red-800)] text-white text-xs font-bold hover:bg-[var(--veda-red-900)] transition-colors cursor-pointer"
                     >
-                      <span>{isHindi ? "दूसरा संदेश भेजें" : "Send Another Message"}</span>
+                      <span>{isHindi ? "नया संदेश लिखें" : "Write another message"}</span>
                     </button>
                   </div>
                 </div>
               ) : (
                 <form onSubmit={handleSubmit} noValidate className="space-y-4">
                   {Object.keys(errors).length > 0 && (
-                    <div role="alert" className="p-3 rounded-xl bg-red-50 border border-red-200 text-xs text-[#7E0F15] font-medium space-y-1">
-                      {Object.values(errors).map((err, i) => (
-                        <p key={i}>• {err}</p>
+                    <div role="alert" className="p-3 rounded-xl bg-red-50 border border-red-200 text-xs text-[var(--veda-red-800)] font-medium space-y-1">
+                      {Object.entries(errors).filter(([, message]) => message).map(([field, message]) => (
+                        <p key={field} id={`contact-${field}-error`}>{message}</p>
                       ))}
                     </div>
                   )}
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                      <label className="block text-xs font-semibold text-[#333333] mb-1">
+                      <label htmlFor="contact-name" className="block text-xs font-semibold text-[#333333] mb-1">
                         {isHindi ? "आपका नाम *" : "Your Full Name *"}
                       </label>
                       <input
+                        id="contact-name"
+                        name="name"
+                        autoComplete="name"
+                        aria-invalid={Boolean(errors.name)}
+                        aria-describedby={errors.name ? "contact-name-error" : undefined}
                         type="text"
                         required
                         value={formData.name}
-                        onChange={(e) => {
-                          setFormData({ ...formData, name: e.target.value });
-                          if (errors.name) setErrors({ ...errors, name: undefined });
-                        }}
+                        onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                         placeholder={isHindi ? "उदा. आचार्य रमेश शर्मा" : "e.g. Dr. Ramesh Sharma"}
-                        className={`w-full px-3.5 py-2.5 rounded-xl border ${errors.name ? "border-red-500" : "border-[#E3D3B3]"} focus:border-[#7E0F15] focus:ring-1 focus:ring-[#7E0F15] text-sm outline-none transition-all`}
+                        className={`w-full px-3.5 py-2.5 rounded-xl border ${errors.name ? "border-red-500" : "border-[#E3D3B3]"} focus:border-[var(--veda-red-800)] focus:ring-1 focus:ring-[var(--veda-red-800)] text-base sm:text-sm outline-none transition-[color,background-color,border-color,box-shadow,transform]`}
                       />
                     </div>
                     <div>
-                      <label className="block text-xs font-semibold text-[#333333] mb-1">
+                      <label htmlFor="contact-email" className="block text-xs font-semibold text-[#333333] mb-1">
                         {isHindi ? "ईमेल पता *" : "Email Address *"}
                       </label>
                       <input
+                        id="contact-email"
+                        name="email"
+                        autoComplete="email"
+                        aria-invalid={Boolean(errors.email)}
+                        aria-describedby={errors.email ? "contact-email-error" : undefined}
                         type="email"
                         required
                         value={formData.email}
                         onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                         placeholder="yourname@domain.com"
-                        className="w-full px-3.5 py-2.5 rounded-xl border border-[#E3D3B3] focus:border-[#D9A441] focus:ring-1 focus:ring-[#D9A441] text-sm outline-none transition-all"
+                        className="w-full px-3.5 py-2.5 rounded-xl border border-[#E3D3B3] focus:border-[var(--veda-gold-500)] focus:ring-1 focus:ring-[var(--veda-gold-500)] text-base sm:text-sm outline-none transition-[color,background-color,border-color,box-shadow,transform]"
                       />
                     </div>
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                      <label className="block text-xs font-semibold text-[#333333] mb-1">
+                      <label htmlFor="contact-inquiry-type" className="block text-xs font-semibold text-[#333333] mb-1">
                         {isHindi ? "पूछताछ का प्रकार" : "Inquiry Category"}
                       </label>
                       <select
+                        id="contact-inquiry-type"
+                        name="inquiryType"
                         value={formData.inquiryType}
                         onChange={(e) => setFormData({ ...formData, inquiryType: e.target.value })}
-                        className="w-full px-3.5 py-2.5 rounded-xl border border-[#E3D3B3] focus:border-[#D9A441] focus:ring-1 focus:ring-[#D9A441] text-sm outline-none bg-[#FFF9EF] transition-all"
+                        className="w-full px-3.5 py-2.5 rounded-xl border border-[#E3D3B3] focus:border-[var(--veda-gold-500)] focus:ring-1 focus:ring-[var(--veda-gold-500)] text-base sm:text-sm outline-none bg-[var(--veda-surface)] transition-[color,background-color,border-color,box-shadow,transform]"
                       >
                         <option value="general">{isHindi ? "सामान्य पूछताछ (General)" : "General Inquiry"}</option>
                         <option value="correction">{isHindi ? "पाठ शुद्धि व त्रुटि (Typo/Correction)" : "Text / Shloka Correction"}</option>
@@ -320,24 +330,30 @@ export default function ContactPage() {
                     </div>
 
                     <div>
-                      <label className="block text-xs font-semibold text-[#333333] mb-1">
+                      <label htmlFor="contact-subject" className="block text-xs font-semibold text-[#333333] mb-1">
                         {isHindi ? "विषय" : "Subject"}
                       </label>
                       <input
+                        id="contact-subject"
+                        name="subject"
                         type="text"
                         value={formData.subject}
                         onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
                         placeholder={isHindi ? "उदा. ऋग्वेद सूक्त १.१ संदर्भ" : "e.g. Rigveda 1.1 Citation"}
-                        className="w-full px-3.5 py-2.5 rounded-xl border border-[#E3D3B3] focus:border-[#D9A441] focus:ring-1 focus:ring-[#D9A441] text-sm outline-none transition-all"
+                        className="w-full px-3.5 py-2.5 rounded-xl border border-[#E3D3B3] focus:border-[var(--veda-gold-500)] focus:ring-1 focus:ring-[var(--veda-gold-500)] text-base sm:text-sm outline-none transition-[color,background-color,border-color,box-shadow,transform]"
                       />
                     </div>
                   </div>
 
                   <div>
-                    <label className="block text-xs font-semibold text-[#333333] mb-1">
+                    <label htmlFor="contact-message" className="block text-xs font-semibold text-[#333333] mb-1">
                       {isHindi ? "संदेश / विवरण *" : "Message / Text Details *"}
                     </label>
                     <textarea
+                      id="contact-message"
+                      name="message"
+                      aria-invalid={Boolean(errors.message)}
+                      aria-describedby={errors.message ? "contact-message-error" : undefined}
                       required
                       rows={5}
                       value={formData.message}
@@ -347,16 +363,16 @@ export default function ContactPage() {
                           ? "कृपया अपना प्रश्न अथवा शुद्धि का विवरण यहाँ लिखें..."
                           : "Please elaborate your inquiry, citation query, or correction details..."
                       }
-                      className="w-full px-3.5 py-2.5 rounded-xl border border-[#E3D3B3] focus:border-[#D9A441] focus:ring-1 focus:ring-[#D9A441] text-sm outline-none transition-all resize-y"
+                      className="w-full px-3.5 py-2.5 rounded-xl border border-[#E3D3B3] focus:border-[var(--veda-gold-500)] focus:ring-1 focus:ring-[var(--veda-gold-500)] text-base sm:text-sm outline-none transition-[color,background-color,border-color,box-shadow,transform] resize-y"
                     />
                   </div>
 
                   <button
                     type="submit"
-                    className="w-full sm:w-auto min-h-[44px] px-7 py-3 rounded-xl bg-[#7E0F15] hover:bg-[#5A0A0F] text-white font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 cursor-pointer shadow-xs transition-all active:scale-98"
+                    className="w-full sm:w-auto min-h-[44px] px-7 py-3 rounded-xl bg-[var(--veda-red-800)] hover:bg-[var(--veda-red-900)] text-white font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 cursor-pointer shadow-xs transition-[color,background-color,border-color,box-shadow,transform] active:scale-98"
                   >
-                    <Send className="w-4 h-4 text-[#2A1A12]" />
-                    <span>{isHindi ? "ईमेल से भेजें" : "Send via email"}</span>
+                    <Send className="w-4 h-4 text-[var(--veda-ink-900)]" />
+                    <span>{isHindi ? "ईमेल मसौदा तैयार करें" : "Prepare email draft"}</span>
                   </button>
                 </form>
               )}
@@ -365,8 +381,8 @@ export default function ContactPage() {
 
           {/* FAQ + response time */}
           <div className="lg:col-span-5 space-y-4">
-            <section aria-labelledby="contact-faq" className="rounded-2xl border border-[#E3D3B3] bg-[#FFF9EF] p-4 sm:p-5 shadow-xs">
-              <h2 id="contact-faq" className="font-serif text-xl font-bold text-[#7E0F15] mb-3">
+            <section aria-labelledby="contact-faq" className="rounded-2xl border border-[#E3D3B3] bg-[var(--veda-surface)] p-4 sm:p-5 shadow-xs">
+              <h2 id="contact-faq" className="font-serif text-xl font-bold text-[var(--veda-red-800)] mb-3">
                 {isHindi ? "अक्सर पूछे जाने वाले प्रश्न" : "Frequently Asked Questions"}
               </h2>
               <div className="divide-y divide-[#E3D3B3] border-y border-[#E3D3B3]">
@@ -379,13 +395,13 @@ export default function ContactPage() {
                         aria-expanded={isOpen}
                         aria-controls={`contact-faq-${idx}`}
                         onClick={() => setOpenFaq(isOpen ? null : idx)}
-                        className="w-full min-h-[48px] py-3 text-left flex items-center justify-between gap-3 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D9A441] rounded"
+                        className="w-full min-h-[48px] py-3 text-left flex items-center justify-between gap-3 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--veda-gold-500)] rounded"
                       >
-                        <span className="flex items-start gap-2.5 text-sm font-semibold text-[#2A1A12]">
-                          <HelpCircle className="mt-0.5 h-4 w-4 shrink-0 text-[#D9A441]" aria-hidden="true" />
+                        <span className="flex items-start gap-2.5 text-sm font-semibold text-[var(--veda-ink-900)]">
+                          <HelpCircle className="mt-0.5 h-4 w-4 shrink-0 text-[var(--veda-gold-500)]" aria-hidden="true" />
                           {faq.q}
                         </span>
-                        <ChevronRight className={`h-4 w-4 shrink-0 text-[#7E0F15] transition-transform ${isOpen ? "rotate-90" : ""}`} aria-hidden="true" />
+                        <ChevronRight className={`h-4 w-4 shrink-0 text-[var(--veda-red-800)] transition-transform ${isOpen ? "rotate-90" : ""}`} aria-hidden="true" />
                       </button>
                       {isOpen && (
                         <p id={`contact-faq-${idx}`} className="pb-3 pl-[26px] text-sm leading-relaxed text-[#6B5A4A]">{faq.a}</p>
@@ -396,30 +412,30 @@ export default function ContactPage() {
               </div>
             </section>
 
-            <div className="flex items-start gap-3 rounded-2xl border border-[#E3D3B3] bg-gradient-to-br from-[#FFF6E0] to-[#FFF9EF] p-4 sm:p-5">
-              <Clock className="h-9 w-9 shrink-0 text-[#D9A441]" aria-hidden="true" />
+            <div className="flex items-start gap-3 rounded-2xl border border-[#E3D3B3] bg-gradient-to-br from-[var(--veda-cream-150)] to-[var(--veda-surface)] p-4 sm:p-5">
+              <Clock className="h-9 w-9 shrink-0 text-[var(--veda-gold-500)]" aria-hidden="true" />
               <div>
-                <h3 className="font-serif text-base font-bold text-[#7E0F15]">{isHindi ? "उत्तर का समय" : "Our Response Time"}</h3>
+                <h3 className="font-serif text-base font-bold text-[var(--veda-red-800)]">{isHindi ? "उत्तर का समय" : "Our Response Time"}</h3>
                 <p className="mt-1 text-sm text-[#6B5A4A]">
                   {isHindi ? "हम सामान्यतः 24–48 घंटों में उत्तर देते हैं (सोम–शनि, 10:00–18:00 IST)।" : "We usually respond within 24–48 hours (Mon–Sat, 10:00–18:00 IST)."}
                 </p>
               </div>
             </div>
 
-            <div className="rounded-2xl border border-[#E3D3B3] bg-[#FFF9EF] p-4 sm:p-5">
+            <div className="rounded-2xl border border-[#E3D3B3] bg-[var(--veda-surface)] p-4 sm:p-5">
               <h3 className="text-xs font-bold uppercase tracking-wider text-[#8A5A00]">{isHindi ? "विशेष विभाग" : "Write to a specific team"}</h3>
               <ul className="mt-2 space-y-2 text-sm">
-                <li><span className="text-[#6B5A4A]">{isHindi ? "संपादकीय मंडल: " : "Editorial board: "}</span><a href="mailto:editor@vedastructure.com" className="font-semibold text-[#7E0F15] underline-offset-2 hover:underline break-all">editor@vedastructure.com</a></li>
-                <li><span className="text-[#6B5A4A]">{isHindi ? "पांडुलिपि व शोध: " : "Manuscripts & research: "}</span><a href="mailto:scholars@vedastructure.com" className="font-semibold text-[#7E0F15] underline-offset-2 hover:underline break-all">scholars@vedastructure.com</a></li>
+                <li><span className="text-[#6B5A4A]">{isHindi ? "संपादकीय मंडल: " : "Editorial board: "}</span><a href="mailto:editor@vedastructure.com" className="font-semibold text-[var(--veda-red-800)] underline-offset-2 hover:underline break-all">editor@vedastructure.com</a></li>
+                <li><span className="text-[#6B5A4A]">{isHindi ? "पांडुलिपि व शोध: " : "Manuscripts & research: "}</span><a href="mailto:scholars@vedastructure.com" className="font-semibold text-[var(--veda-red-800)] underline-offset-2 hover:underline break-all">scholars@vedastructure.com</a></li>
               </ul>
               <div className="mt-3 flex flex-wrap gap-2 text-sm">
-                <Link to="/editorial-policy" className="inline-flex min-h-9 items-center rounded-full border border-[#E3D3B3] px-3 font-semibold text-[#7E0F15] hover:border-[#D9A441]">{isHindi ? "संपादकीय नीति" : "Editorial Policy"}</Link>
-                <Link to="/contribute" className="inline-flex min-h-9 items-center rounded-full border border-[#E3D3B3] px-3 font-semibold text-[#7E0F15] hover:border-[#D9A441]">{isHindi ? "योगदान करें" : "Contribute"}</Link>
+                <Link to="/editorial-policy" className="inline-flex min-h-9 items-center rounded-full border border-[#E3D3B3] px-3 font-semibold text-[var(--veda-red-800)] hover:border-[var(--veda-gold-500)]">{isHindi ? "संपादकीय नीति" : "Editorial Policy"}</Link>
+                <Link to="/contribute" className="inline-flex min-h-9 items-center rounded-full border border-[#E3D3B3] px-3 font-semibold text-[var(--veda-red-800)] hover:border-[var(--veda-gold-500)]">{isHindi ? "योगदान करें" : "Contribute"}</Link>
               </div>
             </div>
           </div>
         </div>
-      </main>
+      </div>
     </div>
   );
 }

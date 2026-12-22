@@ -203,7 +203,7 @@ export default function PuranaItihasaTaxonomyView({ onSelectReaderText }) {
               <button
                 type="button" key={tab.id}
                 onClick={() => setActiveSubTab(tab.id)}
-                className={`px-3.5 py-2 rounded-xl text-xs font-bold flex items-center gap-2 transition-all cursor-pointer ${
+                className={`px-3.5 py-2 rounded-xl text-xs font-bold flex items-center gap-2 transition-[color,background-color,border-color,box-shadow,transform] cursor-pointer ${
                   isActive
                     ? "bg-amber-500 text-stone-950 shadow-sm"
                     : "bg-black/40 text-stone-300 hover:text-white hover:bg-black/60 border border-amber-900/30"
@@ -223,7 +223,7 @@ export default function PuranaItihasaTaxonomyView({ onSelectReaderText }) {
       {activeSubTab === "purana_khandas" && (
         <div className="space-y-6 animate-fadeIn">
           {/* Guna Filter Tabs */}
-          <div className="bg-[#FFF9EF] p-4 rounded-2xl border border-stone-200/90 shadow-2xs flex flex-wrap items-center justify-between gap-3">
+          <div className="bg-[var(--veda-surface)] p-4 rounded-2xl border border-stone-200/90 shadow-2xs flex flex-wrap items-center justify-between gap-3">
             <div className="flex flex-wrap items-center gap-2">
               <span className="text-xs font-bold text-stone-500 uppercase tracking-wider mr-2">
                 त्रिगुण वर्गीकरण:
@@ -232,10 +232,10 @@ export default function PuranaItihasaTaxonomyView({ onSelectReaderText }) {
                 <button
                   type="button" key={g.id}
                   onClick={() => setSelectedGunaFilter(g.id)}
-                  className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+                  className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-[color,background-color,border-color,box-shadow,transform] cursor-pointer ${
                     selectedGunaFilter === g.id
                       ? "bg-amber-800 text-white shadow-xs font-bold"
-                      : "bg-[#FFF6E0] text-stone-700 hover:bg-amber-50 hover:text-amber-900 border border-stone-200"
+                      : "bg-[var(--veda-cream-150)] text-stone-700 hover:bg-amber-50 hover:text-amber-900 border border-stone-200"
                   }`}
                 >
                   {g.label} ({g.count})
@@ -254,7 +254,7 @@ export default function PuranaItihasaTaxonomyView({ onSelectReaderText }) {
               return (
                 <div
                   key={purana.id}
-                  className="rounded-2xl border border-amber-200/80 bg-[#FFF9EF] p-5 shadow-xs hover:border-amber-300 transition-colors flex flex-col justify-between"
+                  className="rounded-2xl border border-amber-200/80 bg-[var(--veda-surface)] p-5 shadow-xs hover:border-amber-300 transition-colors flex flex-col justify-between"
                 >
                   <div className="space-y-3">
                     {/* Header Badges */}
@@ -368,7 +368,7 @@ export default function PuranaItihasaTaxonomyView({ onSelectReaderText }) {
       {/* ========================================================================= */}
       {activeSubTab === "major_akhyanas" && (
         <div className="space-y-6 animate-fadeIn">
-          <div className="bg-[#FFF9EF] p-6 rounded-3xl border border-stone-200 shadow-xs space-y-4">
+          <div className="bg-[var(--veda-surface)] p-6 rounded-3xl border border-stone-200 shadow-xs space-y-4">
             <div>
               <span className="text-[13px] font-bold uppercase tracking-wider text-amber-800 bg-amber-100/80 px-2.5 py-0.5 rounded-full border border-amber-300">
                 दार्शनिक रत्न एवं कालजयी संवाद
@@ -444,7 +444,7 @@ export default function PuranaItihasaTaxonomyView({ onSelectReaderText }) {
       {/* ========================================================================= */}
       {activeSubTab === "ramayana_kandas" && (
         <div className="space-y-6 animate-fadeIn">
-          <div className="bg-[#FFF9EF] p-6 md:p-8 rounded-3xl border border-stone-200 shadow-xs space-y-6">
+          <div className="bg-[var(--veda-surface)] p-6 md:p-8 rounded-3xl border border-stone-200 shadow-xs space-y-6">
             <div>
               <span className="text-[13px] font-bold uppercase tracking-wider text-rose-800 bg-rose-100 px-2.5 py-0.5 rounded-full border border-rose-200">
                 आदिकाव्य • २४,००० श्लोक
@@ -518,7 +518,7 @@ export default function PuranaItihasaTaxonomyView({ onSelectReaderText }) {
                     </div>
                   </div>
 
-                  <div className="p-2.5 rounded-xl bg-[#FFF6E0] border border-stone-200 text-[13px] font-devanagari text-stone-700">
+                  <div className="p-2.5 rounded-xl bg-[var(--veda-cream-150)] border border-stone-200 text-[13px] font-devanagari text-stone-700">
                     <strong>केन्द्रीय संदेश:</strong> {kanda.centralMessage}
                   </div>
                 </div>
@@ -533,7 +533,7 @@ export default function PuranaItihasaTaxonomyView({ onSelectReaderText }) {
       {/* ========================================================================= */}
       {activeSubTab === "mahabharata_parvas" && (
         <div className="space-y-6 animate-fadeIn">
-          <div className="bg-[#FFF9EF] p-6 md:p-8 rounded-3xl border border-stone-200 shadow-xs space-y-6">
+          <div className="bg-[var(--veda-surface)] p-6 md:p-8 rounded-3xl border border-stone-200 shadow-xs space-y-6">
             <div>
               <span className="text-[13px] font-bold uppercase tracking-wider text-indigo-800 bg-indigo-100 px-2.5 py-0.5 rounded-full border border-indigo-200">
                 पंचम वेद • १,००,००० श्लोक
@@ -625,7 +625,7 @@ export default function PuranaItihasaTaxonomyView({ onSelectReaderText }) {
       {activeSubTab === "lakshanas_upapuranas" && (
         <div className="space-y-6 animate-fadeIn">
           {/* Pancha vs Dasha Lakshana */}
-          <div className="bg-[#FFF9EF] p-6 md:p-8 rounded-3xl border border-stone-200 shadow-xs space-y-6">
+          <div className="bg-[var(--veda-surface)] p-6 md:p-8 rounded-3xl border border-stone-200 shadow-xs space-y-6">
             <div>
               <span className="text-[13px] font-bold uppercase tracking-wider text-amber-800 bg-amber-100/80 px-2.5 py-0.5 rounded-full border border-amber-300">
                 शास्त्रीय परिभाषा
@@ -671,7 +671,7 @@ export default function PuranaItihasaTaxonomyView({ onSelectReaderText }) {
                 {UPAPURANAS_DATA.map((up, idx) => (
                   <div
                     key={up.id || idx}
-                    className="p-3 rounded-xl border border-stone-200 bg-[#FFF6E0] text-xs font-devanagari space-y-1"
+                    className="p-3 rounded-xl border border-stone-200 bg-[var(--veda-cream-150)] text-xs font-devanagari space-y-1"
                   >
                     <div className="font-bold text-amber-950">
                       {idx + 1}. {up.name} ({up.enName})

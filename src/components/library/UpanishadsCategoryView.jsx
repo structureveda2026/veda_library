@@ -317,7 +317,7 @@ export default function UpanishadsCategoryView({ isHindi = false }) {
   }, [isHindi]);
 
   return (
-    <div className="bg-[#FEF7E7] text-[#2A1A12] min-h-screen">
+    <div className="bg-[var(--veda-cream-100)] text-[var(--veda-ink-900)] min-h-screen">
       {/* 1 & 2. Full-bleed Upanishads Banner matching reference mockup */}
       <section className="relative overflow-hidden bg-[linear-gradient(90deg,#FAF0D9_0%,#F4E4C3_48%,#EAD3A8_100%)] border-b border-[#E3D3B3]">
         {/* Desktop/Tablet right-side artwork with seamless multi-stop alpha blend */}
@@ -340,29 +340,22 @@ export default function UpanishadsCategoryView({ isHindi = false }) {
             className="w-full h-full object-cover object-right"
           />
         </div>
-        {/* Mobile soft vignette artwork in top-right corner */}
-        <div
-          className="md:hidden absolute top-0 right-0 w-[42%] h-[155px] pointer-events-none"
-          style={{
-            maskImage:
-              "radial-gradient(ellipse at 82% 42%, rgba(0,0,0,0.92) 26%, rgba(0,0,0,0) 72%)",
-            WebkitMaskImage:
-              "radial-gradient(ellipse at 82% 42%, rgba(0,0,0,0.92) 26%, rgba(0,0,0,0) 72%)",
-          }}
-          aria-hidden="true"
-        >
+        {/* Mobile full-bleed artwork with light dark scrim matching Home hero */}
+        <div className="md:hidden absolute inset-0 pointer-events-none" aria-hidden="true">
           <img
             src={bannerUpanishadsHero}
             alt=""
             loading="eager"
             fetchPriority="high"
             decoding="sync"
-            className="w-full h-full object-cover object-right"
+            className="w-full h-full object-cover object-[72%_center]"
           />
+          <div className="absolute inset-0 bg-gradient-to-b from-black/52 via-black/42 to-black/58" />
         </div>
 
-        <div className="relative max-w-[1200px] mx-auto px-4 sm:px-6 pt-4 pb-7 sm:pt-6 sm:pb-10 md:min-h-[265px] flex flex-col justify-center">
+        <div className="relative max-w-[1200px] mx-auto px-4 sm:px-6 pt-3 pb-4 md:pt-6 md:pb-10 min-h-[195px] md:min-h-[265px] flex flex-col justify-center">
           <Breadcrumb
+            onDarkMobile
             items={[
               { label: isHindi ? "मुख्य पृष्ठ" : "Home", path: "/" },
               { label: isHindi ? "वेद पुस्तकालय" : "Library", path: "/library" },
@@ -370,19 +363,19 @@ export default function UpanishadsCategoryView({ isHindi = false }) {
             ]}
           />
 
-          <div className="mt-3 sm:mt-4">
-            <div className="max-w-[60%] sm:max-w-[56%] md:max-w-[400px] lg:max-w-[470px]">
-              <h1 className="font-serif text-[30px] sm:text-[42px] font-bold text-[#4B1F0A] leading-[1.2] tracking-[-0.01em]">
+          <div className="mt-2 md:mt-4">
+            <div className="max-w-full md:max-w-[400px] lg:max-w-[470px]">
+              <h1 className="font-serif text-[26px] sm:text-[42px] font-bold text-[var(--veda-cream-50)] md:text-[#4B1F0A] drop-shadow-[0_2px_6px_rgba(0,0,0,0.55)] md:drop-shadow-none leading-[1.2] tracking-[-0.01em]">
                 {isHindi ? "उपनिषद्" : "Upanishads"}
               </h1>
-              <p className="mt-2.5 text-[14px] sm:text-[15.5px] text-[#3A2A1E] leading-relaxed">
+              <p className="mt-1.5 md:mt-2.5 text-[13.5px] sm:text-[15.5px] text-white/95 md:text-[var(--veda-ink-700)] drop-shadow-[0_1px_3px_rgba(0,0,0,0.6)] md:drop-shadow-none leading-snug md:leading-relaxed">
                 {isHindi
                   ? "वेदों का दार्शनिक सार — सत्य, आत्मा (आत्मन्) और परम ब्रह्म के गहन ज्ञान का प्रामाणिक संग्रह।"
                   : "The Upanishads are the philosophical culmination of the Vedas, offering profound insights into the nature of reality, the Self (Atman), and the ultimate truth (Brahman)."}
               </p>
             </div>
 
-            <div className="mt-5 flex flex-col sm:flex-row sm:items-center gap-2.5 max-w-[520px]">
+            <div className="hidden md:flex mt-5 items-center gap-2.5 max-w-[520px]">
               <div className="relative flex-1">
                 <Search
                   className="w-4 h-4 text-[#8B7A68] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
@@ -394,7 +387,7 @@ export default function UpanishadsCategoryView({ isHindi = false }) {
                   onChange={(e) => updateUrlParams({ q: e.target.value, page: 1 })}
                   placeholder={isHindi ? "उपनिषदों में खोजें..." : "Search in Upanishads..."}
                   aria-label={isHindi ? "उपनिषदों में खोजें" : "Search in Upanishads"}
-                  className="w-full min-h-[44px] pl-10 pr-4 rounded-[10px] bg-[#FFFDF8] border border-[#E3D3B3] text-[14px] text-[#2A1A12] placeholder:text-[#8B7A68] shadow-[0_2px_8px_rgba(120,60,10,0.06)] focus:outline-none focus:ring-2 focus:ring-[#D9A441]"
+                  className="w-full min-h-[44px] pl-10 pr-4 rounded-[10px] bg-[#FFFDF8] border border-[#E3D3B3] text-[14px] text-[var(--veda-ink-900)] placeholder:text-[#8B7A68] shadow-[0_2px_8px_rgba(120,60,10,0.06)] focus:outline-none focus:ring-2 focus:ring-[var(--veda-gold-500)]"
                 />
               </div>
               <button
@@ -404,7 +397,7 @@ export default function UpanishadsCategoryView({ isHindi = false }) {
                     .getElementById("principal-upanishads")
                     ?.scrollIntoView({ behavior: "smooth" });
                 }}
-                className="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 rounded-[10px] bg-[#7E0F15] hover:bg-[#5A0A0F] text-white text-[14px] font-semibold shadow-xs transition-colors cursor-pointer border-0 shrink-0"
+                className="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 rounded-[10px] bg-[var(--veda-red-800)] hover:bg-[var(--veda-red-900)] text-white text-[14px] font-semibold shadow-xs transition-colors cursor-pointer border-0 shrink-0"
               >
                 <span>{isHindi ? "उपनिषद् देखें" : "Explore Upanishads"}</span>
                 <ArrowRight size={15} aria-hidden="true" />
@@ -414,13 +407,45 @@ export default function UpanishadsCategoryView({ isHindi = false }) {
         </div>
       </section>
 
+      {/* Mobile-only Search + Explore CTA placed below the hero banner */}
+      <div className="md:hidden bg-[var(--veda-surface)] border-b border-[#E3D3B3] px-4 py-3.5">
+        <div className="flex flex-col gap-2.5">
+          <div className="relative">
+            <Search
+              className="w-4 h-4 text-[#8B7A68] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
+              aria-hidden="true"
+            />
+            <input
+              type="search"
+              value={searchQuery}
+              onChange={(e) => updateUrlParams({ q: e.target.value, page: 1 })}
+              placeholder={isHindi ? "उपनिषदों में खोजें..." : "Search in Upanishads..."}
+              aria-label={isHindi ? "उपनिषदों में खोजें" : "Search in Upanishads"}
+              className="w-full min-h-[44px] pl-10 pr-4 rounded-[10px] bg-[#FFFDF8] border border-[#E3D3B3] text-[14px] text-[var(--veda-ink-900)] placeholder:text-[#8B7A68] shadow-[0_2px_8px_rgba(120,60,10,0.06)] focus:outline-none focus:ring-2 focus:ring-[var(--veda-gold-500)]"
+            />
+          </div>
+          <button
+            type="button"
+            onClick={() => {
+              document
+                .getElementById("principal-upanishads")
+                ?.scrollIntoView({ behavior: "smooth" });
+            }}
+            className="w-full inline-flex items-center justify-center gap-2 min-h-[44px] px-5 rounded-[10px] bg-[var(--veda-red-800)] hover:bg-[var(--veda-red-900)] text-white text-[14px] font-semibold shadow-xs transition-colors cursor-pointer border-0"
+          >
+            <span>{isHindi ? "उपनिषद् देखें" : "Explore Upanishads"}</span>
+            <ArrowRight size={15} aria-hidden="true" />
+          </button>
+        </div>
+      </div>
+
       {/* 3. Principal Upanishads Grid + Filter Chips + Search + URL Pagination */}
       <section
         id="principal-upanishads"
         className="max-w-[1200px] mx-auto px-4 sm:px-6 py-8 scroll-mt-20"
       >
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-6">
-          <h2 className="font-serif-title text-[24px] md:text-[28px] font-bold text-[#2A1A12]">
+          <h2 className="font-serif-title text-[24px] md:text-[28px] font-bold text-[var(--veda-ink-900)]">
             {isHindi ? "प्रमुख उपनिषद" : "Principal Upanishads"}
           </h2>
 
@@ -442,8 +467,8 @@ export default function UpanishadsCategoryView({ isHindi = false }) {
                     onClick={() => updateUrlParams({ veda: f.id, page: 1 })}
                     className={`px-3.5 py-1.5 rounded-full text-[13px] font-medium whitespace-nowrap transition-colors cursor-pointer border ${
                       active
-                        ? "bg-[#7E0F15] text-white border-[#7E0F15]"
-                        : "bg-[#FFFAF0] text-[#3A2A1E] border-[#E3D3B3] hover:border-[#B8893A]"
+                        ? "bg-[var(--veda-red-800)] text-white border-[var(--veda-red-800)]"
+                        : "bg-[#FFFAF0] text-[var(--veda-ink-700)] border-[#E3D3B3] hover:border-[#B8893A]"
                     }`}
                   >
                     {f.label}
@@ -452,8 +477,8 @@ export default function UpanishadsCategoryView({ isHindi = false }) {
               })}
             </div>
 
-            {/* Compact Search */}
-            <div className="relative w-full sm:w-[210px] shrink-0">
+            {/* Compact Search (desktop/tablet; mobile uses the strip right below hero) */}
+            <div className="hidden md:block relative w-full sm:w-[210px] shrink-0">
               <Search
                 size={15}
                 className="absolute left-3 top-1/2 -translate-y-1/2 text-[#6B5A4A]"
@@ -465,7 +490,7 @@ export default function UpanishadsCategoryView({ isHindi = false }) {
                 onChange={(e) => updateUrlParams({ q: e.target.value, page: 1 })}
                 placeholder={isHindi ? "उपनिषद खोजें..." : "Search Upanishads..."}
                 aria-label={isHindi ? "उपनिषद खोजें" : "Search Upanishads"}
-                className="w-full h-[36px] pl-9 pr-3 rounded-[8px] border border-[#E3D3B3] bg-[#FFFAF0] text-[13.5px] text-[#2A1A12] placeholder:text-[#8C7A68] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7E0F15]/25 focus:border-[#B8893A]"
+                className="w-full h-[36px] pl-9 pr-3 rounded-[8px] border border-[#E3D3B3] bg-[#FFFAF0] text-[13.5px] text-[var(--veda-ink-900)] placeholder:text-[#8C7A68] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--veda-red-800)]/25 focus:border-[#B8893A]"
               />
             </div>
           </div>
@@ -482,7 +507,7 @@ export default function UpanishadsCategoryView({ isHindi = false }) {
             <button
               type="button"
               onClick={() => updateUrlParams({ veda: "all", q: "", page: 1 })}
-              className="px-4 py-2 rounded-[8px] bg-[#7E0F15] text-white text-[13.5px] font-semibold cursor-pointer border-0"
+              className="px-4 py-2 rounded-[8px] bg-[var(--veda-red-800)] text-white text-[13.5px] font-semibold cursor-pointer border-0"
             >
               {isHindi ? "फ़िल्टर रीसेट करें" : "Reset Filters"}
             </button>
@@ -513,10 +538,10 @@ export default function UpanishadsCategoryView({ isHindi = false }) {
                     />
                   </div>
                   <div className="p-3 sm:p-4 pb-2">
-                    <h3 className="font-serif-title text-[15px] sm:text-[17px] font-bold text-[#2A1A12] group-hover:text-[#7E0F15] leading-snug">
+                    <h3 className="font-serif-title text-[15px] sm:text-[17px] font-bold text-[var(--veda-ink-900)] group-hover:text-[var(--veda-red-800)] leading-snug">
                       {isHindi ? item.name : item.enName}
                     </h3>
-                    <p className="font-devanagari text-[14.5px] font-semibold text-[#7E0F15] mt-0.5">
+                    <p className="font-devanagari text-[14.5px] font-semibold text-[var(--veda-red-800)] mt-0.5">
                       {isHindi ? item.enName : item.name}
                     </p>
                     <span className="inline-block mt-2 px-2.5 py-0.5 rounded-[6px] bg-[#F5E6C4] text-[#6B4A14] text-[12px] font-semibold">
@@ -528,7 +553,7 @@ export default function UpanishadsCategoryView({ isHindi = false }) {
                   </div>
                 </div>
                 <div className="px-3 sm:px-4 pb-3 sm:pb-4 pt-1 sm:pt-2">
-                  <span className="text-[13.5px] font-semibold text-[#7E0F15] group-hover:underline">
+                  <span className="text-[13.5px] font-semibold text-[var(--veda-red-800)] group-hover:underline">
                     {isHindi ? "पढ़ें →" : "Read →"}
                   </span>
                 </div>
@@ -550,8 +575,8 @@ export default function UpanishadsCategoryView({ isHindi = false }) {
                   onClick={() => updateUrlParams({ page: p })}
                   className={`w-10 h-10 rounded-[8px] text-[13.5px] font-semibold cursor-pointer border transition-colors ${
                     p === safePage
-                      ? "bg-[#7E0F15] text-white border-[#7E0F15]"
-                      : "bg-[#FFFAF0] text-[#3A2A1E] border-[#E3D3B3] hover:border-[#B8893A]"
+                      ? "bg-[var(--veda-red-800)] text-white border-[var(--veda-red-800)]"
+                      : "bg-[#FFFAF0] text-[var(--veda-ink-700)] border-[#E3D3B3] hover:border-[#B8893A]"
                   }`}
                 >
                   {p}
@@ -561,7 +586,7 @@ export default function UpanishadsCategoryView({ isHindi = false }) {
                 <button
                   type="button"
                   onClick={() => updateUrlParams({ page: safePage + 1 })}
-                  className="px-3 h-10 rounded-[8px] bg-[#FFFAF0] text-[#3A2A1E] border border-[#E3D3B3] hover:border-[#B8893A] text-[13.5px] font-medium cursor-pointer"
+                  className="px-3 h-10 rounded-[8px] bg-[#FFFAF0] text-[var(--veda-ink-700)] border border-[#E3D3B3] hover:border-[#B8893A] text-[13.5px] font-medium cursor-pointer"
                 >
                   {isHindi ? "अगला →" : "Next →"}
                 </button>
@@ -585,13 +610,13 @@ export default function UpanishadsCategoryView({ isHindi = false }) {
 
       {/* 5. The Four Mahavakyas */}
       <section className="max-w-[1200px] mx-auto px-4 sm:px-6 py-8">
-        <h2 className="font-serif-title text-[24px] md:text-[28px] font-bold text-[#2A1A12] mb-6">
+        <h2 className="font-serif-title text-[24px] md:text-[28px] font-bold text-[var(--veda-ink-900)] mb-6">
           {isHindi ? "चतुर्वेद के चार महावाक्य" : "The Four Mahavakyas"}
         </h2>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
           {/* Left Large Maroon Card: Tat Tvam Asi */}
-          <div className="lg:col-span-5 rounded-[12px] bg-[#7E0F15] text-white p-6 flex flex-col justify-between shadow-[0_2px_8px_rgba(60,30,10,0.12)] border border-[#5A0A0F]">
+          <div className="lg:col-span-5 rounded-[12px] bg-[var(--veda-red-800)] text-white p-6 flex flex-col justify-between shadow-[0_2px_8px_rgba(60,30,10,0.12)] border border-[var(--veda-red-900)]">
             <div className="text-center pt-2">
               <div className="font-devanagari text-[34px] md:text-[40px] font-bold text-[#F5D08A] leading-tight">
                 {tatTvamAsi.text}
@@ -608,14 +633,14 @@ export default function UpanishadsCategoryView({ isHindi = false }) {
                   title={
                     speechSupported
                       ? isPlayingMahavakya
-                        ? "Pause recitation"
-                        : "Play recitation"
-                      : "Audio coming soon"
+                        ? (isHindi ? "पाठ रोकें" : "Pause recitation")
+                        : (isHindi ? "पाठ सुनें" : "Play recitation")
+                      : (isHindi ? "इस ब्राउज़र में पाठ सुनने की सुविधा उपलब्ध नहीं है" : "Recitation is unavailable in this browser")
                   }
                   className={`inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-[13px] font-medium border transition-colors ${
                     speechSupported
-                      ? "bg-[#5A0A0F] hover:bg-[#45070B] text-white border-[#D9A441]/50 cursor-pointer"
-                      : "bg-[#5A0A0F]/60 text-white/60 border-white/20 cursor-not-allowed"
+                      ? "bg-[var(--veda-red-900)] hover:bg-[#45070B] text-white border-[var(--veda-gold-500)]/50 cursor-pointer"
+                      : "bg-[var(--veda-red-900)]/60 text-white/60 border-white/20 cursor-not-allowed"
                   }`}
                 >
                   {isPlayingMahavakya ? <Pause size={14} /> : <Play size={14} />}
@@ -628,7 +653,7 @@ export default function UpanishadsCategoryView({ isHindi = false }) {
                         : isHindi
                         ? "श्रवण करें"
                         : "Play Audio"
-                      : "Audio coming soon"}
+                      : (isHindi ? "ऑडियो उपलब्ध नहीं है" : "Audio unavailable")}
                   </span>
                 </button>
               </div>
@@ -652,15 +677,15 @@ export default function UpanishadsCategoryView({ isHindi = false }) {
                 className="rounded-[12px] border border-[#E3D3B3] bg-[#FFFAF0] p-5 flex flex-col justify-between text-center shadow-[0_1px_2px_rgba(60,30,10,0.06)]"
               >
                 <div>
-                  <div className="font-devanagari text-[22px] font-bold text-[#7E0F15] leading-snug">
+                  <div className="font-devanagari text-[22px] font-bold text-[var(--veda-red-800)] leading-snug">
                     {m.text}
                   </div>
-                  <div className="font-serif-title text-[16px] font-bold text-[#2A1A12] mt-1">
+                  <div className="font-serif-title text-[16px] font-bold text-[var(--veda-ink-900)] mt-1">
                     {m.enText}
                   </div>
                 </div>
                 <div className="mt-4 pt-3 border-t border-[#E3D3B3]/60 space-y-1">
-                  <p className="text-[13.5px] italic text-[#3A2A1E]">
+                  <p className="text-[13.5px] italic text-[var(--veda-ink-700)]">
                     {isHindi
                       ? m.meaning
                       : `"${m.meaning.match(/\(([^)]+)\)/)?.[1] || m.meaning}"`}
@@ -700,17 +725,17 @@ export default function UpanishadsCategoryView({ isHindi = false }) {
               </div>
               <div className="flex flex-col justify-between py-0.5">
                 <div>
-                  <h3 className="font-serif-title text-[18px] font-bold text-[#2A1A12] group-hover:text-[#7E0F15] leading-snug">
+                  <h3 className="font-serif-title text-[18px] font-bold text-[var(--veda-ink-900)] group-hover:text-[var(--veda-red-800)] leading-snug">
                     {art.title}
                   </h3>
-                  <p className="text-[13.5px] font-medium text-[#7E0F15] mt-0.5">
+                  <p className="text-[13.5px] font-medium text-[var(--veda-red-800)] mt-0.5">
                     {art.subtitle}
                   </p>
                   <p className="text-[13.5px] text-[#5C4938] mt-2 line-clamp-2 leading-relaxed">
                     {art.excerpt}
                   </p>
                 </div>
-                <span className="mt-3 inline-flex items-center gap-1 text-[13.5px] font-semibold text-[#7E0F15] group-hover:underline">
+                <span className="mt-3 inline-flex items-center gap-1 text-[13.5px] font-semibold text-[var(--veda-red-800)] group-hover:underline">
                   {isHindi ? "आलेख पढ़ें" : "Read Article"} <ArrowRight size={14} />
                 </span>
               </div>
@@ -721,7 +746,7 @@ export default function UpanishadsCategoryView({ isHindi = false }) {
 
       {/* 7. Related Scriptures (4 compact cards + single Also Read row) */}
       <section className="max-w-[1200px] mx-auto px-4 sm:px-6 py-8">
-        <h2 className="font-serif-title text-[24px] md:text-[28px] font-bold text-[#2A1A12] mb-5">
+        <h2 className="font-serif-title text-[24px] md:text-[28px] font-bold text-[var(--veda-ink-900)] mb-5">
           {isHindi ? "संबद्ध शास्त्र एवं परंपराएँ" : "Related Scriptures"}
         </h2>
 
@@ -734,17 +759,17 @@ export default function UpanishadsCategoryView({ isHindi = false }) {
                 to={rel.to}
                 className="group rounded-[12px] border border-[#E3D3B3] hover:border-[#B8893A] bg-[#FFFAF0] p-4 flex items-start gap-3.5 shadow-[0_1px_2px_rgba(60,30,10,0.06)] transition-colors"
               >
-                <div className="w-10 h-10 rounded-[8px] bg-[#F5E6C4] text-[#7E0F15] flex items-center justify-center shrink-0">
+                <div className="w-10 h-10 rounded-[8px] bg-[#F5E6C4] text-[var(--veda-red-800)] flex items-center justify-center shrink-0">
                   <Icon size={20} strokeWidth={1.75} />
                 </div>
                 <div>
-                  <h3 className="font-serif-title text-[16px] font-bold text-[#2A1A12] group-hover:text-[#7E0F15]">
+                  <h3 className="font-serif-title text-[16px] font-bold text-[var(--veda-ink-900)] group-hover:text-[var(--veda-red-800)]">
                     {rel.title}
                   </h3>
                   <p className="text-[13px] text-[#5C4938] mt-0.5 line-clamp-2">
                     {rel.desc}
                   </p>
-                  <span className="mt-1.5 inline-block text-[13px] font-semibold text-[#7E0F15] group-hover:underline">
+                  <span className="mt-1.5 inline-block text-[13px] font-semibold text-[var(--veda-red-800)] group-hover:underline">
                     {isHindi ? "देखें →" : "Explore →"}
                   </span>
                 </div>
@@ -755,25 +780,25 @@ export default function UpanishadsCategoryView({ isHindi = false }) {
 
         {/* Also read text-link row */}
         <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[13.5px] text-[#5C4938]">
-          <span className="font-semibold text-[#2A1A12]">
+          <span className="font-semibold text-[var(--veda-ink-900)]">
             {isHindi ? "यह भी पढ़ें:" : "Also read:"}
           </span>
-          <Link to="/library/veda/rigveda" className="text-[#7E0F15] hover:underline">
+          <Link to="/library/veda/rigveda" className="text-[var(--veda-red-800)] hover:underline">
             {isHindi ? "ऋग्वेद संहिता" : "Rigveda Samhita"}
           </Link>
           <span aria-hidden="true">·</span>
           <Link
             to="/library/upanishads/isha-upanishad"
-            className="text-[#7E0F15] hover:underline"
+            className="text-[var(--veda-red-800)] hover:underline"
           >
             {isHindi ? "ईशावास्योपनिषद्" : "Isha Upanishad"}
           </Link>
           <span aria-hidden="true">·</span>
-          <Link to="/library/purana-itihasa?tab=mahabharata" className="text-[#7E0F15] hover:underline">
+          <Link to="/library/purana-itihasa?tab=mahabharata" className="text-[var(--veda-red-800)] hover:underline">
             {isHindi ? "श्रीमद्भगवद्गीता" : "Bhagavad Gita"}
           </Link>
           <span aria-hidden="true">·</span>
-          <Link to="/library/brahmana" className="text-[#7E0F15] hover:underline">
+          <Link to="/library/brahmana" className="text-[var(--veda-red-800)] hover:underline">
             {isHindi ? "शतपथ ब्राह्मण" : "Shatapatha Brahmana"}
           </Link>
         </div>

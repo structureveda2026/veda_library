@@ -1,9 +1,10 @@
 import React, { useState, useEffect, lazy } from "react";
-import { useParams, useNavigate, Navigate } from "react-router-dom";
+import { useParams, useNavigate, Link, Navigate } from "react-router-dom";
 import GlobalLoading from "../components/common/GlobalLoading.jsx";
+import { useLanguage } from "../context/LanguageContext.jsx";
 import { getMantraById as getVedicMantraById } from "../data/vedicMantrasData.js";
 import { MANTRAS_STOTRAS_LIST } from "../data/mantraStotraData.js";
-import { CATEGORIES_DATA } from "../data/categoryTemplatesData.js";
+import { CATEGORIES_DATA } from "../data/templates/categoriesData.js";
 import VedicLibraryService from "../services/vedicLibraryService.js";
 
 const SubjectDetailPage = lazy(() => import("./SubjectDetailPage.jsx"));
@@ -12,6 +13,7 @@ const MantraStotraDetailPage = lazy(() => import("./MantraStotraDetailPage.jsx")
 
 export function VedaSuktaDeepLinkRoute() {
   const { subject, article } = useParams();
+  const { isHindi } = useLanguage();
   const navigate = useNavigate();
   const [resolved, setResolved] = useState(false);
 
@@ -42,24 +44,25 @@ export function VedaSuktaDeepLinkRoute() {
   }, [article, navigate, subject]);
 
   if (!resolved) {
-    return <GlobalLoading label="Loading Veda structure…" />;
+    return <GlobalLoading label={isHindi ? "वेद की संरचना लोड हो रही है…" : "Loading Veda structure…"} />;
   }
   return (
-    <main className="grid min-h-[55vh] place-items-center bg-[#FEF7E7] px-4 py-12 text-[#2A1A12]">
+    <div className="grid min-h-[55vh] place-items-center bg-[var(--veda-cream-100)] px-4 py-12 text-[var(--veda-ink-900)]">
       <section className="max-w-lg space-y-3 text-center" role="status">
-        <h1 className="font-serif text-2xl font-bold text-[#7E0F15]">Veda text not available</h1>
+        <h1 className="font-serif text-2xl font-bold text-[var(--veda-red-800)]">
+          {isHindi ? "यह पाठ उपलब्ध नहीं है" : "This text is unavailable"}
+        </h1>
         <p className="text-sm leading-6 text-[#5A4634]">
-          This section has no published reader content yet. Return to the Veda divisions to choose another section.
+          {isHindi ? "इस वेद के पाठों की सूची से कोई दूसरा पाठ चुनें।" : "Choose another text from this Veda's index."}
         </p>
-        <button
-          type="button"
-          onClick={() => navigate("/library/veda?veda=" + encodeURIComponent(subject))}
-          className="rounded-lg bg-[#7E0F15] px-4 py-2 text-sm font-bold text-white cursor-pointer"
+        <Link
+          to={`/library/veda/${encodeURIComponent(subject)}`}
+          className="inline-flex min-h-[44px] items-center rounded-lg bg-[var(--veda-red-800)] px-4 py-2 text-sm font-bold text-white"
         >
-          Back to Veda divisions
-        </button>
+          {isHindi ? "वेद की पाठ सूची देखें" : "Browse this Veda"}
+        </Link>
       </section>
-    </main>
+    </div>
   );
 }
 

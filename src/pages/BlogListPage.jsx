@@ -256,11 +256,11 @@ export default function BlogListPage() {
       return (
         <article
           key={b.id || b.slug}
-          className="group flex gap-4 rounded-[14px] border border-[#E3D3B3] bg-[#FFF9EF] p-3 sm:p-4 hover:border-[#D9A441] hover:shadow-[0_6px_18px_rgba(120,60,10,0.10)] transition-all"
+          className="group flex gap-4 rounded-[14px] border border-[#E3D3B3] bg-[var(--veda-surface)] p-3 sm:p-4 hover:border-[var(--veda-gold-500)] hover:shadow-[0_6px_18px_rgba(120,60,10,0.10)] transition-[color,background-color,border-color,box-shadow,transform]"
         >
           <Link
             to={articleHref(b)}
-            className="shrink-0 w-[96px] h-[96px] sm:w-[140px] sm:h-[104px] rounded-[10px] overflow-hidden bg-[#2A1A12]"
+            className="shrink-0 w-[96px] h-[96px] sm:w-[140px] sm:h-[104px] rounded-[10px] overflow-hidden bg-[var(--veda-ink-900)]"
           >
             <img
               src={cardImage(b)}
@@ -275,12 +275,12 @@ export default function BlogListPage() {
               {topicLabel(b.category, language)}
             </p>
             <Link to={articleHref(b)}>
-              <h3 className="mt-0.5 font-serif text-[17px] sm:text-[18px] font-bold text-[#7E0F15] leading-snug! line-clamp-2 group-hover:underline underline-offset-4">
+              <h3 className="mt-0.5 font-serif text-[17px] sm:text-[18px] font-bold text-[var(--veda-red-800)] leading-snug! line-clamp-2 group-hover:underline underline-offset-4">
                 {title}
               </h3>
             </Link>
             {excerpt && (
-              <p className="hidden sm:block mt-1 text-[14px] text-[#3A2A1E] line-clamp-1">
+              <p className="hidden sm:block mt-1 text-[14px] text-[var(--veda-ink-700)] line-clamp-1">
                 {excerpt}
               </p>
             )}
@@ -294,11 +294,11 @@ export default function BlogListPage() {
     return (
       <article
         key={b.id || b.slug}
-        className="group flex flex-col rounded-[16px] border border-[#E3D3B3] bg-[#FFF9EF] overflow-hidden shadow-[0_1px_2px_rgba(60,30,10,0.06)] hover:border-[#D9A441] hover:shadow-[0_10px_24px_rgba(120,60,10,0.12)] hover:-translate-y-0.5 transition-all duration-300"
+        className="group flex flex-col rounded-[16px] border border-[#E3D3B3] bg-[var(--veda-surface)] overflow-hidden shadow-[0_1px_2px_rgba(60,30,10,0.06)] hover:border-[var(--veda-gold-500)] hover:shadow-[0_10px_24px_rgba(120,60,10,0.12)] hover:-translate-y-0.5 transition-[color,background-color,border-color,box-shadow,transform] duration-300"
       >
         <Link
           to={articleHref(b)}
-          className="relative block aspect-[16/10] overflow-hidden bg-[#2A1A12]"
+          className="relative block aspect-[16/10] overflow-hidden bg-[var(--veda-ink-900)]"
         >
           <img
             src={cardImage(b)}
@@ -307,18 +307,18 @@ export default function BlogListPage() {
             loading="lazy"
             className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
           />
-          <span className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-[#FFF6E0] border border-[#D9A441] text-[#7E0F15] text-[12px] font-bold">
+          <span className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-[var(--veda-cream-150)] border border-[var(--veda-gold-500)] text-[var(--veda-red-800)] text-[12px] font-bold">
             {topicLabel(b.category, language)}
           </span>
         </Link>
         <div className="flex flex-col flex-1 p-4 sm:p-5">
           <Link to={articleHref(b)}>
-            <h3 className="font-serif text-[19px] font-bold text-[#7E0F15] leading-snug! line-clamp-2 group-hover:underline underline-offset-4">
+            <h3 className="font-serif text-[19px] font-bold text-[var(--veda-red-800)] leading-snug! line-clamp-2 group-hover:underline underline-offset-4">
               {title}
             </h3>
           </Link>
           {excerpt && (
-            <p className="mt-2 text-[14.5px] text-[#3A2A1E] leading-relaxed line-clamp-3">
+            <p className="mt-2 text-[14.5px] text-[var(--veda-ink-700)] leading-relaxed line-clamp-3">
               {excerpt}
             </p>
           )}
@@ -326,7 +326,7 @@ export default function BlogListPage() {
             <MetaRow blog={b} />
             <Link
               to={articleHref(b)}
-              className="shrink-0 inline-flex items-center gap-1 text-[14px] font-semibold text-[#7E0F15]"
+              className="shrink-0 inline-flex items-center gap-1 text-[14px] font-semibold text-[var(--veda-red-800)]"
             >
               {L("Read", "पढ़ें", "Padhen")}{" "}
               <ArrowRight
@@ -341,7 +341,7 @@ export default function BlogListPage() {
   };
 
   const FilterChip = ({ children, onClear }) => (
-    <span className="inline-flex items-center gap-1.5 pl-3 pr-1.5 py-1 rounded-full bg-[#FFF6E0] border border-[#D9A441] text-[13px] font-semibold text-[#7E0F15]">
+    <span className="inline-flex items-center gap-1.5 pl-3 pr-1.5 py-1 rounded-full bg-[var(--veda-cream-150)] border border-[var(--veda-gold-500)] text-[13px] font-semibold text-[var(--veda-red-800)]">
       {children}
       <button
         type="button"
@@ -378,7 +378,7 @@ export default function BlogListPage() {
   );
 
   return (
-    <div className="bg-[#FEF7E7] min-h-screen text-[#2A1A12]">
+    <div className="bg-[var(--veda-cream-100)] min-h-screen text-[var(--veda-ink-900)]">
       <SEO
         title={`${heroTitle} | Veda Library`}
         description={heroText}
@@ -397,10 +397,11 @@ export default function BlogListPage() {
             className="w-full h-full object-cover object-center"
           />
           <div className="hidden md:block absolute inset-0 bg-[linear-gradient(90deg,#FBEFD5_0%,rgba(251,239,213,0.85)_18%,rgba(251,239,213,0)_42%)]" />
-          <div className="md:hidden absolute inset-0 bg-[linear-gradient(180deg,rgba(251,239,213,0.92)_0%,rgba(251,239,213,0.78)_60%,rgba(251,239,213,0.58)_100%)]" />
+          <div className="md:hidden absolute inset-0 bg-gradient-to-b from-black/52 via-black/42 to-black/58" />
         </div>
-        <div className="relative max-w-[1200px] mx-auto px-4 sm:px-6 pt-5 pb-14 sm:pb-20">
+        <div className="relative max-w-[1200px] mx-auto px-4 sm:px-6 pt-3 pb-4 md:pt-5 md:pb-20 min-h-[195px] md:min-h-0 flex flex-col justify-center">
           <Breadcrumb
+            onDarkMobile
             items={
               currentCategory !== "All"
                 ? [
@@ -423,31 +424,31 @@ export default function BlogListPage() {
                   ]
             }
           />
-          <div className="mt-5 max-w-[600px]">
-            <h1 className="font-serif text-[30px] sm:text-[42px] font-bold text-[#7E0F15] leading-[1.08]! tracking-[-0.01em]">
+          <div className="mt-2.5 md:mt-5 max-w-[600px]">
+            <h1 className="font-serif text-[26px] sm:text-[42px] font-bold text-[var(--veda-cream-50)] md:text-[var(--veda-red-800)] drop-shadow-[0_2px_6px_rgba(0,0,0,0.55)] md:drop-shadow-none leading-[1.2] md:leading-[1.08] tracking-[-0.01em]">
               {currentCategory !== "All"
                 ? `${topicLabel(currentCategory, language)}`
                 : heroTitle}
             </h1>
             <div
-              className="mt-3 flex items-center gap-3 text-[#B8893A]"
+              className="hidden md:flex mt-3 items-center gap-3 text-[#B8893A]"
               aria-hidden="true"
             >
-              <span className="h-px w-12 bg-[#D9A441]" />
+              <span className="h-px w-12 bg-[var(--veda-gold-500)]" />
               <span>❦</span>
-              <span className="h-px w-12 bg-[#D9A441]" />
+              <span className="h-px w-12 bg-[var(--veda-gold-500)]" />
             </div>
-            <p className="mt-3 text-[15px] sm:text-[16.5px] text-[#3A2A1E] leading-relaxed">
+            <p className="mt-1.5 md:mt-3 text-[13.5px] sm:text-[16.5px] text-white/95 md:text-[var(--veda-ink-700)] drop-shadow-[0_1px_3px_rgba(0,0,0,0.6)] md:drop-shadow-none leading-snug md:leading-relaxed">
               {heroText}
             </p>
-            <p className="mt-2 font-devanagari text-[16px] font-semibold text-[#7E0F15]">
+            <p className="mt-1.5 md:mt-2 font-devanagari text-[15px] md:text-[16px] font-semibold text-[#FCE8B8] md:text-[var(--veda-red-800)] drop-shadow-[0_1px_4px_rgba(0,0,0,0.6)] md:drop-shadow-none">
               ॥ स्वाध्यायान्मा प्रमदः ॥
             </p>
 
             <form
               onSubmit={handleSearchSubmit}
               role="search"
-              className="mt-5 flex items-center gap-2.5"
+              className="hidden md:flex mt-5 items-center gap-2.5"
             >
               <div className="relative flex-1">
                 <Search
@@ -464,7 +465,7 @@ export default function BlogListPage() {
                     "लेख खोजें...",
                     "Lekh khojen...",
                   )}
-                  className="w-full min-h-[46px] pl-11 pr-10 rounded-[10px] bg-[#FFFDF8] border border-[#E3D3B3] text-[15px] text-[#2A1A12] placeholder:text-[#8B7A68] shadow-[0_2px_6px_rgba(120,60,10,0.06)] focus:outline-none focus:ring-2 focus:ring-[#D9A441] font-devanagari [&::-webkit-search-cancel-button]:hidden"
+                  className="w-full min-h-[46px] pl-11 pr-10 rounded-[10px] bg-[#FFFDF8] border border-[#E3D3B3] text-[15px] text-[var(--veda-ink-900)] placeholder:text-[#8B7A68] shadow-[0_2px_6px_rgba(120,60,10,0.06)] focus:outline-none focus:ring-2 focus:ring-[var(--veda-gold-500)] font-devanagari [&::-webkit-search-cancel-button]:hidden"
                 />
                 {searchInput && (
                   <button
@@ -475,7 +476,7 @@ export default function BlogListPage() {
                       "खोज साफ़ करें",
                       "Search saaf karen",
                     )}
-                    className="absolute right-2.5 top-1/2 -translate-y-1/2 w-7 h-7 inline-flex items-center justify-center rounded-full text-[#8B7A68] hover:text-[#2A1A12] cursor-pointer"
+                    className="absolute right-2.5 top-1/2 -translate-y-1/2 w-7 h-7 inline-flex items-center justify-center rounded-full text-[#8B7A68] hover:text-[var(--veda-ink-900)] cursor-pointer"
                   >
                     <X className="w-4 h-4" aria-hidden="true" />
                   </button>
@@ -483,7 +484,7 @@ export default function BlogListPage() {
               </div>
               <button
                 type="submit"
-                className="min-h-[46px] px-6 rounded-[10px] bg-[#7E0F15] hover:bg-[#5A0A0F] text-white text-[14px] font-semibold shadow-xs transition-colors cursor-pointer shrink-0"
+                className="min-h-[46px] px-6 rounded-[10px] bg-[var(--veda-red-800)] hover:bg-[var(--veda-red-900)] text-white text-[14px] font-semibold shadow-xs transition-colors cursor-pointer shrink-0"
               >
                 {L("Search", "खोजें", "Khojen")}
               </button>
@@ -491,6 +492,50 @@ export default function BlogListPage() {
           </div>
         </div>
       </section>
+
+      {/* Mobile-only Articles search bar placed below the hero banner */}
+      <div className="md:hidden bg-[var(--veda-surface)] border-b border-[#E3D3B3] px-4 py-3">
+        <form onSubmit={handleSearchSubmit} role="search" className="flex items-center gap-2">
+          <div className="relative flex-1">
+            <Search
+              className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4.5 h-4.5 text-[#8B7A68] pointer-events-none"
+              aria-hidden="true"
+            />
+            <input
+              type="search"
+              value={searchInput}
+              onChange={(e) => setSearchInput(e.target.value)}
+              aria-label={L("Search articles", "लेख खोजें", "Lekh khojen")}
+              placeholder={L(
+                "Search articles...",
+                "लेख खोजें...",
+                "Lekh khojen...",
+              )}
+              className="w-full min-h-[44px] pl-10 pr-9 rounded-[10px] bg-[#FFFDF8] border border-[#E3D3B3] text-[15px] text-[var(--veda-ink-900)] placeholder:text-[#8B7A68] shadow-[0_2px_6px_rgba(120,60,10,0.06)] focus:outline-none focus:ring-2 focus:ring-[var(--veda-gold-500)] font-devanagari [&::-webkit-search-cancel-button]:hidden"
+            />
+            {searchInput && (
+              <button
+                type="button"
+                onClick={handleClearSearch}
+                aria-label={L(
+                  "Clear search",
+                  "खोज साफ़ करें",
+                  "Search saaf karen",
+                )}
+                className="absolute right-2.5 top-1/2 -translate-y-1/2 w-7 h-7 inline-flex items-center justify-center rounded-full text-[#8B7A68] hover:text-[var(--veda-ink-900)] cursor-pointer"
+              >
+                <X className="w-4 h-4" aria-hidden="true" />
+              </button>
+            )}
+          </div>
+          <button
+            type="submit"
+            className="min-h-[44px] px-4 rounded-[10px] bg-[var(--veda-red-800)] hover:bg-[var(--veda-red-900)] text-white text-[14px] font-semibold shadow-xs transition-colors cursor-pointer shrink-0"
+          >
+            {L("Search", "खोजें", "Khojen")}
+          </button>
+        </form>
+      </div>
 
       {currentCategory === "All" &&
       !currentSearch &&
@@ -501,11 +546,11 @@ export default function BlogListPage() {
         <div className="max-w-[1200px] mx-auto px-4 sm:px-6 pb-10 sm:pb-12 space-y-10 sm:space-y-12">
           {/* FEATURED ARTICLE — lifts over the hero edge like the reference */}
           {featured && (
-            <div className="relative z-10 -mt-6 sm:-mt-10 rounded-[16px] border border-[#D9A441]/60 bg-[#FFF9EF] p-4 sm:p-5 shadow-[0_4px_16px_rgba(120,60,10,0.08)]">
+            <div className="relative z-10 mt-5 md:-mt-10 rounded-[16px] border border-[var(--veda-gold-500)]/60 bg-[var(--veda-surface)] p-4 sm:p-5 shadow-[0_4px_16px_rgba(120,60,10,0.08)]">
               <div className="grid grid-cols-1 md:grid-cols-12 gap-5 items-center">
                 <Link
                   to={articleHref(featured)}
-                  className="md:col-span-5 block aspect-[16/10] rounded-[12px] overflow-hidden bg-[#2A1A12]"
+                  className="md:col-span-5 block aspect-[16/10] rounded-[12px] overflow-hidden bg-[var(--veda-ink-900)]"
                 >
                   <img
                     src={cardImage(featured)}
@@ -519,12 +564,12 @@ export default function BlogListPage() {
                     {L("Featured Article", "विशेष आलेख", "Khaas Lekh")}
                   </span>
                   <Link to={articleHref(featured)}>
-                    <h2 className="mt-1.5 font-serif text-[22px] sm:text-[26px] font-bold text-[#7E0F15] leading-snug! hover:underline underline-offset-4">
+                    <h2 className="mt-1.5 font-serif text-[22px] sm:text-[26px] font-bold text-[var(--veda-red-800)] leading-snug! hover:underline underline-offset-4">
                       {pickField(featured, "title", language)}
                     </h2>
                   </Link>
                   {plainExcerpt(featured, language, 180) && (
-                    <p className="mt-2 text-[14.5px] text-[#3A2A1E] leading-relaxed line-clamp-3">
+                    <p className="mt-2 text-[14.5px] text-[var(--veda-ink-700)] leading-relaxed line-clamp-3">
                       {plainExcerpt(featured, language, 180)}
                     </p>
                   )}
@@ -538,7 +583,7 @@ export default function BlogListPage() {
                     </div>
                     <Link
                       to={articleHref(featured)}
-                      className="inline-flex items-center gap-2 min-h-[40px] px-5 rounded-[10px] bg-[#7E0F15] hover:bg-[#5A0A0F] text-white text-[13.5px] font-semibold transition-colors"
+                      className="inline-flex items-center gap-2 min-h-[40px] px-5 rounded-[10px] bg-[var(--veda-red-800)] hover:bg-[var(--veda-red-900)] text-white text-[13.5px] font-semibold transition-colors"
                     >
                       {L("Read Article", "लेख पढ़ें", "Lekh padhen")}
                       <ArrowRight className="w-4 h-4" aria-hidden="true" />
@@ -553,14 +598,14 @@ export default function BlogListPage() {
           <section>
             <div className="flex items-center justify-center gap-3 mb-5">
               <span
-                className="h-px flex-1 max-w-[80px] bg-gradient-to-r from-transparent to-[#D9A441]"
+                className="h-px flex-1 max-w-[80px] bg-gradient-to-r from-transparent to-[var(--veda-gold-500)]"
                 aria-hidden="true"
               />
-              <h2 className="font-serif text-[24px] sm:text-[26px] font-bold text-[#7E0F15] text-center">
+              <h2 className="font-serif text-[24px] sm:text-[26px] font-bold text-[var(--veda-red-800)] text-center">
                 {L("Explore Topics", "विषय खोजें", "Vishay Khojen")}
               </h2>
               <span
-                className="h-px flex-1 max-w-[80px] bg-gradient-to-l from-transparent to-[#D9A441]"
+                className="h-px flex-1 max-w-[80px] bg-gradient-to-l from-transparent to-[var(--veda-gold-500)]"
                 aria-hidden="true"
               />
             </div>
@@ -575,9 +620,9 @@ export default function BlogListPage() {
                       key={t.key}
                       type="button"
                       onClick={() => updateParams({ category: t.key })}
-                      className="group flex flex-col items-center text-center rounded-[14px] border border-[#E3D3B3] bg-[#FFF9EF] hover:border-[#D9A441] hover:-translate-y-0.5 hover:shadow-[0_10px_22px_rgba(120,60,10,0.12)] p-3 pb-4 shadow-[0_1px_4px_rgba(120,60,10,0.05)] transition-all cursor-pointer"
+                      className="group flex flex-col items-center text-center rounded-[14px] border border-[#E3D3B3] bg-[var(--veda-surface)] hover:border-[var(--veda-gold-500)] hover:-translate-y-0.5 hover:shadow-[0_10px_22px_rgba(120,60,10,0.12)] p-3 pb-4 shadow-[0_1px_4px_rgba(120,60,10,0.05)] transition-[color,background-color,border-color,box-shadow,transform] cursor-pointer"
                     >
-                      <span className="block w-[72px] h-[72px] sm:w-[84px] sm:h-[84px] rounded-full overflow-hidden ring-2 ring-[#E8C877] ring-offset-2 ring-offset-[#FFF9EF] bg-[#2A1A12]">
+                      <span className="block w-[72px] h-[72px] sm:w-[84px] sm:h-[84px] rounded-full overflow-hidden ring-2 ring-[#E8C877] ring-offset-2 ring-offset-[#FFF9EF] bg-[var(--veda-ink-900)]">
                         <img
                           src={t.image || DEFAULT_ARTICLE_IMAGE}
                           alt=""
@@ -585,7 +630,7 @@ export default function BlogListPage() {
                           className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
                         />
                       </span>
-                      <span className="mt-3 font-serif text-[14.5px] sm:text-[15px] font-bold text-[#7E0F15] leading-snug line-clamp-2">
+                      <span className="mt-3 font-serif text-[14.5px] sm:text-[15px] font-bold text-[var(--veda-red-800)] leading-snug line-clamp-2">
                         {t[language] || t.en}
                       </span>
                       {count > 0 && (
@@ -607,13 +652,13 @@ export default function BlogListPage() {
             {/* Latest Articles */}
             <section>
               <div className="flex items-center justify-between mb-3 pb-2 border-b border-[#E3D3B3]">
-                <h2 className="font-serif text-[21px] font-bold text-[#7E0F15]">
+                <h2 className="font-serif text-[21px] font-bold text-[var(--veda-red-800)]">
                   {L("Latest Articles", "नवीनतम आलेख", "Naye Lekh")}
                 </h2>
                 <button
                   type="button"
                   onClick={() => updateParams({ view: "all" })}
-                  className="inline-flex items-center gap-1 text-[13.5px] font-semibold text-[#7E0F15] hover:underline cursor-pointer"
+                  className="inline-flex items-center gap-1 text-[13.5px] font-semibold text-[var(--veda-red-800)] hover:underline cursor-pointer"
                 >
                   {L("View All", "सभी देखें", "Sabhi dekhen")}{" "}
                   <ArrowRight className="w-3.5 h-3.5" />
@@ -624,7 +669,7 @@ export default function BlogListPage() {
                   <Link
                     key={b.id || b.slug}
                     to={articleHref(b)}
-                    className="group flex items-center gap-3.5 rounded-[12px] border border-[#E3D3B3] bg-[#FFF9EF] p-2.5 hover:border-[#D9A441] hover:bg-[#FFFDF8] transition-all"
+                    className="group flex items-center gap-3.5 rounded-[12px] border border-[#E3D3B3] bg-[var(--veda-surface)] p-2.5 hover:border-[var(--veda-gold-500)] hover:bg-[#FFFDF8] transition-[color,background-color,border-color,box-shadow,transform]"
                   >
                     <img
                       src={cardImage(b)}
@@ -634,7 +679,7 @@ export default function BlogListPage() {
                       className="w-20 h-14 rounded-[8px] object-cover shrink-0 bg-[#F1E6CF]"
                     />
                     <div className="min-w-0 flex-1">
-                      <h3 className="font-serif text-[15.5px] font-bold text-[#7E0F15] leading-snug line-clamp-1 group-hover:underline">
+                      <h3 className="font-serif text-[15.5px] font-bold text-[var(--veda-red-800)] leading-snug line-clamp-1 group-hover:underline">
                         {pickField(b, "title", language)}
                       </h3>
                       <p className="mt-0.5 text-[12.5px] text-[#6B5A4A]">
@@ -650,7 +695,7 @@ export default function BlogListPage() {
             {/* Popular Articles */}
             <section>
               <div className="flex items-center justify-between mb-3 pb-2 border-b border-[#E3D3B3]">
-                <h2 className="font-serif text-[21px] font-bold text-[#7E0F15]">
+                <h2 className="font-serif text-[21px] font-bold text-[var(--veda-red-800)]">
                   {L("Popular Articles", "लोकप्रिय आलेख", "Lokpriya Lekh")}
                 </h2>
                 <button
@@ -658,7 +703,7 @@ export default function BlogListPage() {
                   onClick={() =>
                     updateParams({ view: "all", sort: "viewsCount" })
                   }
-                  className="inline-flex items-center gap-1 text-[13.5px] font-semibold text-[#7E0F15] hover:underline cursor-pointer"
+                  className="inline-flex items-center gap-1 text-[13.5px] font-semibold text-[var(--veda-red-800)] hover:underline cursor-pointer"
                 >
                   {L("View All", "सभी देखें", "Sabhi dekhen")}{" "}
                   <ArrowRight className="w-3.5 h-3.5" />
@@ -672,7 +717,7 @@ export default function BlogListPage() {
                     <Link
                       key={b.id || b.slug}
                       to={articleHref(b)}
-                      className="group flex items-center gap-3.5 rounded-[12px] border border-[#E3D3B3] bg-[#FFF9EF] p-2.5 hover:border-[#D9A441] hover:bg-[#FFFDF8] transition-all"
+                      className="group flex items-center gap-3.5 rounded-[12px] border border-[#E3D3B3] bg-[var(--veda-surface)] p-2.5 hover:border-[var(--veda-gold-500)] hover:bg-[#FFFDF8] transition-[color,background-color,border-color,box-shadow,transform]"
                     >
                       <img
                         src={cardImage(b)}
@@ -682,7 +727,7 @@ export default function BlogListPage() {
                         className="w-20 h-14 rounded-[8px] object-cover shrink-0 bg-[#F1E6CF]"
                       />
                       <div className="min-w-0 flex-1">
-                        <h3 className="font-serif text-[15.5px] font-bold text-[#7E0F15] leading-snug line-clamp-1 group-hover:underline">
+                        <h3 className="font-serif text-[15.5px] font-bold text-[var(--veda-red-800)] leading-snug line-clamp-1 group-hover:underline">
                           {pickField(b, "title", language)}
                         </h3>
                         <p className="mt-0.5 text-[12.5px] text-[#6B5A4A]">
@@ -697,12 +742,12 @@ export default function BlogListPage() {
           </div>
 
           {/* EXPLORE MORE — same band used across the library */}
-          <section className="relative overflow-hidden rounded-[16px] border border-[#D9A441]/60 bg-[linear-gradient(100deg,#FFF1D6_0%,#FFF9EF_55%,#FBE7BE_100%)] p-5 sm:p-7 flex flex-col sm:flex-row items-start sm:items-center gap-4 sm:gap-6 shadow-[0_4px_16px_rgba(120,60,10,0.08)]">
-            <span className="w-14 h-14 rounded-full bg-[#FFE9B0] border border-[#D9A441] text-[#7E0F15] inline-flex items-center justify-center shrink-0">
+          <section className="relative overflow-hidden rounded-[16px] border border-[var(--veda-gold-500)]/60 bg-[linear-gradient(100deg,#FFF1D6_0%,#FFF9EF_55%,#FBE7BE_100%)] p-5 sm:p-7 flex flex-col sm:flex-row items-start sm:items-center gap-4 sm:gap-6 shadow-[0_4px_16px_rgba(120,60,10,0.08)]">
+            <span className="w-14 h-14 rounded-full bg-[#FFE9B0] border border-[var(--veda-gold-500)] text-[var(--veda-red-800)] inline-flex items-center justify-center shrink-0">
               <BookOpen className="w-6 h-6" aria-hidden="true" />
             </span>
             <div className="flex-1 min-w-0">
-              <h2 className="font-serif text-[21px] sm:text-[24px] font-bold text-[#7E0F15] leading-snug">
+              <h2 className="font-serif text-[21px] sm:text-[24px] font-bold text-[var(--veda-red-800)] leading-snug">
                 {L(
                   "Explore More Sacred Knowledge",
                   "और शास्त्रीय ज्ञान खोजें",
@@ -719,7 +764,7 @@ export default function BlogListPage() {
             </div>
             <Link
               to="/library/vedas"
-              className="inline-flex items-center gap-2 min-h-[44px] px-6 rounded-[10px] bg-[#7E0F15] hover:bg-[#5A0A0F] text-white text-[14px] font-semibold transition-colors shrink-0"
+              className="inline-flex items-center gap-2 min-h-[44px] px-6 rounded-[10px] bg-[var(--veda-red-800)] hover:bg-[var(--veda-red-900)] text-white text-[14px] font-semibold transition-colors shrink-0"
             >
               {L("Browse Library", "पुस्तकालय देखें", "Library dekhen")}{" "}
               <ArrowRight className="w-4 h-4" aria-hidden="true" />
@@ -735,8 +780,8 @@ export default function BlogListPage() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
             {/* LEFT SIDEBAR: Categories + Elevate CTA */}
             <aside className="lg:col-span-3 space-y-5">
-              <div className="rounded-[14px] border border-[#E3D3B3] bg-[#FFF9EF] overflow-hidden shadow-[0_2px_8px_rgba(120,60,10,0.06)]">
-                <div className="bg-[#7E0F15] px-4 py-3 text-white font-serif text-[17px] font-bold">
+              <div className="rounded-[14px] border border-[#E3D3B3] bg-[var(--veda-surface)] overflow-hidden shadow-[0_2px_8px_rgba(120,60,10,0.06)]">
+                <div className="bg-[var(--veda-red-800)] px-4 py-3 text-white font-serif text-[17px] font-bold">
                   {L("Categories", "श्रेणियाँ", "Categories")}
                 </div>
                 <ul className="divide-y divide-[#F0DDB4]">
@@ -758,8 +803,8 @@ export default function BlogListPage() {
                           }
                           className={`w-full flex items-center justify-between gap-2 px-4 py-2.5 text-left text-[14px] transition-colors cursor-pointer ${
                             active
-                              ? "bg-[#FFF1D6] text-[#7E0F15] font-bold"
-                              : "text-[#3A2A1E] hover:bg-[#FFF6E0] hover:text-[#7E0F15] font-medium"
+                              ? "bg-[#FFF1D6] text-[var(--veda-red-800)] font-bold"
+                              : "text-[var(--veda-ink-700)] hover:bg-[var(--veda-cream-150)] hover:text-[var(--veda-red-800)] font-medium"
                           }`}
                         >
                           <span className="flex items-center gap-2.5 min-w-0">
@@ -785,11 +830,11 @@ export default function BlogListPage() {
                 </ul>
               </div>
 
-              <div className="rounded-[14px] border border-[#E3D3B3] bg-[#FFF6E0] p-5 text-center shadow-[0_1px_4px_rgba(120,60,10,0.05)]">
-                <span className="w-10 h-10 mx-auto rounded-full bg-[#FFE9B0] border border-[#D9A441] text-[#7E0F15] inline-flex items-center justify-center">
+              <div className="rounded-[14px] border border-[#E3D3B3] bg-[var(--veda-cream-150)] p-5 text-center shadow-[0_1px_4px_rgba(120,60,10,0.05)]">
+                <span className="w-10 h-10 mx-auto rounded-full bg-[#FFE9B0] border border-[var(--veda-gold-500)] text-[var(--veda-red-800)] inline-flex items-center justify-center">
                   <Flower2 className="w-5 h-5" aria-hidden="true" />
                 </span>
-                <h3 className="mt-3 font-serif text-[18px] font-bold text-[#7E0F15] leading-snug">
+                <h3 className="mt-3 font-serif text-[18px] font-bold text-[var(--veda-red-800)] leading-snug">
                   {L(
                     "Elevate Your Spiritual Journey",
                     "अपनी आध्यात्मिक यात्रा को आगे बढ़ाएँ",
@@ -805,7 +850,7 @@ export default function BlogListPage() {
                 </p>
                 <Link
                   to="/library/mantra-stotra"
-                  className="mt-4 inline-flex items-center gap-1.5 min-h-[38px] px-4 rounded-[8px] bg-[#7E0F15] hover:bg-[#5A0A0F] text-white text-[13px] font-semibold transition-colors"
+                  className="mt-4 inline-flex items-center gap-1.5 min-h-[38px] px-4 rounded-[8px] bg-[var(--veda-red-800)] hover:bg-[var(--veda-red-900)] text-white text-[13px] font-semibold transition-colors"
                 >
                   {L("Explore Now", "अभी देखें", "Abhi Dekhen")}{" "}
                   <ArrowRight className="w-3.5 h-3.5" />
@@ -816,7 +861,7 @@ export default function BlogListPage() {
             {/* RIGHT MAIN AREA: Toolbar + Cards Grid + Pagination */}
             <div className="lg:col-span-9 min-w-0">
               <div className="flex flex-wrap items-center gap-2 pb-4 border-b border-[#E3D3B3]">
-                <label className="inline-flex items-center gap-2 min-h-[38px] px-3 rounded-[8px] bg-[#FFF9EF] border border-[#E3D3B3] text-[13.5px]">
+                <label className="inline-flex items-center gap-2 min-h-[38px] px-3 rounded-[8px] bg-[var(--veda-surface)] border border-[#E3D3B3] text-[13.5px]">
                   <span className="text-[#6B5A4A]">
                     {L("Sort by:", "क्रम:", "Sort by:")}
                   </span>
@@ -833,7 +878,7 @@ export default function BlogListPage() {
                         { scroll: false },
                       )
                     }
-                    className="bg-transparent font-semibold text-[#7E0F15] focus:outline-none cursor-pointer"
+                    className="bg-transparent font-semibold text-[var(--veda-red-800)] focus:outline-none cursor-pointer"
                   >
                     {sortOptions.map((o) => (
                       <option key={o.id} value={o.id}>
@@ -865,7 +910,7 @@ export default function BlogListPage() {
                   </FilterChip>
                 )}
 
-                <div className="ml-auto inline-flex items-center p-1 rounded-[8px] bg-[#FFF6E0] border border-[#E3D3B3]">
+                <div className="ml-auto inline-flex items-center p-1 rounded-[8px] bg-[var(--veda-cream-150)] border border-[#E3D3B3]">
                   {[
                     {
                       id: "grid",
@@ -886,8 +931,8 @@ export default function BlogListPage() {
                       onClick={() => setViewMode(id)}
                       className={`w-8 h-8 inline-flex items-center justify-center rounded-[6px] transition-colors cursor-pointer ${
                         viewMode === id
-                          ? "bg-[#7E0F15] text-white"
-                          : "text-[#7E0F15] hover:bg-[#F7E5B7]"
+                          ? "bg-[var(--veda-red-800)] text-white"
+                          : "text-[var(--veda-red-800)] hover:bg-[#F7E5B7]"
                       }`}
                     >
                       <Icon className="w-4 h-4" aria-hidden="true" />
@@ -902,7 +947,7 @@ export default function BlogListPage() {
                     {[1, 2, 3, 4, 5, 6].map((k) => (
                       <div
                         key={k}
-                        className="rounded-[14px] border border-[#E3D3B3] bg-[#FFF9EF] overflow-hidden animate-pulse"
+                        className="rounded-[14px] border border-[#E3D3B3] bg-[var(--veda-surface)] overflow-hidden animate-pulse"
                       >
                         <div className="aspect-[16/10] bg-[#F1E6CF]" />
                         <div className="p-4 space-y-2.5">
@@ -913,14 +958,14 @@ export default function BlogListPage() {
                     ))}
                   </div>
                 ) : blogs.length === 0 ? (
-                  <div className="rounded-[16px] border border-dashed border-[#D9A441] bg-[#FFF9EF] px-6 py-12 text-center">
+                  <div className="rounded-[16px] border border-dashed border-[var(--veda-gold-500)] bg-[var(--veda-surface)] px-6 py-12 text-center">
                     <span
-                      className="font-serif text-[34px] text-[#D9A441]"
+                      className="font-serif text-[34px] text-[var(--veda-gold-500)]"
                       aria-hidden="true"
                     >
                       ॐ
                     </span>
-                    <h3 className="mt-2 font-serif text-[22px] font-bold text-[#7E0F15]">
+                    <h3 className="mt-2 font-serif text-[22px] font-bold text-[var(--veda-red-800)]">
                       {L(
                         "No articles match your search",
                         "आपकी खोज से कोई लेख नहीं मिला",
@@ -955,7 +1000,7 @@ export default function BlogListPage() {
                     type="button"
                     disabled={pagination.page <= 1}
                     onClick={() => updateParams({ page: pagination.page - 1 })}
-                    className="w-9 h-9 rounded-full bg-[#FFF9EF] border border-[#E3D3B3] inline-flex items-center justify-center text-[#7E0F15] hover:border-[#D9A441] disabled:opacity-40 cursor-pointer"
+                    className="w-9 h-9 rounded-full bg-[var(--veda-surface)] border border-[#E3D3B3] inline-flex items-center justify-center text-[var(--veda-red-800)] hover:border-[var(--veda-gold-500)] disabled:opacity-40 cursor-pointer"
                   >
                     <ChevronLeft className="w-4 h-4" aria-hidden="true" />
                   </button>
@@ -974,8 +1019,8 @@ export default function BlogListPage() {
                         onClick={() => updateParams({ page: p })}
                         className={`w-9 h-9 rounded-full text-[13.5px] font-semibold border cursor-pointer ${
                           pagination.page === p
-                            ? "bg-[#7E0F15] border-[#7E0F15] text-white"
-                            : "bg-[#FFF9EF] border-[#E3D3B3] text-[#7E0F15] hover:border-[#D9A441]"
+                            ? "bg-[var(--veda-red-800)] border-[var(--veda-red-800)] text-white"
+                            : "bg-[var(--veda-surface)] border-[#E3D3B3] text-[var(--veda-red-800)] hover:border-[var(--veda-gold-500)]"
                         }`}
                       >
                         {p}
@@ -986,7 +1031,7 @@ export default function BlogListPage() {
                     type="button"
                     disabled={pagination.page >= pagination.totalPages}
                     onClick={() => updateParams({ page: pagination.page + 1 })}
-                    className="w-9 h-9 rounded-full bg-[#FFF9EF] border border-[#E3D3B3] inline-flex items-center justify-center text-[#7E0F15] hover:border-[#D9A441] disabled:opacity-40 cursor-pointer"
+                    className="w-9 h-9 rounded-full bg-[var(--veda-surface)] border border-[#E3D3B3] inline-flex items-center justify-center text-[var(--veda-red-800)] hover:border-[var(--veda-gold-500)] disabled:opacity-40 cursor-pointer"
                   >
                     <ChevronRight className="w-4 h-4" aria-hidden="true" />
                   </button>

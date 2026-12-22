@@ -34,7 +34,7 @@ const RISHI_DEVATA_LIST = [
     roleHi: "मण्डल ७ · वरुण",
     roleEn: "Mandala 7 · Varuna",
     badge: "७",
-    ringClass: "from-[#D9A441] to-[#7E0F15]",
+    ringClass: "from-[var(--veda-gold-500)] to-[var(--veda-red-800)]",
     image: rishiVashishtha,
     path: "/scholars/vasishtha",
   },
@@ -56,7 +56,7 @@ const RISHI_DEVATA_LIST = [
     roleHi: "मण्डल ६ · इन्द्र",
     roleEn: "Mandala 6 · Indra",
     badge: "६",
-    ringClass: "from-[#D49B35] to-[#5A0A0F]",
+    ringClass: "from-[#D49B35] to-[var(--veda-red-900)]",
     image: rishiBharadwaja,
     path: "/scholars/bharadwaja",
   },
@@ -89,7 +89,7 @@ const RISHI_DEVATA_LIST = [
     roleHi: "देवता · यज्ञ",
     roleEn: "Devata · Fire",
     badge: "🔥",
-    ringClass: "from-[#F2994A] to-[#7E0F15]",
+    ringClass: "from-[#F2994A] to-[var(--veda-red-800)]",
     image: devataAgni,
     path: "/library/devata/agni",
   },
@@ -150,7 +150,7 @@ export default function RishiDevataSection() {
           type="button"
           onClick={() => scrollByAmount(-1)}
           aria-label={isHindi ? "पीछे स्क्रॉल करें" : "Scroll left"}
-          className="hidden md:inline-flex items-center justify-center min-w-[44px] min-h-[44px] rounded-full bg-[#FFF9EF] border border-[#D9A441] text-[#7E0F15] hover:bg-[#7E0F15] hover:text-white shadow-md absolute -left-3 top-1/2 -translate-y-1/2 z-20 transition-colors cursor-pointer"
+          className="hidden md:inline-flex items-center justify-center min-w-[44px] min-h-[44px] rounded-full bg-[var(--veda-surface)] border border-[var(--veda-gold-500)] text-[var(--veda-red-800)] hover:bg-[var(--veda-red-800)] hover:text-white shadow-md absolute -left-3 top-1/2 -translate-y-1/2 z-20 transition-colors cursor-pointer"
         >
           <ChevronLeft className="w-5 h-5" />
         </button>
@@ -164,13 +164,13 @@ export default function RishiDevataSection() {
             <Link
               key={item.id}
               to={item.path}
-              className="group shrink-0 snap-start flex flex-col items-center text-center focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7E0F15]/25 w-[96px] sm:w-[106px] min-h-[44px]"
+              className="group shrink-0 snap-start flex flex-col items-center text-center focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--veda-red-800)]/25 w-[96px] sm:w-[106px] min-h-[44px]"
             >
               <div className="relative">
                 <div
                   className={`w-[78px] h-[78px] rounded-full p-[3px] bg-gradient-to-b ${item.ringClass} shadow-[0_2px_8px_rgba(120,60,10,0.16)] group-hover:scale-105 transition-transform duration-200`}
                 >
-                  <div className="w-full h-full rounded-full overflow-hidden border-2 border-[#FFF9EF] bg-[#F5E8CE]">
+                  <div className="w-full h-full rounded-full overflow-hidden border-2 border-[var(--veda-surface)] bg-[var(--veda-cream-200)]">
                     <img
                       src={item.image}
                       alt={isHindi ? item.name : item.enName}
@@ -183,13 +183,13 @@ export default function RishiDevataSection() {
                 {/* Distinct Emblem Badge per Rishi / Devata */}
                 <span
                   aria-hidden="true"
-                  className="absolute -bottom-1 -right-1 w-7 h-7 rounded-full bg-[#7E0F15] border-2 border-[#FFF9EF] text-[#FFE4A0] text-[12px] font-bold flex items-center justify-center shadow-xs"
+                  className="absolute -bottom-1 -right-1 w-7 h-7 rounded-full bg-[var(--veda-red-800)] border-2 border-[var(--veda-surface)] text-[#FFE4A0] text-[12px] font-bold flex items-center justify-center shadow-xs"
                 >
                   {item.badge}
                 </span>
               </div>
 
-              <span className="mt-2 font-serif text-[14px] font-bold text-[#3A2A1E] group-hover:text-[#7E0F15] transition-colors leading-tight">
+              <span className="mt-2 font-serif text-[14px] font-bold text-[var(--veda-ink-700)] group-hover:text-[var(--veda-red-800)] transition-colors leading-tight">
                 {isHindi ? item.name : item.enName}
               </span>
               <span className="mt-0.5 text-[13px] text-[#6B5A48] leading-tight line-clamp-1">
@@ -202,7 +202,7 @@ export default function RishiDevataSection() {
         {/* Mobile Right Peek Gradient Hint */}
         <div
           aria-hidden="true"
-          className="md:hidden pointer-events-none absolute right-0 top-0 bottom-2 w-8 bg-gradient-to-l from-[#FEF7E7] to-transparent"
+          className="md:hidden pointer-events-none absolute right-0 top-0 bottom-2 w-8 bg-gradient-to-l from-[var(--veda-cream-100)] to-transparent"
         />
 
         {/* Desktop Right Scroll Arrow */}
@@ -210,7 +210,7 @@ export default function RishiDevataSection() {
           type="button"
           onClick={() => scrollByAmount(1)}
           aria-label={isHindi ? "आगे स्क्रॉल करें" : "Scroll right"}
-          className="hidden md:inline-flex items-center justify-center min-w-[44px] min-h-[44px] rounded-full bg-[#FFF9EF] border border-[#D9A441] text-[#7E0F15] hover:bg-[#7E0F15] hover:text-white shadow-md absolute -right-3 top-1/2 -translate-y-1/2 z-20 transition-colors cursor-pointer"
+          className="hidden md:inline-flex items-center justify-center min-w-[44px] min-h-[44px] rounded-full bg-[var(--veda-surface)] border border-[var(--veda-gold-500)] text-[var(--veda-red-800)] hover:bg-[var(--veda-red-800)] hover:text-white shadow-md absolute -right-3 top-1/2 -translate-y-1/2 z-20 transition-colors cursor-pointer"
         >
           <ChevronRight className="w-5 h-5" />
         </button>

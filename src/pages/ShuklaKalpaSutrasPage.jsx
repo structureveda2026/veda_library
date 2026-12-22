@@ -179,25 +179,25 @@ export default function ShuklaKalpaSutrasPage() {
     : "Browse the Kalpa Sutra categories and brief descriptions associated with the Shukla Yajurveda.";
 
   return (
-    <div className="min-h-screen bg-[#FEF7E7] text-[#2A1A12]">
+    <div className="min-h-screen bg-[var(--veda-cream-100)] text-[var(--veda-ink-900)]">
       <SEO title={`${pageTitle} | Veda Library`} description={pageDescription} />
 
       <div className="mx-auto max-w-[1200px] px-4 py-6 sm:px-6">
         <nav aria-label="Breadcrumb" className="mb-5 flex flex-wrap items-center gap-2 text-[13px] font-medium text-[#6B5A4A]">
-          <Link to="/" className="hover:text-[#7E0F15] transition-colors">{isHindi ? "मुख्य पृष्ठ" : "Home"}</Link>
+          <Link to="/" className="hover:text-[var(--veda-red-800)] transition-colors">{isHindi ? "मुख्य पृष्ठ" : "Home"}</Link>
           <span className="text-[#B8893A]" aria-hidden="true">›</span>
-          <Link to="/library/veda" className="hover:text-[#7E0F15] transition-colors">{isHindi ? "वेद" : "Vedas"}</Link>
+          <Link to="/library/veda" className="hover:text-[var(--veda-red-800)] transition-colors">{isHindi ? "वेद" : "Vedas"}</Link>
           <span className="text-[#B8893A]" aria-hidden="true">›</span>
-          <Link to="/library/veda/yajurveda" className="hover:text-[#7E0F15] transition-colors">{isHindi ? "यजुर्वेद" : "Yajurveda"}</Link>
+          <Link to="/library/veda/yajurveda" className="hover:text-[var(--veda-red-800)] transition-colors">{isHindi ? "यजुर्वेद" : "Yajurveda"}</Link>
           <span className="text-[#B8893A]" aria-hidden="true">›</span>
-          <span className="font-bold text-[#7E0F15]">{isHindi ? "शुक्ल यजुर्वेद के कल्प-सूत्र" : "Shukla Yajurveda Kalpa Sutras"}</span>
+          <span className="font-bold text-[var(--veda-red-800)]">{isHindi ? "शुक्ल यजुर्वेद के कल्प-सूत्र" : "Shukla Yajurveda Kalpa Sutras"}</span>
         </nav>
 
         <header className="mb-7 border-b border-[#E3D3B3] pb-5">
-          <p className="mb-1.5 text-[12px] font-bold uppercase tracking-[0.16em] text-[#7E0F15]">
+          <p className="mb-1.5 text-[12px] font-bold uppercase tracking-[0.16em] text-[var(--veda-red-800)]">
             {isHindi ? "वेदाङ्ग • कल्प" : "VEDĀṄGA • KALPA"}
           </p>
-          <h1 className="font-serif-title text-[30px] font-bold leading-tight text-[#2A1A12] sm:text-[38px]">{pageTitle}</h1>
+          <h1 className="font-serif-title text-[30px] font-bold leading-tight text-[var(--veda-ink-900)] sm:text-[38px]">{pageTitle}</h1>
           <p className="mt-2 max-w-3xl text-[14.5px] leading-relaxed text-[#5C4938] sm:text-[15.5px]">
             {isHindi
               ? "सूत्र का प्रकार चुनें, फिर सूची से ग्रंथ चुनें। अभी ग्रंथ-सूची और संक्षिप्त परिचय उपलब्ध हैं।"
@@ -206,15 +206,15 @@ export default function ShuklaKalpaSutrasPage() {
         </header>
 
         {loadError && (
-          <p role="status" className="mb-4 rounded-[10px] border border-[#E3D3B3] bg-[#FFFAF0] px-4 py-3 text-sm text-[#7E0F15]">
+          <p role="status" className="mb-4 rounded-[10px] border border-[#E3D3B3] bg-[#FFFAF0] px-4 py-3 text-sm text-[var(--veda-red-800)]">
             {loadError}
           </p>
         )}
 
         <div className="grid gap-6 lg:grid-cols-[270px_minmax(0,1fr)]">
           <aside className="rounded-[12px] border border-[#E3D3B3] bg-[#FFFAF0] p-4 shadow-[0_1px_2px_rgba(60,30,10,0.06)]">
-            <h2 className="mb-3 flex items-center gap-2 font-serif-title text-[16px] font-bold text-[#2A1A12]">
-              <Library className="h-4 w-4 text-[#7E0F15]" />
+            <h2 className="mb-3 flex items-center gap-2 font-serif-title text-[16px] font-bold text-[var(--veda-ink-900)]">
+              <Library className="h-4 w-4 text-[var(--veda-red-800)]" />
               {isHindi ? "सूत्र का प्रकार" : "Sutra category"}
             </h2>
             <div className="space-y-2">
@@ -236,8 +236,8 @@ export default function ShuklaKalpaSutrasPage() {
                     }}
                     className={`flex w-full items-center justify-between rounded-[8px] border px-3 py-2.5 text-left text-[14px] transition cursor-pointer ${
                       active
-                        ? "border-[#7E0F15] bg-[#7E0F15] text-white"
-                        : "border-[#E3D3B3] bg-[#FEF7E7] text-[#3A2A1E] hover:border-[#B8893A]"
+                        ? "border-[var(--veda-red-800)] bg-[var(--veda-red-800)] text-white"
+                        : "border-[#E3D3B3] bg-[var(--veda-cream-100)] text-[var(--veda-ink-700)] hover:border-[#B8893A]"
                     }`}
                   >
                     <span className="font-medium">{isHindi ? group.label : group.enLabel}</span>
@@ -263,8 +263,8 @@ export default function ShuklaKalpaSutrasPage() {
                         onClick={() => setSelectedEntryId(entry.id)}
                         className={`w-full rounded-[8px] px-3 py-2 text-left text-sm transition cursor-pointer ${
                           active
-                            ? "bg-[#7E0F15] text-white"
-                            : "text-[#3A2A1E] hover:bg-[#F5E6C4]/60"
+                            ? "bg-[var(--veda-red-800)] text-white"
+                            : "text-[var(--veda-ink-700)] hover:bg-[#F5E6C4]/60"
                         }`}
                       >
                         <span className="block font-medium">{isHindi ? entry.name : entry.enName}</span>
@@ -276,19 +276,19 @@ export default function ShuklaKalpaSutrasPage() {
                   })}
                 </div>
               ) : (
-                <p className="rounded-[8px] bg-[#FEF7E7] px-3 py-2 text-sm text-[#6B5A4A]">
+                <p className="rounded-[8px] bg-[var(--veda-cream-100)] px-3 py-2 text-sm text-[#6B5A4A]">
                   {isHindi ? "इस प्रकार के ग्रंथ अभी Admin में नहीं जोड़े गए हैं।" : "No texts in this category have been added in Admin yet."}
                 </p>
               )}
             </div>
           </aside>
 
-          <main className="min-h-[360px] rounded-[12px] border border-[#E3D3B3] bg-[#FFFAF0] p-5 shadow-[0_1px_2px_rgba(60,30,10,0.06)] sm:p-7">
+          <div className="min-h-[360px] rounded-[12px] border border-[#E3D3B3] bg-[#FFFAF0] p-5 shadow-[0_1px_2px_rgba(60,30,10,0.06)] sm:p-7">
             <div className="mb-5 flex flex-wrap items-center gap-2">
               <span className="rounded-full bg-[#F5E6C4] px-3 py-1 text-xs font-semibold text-[#6B4A14]">
                 {isHindi ? activeGroup.label : activeGroup.enLabel}
               </span>
-              <span className="rounded-full border border-[#E3D3B3] bg-[#FEF7E7] px-3 py-1 text-xs font-medium text-[#5C4938]">
+              <span className="rounded-full border border-[#E3D3B3] bg-[var(--veda-cream-100)] px-3 py-1 text-xs font-medium text-[#5C4938]">
                 {isAdminData
                   ? isHindi ? "Admin सूची" : "Admin catalogue"
                   : isHindi ? "ग्रंथ सूची" : "Text catalogue"}
@@ -298,11 +298,11 @@ export default function ShuklaKalpaSutrasPage() {
             {selectedEntry ? (
               <>
                 <div className="flex items-start gap-3">
-                  <span className="mt-1 rounded-[10px] bg-[#F5E6C4] p-2.5 text-[#7E0F15]">
+                  <span className="mt-1 rounded-[10px] bg-[#F5E6C4] p-2.5 text-[var(--veda-red-800)]">
                     <ScrollText className="h-5 w-5" />
                   </span>
                   <div>
-                    <h2 className="font-serif-title text-2xl font-bold leading-snug text-[#2A1A12] sm:text-3xl">
+                    <h2 className="font-serif-title text-2xl font-bold leading-snug text-[var(--veda-ink-900)] sm:text-3xl">
                       {isHindi ? selectedEntry.name : selectedEntry.enName}
                     </h2>
                     <p className="mt-1 text-sm text-[#6B5A4A]">
@@ -310,7 +310,7 @@ export default function ShuklaKalpaSutrasPage() {
                     </p>
                   </div>
                 </div>
-                <p className="mt-6 max-w-2xl text-sm leading-7 text-[#3A2A1E] sm:text-base">
+                <p className="mt-6 max-w-2xl text-sm leading-7 text-[var(--veda-ink-700)] sm:text-base">
                   {isHindi ? activeGroup.description : activeGroup.enDescription}
                 </p>
                 {(selectedEntry.desc || selectedEntry.enDesc) && (
@@ -320,9 +320,9 @@ export default function ShuklaKalpaSutrasPage() {
                       : selectedEntry.enDesc || selectedEntry.desc}
                   </p>
                 )}
-                <div className="mt-8 rounded-[10px] border border-[#E3D3B3] bg-[#FEF7E7] p-4">
+                <div className="mt-8 rounded-[10px] border border-[#E3D3B3] bg-[var(--veda-cream-100)] p-4">
                   <div className="flex items-start gap-3">
-                    <BookOpen className="mt-0.5 h-5 w-5 shrink-0 text-[#7E0F15]" />
+                    <BookOpen className="mt-0.5 h-5 w-5 shrink-0 text-[var(--veda-red-800)]" />
                     <p className="text-sm leading-6 text-[#4A3828]">
                       {isHindi
                         ? "इस पृष्ठ पर अभी ग्रंथ-सूची और परिचय है। मूल सूत्र-पाठ, अनुवाद या श्रव्य पाठ उपलब्ध होने पर वे यहीं दिखेंगे।"
@@ -336,7 +336,7 @@ export default function ShuklaKalpaSutrasPage() {
                 <p>{isHindi ? "बाईं ओर से उपलब्ध ग्रंथ चुनें।" : "Select an available text from the left."}</p>
               </div>
             )}
-          </main>
+          </div>
 
         </div>
       </div>

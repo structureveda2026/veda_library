@@ -67,16 +67,16 @@ export default function ScriptureReaderPage({ onOpenSearch }) {
 
   if (!scriptureData) {
     return (
-      <div className="min-h-[75vh] bg-[#FEF7E7] flex items-center justify-center p-6 text-center">
-        <div className="max-w-lg bg-[#FFF9EF] rounded-2xl border border-[#E3D3B3] p-8 shadow-xs space-y-4">
-          <BookOpen className="w-12 h-12 text-[#D9A441] mx-auto opacity-70" />
-          <h1 className="font-serif text-2xl font-bold text-[#7E0F15]">
-            {isHindi ? "सामग्री शीघ्र आ रही है" : "Content coming soon"}
+      <div className="min-h-[75vh] bg-[var(--veda-cream-100)] flex items-center justify-center p-6 text-center">
+        <div className="max-w-lg bg-[var(--veda-surface)] rounded-2xl border border-[#E3D3B3] p-8 shadow-xs space-y-4">
+          <BookOpen className="w-12 h-12 text-[var(--veda-gold-500)] mx-auto opacity-70" />
+          <h1 className="font-serif text-2xl font-bold text-[var(--veda-red-800)]">
+            {isHindi ? "यह पाठ उपलब्ध नहीं है" : "This text is unavailable"}
           </h1>
           <p className="text-xs sm:text-sm text-[#6B5A4A] font-devanagari">
             {isHindi
-              ? `क्षमा करें, '${slug}' का डिजिटल वाचन संकलन अभी तैयार हो रहा है। कृपया नीचे दिए गए प्रमुख ग्रंथों में से चुनें:`
-              : `Content for '${slug}' is coming soon. Meanwhile, you can read one of these texts:`}
+              ? "नीचे दी गई सूची से कोई दूसरा ग्रंथ चुनें।"
+              : "Choose another text from the list below."}
           </p>
 
           <div className="flex flex-wrap gap-2 justify-center pt-2">
@@ -91,7 +91,7 @@ export default function ScriptureReaderPage({ onOpenSearch }) {
               <Link
                 key={item.id}
                 to={`/read/${item.id}`}
-                className="px-3 py-1.5 rounded-xl bg-[#FFF9EF] hover:bg-[#FFF6E0] border border-[#E3D3B3] hover:border-[#D9A441] text-xs font-bold text-[#2A1A12] transition-all shadow-2xs"
+                className="px-3 py-1.5 rounded-xl bg-[var(--veda-surface)] hover:bg-[var(--veda-cream-150)] border border-[#E3D3B3] hover:border-[var(--veda-gold-500)] text-xs font-bold text-[var(--veda-ink-900)] transition-[color,background-color,border-color,box-shadow,transform] shadow-2xs"
               >
                 {item.title}
               </Link>
@@ -101,7 +101,7 @@ export default function ScriptureReaderPage({ onOpenSearch }) {
           <div className="pt-3">
             <Link
               to="/library"
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#7E0F15] hover:bg-[#5A0A0F] text-white font-bold text-xs shadow-xs transition-colors"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[var(--veda-red-800)] hover:bg-[var(--veda-red-900)] text-white font-bold text-xs shadow-xs transition-colors"
             >
               <ArrowLeft className="w-3.5 h-3.5" />
               <span>{isHindi ? "पुस्तकालय मुख्य पृष्ठ" : "Back to Library Home"}</span>
@@ -156,7 +156,7 @@ export default function ScriptureReaderPage({ onOpenSearch }) {
   ];
 
   return (
-    <div className="min-h-screen bg-[#FEF7E7] pb-24 text-[#2A1A12]">
+    <div className="min-h-screen bg-[var(--veda-cream-100)] pb-24 text-[var(--veda-ink-900)]">
       <SEO
         title={seoTitle}
         description={seoDescription}
@@ -165,18 +165,18 @@ export default function ScriptureReaderPage({ onOpenSearch }) {
       />
 
       {/* 1. Breadcrumbs */}
-      <nav aria-label="Breadcrumb" className="bg-[#FFF9EF] border-b border-[#E3D3B3] py-3 px-4 sm:px-6 lg:px-8">
+      <nav aria-label="Breadcrumb" className="bg-[var(--veda-surface)] border-b border-[#E3D3B3] py-3 px-4 sm:px-6 lg:px-8">
         <div className="max-w-7xl mx-auto flex items-center gap-2 text-[13px] font-medium text-[#6B5A4A] flex-wrap">
-          <Link to="/" className="hover:text-[#7E0F15] transition-colors flex items-center gap-1 min-h-[32px]">
-            <Home className="w-3.5 h-3.5 text-[#D9A441]" />
+          <Link to="/" className="hover:text-[var(--veda-red-800)] transition-colors flex items-center gap-1 min-h-[32px]">
+            <Home className="w-3.5 h-3.5 text-[var(--veda-gold-500)]" />
             <span>{isHindi ? "होम" : "Home"}</span>
           </Link>
-          <span className="text-[#D9A441]">›</span>
-          <Link to={sectionInfo.to} className="hover:text-[#7E0F15] transition-colors min-h-[32px] inline-flex items-center">
+          <span className="text-[var(--veda-gold-500)]">›</span>
+          <Link to={sectionInfo.to} className="hover:text-[var(--veda-red-800)] transition-colors min-h-[32px] inline-flex items-center">
             {isHindi ? sectionInfo.hi : sectionInfo.en}
           </Link>
-          <span className="text-[#D9A441]">›</span>
-          <span className="text-[#7E0F15] font-semibold">{displayTitle}</span>
+          <span className="text-[var(--veda-gold-500)]">›</span>
+          <span className="text-[var(--veda-red-800)] font-semibold">{displayTitle}</span>
         </div>
       </nav>
 
@@ -184,11 +184,11 @@ export default function ScriptureReaderPage({ onOpenSearch }) {
       <section className="relative overflow-hidden text-white py-10 sm:py-14 px-4 sm:px-6 lg:px-8">
         <div className="absolute inset-0 z-0">
           <img src={bannerVedaHero} alt="" aria-hidden="true" className="w-full h-full object-cover object-center" />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#4A080C]/95 via-[#3A1A10]/75 to-[#2A1A12]/55" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#4A080C]/95 via-[#3A1A10]/75 to-[var(--veda-ink-900)]/55" />
         </div>
 
         <div className="relative z-10 max-w-4xl mx-auto text-center">
-          <span className="inline-flex items-center gap-1.5 text-[12px] font-semibold uppercase tracking-[0.14em] bg-[#D9A441] text-[#4A080C] px-3.5 py-1 rounded-full">
+          <span className="inline-flex items-center gap-1.5 text-[12px] font-semibold uppercase tracking-[0.14em] bg-[var(--veda-gold-500)] text-[#4A080C] px-3.5 py-1 rounded-full">
             <BookOpen className="w-3.5 h-3.5" />
             <span>{isHindi ? sectionInfo.hi : sectionInfo.en}</span>
           </span>
@@ -211,23 +211,23 @@ export default function ScriptureReaderPage({ onOpenSearch }) {
       </section>
 
       {/* 3. Key facts */}
-      <div className="bg-[#FEF7E7] border-b border-[#E3D3B3] py-4 px-4 sm:px-6 lg:px-8">
+      <div className="bg-[var(--veda-cream-100)] border-b border-[#E3D3B3] py-4 px-4 sm:px-6 lg:px-8">
         <dl className={`max-w-7xl mx-auto grid grid-cols-2 ${facts.length > 3 ? "lg:grid-cols-4" : facts.length === 3 ? "lg:grid-cols-3" : "lg:grid-cols-2"} gap-3`}>
           {facts.map((f) => (
-            <div key={f.en} className="p-3.5 rounded-xl bg-[#FFF9EF] border border-[#E3D3B3]">
+            <div key={f.en} className="p-3.5 rounded-xl bg-[var(--veda-surface)] border border-[#E3D3B3]">
               <dt className="text-[12px] font-semibold uppercase tracking-wider text-[#8A5A00]">
                 {isHindi ? f.hi : f.en}
               </dt>
-              <dd className="mt-1 font-semibold text-[#2A1A12] text-sm leading-snug font-devanagari">{f.value}</dd>
+              <dd className="mt-1 font-semibold text-[var(--veda-ink-900)] text-sm leading-snug font-devanagari">{f.value}</dd>
             </div>
           ))}
         </dl>
       </div>
 
       {/* 4. Main Scripture Reader Area */}
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-8">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-8">
         <ScriptureReaderView scripture={scriptureData} />
-      </main>
+      </div>
     </div>
   );
 }

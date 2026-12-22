@@ -117,8 +117,8 @@ const STEPS = [
 ];
 
 function Card({ children, className = "", to }) {
-  const cls = `block rounded-[16px] border border-[#E3D3B3] bg-[#FFF9EF] shadow-[0_2px_10px_rgba(120,60,10,0.06)] ${
-    to ? "hover:border-[#D9A441] hover:shadow-[0_8px_22px_rgba(120,60,10,0.12)] transition-all" : ""
+  const cls = `block rounded-[16px] border border-[#E3D3B3] bg-[var(--veda-surface)] shadow-[0_2px_10px_rgba(120,60,10,0.06)] ${
+    to ? "hover:border-[var(--veda-gold-500)] hover:shadow-[0_8px_22px_rgba(120,60,10,0.12)] transition-[color,background-color,border-color,box-shadow,transform]" : ""
   } ${className}`;
   return to ? <Link to={to} className={cls}>{children}</Link> : <div className={cls}>{children}</div>;
 }
@@ -169,7 +169,7 @@ export default function AboutPage() {
   ];
 
   return (
-    <div className="min-h-screen bg-[#FEF7E7] text-[#2A1A12]">
+    <div className="min-h-screen bg-[var(--veda-cream-100)] text-[var(--veda-ink-900)]">
       <SEO
         title={t("About Veda Structure — मिशन, शास्त्रीय दृष्टिकोण एवं अष्टादश विद्या परंपरा", "About Veda Structure — Mission, Scholarly Lineage & Indic Knowledge Systems")}
         description={t(
@@ -208,18 +208,18 @@ export default function AboutPage() {
               { icon: Target, title: t("हमारा लक्ष्य", "Our Mission"), text: t("प्रामाणिक वैदिक ज्ञान को सरल और सुलभ रूप में सुरक्षित, व्यवस्थित और साझा करना।", "To preserve, organise and share authentic Vedic knowledge in a simple and accessible way.") },
             ].map(({ icon: Icon, title, text }) => (
               <div key={title} className="flex gap-4 p-4 sm:p-5">
-                <span className="w-12 h-12 rounded-full bg-[#FFE9B0] text-[#7E0F15] inline-flex items-center justify-center shrink-0" aria-hidden="true"><Icon className="w-6 h-6" /></span>
+                <span className="w-12 h-12 rounded-full bg-[#FFE9B0] text-[var(--veda-red-800)] inline-flex items-center justify-center shrink-0" aria-hidden="true"><Icon className="w-6 h-6" /></span>
                 <div>
-                  <h2 className="font-serif text-[19px] font-bold text-[#7E0F15]">{title}</h2>
+                  <h2 className="font-serif text-[19px] font-bold text-[var(--veda-red-800)]">{title}</h2>
                   <p className="mt-1 text-[14.5px] text-[#4A3A2C] leading-relaxed">{text}</p>
                 </div>
               </div>
             ))}
             <div className="flex gap-4 p-4 sm:p-5">
-              <span className="w-12 h-12 rounded-full bg-[#FFE9B0] text-[#7E0F15] inline-flex items-center justify-center shrink-0" aria-hidden="true"><BookOpen className="w-6 h-6" /></span>
+              <span className="w-12 h-12 rounded-full bg-[#FFE9B0] text-[var(--veda-red-800)] inline-flex items-center justify-center shrink-0" aria-hidden="true"><BookOpen className="w-6 h-6" /></span>
               <div>
-                <h2 className="font-serif text-[19px] font-bold text-[#7E0F15]">{t("हम क्या देते हैं", "What We Offer")}</h2>
-                <ul className="mt-2 grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-1.5 text-[14.5px] text-[#3A2A1E]">
+                <h2 className="font-serif text-[19px] font-bold text-[var(--veda-red-800)]">{t("हम क्या देते हैं", "What We Offer")}</h2>
+                <ul className="mt-2 grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-1.5 text-[14.5px] text-[var(--veda-ink-700)]">
                   {[
                     t("मूल संस्कृत पाठ (देवनागरी)", "Original Sanskrit texts"),
                     t("अर्थ एवं व्याख्या", "Meaning & explanation"),
@@ -236,16 +236,16 @@ export default function AboutPage() {
           </Card>
           <div className="space-y-4">
             <Card className="p-4 sm:p-5">
-              <h2 className="flex items-center gap-2 font-serif text-[19px] font-bold text-[#7E0F15]"><Scale className="w-5 h-5" aria-hidden="true" />{t("हमारा दृष्टिकोण", "Our Approach")}</h2>
+              <h2 className="flex items-center gap-2 font-serif text-[19px] font-bold text-[var(--veda-red-800)]"><Scale className="w-5 h-5" aria-hidden="true" />{t("हमारा दृष्टिकोण", "Our Approach")}</h2>
               <p className="mt-1.5 text-[14.5px] text-[#4A3A2C] leading-relaxed">
                 {t("हम विद्वत और सम्मानपूर्ण दृष्टि अपनाते हैं — पारंपरिक ज्ञान के साथ आधुनिक अध्ययन साधन, ताकि पढ़ना सरल और समृद्ध हो।", "We follow a scholarly and respectful approach, combining traditional wisdom with modern learning tools for a richer reading experience.")}
               </p>
             </Card>
             <img src={bannerMantraSunrise} alt={t("सूर्योदय में मंदिर", "Temple at sunrise")} loading="lazy" className="w-full h-36 sm:h-40 object-cover rounded-2xl border border-[#E8D4A8]" />
             <Card className="p-4 sm:p-5">
-              <h2 className="font-serif text-[19px] font-bold text-[#7E0F15]">{t("हमारी प्रेरणा", "Our Inspiration")}</h2>
+              <h2 className="font-serif text-[19px] font-bold text-[var(--veda-red-800)]">{t("हमारी प्रेरणा", "Our Inspiration")}</h2>
               <blockquote className="mt-2">
-                <p className="font-shloka text-[18px] text-[#2A1A12]" lang="sa">तमसो मा ज्योतिर्गमय</p>
+                <p className="font-shloka text-[18px] text-[var(--veda-ink-900)]" lang="sa">तमसो मा ज्योतिर्गमय</p>
                 <p className="mt-1 text-[14.5px] italic text-[#4A3A2C]">{t("“अंधकार से प्रकाश की ओर ले चलो।”", "“Lead me from darkness to light.”")}</p>
                 <footer className="mt-1 text-[13px] text-[#8A5A00]">— {t("बृहदारण्यक उपनिषद् 1.3.28", "Brihadaranyaka Upanishad 1.3.28")}</footer>
               </blockquote>
@@ -272,19 +272,19 @@ export default function AboutPage() {
                 aria-expanded={openVidya === g.en}
                 className="sm:pointer-events-none w-full min-h-[44px] flex items-center gap-3 text-left"
               >
-                <span className="w-10 h-10 rounded-full bg-[#7E0F15] text-white font-bold inline-flex items-center justify-center" aria-hidden="true">
+                <span className="w-10 h-10 rounded-full bg-[var(--veda-red-800)] text-white font-bold inline-flex items-center justify-center" aria-hidden="true">
                   {isHindi ? g.n : g.nEn}
                 </span>
-                <h3 className="flex-1 font-serif text-[18px] font-bold text-[#7E0F15]">{isHindi ? g.hi : g.en}</h3>
+                <h3 className="flex-1 font-serif text-[18px] font-bold text-[var(--veda-red-800)]">{isHindi ? g.hi : g.en}</h3>
                 <ChevronDown
-                  className={`sm:hidden w-5 h-5 text-[#7E0F15] transition-transform ${openVidya === g.en ? "rotate-180" : ""}`}
+                  className={`sm:hidden w-5 h-5 text-[var(--veda-red-800)] transition-transform ${openVidya === g.en ? "rotate-180" : ""}`}
                   aria-hidden="true"
                 />
               </button>
               <ul className={`mt-4 space-y-2 ${openVidya === g.en ? "block" : "hidden"} sm:block`}>
                 {g.items.map(([nHi, dHi, nEn, dEn]) => (
                   <li key={nEn} className="text-[14px] leading-snug">
-                    <span className="font-semibold text-[#2A1A12]">{isHindi ? nHi : nEn}</span>
+                    <span className="font-semibold text-[var(--veda-ink-900)]">{isHindi ? nHi : nEn}</span>
                     <span className="text-[#6B5A4A]"> — {isHindi ? dHi : dEn}</span>
                   </li>
                 ))}
@@ -306,12 +306,12 @@ export default function AboutPage() {
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
           {VEDAS.map((v) => (
             <Card key={v.en} to={v.to} className="p-4 sm:p-5 group">
-              <h3 className="font-serif text-[19px] sm:text-[22px] font-bold text-[#7E0F15]">{isHindi ? v.hi : v.en}</h3>
+              <h3 className="font-serif text-[19px] sm:text-[22px] font-bold text-[var(--veda-red-800)]">{isHindi ? v.hi : v.en}</h3>
               <p className="mt-1 text-[14px] text-[#5A4636]">{isHindi ? v.sHi : v.sEn}</p>
               <p className="mt-3 text-[13px] text-[#6B5A4A]">
-                {t("ऋत्विक", "Priest")}: <span className="font-semibold text-[#2A1A12]">{v.priest}</span>
+                {t("ऋत्विक", "Priest")}: <span className="font-semibold text-[var(--veda-ink-900)]">{v.priest}</span>
               </p>
-              <span className="mt-4 inline-flex items-center gap-1 text-[14px] font-semibold text-[#7E0F15]">
+              <span className="mt-4 inline-flex items-center gap-1 text-[14px] font-semibold text-[var(--veda-red-800)]">
                 {t("पढ़ें", "Open")} <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
               </span>
             </Card>
@@ -319,9 +319,9 @@ export default function AboutPage() {
         </div>
         <ol className="mt-6 grid grid-cols-2 lg:grid-cols-4 gap-3">
           {STRATA.map((s) => (
-            <li key={s.en} className="rounded-[14px] border border-dashed border-[#D9A441] bg-[#FEF7E7] p-4">
+            <li key={s.en} className="rounded-[14px] border border-dashed border-[var(--veda-gold-500)] bg-[var(--veda-cream-100)] p-4">
               <span className="text-[12px] font-bold text-[#B8893A]">{s.num}</span>
-              <h3 className="font-semibold text-[#7E0F15] text-[16px]">{isHindi ? s.hi : s.en}</h3>
+              <h3 className="font-semibold text-[var(--veda-red-800)] text-[16px]">{isHindi ? s.hi : s.en}</h3>
               <p className="mt-1 text-[13.5px] text-[#4A3A2C] leading-relaxed line-clamp-3 sm:line-clamp-none">{isHindi ? s.dHi : s.dEn}</p>
             </li>
           ))}
@@ -342,8 +342,8 @@ export default function AboutPage() {
           {DARSHANAS.map((d) => (
             <Card key={d.en} className="p-5">
               <div className="flex items-start justify-between gap-3">
-                <h3 className="font-serif text-[19px] font-bold text-[#7E0F15]">{isHindi ? d.hi : d.en}</h3>
-                <span className="shrink-0 px-2.5 py-0.5 rounded-full bg-[#FFE9B0] text-[#7E0F15] text-[12px] font-semibold">
+                <h3 className="font-serif text-[19px] font-bold text-[var(--veda-red-800)]">{isHindi ? d.hi : d.en}</h3>
+                <span className="shrink-0 px-2.5 py-0.5 rounded-full bg-[#FFE9B0] text-[var(--veda-red-800)] text-[12px] font-semibold">
                   {isHindi ? d.rishi : d.rEn}
                 </span>
               </div>
@@ -367,7 +367,7 @@ export default function AboutPage() {
           {SOURCES.map((s) => (
             <Card key={s.en} className="p-4">
               <span className="block text-[12px] font-bold text-[#B8893A]">{isHindi ? s.tHi : s.tEn}</span>
-              <h3 className="mt-0.5 font-semibold text-[#7E0F15] text-[15.5px] leading-snug">{isHindi ? s.hi : s.en}</h3>
+              <h3 className="mt-0.5 font-semibold text-[var(--veda-red-800)] text-[15.5px] leading-snug">{isHindi ? s.hi : s.en}</h3>
               <p className="mt-1 text-[13px] sm:text-[13.5px] text-[#4A3A2C] leading-relaxed line-clamp-3 sm:line-clamp-none">{isHindi ? s.dHi : s.dEn}</p>
             </Card>
           ))}
@@ -379,10 +379,10 @@ export default function AboutPage() {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
           <div>
             <p className="text-[12.5px] font-bold uppercase tracking-wide text-[#B8893A]">{t("विद्वान एवं स्वयंसेवक", "Scholars & volunteers")}</p>
-            <h2 className="mt-2 font-serif text-[26px] sm:text-[32px] font-bold text-[#7E0F15] leading-tight">
+            <h2 className="mt-2 font-serif text-[26px] sm:text-[32px] font-bold text-[var(--veda-red-800)] leading-tight">
               {t("कोई भी असत्यापित सामग्री सीधे प्रकाशित नहीं होती", "Nothing unverified goes live")}
             </h2>
-            <p className="mt-3 text-[15.5px] text-[#3A2A1E] leading-relaxed">
+            <p className="mt-3 text-[15.5px] text-[var(--veda-ink-700)] leading-relaxed">
               {t(
                 "सभी आलेख, मंत्र और अनुवाद एक ५-चरणीय समीक्षा प्रक्रिया से होकर गुजरते हैं:",
                 "All submissions, translations and manuscript transcriptions pass through a 5-stage review:",
@@ -390,8 +390,8 @@ export default function AboutPage() {
             </p>
             <ol className="mt-4 flex flex-wrap gap-2">
               {STEPS.map(([hi, en], i) => (
-                <li key={en} className="inline-flex items-center gap-2 pl-1 pr-3 py-1 rounded-full bg-[#FFF9EF] border border-[#E3D3B3] text-[13.5px] font-semibold text-[#2A1A12]">
-                  <span className="w-6 h-6 rounded-full bg-[#7E0F15] text-white text-[12px] inline-flex items-center justify-center">{i + 1}</span>
+                <li key={en} className="inline-flex items-center gap-2 pl-1 pr-3 py-1 rounded-full bg-[var(--veda-surface)] border border-[#E3D3B3] text-[13.5px] font-semibold text-[var(--veda-ink-900)]">
+                  <span className="w-6 h-6 rounded-full bg-[var(--veda-red-800)] text-white text-[12px] inline-flex items-center justify-center">{i + 1}</span>
                   {isHindi ? hi : en}
                 </li>
               ))}
@@ -402,7 +402,7 @@ export default function AboutPage() {
                 t("निःशुल्क, सार्वभौमिक एवं सर्व-सुलभ डिजिटल ज्ञान का अधिकार", "Free, open access for practitioners, students and researchers"),
                 t("पाण्डुलिपि संरक्षण एवं दुर्लभ ग्रंथों का डिजिटलीकरण", "Digital preservation of rare manuscripts and commentaries"),
               ].map((x) => (
-                <li key={x} className="flex gap-2 text-[14.5px] text-[#3A2A1E]">
+                <li key={x} className="flex gap-2 text-[14.5px] text-[var(--veda-ink-700)]">
                   <CheckCircle2 className="w-5 h-5 text-[#2E7D32] shrink-0" aria-hidden="true" />
                   {x}
                 </li>
@@ -411,13 +411,13 @@ export default function AboutPage() {
             <div className="mt-6 flex flex-wrap gap-2">
               <Link
                 to="/contribute"
-                className="inline-flex items-center gap-2 min-h-[44px] px-5 rounded-full bg-[#7E0F15] hover:bg-[#5A0A0F] text-white text-[14px] font-semibold"
+                className="inline-flex items-center gap-2 min-h-[44px] px-5 rounded-full bg-[var(--veda-red-800)] hover:bg-[var(--veda-red-900)] text-white text-[14px] font-semibold"
               >
                 <HeartHandshake className="w-4 h-4" aria-hidden="true" /> {t("योगदान करें", "Contribute")}
               </Link>
               <Link
                 to="/scholars"
-                className="inline-flex items-center gap-2 min-h-[44px] px-5 rounded-full border border-[#D9A441] bg-[#FFF6E0] text-[#7E0F15] text-[14px] font-semibold hover:bg-[#F7E5B7]"
+                className="inline-flex items-center gap-2 min-h-[44px] px-5 rounded-full border border-[var(--veda-gold-500)] bg-[var(--veda-cream-150)] text-[var(--veda-red-800)] text-[14px] font-semibold hover:bg-[#F7E5B7]"
               >
                 <Users className="w-4 h-4" aria-hidden="true" /> {t("विद्वान मंडल", "Scholars & editors")}
               </Link>

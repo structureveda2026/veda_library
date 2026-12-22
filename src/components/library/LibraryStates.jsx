@@ -8,17 +8,17 @@ export function EmptyState({
   onAction,
 }) {
   return (
-    <div className="rounded-[12px] border border-[#E3D3B3] bg-[#FFF9EF] p-8 text-center max-w-lg mx-auto my-6">
-      <div className="w-11 h-11 rounded-full bg-[#FEF7E7] border border-[#E3D3B3] text-[#7E0F15] flex items-center justify-center mx-auto mb-3">
+    <div className="rounded-[12px] border border-[#E3D3B3] bg-[var(--veda-surface)] p-8 text-center max-w-lg mx-auto my-6">
+      <div className="w-11 h-11 rounded-full bg-[var(--veda-cream-100)] border border-[#E3D3B3] text-[var(--veda-red-800)] flex items-center justify-center mx-auto mb-3">
         <BookOpen className="w-5 h-5" />
       </div>
-      <h3 className="font-serif text-[19px] font-bold text-[#7E0F15]">{title}</h3>
+      <h3 className="font-serif text-[19px] font-bold text-[var(--veda-red-800)]">{title}</h3>
       <p className="text-[14px] text-[#6B5A4A] mt-1">{message}</p>
       {actionLabel && onAction && (
         <button
           type="button"
           onClick={onAction}
-          className="mt-4 px-5 py-2 rounded-[8px] bg-[#7E0F15] hover:bg-[#5A0A0F] text-white text-xs font-semibold transition-colors cursor-pointer"
+          className="mt-4 px-5 py-2 rounded-[8px] bg-[var(--veda-red-800)] hover:bg-[var(--veda-red-900)] text-white text-xs font-semibold transition-colors cursor-pointer"
         >
           {actionLabel}
         </button>
@@ -33,17 +33,17 @@ export function ErrorState({
   onRetry,
 }) {
   return (
-    <div className="rounded-[12px] border border-[#E3D3B3] bg-[#FFF9EF] p-8 text-center max-w-lg mx-auto my-6">
-      <div className="w-11 h-11 rounded-full bg-[#FEF7E7] border border-[#E3D3B3] text-[#7E0F15] flex items-center justify-center mx-auto mb-3">
+    <div className="rounded-[12px] border border-[#E3D3B3] bg-[var(--veda-surface)] p-8 text-center max-w-lg mx-auto my-6">
+      <div className="w-11 h-11 rounded-full bg-[var(--veda-cream-100)] border border-[#E3D3B3] text-[var(--veda-red-800)] flex items-center justify-center mx-auto mb-3">
         <AlertTriangle className="w-5 h-5" />
       </div>
-      <h3 className="font-serif text-[19px] font-bold text-[#7E0F15]">{title}</h3>
+      <h3 className="font-serif text-[19px] font-bold text-[var(--veda-red-800)]">{title}</h3>
       <p className="text-[14px] text-[#6B5A4A] mt-1">{message}</p>
       {onRetry && (
         <button
           type="button"
           onClick={onRetry}
-          className="mt-4 inline-flex items-center gap-1.5 px-5 py-2 rounded-[8px] bg-[#7E0F15] hover:bg-[#5A0A0F] text-white text-xs font-semibold transition-colors cursor-pointer"
+          className="mt-4 inline-flex items-center gap-1.5 px-5 py-2 rounded-[8px] bg-[var(--veda-red-800)] hover:bg-[var(--veda-red-900)] text-white text-xs font-semibold transition-colors cursor-pointer"
         >
           <RotateCcw className="w-3.5 h-3.5" />
           <span>Retry</span>
@@ -59,7 +59,7 @@ export function LoadingSkeleton({ rows = 4 }) {
       {Array.from({ length: rows }).map((_, idx) => (
         <div
           key={idx}
-          className="rounded-[12px] border border-[#E3D3B3] bg-[#FFF9EF] p-4 flex items-center justify-between gap-4 animate-pulse"
+          className="rounded-[12px] border border-[#E3D3B3] bg-[var(--veda-surface)] p-4 flex items-center justify-between gap-4 animate-pulse"
         >
           <div className="flex items-center gap-3 flex-1">
             <div className="w-12 h-12 rounded-[8px] bg-[#F1E6CF] shrink-0" />

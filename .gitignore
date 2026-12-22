@@ -59,6 +59,8 @@ coverage/
 
 # Local UI audit screenshots and mockups
 /.veda-audit/
+/test-results/
+/.playwright-mcp/
 
 # Agent Internal Guidelines & Memory
 .dev_docs/

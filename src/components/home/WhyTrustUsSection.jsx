@@ -55,20 +55,20 @@ export default function WhyTrustUsSection() {
           <Link
             key={id}
             to={path}
-            className="group rounded-[10px] border border-[#F1DDBB] bg-[#FFF9EF] hover:border-[#D9A441] p-4 shadow-[0_2px_8px_rgba(120,60,10,0.08)] transition-all flex flex-col justify-between gap-2.5"
+            className="group rounded-[10px] border border-[var(--veda-cream-300)] bg-[var(--veda-surface)] hover:border-[var(--veda-gold-500)] p-4 shadow-[0_2px_8px_rgba(120,60,10,0.08)] transition-[color,background-color,border-color,box-shadow] flex flex-col justify-between gap-2.5"
           >
             <div>
-              <div className="w-10 h-10 rounded-lg bg-[#FFF6E0] border border-[#F1DDBB] flex items-center justify-center text-[#7E0F15] mb-2.5">
+              <div className="w-10 h-10 rounded-lg bg-[var(--veda-cream-150)] border border-[var(--veda-cream-300)] flex items-center justify-center text-[var(--veda-red-800)] mb-2.5">
                 <Icon className="w-5 h-5" aria-hidden="true" />
               </div>
-              <h3 className="font-serif text-[16px] sm:text-[17px] font-bold text-[#7E0F15] leading-snug">
+              <h3 className="font-serif text-[16px] sm:text-[17px] font-bold text-[var(--veda-red-800)] leading-snug">
                 {isHindi ? titleHi : titleEn}
               </h3>
               <p className="text-[13.5px] text-[#5A4634] mt-1 leading-relaxed">
                 {isHindi ? descHi : descEn}
               </p>
             </div>
-            <span className="inline-flex items-center gap-1 text-[13px] font-semibold text-[#7E0F15]">
+            <span className="inline-flex items-center gap-1 text-[13px] font-semibold text-[var(--veda-red-800)]">
               <span>{t("home.readMoreBtn")}</span>
               <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
             </span>

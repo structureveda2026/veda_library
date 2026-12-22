@@ -126,12 +126,12 @@ export default function PopularMantrasSection() {
           return (
             <article
               key={item.id}
-              className="rounded-[10px] border border-[#F1DDBB] bg-[#FFF9EF] p-4 shadow-[0_2px_8px_rgba(120,60,10,0.08)] hover:border-[#D9A441] hover:shadow-[0_6px_16px_rgba(120,60,10,0.12)] transition-all flex flex-col justify-between gap-3"
+              className="rounded-[10px] border border-[var(--veda-cream-300)] bg-[var(--veda-surface)] p-4 shadow-[0_2px_8px_rgba(120,60,10,0.08)] hover:border-[var(--veda-gold-500)] hover:shadow-[0_6px_16px_rgba(120,60,10,0.12)] transition-[color,background-color,border-color,box-shadow] flex flex-col justify-between gap-3"
             >
               <div>
                 <div className="flex items-start justify-between gap-2">
                   <div>
-                    <h3 className="font-serif text-[18px] font-bold text-[#7E0F15] leading-snug">
+                    <h3 className="font-serif text-[18px] font-bold text-[var(--veda-red-800)] leading-snug">
                       {isHindi ? item.titleHi : item.titleEn}
                     </h3>
                     <p className="text-[13px] font-medium text-[#6B5A48] mt-0.5">
@@ -144,15 +144,15 @@ export default function PopularMantrasSection() {
                     aria-label={isPlaying ? t("home.pauseLabel") : t("home.audioLabel")}
                     className={`min-w-[44px] min-h-[44px] rounded-full flex items-center justify-center shrink-0 transition-colors cursor-pointer ${
                       isPlaying
-                        ? "bg-[#5A0A0F] text-white"
-                        : "bg-[#FFF6E0] border border-[#D9A441]/70 text-[#7E0F15] hover:bg-[#7E0F15] hover:text-white"
+                        ? "bg-[var(--veda-red-900)] text-white"
+                        : "bg-[var(--veda-cream-150)] border border-[var(--veda-gold-500)]/70 text-[var(--veda-red-800)] hover:bg-[var(--veda-red-800)] hover:text-white"
                     }`}
                   >
                     {isPlaying ? <Pause className="w-4 h-4 fill-current" /> : <Play className="w-4 h-4 fill-current ml-0.5" />}
                   </button>
                 </div>
 
-                <p className="mt-2.5 font-shloka text-[16px] font-semibold text-[#3A2A1E] leading-relaxed">
+                <p className="mt-2.5 font-shloka text-[16px] font-semibold text-[var(--veda-ink-700)] leading-relaxed">
                   {item.verse}
                 </p>
 
@@ -163,7 +163,7 @@ export default function PopularMantrasSection() {
                 )}
               </div>
 
-              <div className="pt-2.5 border-t border-[#F1DDBB] flex items-center justify-between gap-2">
+              <div className="pt-2.5 border-t border-[var(--veda-cream-300)] flex items-center justify-between gap-2">
                 <div className="text-[13px] text-[#5A4634] truncate">
                   <span>{isHindi ? `ऋषि: ${item.rishiHi}` : `Rishi: ${item.rishiEn}`}</span>
                   <span className="mx-1.5" aria-hidden="true">·</span>
@@ -171,7 +171,7 @@ export default function PopularMantrasSection() {
                 </div>
                 <Link
                   to={item.path}
-                  className="inline-flex items-center gap-1 min-h-[36px] px-3.5 py-1 rounded-full bg-[#7E0F15] hover:bg-[#5A0A0F] text-white text-[13px] font-semibold shrink-0 transition-colors"
+                  className="inline-flex items-center gap-1 min-h-[36px] px-3.5 py-1 rounded-full bg-[var(--veda-red-800)] hover:bg-[var(--veda-red-900)] text-white text-[13px] font-semibold shrink-0 transition-colors"
                 >
                   <span>{t("home.readMoreBtn")}</span>
                   <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
@@ -185,7 +185,7 @@ export default function PopularMantrasSection() {
       <div className="mt-4 text-center">
         <Link
           to="/library/mantra-stotra/all"
-          className="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-5 py-2 text-[14px] font-bold text-[#7E0F15] hover:underline"
+          className="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-5 py-2 text-[14px] font-bold text-[var(--veda-red-800)] hover:underline"
         >
           <span>{t("home.viewAllBtn")}</span>
           <ArrowRight className="w-4 h-4" aria-hidden="true" />

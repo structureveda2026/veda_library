@@ -1,4 +1,4 @@
-﻿import React, { useState, useMemo, useEffect } from "react";
+import React, { useState, useMemo, useEffect } from "react";
 import { useNavigate, Link, useSearchParams } from "react-router-dom";
 import SEO from "../common/SEO.jsx";
 import {
@@ -259,7 +259,7 @@ export default function KnowledgePage({ onNavigateHome }) {
   ];
 
   return (
-    <div className="bg-[#FEF7E7] min-h-screen text-[#2A1A12]">
+    <div className="bg-[var(--veda-cream-100)] min-h-screen text-[var(--veda-ink-900)]">
       <SEO
         title={searchQuery ? `"${searchQuery}" — खोज परिणाम | Veda Library` : "Browse Knowledge — ज्ञान अन्वेषण | Veda Library"}
         description="वेद, वेदाङ्ग, उपनिषद, दर्शन, धर्म, मंत्र, पूजा, ज्योतिष एवं पारंपरिक ज्ञान का संपूर्ण संरचित संग्रह।"
@@ -267,7 +267,7 @@ export default function KnowledgePage({ onNavigateHome }) {
         schema={searchSchema}
       />
       {/* 1. Warm Editorial Parchment Hero */}
-      <div className="relative bg-[#FEF7E7] text-[#2A1A12] py-6 sm:py-8 px-4 sm:px-6 lg:px-8 border-b border-[#E3D3B3] overflow-hidden">
+      <div className="relative bg-[var(--veda-cream-100)] text-[var(--veda-ink-900)] py-6 sm:py-8 px-4 sm:px-6 lg:px-8 border-b border-[#E3D3B3] overflow-hidden">
         <div className="absolute inset-0 z-0 pointer-events-none">
           <img
             src={bannerTempleGhat}
@@ -278,34 +278,34 @@ export default function KnowledgePage({ onNavigateHome }) {
         </div>
         <div className="relative z-10 max-w-7xl mx-auto">
           {/* Breadcrumb */}
-          <div className="flex items-center gap-2 text-[13px] font-medium text-[#FEF7E7]/85 mb-2">
+          <div className="flex items-center gap-2 text-[13px] font-medium text-[var(--veda-cream-100)]/85 mb-2">
             <Link
               to="/"
-              className="hover:text-[#7E0F15] transition-colors cursor-pointer flex items-center gap-1"
+              className="hover:text-[var(--veda-red-800)] transition-colors cursor-pointer flex items-center gap-1"
             >
-              <Home className="w-3.5 h-3.5 text-[#D9A441]" />
+              <Home className="w-3.5 h-3.5 text-[var(--veda-gold-500)]" />
               <span>{isHindi ? "होम" : "Home"}</span>
             </Link>
-            <span className="text-[#D9A441]">›</span>
+            <span className="text-[var(--veda-gold-500)]">›</span>
             <Link
               to="/library"
-              className="hover:text-[#7E0F15] transition-colors cursor-pointer"
+              className="hover:text-[var(--veda-red-800)] transition-colors cursor-pointer"
             >
               {isHindi ? "वेद लाइब्रेरी" : "Veda Library"}
             </Link>
-            <span className="text-[#D9A441]">›</span>
+            <span className="text-[var(--veda-gold-500)]">›</span>
             <span className="text-[#FFE9B0] font-bold">
               {isHindi ? "ज्ञान शाखाएँ" : "Knowledge Branches"}
             </span>
           </div>
 
-          <span className="inline-block text-[13px] font-bold uppercase tracking-wider bg-[#FFE9B0] text-[#7E0F15] border border-[#D9A441] px-3 py-0.5 rounded-full mb-2">
+          <span className="inline-block text-[13px] font-bold uppercase tracking-wider bg-[#FFE9B0] text-[var(--veda-red-800)] border border-[var(--veda-gold-500)] px-3 py-0.5 rounded-full mb-2">
             {isHindi ? "१२ ज्ञान शाखाएँ • वैदिक वर्गीकरण" : "12 branches of knowledge"}
           </span>
           <h1 className="font-serif text-3xl sm:text-4xl font-bold tracking-tight text-white mb-1.5 drop-shadow-md">
             {isHindi ? "ज्ञान शाखाओं का अन्वेषण" : "Explore Knowledge Branches"}
           </h1>
-          <p className="text-[14px] sm:text-[15px] text-[#FEF7E7]/95 font-devanagari max-w-2xl leading-relaxed">
+          <p className="text-[14px] sm:text-[15px] text-[var(--veda-cream-100)]/95 font-devanagari max-w-2xl leading-relaxed">
             {isHindi
               ? "वेद, वेदाङ्ग, उपनिषद, दर्शन, धर्म, मंत्र, पूजा, ज्योतिष, आयुर्वेद एवं पारंपरिक ज्ञान का संपूर्ण संरचित संग्रह।"
               : "Every part of the library in one place — Vedas, Vedangas, Upanishads, Darshanas, mantras and more. Pick a branch to start."}
@@ -314,17 +314,17 @@ export default function KnowledgePage({ onNavigateHome }) {
       </div>
 
       {/* 2. Sleek Horizontal Scrollable Filter Chips + Search Input */}
-      <div className="sticky top-16 z-30 bg-[#FEF7E7]/95 backdrop-blur-md border-b border-[#E3D3B3] py-2.5 px-4 sm:px-6 lg:px-8 shadow-xs">
+      <div className="sticky top-16 z-30 bg-[var(--veda-cream-100)]/95 backdrop-blur-md border-b border-[#E3D3B3] py-2.5 px-4 sm:px-6 lg:px-8 shadow-xs">
         <div className="max-w-7xl mx-auto flex flex-col md:flex-row md:items-center justify-between gap-3">
           {/* Filter Chips */}
           <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5 flex-1">
             <button
               type="button"
               onClick={() => setSelectedBranchId("all")}
-              className={`min-h-[44px] sm:min-h-0 px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-all cursor-pointer shrink-0 ${
+              className={`min-h-[44px] sm:min-h-0 px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-[color,background-color,border-color,box-shadow,transform] cursor-pointer shrink-0 ${
                 selectedBranchId === "all"
-                  ? "bg-[#7E0F15] text-white shadow-xs font-bold border border-[#D9A441]"
-                  : "bg-[#FFF9EF] text-[#6B5A4A] border border-[#E3D3B3] hover:border-[#D9A441] hover:text-[#2A1A12] hover:bg-[#FFF6E0]"
+                  ? "bg-[var(--veda-red-800)] text-white shadow-xs font-bold border border-[var(--veda-gold-500)]"
+                  : "bg-[var(--veda-surface)] text-[#6B5A4A] border border-[#E3D3B3] hover:border-[var(--veda-gold-500)] hover:text-[var(--veda-ink-900)] hover:bg-[var(--veda-cream-150)]"
               }`}
             >
               {isHindi ? "सभी १२ शाखाएँ" : "All 12 Branches"}
@@ -341,10 +341,10 @@ export default function KnowledgePage({ onNavigateHome }) {
                     setSelectedBranchId(b.id);
                     setOpenMobileBranchId(b.id);
                   }}
-                  className={`min-h-[44px] sm:min-h-0 px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-all cursor-pointer shrink-0 ${
+                  className={`min-h-[44px] sm:min-h-0 px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-[color,background-color,border-color,box-shadow,transform] cursor-pointer shrink-0 ${
                     isSelected
-                      ? "bg-[#7E0F15] text-white shadow-xs font-bold border border-[#D9A441]"
-                      : "bg-[#FFF9EF] text-[#6B5A4A] border border-[#E3D3B3] hover:border-[#D9A441] hover:text-[#2A1A12] hover:bg-[#FFF6E0]"
+                      ? "bg-[var(--veda-red-800)] text-white shadow-xs font-bold border border-[var(--veda-gold-500)]"
+                      : "bg-[var(--veda-surface)] text-[#6B5A4A] border border-[#E3D3B3] hover:border-[var(--veda-gold-500)] hover:text-[var(--veda-ink-900)] hover:bg-[var(--veda-cream-150)]"
                   }`}
                 >
                   {branchLabel}
@@ -355,19 +355,19 @@ export default function KnowledgePage({ onNavigateHome }) {
 
           {/* Quick Search */}
           <div className="relative min-w-[200px] sm:min-w-[260px] shrink-0">
-            <Search className="w-3.5 h-3.5 text-[#D9A441] absolute left-3 top-1/2 -translate-y-1/2" />
+            <Search className="w-3.5 h-3.5 text-[var(--veda-gold-500)] absolute left-3 top-1/2 -translate-y-1/2" />
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => handleSearchChange(e.target.value)}
               placeholder={isHindi ? "ज्ञान शाखा या विषय खोजें..." : "Search knowledge branch or topic..."}
-              className="w-full pl-8 pr-7 py-1.5 rounded-xl text-xs bg-[#FFF9EF] border border-[#E3D3B3] focus:border-[#D9A441] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7E0F15]/25 placeholder:text-[#6B5A4A]/60 font-devanagari shadow-xs text-[#2A1A12]"
+              className="w-full pl-8 pr-7 py-1.5 rounded-xl text-xs bg-[var(--veda-surface)] border border-[#E3D3B3] focus:border-[var(--veda-gold-500)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--veda-red-800)]/25 placeholder:text-[#6B5A4A]/60 font-devanagari shadow-xs text-[var(--veda-ink-900)]"
             />
             {searchQuery && (
               <button
                 type="button"
                 onClick={() => handleSearchChange("")}
-                className="min-h-[44px] min-w-[44px] sm:min-h-0 sm:min-w-0 inline-flex items-center justify-center p-1 text-[#6B5A4A] hover:text-[#2A1A12] absolute right-1 sm:right-2 top-1/2 -translate-y-1/2 cursor-pointer"
+                className="min-h-[44px] min-w-[44px] sm:min-h-0 sm:min-w-0 inline-flex items-center justify-center p-1 text-[#6B5A4A] hover:text-[var(--veda-ink-900)] absolute right-1 sm:right-2 top-1/2 -translate-y-1/2 cursor-pointer"
               >
                 <X className="w-3.5 h-3.5" />
               </button>
@@ -379,9 +379,9 @@ export default function KnowledgePage({ onNavigateHome }) {
       {/* 3. Main Content: Flowing Knowledge Sections */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-8 space-y-4 sm:space-y-6">
         {filteredBranches.length === 0 ? (
-          <div className="p-6 sm:p-8 text-center bg-[#FFF9EF] rounded-xl sm:rounded-2xl border border-[#E3D3B3] shadow-xs space-y-3">
-            <p className="font-serif text-lg font-bold text-[#2A1A12]">
-              {isHindi ? "खोजे गए शब्द के अनुसार कोई ज्ञान शाखा अथवा विषय नहीं मिला।" : "No knowledge branches or topics found matching your search."}
+          <div className="p-6 sm:p-8 text-center bg-[var(--veda-surface)] rounded-xl sm:rounded-2xl border border-[#E3D3B3] shadow-xs space-y-3">
+            <p className="font-serif text-lg font-bold text-[var(--veda-ink-900)]">
+              {isHindi ? "कोई ज्ञान शाखा या विषय नहीं मिला। दूसरे शब्द से खोजें।" : "No matching knowledge branches or topics. Try a different search term."}
             </p>
             <p className="text-xs text-[#6B5A4A] font-devanagari">
               {isHindi ? "कृपया भिन्न कीवर्ड टाइप करें या फ़िल्टर रीसेट करें।" : "Please try a different keyword or reset the filter."}
@@ -392,7 +392,7 @@ export default function KnowledgePage({ onNavigateHome }) {
                 setSelectedBranchId("all");
                 setSearchQuery("");
               }}
-              className="min-h-[44px] sm:min-h-0 inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#7E0F15] text-white text-xs font-bold shadow-xs hover:bg-[#5A0A0F] transition-colors cursor-pointer"
+              className="min-h-[44px] sm:min-h-0 inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[var(--veda-red-800)] text-white text-xs font-bold shadow-xs hover:bg-[var(--veda-red-900)] transition-colors cursor-pointer"
             >
               {isHindi ? "फ़िल्टर रीसेट करें" : "Reset Filter"}
             </button>
@@ -412,7 +412,7 @@ export default function KnowledgePage({ onNavigateHome }) {
               <section
                 key={branch.id}
                 id={branch.id}
-                className="bg-[#FFF9EF] px-2.5 sm:px-6 py-4 sm:py-5 rounded-xl sm:rounded-2xl border border-[#E3D3B3] shadow-xs space-y-4"
+                className="bg-[var(--veda-surface)] px-2.5 sm:px-6 py-4 sm:py-5 rounded-xl sm:rounded-2xl border border-[#E3D3B3] shadow-xs space-y-4"
               >
                 {/* Branch Header */}
                 <div className={`flex flex-col sm:flex-row sm:items-center justify-between gap-2 ${isMobileOpen ? "pb-3 sm:pb-4 border-b border-[#E3D3B3]" : "sm:pb-4 sm:border-b sm:border-[#E3D3B3]"}`}>
@@ -427,7 +427,7 @@ export default function KnowledgePage({ onNavigateHome }) {
                           {branch.subItems?.length || branch.cards.length} {isHindi ? "उप-विभाग" : "Sub-divisions"}
                         </span>
                       </div>
-                      <h2 className="font-serif text-2xl sm:text-3xl font-bold text-[#2A1A12]">
+                      <h2 className="font-serif text-2xl sm:text-3xl font-bold text-[var(--veda-ink-900)]">
                         {isHindi ? branch.hindiTitle : branch.title}
                       </h2>
                       <p className="text-xs sm:text-sm text-[#6B5A4A] font-devanagari mt-0.5">
@@ -443,7 +443,7 @@ export default function KnowledgePage({ onNavigateHome }) {
                       }
                       aria-expanded={isMobileOpen}
                       aria-label={isMobileOpen ? (isHindi ? "बंद करें" : "Collapse section") : (isHindi ? "खोलें" : "Expand section")}
-                      className="sm:hidden min-h-[44px] min-w-[44px] inline-flex items-center justify-center rounded-xl bg-[#FFF6E0] border border-[#E3D3B3] text-[#7E0F15] shrink-0 cursor-pointer"
+                      className="sm:hidden min-h-[44px] min-w-[44px] inline-flex items-center justify-center rounded-xl bg-[var(--veda-cream-150)] border border-[#E3D3B3] text-[var(--veda-red-800)] shrink-0 cursor-pointer"
                     >
                       <ChevronDown
                         className={`w-5 h-5 transition-transform duration-200 ${
@@ -458,7 +458,7 @@ export default function KnowledgePage({ onNavigateHome }) {
                       {subItemList.slice(0, 4).map((sub, idx) => (
                         <span
                           key={idx}
-                          className="px-2.5 py-0.5 rounded-md text-[13px] font-medium bg-[#FFF6E0] text-[#2A1A12] border border-[#E3D3B3]"
+                          className="px-2.5 py-0.5 rounded-md text-[13px] font-medium bg-[var(--veda-cream-150)] text-[var(--veda-ink-900)] border border-[#E3D3B3]"
                         >
                           {sub}
                         </span>
@@ -480,7 +480,7 @@ export default function KnowledgePage({ onNavigateHome }) {
                         <div role="button" tabIndex={0} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); e.currentTarget.click(); } }}
                           key={card.id}
                           onClick={() => handleCardClick(card.id)}
-                          className={`group p-3.5 sm:p-5 rounded-xl sm:rounded-2xl bg-[#FFF9EF] border border-[#E3D3B3] hover:border-[#D9A441] shadow-xs hover:shadow-sm hover:-translate-y-0.5 transition-all duration-300 ${
+                          className={`group p-3.5 sm:p-5 rounded-xl sm:rounded-2xl bg-[var(--veda-surface)] border border-[#E3D3B3] hover:border-[var(--veda-gold-500)] shadow-xs hover:shadow-sm hover:-translate-y-0.5 transition-[color,background-color,border-color,box-shadow,transform] duration-300 ${
                             cardIdx >= 6 && !isCardsExpanded ? "hidden sm:flex" : "flex"
                           } items-start gap-3 sm:gap-3.5 cursor-pointer`}
                         >
@@ -491,7 +491,7 @@ export default function KnowledgePage({ onNavigateHome }) {
                           {IconComponent ? (
                             <IconComponent className={`w-6 h-6 ${card.iconColor}`} />
                           ) : (
-                            <BookOpen className="w-5 h-5 text-[#D9A441]" />
+                            <BookOpen className="w-5 h-5 text-[var(--veda-gold-500)]" />
                           )}
                         </div>
 
@@ -499,7 +499,7 @@ export default function KnowledgePage({ onNavigateHome }) {
                         <div className="flex-1 min-w-0 flex flex-col justify-between min-h-[85px]">
                           <div>
                             <div className="flex items-center justify-between gap-1">
-                              <h3 className="font-serif text-base sm:text-lg font-bold text-[#2A1A12] group-hover:text-[#7E0F15] transition-colors truncate">
+                              <h3 className="font-serif text-base sm:text-lg font-bold text-[var(--veda-ink-900)] group-hover:text-[var(--veda-red-800)] transition-colors truncate">
                                 {cardTitle}
                               </h3>
                             </div>
@@ -512,7 +512,7 @@ export default function KnowledgePage({ onNavigateHome }) {
                             <span className="text-[13px] font-medium text-[#6B5A4A]">
                               {cardCount}
                             </span>
-                            <span className="text-[#2A1A12] group-hover:text-[#7E0F15] font-bold flex items-center gap-1 transition-colors">
+                            <span className="text-[var(--veda-ink-900)] group-hover:text-[var(--veda-red-800)] font-bold flex items-center gap-1 transition-colors">
                               {isHindi ? "अन्वेषण करें →" : "Explore →"}
                             </span>
                           </div>
@@ -532,7 +532,7 @@ export default function KnowledgePage({ onNavigateHome }) {
                             [branch.id]: !prev[branch.id],
                           }))
                         }
-                        className="min-h-[44px] px-5 py-2 rounded-xl bg-[#7E0F15] hover:bg-[#5A0A0F] text-white text-xs font-bold shadow-xs transition-colors cursor-pointer"
+                        className="min-h-[44px] px-5 py-2 rounded-xl bg-[var(--veda-red-800)] hover:bg-[var(--veda-red-900)] text-white text-xs font-bold shadow-xs transition-colors cursor-pointer"
                       >
                         {isCardsExpanded
                           ? (isHindi ? "कम दिखाएँ" : "Show less")
@@ -546,7 +546,7 @@ export default function KnowledgePage({ onNavigateHome }) {
                   {/* Related Tags */}
                   {relatedTagList && relatedTagList.length > 0 && (
                     <div className="pt-2 flex flex-wrap items-center gap-1.5 text-xs text-[#6B5A4A]">
-                      <span className="font-semibold text-[#2A1A12] text-[13px]">
+                      <span className="font-semibold text-[var(--veda-ink-900)] text-[13px]">
                         {isHindi ? "संबंधित विषय:" : "Related:"}
                       </span>
                       {relatedTagList.map((t) => (
@@ -554,7 +554,7 @@ export default function KnowledgePage({ onNavigateHome }) {
                           key={t}
                           type="button"
                           onClick={() => handleSearchChange(t)}
-                          className="min-h-[44px] sm:min-h-0 px-3 sm:px-2 py-1 sm:py-0.5 rounded-md bg-[#FFF6E0] text-[#6B5A4A] hover:bg-stone-100 hover:text-[#2A1A12] border border-[#E3D3B3] cursor-pointer transition-colors text-[13px]"
+                          className="min-h-[44px] sm:min-h-0 px-3 sm:px-2 py-1 sm:py-0.5 rounded-md bg-[var(--veda-cream-150)] text-[#6B5A4A] hover:bg-stone-100 hover:text-[var(--veda-ink-900)] border border-[#E3D3B3] cursor-pointer transition-colors text-[13px]"
                         >
                           #{t}
                         </button>
@@ -568,9 +568,9 @@ export default function KnowledgePage({ onNavigateHome }) {
         )}
 
         {/* Sacred Quote Card */}
-        <div className="relative rounded-xl sm:rounded-2xl overflow-hidden border border-[#D9A441]/50 shadow-xs bg-[#FFF9EF] p-5 sm:p-8 text-center">
+        <div className="relative rounded-xl sm:rounded-2xl overflow-hidden border border-[var(--veda-gold-500)]/50 shadow-xs bg-[var(--veda-surface)] p-5 sm:p-8 text-center">
           <div className="relative z-10 max-w-xl mx-auto space-y-2">
-            <span className="text-[13px] font-bold uppercase tracking-widest text-[#2A1A12] bg-[#7E0F15] text-white border border-[#D9A441] px-3 py-1 rounded-full shadow-xs">
+            <span className="text-[13px] font-bold uppercase tracking-widest text-[var(--veda-ink-900)] bg-[var(--veda-red-800)] text-white border border-[var(--veda-gold-500)] px-3 py-1 rounded-full shadow-xs">
               तैत्तिरीयोपनिषद्
             </span>
             <p className="font-devanagari text-lg sm:text-xl font-bold text-[#8A5A00]">
@@ -579,7 +579,7 @@ export default function KnowledgePage({ onNavigateHome }) {
             <p className="font-serif italic text-xs sm:text-sm text-[#6B5A4A]">
               "{SACRED_QUOTE.translation}"
             </p>
-            <span className="text-xs font-semibold text-[#2A1A12] block">
+            <span className="text-xs font-semibold text-[var(--veda-ink-900)] block">
               — {SACRED_QUOTE.source}
             </span>
           </div>

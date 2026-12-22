@@ -6,7 +6,7 @@ import React from "react";
  */
 
 // 1. Veda: Sacred open manuscript / palm-leaf grantha
-export function VedaIcon({ className = "w-7 h-7 text-[#D9A441]" }) {
+export function VedaIcon({ className = "w-7 h-7 text-[var(--veda-gold-500)]" }) {
   return (
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className={className}>
       <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
@@ -56,7 +56,7 @@ export function DarshanaIcon({ className = "w-7 h-7 text-indigo-700" }) {
 }
 
 // 5. Dharma: Meditating Yogi / Sacred Dhvaja
-export function DharmaIcon({ className = "w-7 h-7 text-[#D9A441]" }) {
+export function DharmaIcon({ className = "w-7 h-7 text-[var(--veda-gold-500)]" }) {
   return (
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className={className}>
       <circle cx="12" cy="6" r="3" />
@@ -94,7 +94,7 @@ export function PujaIcon({ className = "w-7 h-7 text-rose-700" }) {
 }
 
 // 8. Yagya: Sacred Havan Kund & Fire Altar
-export function YagyaIcon({ className = "w-7 h-7 text-[#D9A441]" }) {
+export function YagyaIcon({ className = "w-7 h-7 text-[var(--veda-gold-500)]" }) {
   return (
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className={className}>
       <polygon points="4 14 6 21 18 21 20 14 4 14" />
@@ -119,7 +119,7 @@ export function MantraIcon({ className = "w-7 h-7 text-purple-700" }) {
 }
 
 // 10. Jyotisha: 12-Ray Surya / Astrological Chakra
-export function JyotishaIcon({ className = "w-7 h-7 text-[#D9A441]" }) {
+export function JyotishaIcon({ className = "w-7 h-7 text-[var(--veda-gold-500)]" }) {
   return (
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className={className}>
       <circle cx="12" cy="12" r="4" fill="currentColor" opacity="0.15" />
@@ -188,7 +188,7 @@ export function StotraIcon({ className = "w-7 h-7 text-rose-700" }) {
 }
 
 // 15. Vastu: Architectural Vastu Purusha Mandala Grid
-export function VastuIcon({ className = "w-7 h-7 text-[#D9A441]" }) {
+export function VastuIcon({ className = "w-7 h-7 text-[var(--veda-gold-500)]" }) {
   return (
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className={className}>
       <rect x="3" y="3" width="18" height="18" rx="2" />
@@ -202,7 +202,7 @@ export function VastuIcon({ className = "w-7 h-7 text-[#D9A441]" }) {
 }
 
 // 16. Sanskrit: Sacred Devanagari Akshara Stylus
-export function SanskritIcon({ className = "w-7 h-7 text-[#D9A441]" }) {
+export function SanskritIcon({ className = "w-7 h-7 text-[var(--veda-gold-500)]" }) {
   return (
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className={className}>
       <path d="M4 6h16" strokeWidth="2" />
@@ -238,7 +238,7 @@ export function ResearchIcon({ className = "w-7 h-7 text-indigo-800" }) {
 }
 
 // 19. Tirtha: Sacred Temple Ghat & Water Sanctum
-export function TirthaIcon({ className = "w-7 h-7 text-[#D9A441]" }) {
+export function TirthaIcon({ className = "w-7 h-7 text-[var(--veda-gold-500)]" }) {
   return (
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className={className}>
       <path d="M12 2l3 5H9l3-5z" />
@@ -252,7 +252,7 @@ export function TirthaIcon({ className = "w-7 h-7 text-[#D9A441]" }) {
 }
 
 // 20. Brahmana: Sacred Liturgical Chalice / Yajna Altar Text
-export function BrahmanaIcon({ className = "w-7 h-7 text-[#D9A441]" }) {
+export function BrahmanaIcon({ className = "w-7 h-7 text-[var(--veda-gold-500)]" }) {
   return (
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className={className}>
       <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
@@ -275,7 +275,7 @@ export function AranyakaIcon({ className = "w-7 h-7 text-emerald-700" }) {
 }
 
 // 22. Upaveda: Applied Traditional Science / Bow & Healing Leaf
-export function UpavedaIcon({ className = "w-7 h-7 text-[#D9A441]" }) {
+export function UpavedaIcon({ className = "w-7 h-7 text-[var(--veda-gold-500)]" }) {
   return (
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className={className}>
       <path d="M6 3c0 7 4 11 11 11" strokeWidth="2" />
@@ -299,7 +299,7 @@ export function AgamaIcon({ className = "w-7 h-7 text-amber-700" }) {
 }
 
 // 24. Subhashita: Golden Wisdom Lotus / Radiant Speech
-export function SubhashitaIcon({ className = "w-7 h-7 text-[#D9A441]" }) {
+export function SubhashitaIcon({ className = "w-7 h-7 text-[var(--veda-gold-500)]" }) {
   return (
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className={className}>
       <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />

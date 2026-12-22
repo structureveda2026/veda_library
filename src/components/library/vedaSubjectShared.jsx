@@ -74,13 +74,13 @@ export function OrnateHeading({ title, subtitle, id, action }) {
   return (
     <div id={id} className="scroll-mt-32 mb-6 sm:mb-8">
       <div className="flex items-center justify-center gap-3 sm:gap-4">
-        <span className="hidden sm:block h-px w-16 md:w-28 bg-gradient-to-r from-transparent to-[#D9A441]" aria-hidden="true" />
-        <span className="text-[#D9A441] text-sm" aria-hidden="true">❖</span>
-        <h2 className="font-serif text-[24px] sm:text-[30px] font-bold text-[#7E0F15] text-center leading-tight">
+        <span className="hidden sm:block h-px w-16 md:w-28 bg-gradient-to-r from-transparent to-[var(--veda-gold-500)]" aria-hidden="true" />
+        <span className="text-[var(--veda-gold-500)] text-sm" aria-hidden="true">❖</span>
+        <h2 className="font-serif text-[24px] sm:text-[30px] font-bold text-[var(--veda-red-800)] text-center leading-tight">
           {title}
         </h2>
-        <span className="text-[#D9A441] text-sm" aria-hidden="true">❖</span>
-        <span className="hidden sm:block h-px w-16 md:w-28 bg-gradient-to-l from-transparent to-[#D9A441]" aria-hidden="true" />
+        <span className="text-[var(--veda-gold-500)] text-sm" aria-hidden="true">❖</span>
+        <span className="hidden sm:block h-px w-16 md:w-28 bg-gradient-to-l from-transparent to-[var(--veda-gold-500)]" aria-hidden="true" />
       </div>
       {subtitle && (
         <p className="mt-2 text-center text-[14px] sm:text-[15px] text-[#6B5A4A] max-w-2xl mx-auto leading-relaxed">
@@ -106,14 +106,14 @@ export function InPageNav({ items = [], label = "On this page" }) {
   return (
     <nav
       aria-label={label}
-      className="sticky top-[56px] lg:top-[64px] z-30 bg-[#FEF7E7]/95 backdrop-blur border-y border-[#E3D3B3]"
+      className="sticky top-[56px] lg:top-[64px] z-30 bg-[var(--veda-cream-100)]/95 backdrop-blur border-y border-[#E3D3B3]"
     >
       <div className="max-w-[1200px] mx-auto px-4 sm:px-6 flex gap-2 overflow-x-auto py-2.5 [scrollbar-width:none]">
         {items.map((it) => (
           <a
             key={it.href}
             href={it.href}
-            className="shrink-0 inline-flex items-center min-h-[36px] px-4 rounded-full border border-[#E3D3B3] bg-[#FFF9EF] text-[13.5px] font-semibold text-[#7E0F15] hover:border-[#B8893A] hover:bg-[#FFF1D6] transition-colors"
+            className="shrink-0 inline-flex items-center min-h-[36px] px-4 rounded-full border border-[#E3D3B3] bg-[var(--veda-surface)] text-[13.5px] font-semibold text-[var(--veda-red-800)] hover:border-[#B8893A] hover:bg-[#FFF1D6] transition-colors"
           >
             {it.label}
           </a>
@@ -127,7 +127,7 @@ export function GoldLink({ to, children, className = "" }) {
   return (
     <Link
       to={to}
-      className={`inline-flex items-center gap-1 text-[14px] font-semibold text-[#7E0F15] hover:underline underline-offset-4 ${className}`}
+      className={`inline-flex items-center gap-1 text-[14px] font-semibold text-[var(--veda-red-800)] hover:underline underline-offset-4 ${className}`}
     >
       {children} <ArrowRight className="w-4 h-4" aria-hidden="true" />
     </Link>
@@ -135,7 +135,7 @@ export function GoldLink({ to, children, className = "" }) {
 }
 
 export function PrimaryButton({ to, onClick, children, className = "" }) {
-  const cls = `inline-flex items-center justify-center gap-2 min-h-[44px] px-5 rounded-full bg-[#7E0F15] hover:bg-[#5A0A0F] text-white text-[14px] font-semibold shadow-sm transition-colors ${className}`;
+  const cls = `inline-flex items-center justify-center gap-2 min-h-[44px] px-5 rounded-full bg-[var(--veda-red-800)] hover:bg-[var(--veda-red-900)] text-white text-[14px] font-semibold shadow-sm transition-colors ${className}`;
   if (to) {
     return (
       <Link to={to} className={cls}>
@@ -152,7 +152,7 @@ export function PrimaryButton({ to, onClick, children, className = "" }) {
 
 export function SecondaryButton({ href, to, children }) {
   const cls =
-    "inline-flex items-center justify-center gap-2 min-h-[44px] px-5 rounded-full border border-[#D9A441] bg-[#FFF6E0] text-[#7E0F15] text-[14px] font-semibold hover:bg-[#F7E5B7] transition-colors";
+    "inline-flex items-center justify-center gap-2 min-h-[44px] px-5 rounded-full border border-[var(--veda-gold-500)] bg-[var(--veda-cream-150)] text-[var(--veda-red-800)] text-[14px] font-semibold hover:bg-[#F7E5B7] transition-colors";
   if (to) return <Link to={to} className={cls}>{children}</Link>;
   return <a href={href} className={cls}>{children}</a>;
 }
@@ -161,15 +161,15 @@ export function SecondaryButton({ href, to, children }) {
 export function SageAvatar({ image, name, sub, to }) {
   const inner = (
     <>
-      <span className="block w-[76px] h-[76px] sm:w-[84px] sm:h-[84px] rounded-full p-[3px] bg-gradient-to-br from-[#F4C95D] via-[#D9A441] to-[#9A6A1E] shadow-[0_4px_12px_rgba(120,60,10,0.18)] mx-auto">
+      <span className="block w-[76px] h-[76px] sm:w-[84px] sm:h-[84px] rounded-full p-[3px] bg-gradient-to-br from-[#F4C95D] via-[var(--veda-gold-500)] to-[#9A6A1E] shadow-[0_4px_12px_rgba(120,60,10,0.18)] mx-auto">
         <img
           src={image}
           alt={name}
           decoding="async"
-          className="w-full h-full rounded-full object-cover bg-[#F1E6CF] border-2 border-[#FFF9EF]"
+          className="w-full h-full rounded-full object-cover bg-[#F1E6CF] border-2 border-[var(--veda-surface)]"
         />
       </span>
-      <span className="mt-2 block font-serif text-[14.5px] font-bold text-[#2A1A12] leading-snug line-clamp-2">{name}</span>
+      <span className="mt-2 block font-serif text-[14.5px] font-bold text-[var(--veda-ink-900)] leading-snug line-clamp-2">{name}</span>
       {sub && <span className="mt-0.5 block text-[12.5px] text-[#6B5A4A] leading-snug line-clamp-2">{sub}</span>}
     </>
   );

@@ -28,7 +28,7 @@ import {
   Compass,
   Bookmark
 } from "lucide-react";
-import { CATEGORIES_DATA } from "../data/categoryTemplatesData.js";
+import { CATEGORIES_DATA } from "../data/templates/categoriesData.js";
 import VedicLibraryService, {
   normalizeCategorySlugInput,
 } from "../services/vedicLibraryService.js";
@@ -802,18 +802,18 @@ export default function CategoryLandingPage({ onOpenSearch }) {
 
   if (isVedaCategory && liveVedas.length === 0) {
     return (
-      <main className="grid min-h-[60vh] place-items-center bg-[#FFF9EF] px-4 py-12 text-[#2A1A12]">
+      <div className="grid min-h-[60vh] place-items-center bg-[var(--veda-surface)] px-4 py-12 text-[var(--veda-ink-900)]">
         <section className="max-w-lg text-center" role="alert">
           <h1 className="font-serif text-2xl font-bold">
             {isHindi ? "वेद सामग्री उपलब्ध नहीं है" : "Veda content not available"}
           </h1>
           <p className="mt-2 text-sm leading-6 text-[#5A4634]">
             {isHindi
-              ? "वेदों की सूची अभी लाइब्रेरी API में उपलब्ध नहीं है। कृपया बाद में पुनः प्रयास करें।"
-              : "The Veda list is not available from the library API right now. Please try again later."}
+              ? "वेदों की सूची लोड नहीं हो सकी। बाद में फिर कोशिश करें।"
+              : "We couldn't load the Veda list. Try again later."}
           </p>
         </section>
-      </main>
+      </div>
     );
   }
 
@@ -853,7 +853,7 @@ export default function CategoryLandingPage({ onOpenSearch }) {
   }
 
   return (
-    <div className="bg-[#FEF7E7] text-[#2A1A12] min-h-screen selection:bg-[#7E0F15]/20 selection:text-[#2A1A12]">
+    <div className="bg-[var(--veda-cream-100)] text-[var(--veda-ink-900)] min-h-screen selection:bg-[var(--veda-red-800)]/20 selection:text-[var(--veda-ink-900)]">
       <SEO
         title={pageTitle}
         description={pageDesc}
@@ -865,12 +865,12 @@ export default function CategoryLandingPage({ onOpenSearch }) {
       <section className="max-w-[1200px] mx-auto px-4 sm:px-6 pt-5 pb-10">
         {/* Breadcrumb */}
         <div className="flex items-center gap-1.5 text-[13px] font-medium text-[#6B5A4A] flex-wrap mb-5">
-          <Link to="/" className="hover:text-[#7E0F15] transition-colors flex items-center gap-1">
+          <Link to="/" className="hover:text-[var(--veda-red-800)] transition-colors flex items-center gap-1">
             <Home className="w-3.5 h-3.5 text-[#B8893A]" />
             <span>{isHindi ? "मुख्य पृष्ठ" : "Home"}</span>
           </Link>
           <span className="text-[#B8893A]">›</span>
-          <Link to="/library" className="hover:text-[#7E0F15] transition-colors">
+          <Link to="/library" className="hover:text-[var(--veda-red-800)] transition-colors">
             {isHindi ? "वेद पुस्तकालय" : "Veda Library"}
           </Link>
           <span className="text-[#B8893A]">›</span>
@@ -883,8 +883,8 @@ export default function CategoryLandingPage({ onOpenSearch }) {
             }}
             className={`text-[13px] transition-colors ${
               !isVedaDrilled
-                ? "text-[#7E0F15] font-bold cursor-default"
-                : "text-[#6B5A4A] hover:text-[#7E0F15] cursor-pointer"
+                ? "text-[var(--veda-red-800)] font-bold cursor-default"
+                : "text-[#6B5A4A] hover:text-[var(--veda-red-800)] cursor-pointer"
             }`}
           >
             {isHindi ? catData.name : (catData.enName || catData.name)}
@@ -896,14 +896,14 @@ export default function CategoryLandingPage({ onOpenSearch }) {
               <React.Fragment key={node.id || i}>
                 <span className="text-[#B8893A]">›</span>
                 {isLast ? (
-                  <span className="text-[#7E0F15] font-bold">{nodeLabel}</span>
+                  <span className="text-[var(--veda-red-800)] font-bold">{nodeLabel}</span>
                 ) : (
                   <button
                     type="button"
                     onClick={() =>
                       updateVedaHierarchyPath(vedaHierarchyPath.slice(0, i + 1), { replace: true })
                     }
-                    className="text-[#6B5A4A] hover:text-[#7E0F15] hover:underline cursor-pointer"
+                    className="text-[#6B5A4A] hover:text-[var(--veda-red-800)] hover:underline cursor-pointer"
                   >
                     {nodeLabel}
                   </button>
@@ -915,10 +915,10 @@ export default function CategoryLandingPage({ onOpenSearch }) {
 
         <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
           <div className="md:col-span-6 space-y-3.5">
-            <div className="font-devanagari text-[22px] md:text-[26px] font-bold text-[#7E0F15] leading-snug">
+            <div className="font-devanagari text-[22px] md:text-[26px] font-bold text-[var(--veda-red-800)] leading-snug">
               {isHindi ? catData.enName : catData.name}
             </div>
-            <h1 className="font-serif-title text-[34px] md:text-[44px] font-bold text-[#2A1A12] leading-[1.12] tracking-tight">
+            <h1 className="font-serif-title text-[34px] md:text-[44px] font-bold text-[var(--veda-ink-900)] leading-[1.12] tracking-tight">
               {isHindi ? catData.name : (catData.enName || catData.name)}
             </h1>
             <p className="text-[15px] md:text-[16px] text-[#4A3828] leading-relaxed line-clamp-2 max-w-[520px]">
@@ -932,14 +932,14 @@ export default function CategoryLandingPage({ onOpenSearch }) {
             <div className="pt-2 flex flex-wrap items-center gap-4">
               <a
                 href="#sub-categories"
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-[8px] bg-[#7E0F15] hover:bg-[#5A0A0F] text-white text-[14px] font-semibold transition-colors"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-[8px] bg-[var(--veda-red-800)] hover:bg-[var(--veda-red-900)] text-white text-[14px] font-semibold transition-colors"
               >
                 <span>{String(isHindi ? (catData.primaryCta || "उप-विभाग देखें") : (catData.enPrimaryCta || "Explore Sub-Categories")).replace(/\s*→\s*$/, "")}</span>
                 <ArrowRight className="w-4 h-4" />
               </a>
               <a
                 href="#featured"
-                className="text-[14px] font-medium text-[#7E0F15] hover:underline underline-offset-4"
+                className="text-[14px] font-medium text-[var(--veda-red-800)] hover:underline underline-offset-4"
               >
                 {isHindi ? (catData.secondaryCta || "प्रमुख ज्ञान एवं आलेख") : (catData.enSecondaryCta || "Featured Knowledge & Articles")}
               </a>
@@ -960,14 +960,14 @@ export default function CategoryLandingPage({ onOpenSearch }) {
       </section>
 
       {/* 3. Category Quick Info Strip */}
-      <div className="bg-[#FFF9EF] border-b border-[#E3D3B3] py-3.5 px-4 sm:px-6">
+      <div className="bg-[var(--veda-surface)] border-b border-[#E3D3B3] py-3.5 px-4 sm:px-6">
         <div className="max-w-[1200px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-xs">
-          <div className="flex items-center gap-2 font-serif font-bold text-[#7E0F15]">
-            <span className="w-2 h-2 rounded-full bg-[#D9A441]" />
+          <div className="flex items-center gap-2 font-serif font-bold text-[var(--veda-red-800)]">
+            <span className="w-2 h-2 rounded-full bg-[var(--veda-gold-500)]" />
             <span className="text-sm">{isHindi ? catData.quickStats : (catData.enQuickStats || catData.quickStats)}</span>
           </div>
           <div className="text-[#6B5A4A] font-medium text-xs flex items-center gap-1.5">
-            <strong className="text-[#2A1A12] font-bold">{isHindi ? "विषयवार अन्वेषण:" : "Explore by Topic:"}</strong>
+            <strong className="text-[var(--veda-ink-900)] font-bold">{isHindi ? "विषयवार अन्वेषण:" : "Explore by Topic:"}</strong>
             <span>{isHindi ? catData.exploreBy : (catData.enExploreBy || catData.exploreBy)}</span>
           </div>
         </div>
@@ -978,7 +978,7 @@ export default function CategoryLandingPage({ onOpenSearch }) {
         <section id="sub-categories" className="scroll-mt-24 space-y-6">
           {/* Breadcrumb & Back navigation when drilled into Veda hierarchy */}
           {isVedaDrilled && (
-            <div className="p-4 rounded-2xl bg-[#FFF6E0] border border-[#E3D3B3] flex flex-wrap items-center justify-between gap-3 shadow-xs">
+            <div className="p-4 rounded-2xl bg-[var(--veda-cream-150)] border border-[#E3D3B3] flex flex-wrap items-center justify-between gap-3 shadow-xs">
               <div className="flex flex-wrap items-center gap-2 text-xs">
                 <button
                   type="button"
@@ -987,9 +987,9 @@ export default function CategoryLandingPage({ onOpenSearch }) {
                       replace: true,
                     })
                   }
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#FFF9EF] hover:bg-stone-100 text-[#2A1A12] font-bold text-xs border border-[#E3D3B3] shadow-xs transition-all cursor-pointer hover:-translate-y-0.5"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[var(--veda-surface)] hover:bg-stone-100 text-[var(--veda-ink-900)] font-bold text-xs border border-[#E3D3B3] shadow-xs transition-[color,background-color,border-color,box-shadow,transform] cursor-pointer hover:-translate-y-0.5"
                 >
-                  <ArrowLeft className="w-3.5 h-3.5 text-[#D9A441]" />
+                  <ArrowLeft className="w-3.5 h-3.5 text-[var(--veda-gold-500)]" />
                   <span>{isHindi ? "पीछे जाएं" : "Back"}</span>
                 </button>
 
@@ -998,7 +998,7 @@ export default function CategoryLandingPage({ onOpenSearch }) {
                 <button
                   type="button"
                   onClick={() => updateVedaHierarchyPath([], { replace: true })}
-                  className="font-bold text-[#2A1A12] hover:text-[#7E0F15] hover:underline cursor-pointer"
+                  className="font-bold text-[var(--veda-ink-900)] hover:text-[var(--veda-red-800)] hover:underline cursor-pointer"
                 >
                   {isHindi ? "चारों वेद" : "All 4 Vedas"}
                 </button>
@@ -1008,9 +1008,9 @@ export default function CategoryLandingPage({ onOpenSearch }) {
                   const nodeTitle = isHindi ? node.name : (node.enName || node.name);
                   return (
                     <React.Fragment key={node.id || index}>
-                      <span className="text-[#D9A441]">›</span>
+                      <span className="text-[var(--veda-gold-500)]">›</span>
                       {isLast ? (
-                        <span className="font-bold text-[#2A1A12] bg-[#7E0F15] text-white px-3 py-1 rounded-lg border border-[#D9A441] shadow-xs">
+                        <span className="font-bold text-[var(--veda-ink-900)] bg-[var(--veda-red-800)] text-white px-3 py-1 rounded-lg border border-[var(--veda-gold-500)] shadow-xs">
                           {nodeTitle}
                         </span>
                       ) : (
@@ -1022,7 +1022,7 @@ export default function CategoryLandingPage({ onOpenSearch }) {
                               { replace: true }
                             )
                           }
-                          className="text-[#5A4634] hover:text-[#2A1A12] hover:underline cursor-pointer font-medium"
+                          className="text-[#5A4634] hover:text-[var(--veda-ink-900)] hover:underline cursor-pointer font-medium"
                         >
                           {nodeTitle}
                         </button>
@@ -1036,13 +1036,13 @@ export default function CategoryLandingPage({ onOpenSearch }) {
                 {currentVedaSlug && (
                   <Link
                     to={`/library/veda/${currentVedaSlug}`}
-                    className="inline-flex items-center gap-1 text-[13px] font-bold text-[#2A1A12] bg-[#FFF9EF] hover:bg-stone-100 px-3 py-1 rounded-lg border border-[#E3D3B3] hover:border-[#D9A441] transition-all shadow-xs"
+                    className="inline-flex items-center gap-1 text-[13px] font-bold text-[var(--veda-ink-900)] bg-[var(--veda-surface)] hover:bg-stone-100 px-3 py-1 rounded-lg border border-[#E3D3B3] hover:border-[var(--veda-gold-500)] transition-[color,background-color,border-color,box-shadow,transform] shadow-xs"
                   >
                     <span>{isHindi ? "इस वेद का सम्पूर्ण परिचय पेज देखें" : "View Comprehensive Overview Page"}</span>
-                    <ArrowRight className="w-3 h-3 text-[#D9A441]" />
+                    <ArrowRight className="w-3 h-3 text-[var(--veda-gold-500)]" />
                   </Link>
                 )}
-                <span className="text-[13px] font-semibold text-[#5A4634] bg-[#FFF9EF] px-2.5 py-1 rounded-lg border border-[#E3D3B3]">
+                <span className="text-[13px] font-semibold text-[#5A4634] bg-[var(--veda-surface)] px-2.5 py-1 rounded-lg border border-[#E3D3B3]">
                   {isHindi
                     ? isRigvedaSamhitaIndex
                       ? "१० मण्डल • अष्टक क्रम"
@@ -1054,7 +1054,7 @@ export default function CategoryLandingPage({ onOpenSearch }) {
                 <button
                   type="button"
                   onClick={() => updateVedaHierarchyPath([], { replace: true })}
-                  className="text-[13px] font-bold text-[#2A1A12] hover:text-[#7E0F15] underline cursor-pointer"
+                  className="text-[13px] font-bold text-[var(--veda-ink-900)] hover:text-[var(--veda-red-800)] underline cursor-pointer"
                 >
                   {isHindi ? "रीसेट करें" : "Reset"}
                 </button>
@@ -1064,7 +1064,7 @@ export default function CategoryLandingPage({ onOpenSearch }) {
 
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
             <div>
-              <h2 className="font-serif text-2xl sm:text-3xl font-bold text-[#2A1A12]">
+              <h2 className="font-serif text-2xl sm:text-3xl font-bold text-[var(--veda-ink-900)]">
                 {isVedaDrilled
                   ? isRigvedaSamhitaIndex
                     ? (isHindi ? "ऋग्वेद शाकल संहिता" : "Rigveda Shakala Samhita")
@@ -1087,13 +1087,13 @@ export default function CategoryLandingPage({ onOpenSearch }) {
             </div>
 
             {/* Quick Result Counter */}
-            <div className="text-xs font-semibold text-[#5A4634] bg-[#FFF6E0] border border-[#E3D3B3] px-3.5 py-1.5 rounded-xl shrink-0 self-start md:self-auto shadow-xs">
-              <span className="text-[#2A1A12] font-bold">{sortedCards.length}</span> / {rawCards.length} {isHindi ? "उपलब्ध" : "available"}
+            <div className="text-xs font-semibold text-[#5A4634] bg-[var(--veda-cream-150)] border border-[#E3D3B3] px-3.5 py-1.5 rounded-xl shrink-0 self-start md:self-auto shadow-xs">
+              <span className="text-[var(--veda-ink-900)] font-bold">{sortedCards.length}</span> / {rawCards.length} {isHindi ? "उपलब्ध" : "available"}
             </div>
           </div>
 
           {isVedaDrilled && currentHierarchyNode?.nodeType === "MANDALA" && (
-            <p className="rounded-xl border border-[#E3D3B3] bg-[#FFF9EF] px-4 py-3 text-xs text-[#555]">
+            <p className="rounded-xl border border-[#E3D3B3] bg-[var(--veda-surface)] px-4 py-3 text-xs text-[#555]">
               {isHindi
                 ? `इस मण्डल के ${currentHierarchyNode.totalSuktas ?? "?"} सूक्तों में से ${currentHierarchyNode.children.length} सूक्त पाठ यहाँ उपलब्ध हैं।`
                 : `${currentHierarchyNode.children.length} of ${currentHierarchyNode.totalSuktas ?? "N/A"} Suktas in this Mandala currently have reading pages here.`}
@@ -1102,21 +1102,21 @@ export default function CategoryLandingPage({ onOpenSearch }) {
 
           {/* Dedicated Search, Filter & Sort Controls */}
           {rawCards.length > 1 && (
-            <div className="p-3 sm:p-4 rounded-2xl bg-[#FFF9EF] border border-[#E3D3B3] shadow-xs space-y-3">
+            <div className="p-3 sm:p-4 rounded-2xl bg-[var(--veda-surface)] border border-[#E3D3B3] shadow-xs space-y-3">
               <div className="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-2.5">
                 {/* Filter Pills with Smooth Active Transitions */}
                 <div className="flex items-center gap-1.5 overflow-x-auto pb-1 md:pb-0 scrollbar-none text-xs">
                   <span className="text-[#5A4634] mr-1.5 flex items-center gap-1.5 text-xs font-bold shrink-0">
-                    <Filter className="w-3.5 h-3.5 text-[#D9A441]" />
+                    <Filter className="w-3.5 h-3.5 text-[var(--veda-gold-500)]" />
                     <span>{isHindi ? "फ़िल्टर:" : "Filter:"}</span>
                   </span>
                   <button
                     type="button"
                     onClick={() => setFilterType("all")}
-                    className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all duration-200 cursor-pointer whitespace-nowrap ${
+                    className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition-[color,background-color,border-color,box-shadow,transform] duration-200 cursor-pointer whitespace-nowrap ${
                       filterType === "all"
-                        ? "bg-[#7E0F15] text-white font-bold shadow-xs border border-[#D9A441] ring-2 ring-[#D9A441]/30"
-                        : "bg-[#FFF9EF] text-[#5A4634] hover:bg-[#FFF6E0] hover:text-[#2A1A12] hover:border-[#D9A441] border border-[#E3D3B3]"
+                        ? "bg-[var(--veda-red-800)] text-white font-bold shadow-xs border border-[var(--veda-gold-500)] ring-2 ring-[var(--veda-gold-500)]/30"
+                        : "bg-[var(--veda-surface)] text-[#5A4634] hover:bg-[var(--veda-cream-150)] hover:text-[var(--veda-ink-900)] hover:border-[var(--veda-gold-500)] border border-[#E3D3B3]"
                     }`}
                   >
                     {isHindi ? "सभी" : "All"} ({rawCards.length})
@@ -1130,10 +1130,10 @@ export default function CategoryLandingPage({ onOpenSearch }) {
                         key={t}
                         type="button"
                         onClick={() => setFilterType(t)}
-                        className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all duration-200 cursor-pointer whitespace-nowrap ${
+                        className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition-[color,background-color,border-color,box-shadow,transform] duration-200 cursor-pointer whitespace-nowrap ${
                           filterType === t
-                            ? "bg-[#7E0F15] text-white font-bold shadow-xs border border-[#D9A441] ring-2 ring-[#D9A441]/30"
-                            : "bg-[#FFF9EF] text-[#5A4634] hover:bg-[#FFF6E0] hover:text-[#2A1A12] hover:border-[#D9A441] border border-[#E3D3B3]"
+                            ? "bg-[var(--veda-red-800)] text-white font-bold shadow-xs border border-[var(--veda-gold-500)] ring-2 ring-[var(--veda-gold-500)]/30"
+                            : "bg-[var(--veda-surface)] text-[#5A4634] hover:bg-[var(--veda-cream-150)] hover:text-[var(--veda-ink-900)] hover:border-[var(--veda-gold-500)] border border-[#E3D3B3]"
                         }`}
                       >
                         {label}
@@ -1144,19 +1144,19 @@ export default function CategoryLandingPage({ onOpenSearch }) {
 
                 {/* Search Box */}
                 <div className="relative w-full md:w-auto min-w-[220px] sm:min-w-[280px]">
-                  <Search className="w-4 h-4 text-[#D9A441] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+                  <Search className="w-4 h-4 text-[var(--veda-gold-500)] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
                   <input
                     type="text"
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
                     placeholder={isHindi ? "शाखा, ग्रंथ या विषय खोजें..." : "Search shakhas, texts or topics..."}
-                    className="w-full pl-9 pr-8 py-2 rounded-xl text-xs bg-[#FFF9EF] border border-[#E3D3B3] focus:border-[#D9A441] focus:bg-[#FFF9EF] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7E0F15]/25 placeholder:text-[#5A4634]/60 font-devanagari text-[#2A1A12] shadow-2xs transition-all"
+                    className="w-full pl-9 pr-8 py-2 rounded-xl text-xs bg-[var(--veda-surface)] border border-[#E3D3B3] focus:border-[var(--veda-gold-500)] focus:bg-[var(--veda-surface)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--veda-red-800)]/25 placeholder:text-[#5A4634]/60 font-devanagari text-[var(--veda-ink-900)] shadow-2xs transition-[color,background-color,border-color,box-shadow,transform]"
                   />
                   {searchQuery && (
                     <button
                       type="button"
                       onClick={() => setSearchQuery("")}
-                      className="p-1 text-[#5A4634] hover:text-[#2A1A12] absolute right-2.5 top-1/2 -translate-y-1/2 cursor-pointer"
+                      className="p-1 text-[#5A4634] hover:text-[var(--veda-ink-900)] absolute right-2.5 top-1/2 -translate-y-1/2 cursor-pointer"
                     >
                       <X className="w-3.5 h-3.5" />
                     </button>
@@ -1167,18 +1167,18 @@ export default function CategoryLandingPage({ onOpenSearch }) {
               {/* Sorting Bar with Bento Segmented Pills */}
               <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 pt-3.5 border-t border-[#E3D3B3]">
                 <div className="flex items-center gap-2 text-xs flex-wrap w-full sm:w-auto">
-                  <span className="font-bold text-[#2A1A12] flex items-center gap-1.5 shrink-0">
-                    <ArrowUpDown className="w-3.5 h-3.5 text-[#D9A441]" />
+                  <span className="font-bold text-[var(--veda-ink-900)] flex items-center gap-1.5 shrink-0">
+                    <ArrowUpDown className="w-3.5 h-3.5 text-[var(--veda-gold-500)]" />
                     <span>{isHindi ? "क्रमबद्ध करें:" : "Sort by:"}</span>
                   </span>
-                  <div className="flex flex-wrap sm:inline-flex w-full sm:w-auto rounded-xl bg-[#FFF6E0] p-1 border border-[#E3D3B3] gap-1" role="radiogroup" aria-label="Sort Order">
+                  <div className="flex flex-wrap sm:inline-flex w-full sm:w-auto rounded-xl bg-[var(--veda-cream-150)] p-1 border border-[#E3D3B3] gap-1" role="radiogroup" aria-label="Sort Order">
                     <button
                       type="button"
                       onClick={() => setSortBy("curated")}
-                      className={`flex-1 sm:flex-initial min-h-[36px] px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all duration-200 cursor-pointer text-center justify-center flex items-center ${
+                      className={`flex-1 sm:flex-initial min-h-[36px] px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-[color,background-color,border-color,box-shadow,transform] duration-200 cursor-pointer text-center justify-center flex items-center ${
                         sortBy === "curated"
-                          ? "bg-[#7E0F15] text-white font-bold shadow-2xs border border-[#D9A441]"
-                          : "text-[#5A4634] hover:text-[#2A1A12] hover:bg-[#FFF9EF]"
+                          ? "bg-[var(--veda-red-800)] text-white font-bold shadow-2xs border border-[var(--veda-gold-500)]"
+                          : "text-[#5A4634] hover:text-[var(--veda-ink-900)] hover:bg-[var(--veda-surface)]"
                       }`}
                       role="radio"
                       aria-checked={sortBy === "curated"}
@@ -1189,10 +1189,10 @@ export default function CategoryLandingPage({ onOpenSearch }) {
                     <button
                       type="button"
                       onClick={() => setSortBy("title")}
-                      className={`flex-1 sm:flex-initial min-h-[36px] px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all duration-200 cursor-pointer text-center justify-center flex items-center ${
+                      className={`flex-1 sm:flex-initial min-h-[36px] px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-[color,background-color,border-color,box-shadow,transform] duration-200 cursor-pointer text-center justify-center flex items-center ${
                         sortBy === "title"
-                          ? "bg-[#7E0F15] text-white font-bold shadow-2xs border border-[#D9A441]"
-                          : "text-[#5A4634] hover:text-[#2A1A12] hover:bg-[#FFF9EF]"
+                          ? "bg-[var(--veda-red-800)] text-white font-bold shadow-2xs border border-[var(--veda-gold-500)]"
+                          : "text-[#5A4634] hover:text-[var(--veda-ink-900)] hover:bg-[var(--veda-surface)]"
                       }`}
                       role="radio"
                       aria-checked={sortBy === "title"}
@@ -1202,10 +1202,10 @@ export default function CategoryLandingPage({ onOpenSearch }) {
                     <button
                       type="button"
                       onClick={() => setSortBy("depth")}
-                      className={`flex-1 sm:flex-initial min-h-[36px] px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all duration-200 cursor-pointer text-center justify-center flex items-center ${
+                      className={`flex-1 sm:flex-initial min-h-[36px] px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-[color,background-color,border-color,box-shadow,transform] duration-200 cursor-pointer text-center justify-center flex items-center ${
                         sortBy === "depth"
-                          ? "bg-[#7E0F15] text-white font-bold shadow-2xs border border-[#D9A441]"
-                          : "text-[#5A4634] hover:text-[#2A1A12] hover:bg-[#FFF9EF]"
+                          ? "bg-[var(--veda-red-800)] text-white font-bold shadow-2xs border border-[var(--veda-gold-500)]"
+                          : "text-[#5A4634] hover:text-[var(--veda-ink-900)] hover:bg-[var(--veda-surface)]"
                       }`}
                       role="radio"
                       aria-checked={sortBy === "depth"}
@@ -1217,7 +1217,7 @@ export default function CategoryLandingPage({ onOpenSearch }) {
                 </div>
 
                 <div className="text-[13px] text-[#5A4634] font-devanagari flex items-center gap-1.5">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#D9A441]" />
+                  <span className="w-1.5 h-1.5 rounded-full bg-[var(--veda-gold-500)]" />
                   <span>
                     {sortBy === "curated" && (isHindi ? "पारंपरिक वैदिक श्रुति क्रम अनुसार" : "Traditional order")}
                     {sortBy === "title" && (isHindi ? "वर्णमाला (अ-ज्ञ / A-Z) अनुसार" : "Alphabetical order (A-Z)")}
@@ -1230,8 +1230,8 @@ export default function CategoryLandingPage({ onOpenSearch }) {
 
           {/* Empty State when no results match */}
           {sortedCards.length === 0 ? (
-            <div className="p-6 sm:p-8 text-center bg-[#FFF9EF] rounded-2xl border border-[#E3D3B3] shadow-xs space-y-3">
-              <p className="font-serif text-lg font-bold text-[#2A1A12]">
+            <div className="p-6 sm:p-8 text-center bg-[var(--veda-surface)] rounded-2xl border border-[#E3D3B3] shadow-xs space-y-3">
+              <p className="font-serif text-lg font-bold text-[var(--veda-ink-900)]">
                 {isVedaDrilled && currentHierarchyNode?.nodeType === "MANDALA"
                   ? isHindi
                     ? `${currentHierarchyNode.name} की सूक्त सूची अभी उपलब्ध नहीं है।`
@@ -1256,7 +1256,7 @@ export default function CategoryLandingPage({ onOpenSearch }) {
                   setSearchQuery("");
                   setSortBy("curated");
                 }}
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#7E0F15] text-white text-xs font-bold shadow-xs hover:bg-[#5A0A0F] cursor-pointer transition-all border border-[#D9A441]"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[var(--veda-red-800)] text-white text-xs font-bold shadow-xs hover:bg-[var(--veda-red-900)] cursor-pointer transition-[color,background-color,border-color,box-shadow,transform] border border-[var(--veda-gold-500)]"
               >
                 {isHindi ? "फ़िल्टर रीसेट करें" : "Reset Filter"}
               </button>
@@ -1288,14 +1288,14 @@ export default function CategoryLandingPage({ onOpenSearch }) {
                       key={sub.id || idx}
                       onClick={sub.nodeType === "INFO" ? undefined : () => handleCardClick(sub)}
                       aria-disabled={sub.nodeType === "INFO" || undefined}
-                      className={`group flex flex-col bg-[#FEF7E7] rounded-2xl border border-[#E3D3B3] shadow-xs transition-all duration-300 overflow-hidden relative ${
+                      className={`group flex flex-col bg-[var(--veda-cream-100)] rounded-2xl border border-[#E3D3B3] shadow-xs transition-[color,background-color,border-color,box-shadow,transform] duration-300 overflow-hidden relative ${
                         sub.nodeType === "INFO"
                           ? "cursor-default"
-                          : "hover:shadow-md hover:border-[#D9A441] hover:-translate-y-1.5 cursor-pointer"
+                          : "hover:shadow-md hover:border-[var(--veda-gold-500)] hover:-translate-y-1.5 cursor-pointer"
                       }`}
                     >
                       {/* Top Golden Accent indicator on hover */}
-                      <div className="absolute top-0 left-0 right-0 h-0.5 bg-transparent group-hover:bg-[#D9A441] transition-colors z-10" />
+                      <div className="absolute top-0 left-0 right-0 h-0.5 bg-transparent group-hover:bg-[var(--veda-gold-500)] transition-colors z-10" />
 
                       {/* Image header with authentic badges */}
                       <div className="relative aspect-16/10 overflow-hidden bg-stone-900">
@@ -1309,14 +1309,14 @@ export default function CategoryLandingPage({ onOpenSearch }) {
                         <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent" />
 
                         {/* Content Type Badge */}
-                        <span className="absolute top-2.5 left-2.5 text-[13px] font-bold text-[#2A1A12] bg-[#7E0F15] text-white border border-[#D9A441] px-2.5 py-0.5 rounded-full shadow-2xs uppercase tracking-wide">
+                        <span className="absolute top-2.5 left-2.5 text-[13px] font-bold text-[var(--veda-ink-900)] bg-[var(--veda-red-800)] text-white border border-[var(--veda-gold-500)] px-2.5 py-0.5 rounded-full shadow-2xs uppercase tracking-wide">
                           {contentTypeBadge}
                         </span>
 
                         {/* Hierarchy count Badge */}
                         {(hasChildren || (isMandalaCard && totalSuktas)) && (
-                          <span className="absolute top-2.5 right-2.5 text-[13px] font-bold text-[#2A1A12] bg-white/95 border border-[#E3D3B3] px-2.5 py-0.5 rounded-full shadow-2xs flex items-center gap-1 backdrop-blur-xs">
-                            <Layers className="w-3 h-3 text-[#D9A441]" />
+                          <span className="absolute top-2.5 right-2.5 text-[13px] font-bold text-[var(--veda-ink-900)] bg-white/95 border border-[#E3D3B3] px-2.5 py-0.5 rounded-full shadow-2xs flex items-center gap-1 backdrop-blur-xs">
+                            <Layers className="w-3 h-3 text-[var(--veda-gold-500)]" />
                             <span>
                               {isMandalaCard && totalSuktas
                                 ? isHindi
@@ -1328,7 +1328,7 @@ export default function CategoryLandingPage({ onOpenSearch }) {
                         )}
 
                         {isMandalaCard && mandalaNumber && (
-                          <span className="absolute inset-0 flex items-center justify-center text-5xl font-black text-[#D9A441]/90 drop-shadow-lg pointer-events-none">
+                          <span className="absolute inset-0 flex items-center justify-center text-5xl font-black text-[var(--veda-gold-500)]/90 drop-shadow-lg pointer-events-none">
                             {String(mandalaNumber).padStart(2, "0")}
                           </span>
                         )}
@@ -1336,14 +1336,14 @@ export default function CategoryLandingPage({ onOpenSearch }) {
                         {/* Priest Attribution Tag */}
                         {priest && (
                           <span className="absolute bottom-2.5 left-2.5 text-[13px] font-semibold text-white bg-black/75 border border-white/20 px-2.5 py-0.5 rounded-md backdrop-blur-xs flex items-center gap-1">
-                            <span className="w-1.5 h-1.5 rounded-full bg-[#7E0F15] text-white" />
+                            <span className="w-1.5 h-1.5 rounded-full bg-[var(--veda-red-800)] text-white" />
                             <span>{isHindi ? "ऋत्विक:" : "Priest:"} {priest}</span>
                           </span>
                         )}
 
                         {/* Devata Tag if known */}
                         {devata && (
-                          <span className="absolute bottom-2.5 right-2.5 text-[13px] font-semibold text-[#D9A441] bg-black/75 border border-[#D9A441]/40 px-2 py-0.5 rounded-md backdrop-blur-xs truncate max-w-[130px]">
+                          <span className="absolute bottom-2.5 right-2.5 text-[13px] font-semibold text-[var(--veda-gold-500)] bg-black/75 border border-[var(--veda-gold-500)]/40 px-2 py-0.5 rounded-md backdrop-blur-xs truncate max-w-[130px]">
                             {isHindi ? "देवता:" : "Deity:"} {devata}
                           </span>
                         )}
@@ -1353,7 +1353,7 @@ export default function CategoryLandingPage({ onOpenSearch }) {
                       <div className="p-4 sm:p-5 flex-1 flex flex-col justify-between">
                         <div>
                           <div className="flex items-start justify-between gap-2 mb-1">
-                            <h3 className="font-serif text-base sm:text-lg font-bold text-[#2A1A12] group-hover:text-[#7E0F15] transition-colors leading-snug">
+                            <h3 className="font-serif text-base sm:text-lg font-bold text-[var(--veda-ink-900)] group-hover:text-[var(--veda-red-800)] transition-colors leading-snug">
                               {isHindi ? sub.name : (sub.enName || sub.name)}
                             </h3>
                           </div>
@@ -1384,7 +1384,7 @@ export default function CategoryLandingPage({ onOpenSearch }) {
                           {(rishi || devata) && (
                             <div className="flex flex-wrap items-center gap-1.5 mt-2.5 pt-2 border-t border-[#E3D3B3]">
                                {rishi && (
-                                 <span className="inline-flex items-center gap-1.5 text-[13px] font-medium text-[#2A1A12] bg-[#FFF6E0] border border-[#E3D3B3] px-2 py-0.5 rounded-md">
+                                 <span className="inline-flex items-center gap-1.5 text-[13px] font-medium text-[var(--veda-ink-900)] bg-[var(--veda-cream-150)] border border-[#E3D3B3] px-2 py-0.5 rounded-md">
                                    <img
                                      src="/veda-structure-icon.jpeg"
                                      alt=""
@@ -1401,7 +1401,7 @@ export default function CategoryLandingPage({ onOpenSearch }) {
                             {statsText && (
                               <div className="flex items-center justify-between text-[13px]">
                                 <span className="text-[#5A4634] font-medium flex items-center gap-1 shrink-0">
-                                  <Sparkles className="w-3 h-3 text-[#D9A441]" />
+                                  <Sparkles className="w-3 h-3 text-[var(--veda-gold-500)]" />
                                   <span>{isHindi ? "संख्या / विस्तार:" : "Scope / Verses:"}</span>
                                 </span>
                                 <span className="font-semibold text-[#8A5A00] truncate max-w-[170px] text-right">
@@ -1413,29 +1413,29 @@ export default function CategoryLandingPage({ onOpenSearch }) {
                         </div>
 
                         {/* Action Link Footer */}
-                        <div className={`mt-4 pt-3 border-t border-[#E3D3B3] flex items-center justify-between text-xs font-bold text-[#2A1A12] ${isInfoCard ? "" : "group-hover:text-[#7E0F15]"}`}>
+                        <div className={`mt-4 pt-3 border-t border-[#E3D3B3] flex items-center justify-between text-xs font-bold text-[var(--veda-ink-900)] ${isInfoCard ? "" : "group-hover:text-[var(--veda-red-800)]"}`}>
                           <span className="flex items-center gap-1.5">
                             {isInfoCard ? (
                               <span>{isHindi ? "केवल जानकारी" : "Information only"}</span>
                             ) : hasChildren ? (
                               <>
-                                <Layers className="w-3.5 h-3.5 text-[#D9A441]" />
+                                <Layers className="w-3.5 h-3.5 text-[var(--veda-gold-500)]" />
                                 <span>{isHindi ? `शाखाएँ एवं ग्रंथ देखें (${sub.children.length})` : `View Shakhas & Texts (${sub.children.length})`}</span>
                               </>
                             ) : sub.mantraId ? (
                               <>
-                                <BookOpen className="w-3.5 h-3.5 text-[#D9A441]" />
+                                <BookOpen className="w-3.5 h-3.5 text-[var(--veda-gold-500)]" />
                                 <span>{isHindi ? "मूल मंत्र व अर्थ पढ़ें" : "Read Mantra & Meaning"}</span>
                               </>
                             ) : (
                               <>
-                                <FileText className="w-3.5 h-3.5 text-[#D9A441]" />
+                                <FileText className="w-3.5 h-3.5 text-[var(--veda-gold-500)]" />
                                 <span>{isHindi ? "ग्रंथ का अध्ययन करें" : "Read Sacred Text"}</span>
                               </>
                             )}
                           </span>
                           {!isInfoCard && (
-                            <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1 text-[#D9A441]" />
+                            <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1 text-[var(--veda-gold-500)]" />
                           )}
                         </div>
                       </div>
@@ -1448,10 +1448,10 @@ export default function CategoryLandingPage({ onOpenSearch }) {
               {totalCards > pageSize && (
                 <nav
                   aria-label="Pagination Navigation"
-                  className="mt-8 p-4 rounded-2xl bg-[#FFF9EF] border border-[#E3D3B3] shadow-xs flex flex-col sm:flex-row items-center justify-between gap-4"
+                  className="mt-8 p-4 rounded-2xl bg-[var(--veda-surface)] border border-[#E3D3B3] shadow-xs flex flex-col sm:flex-row items-center justify-between gap-4"
                 >
                   <div className="text-xs text-[#5A4634] font-medium flex items-center gap-2">
-                    <span className="font-bold text-[#2A1A12]">
+                    <span className="font-bold text-[var(--veda-ink-900)]">
                       {isViewAll
                         ? (isHindi ? `सभी ${totalCards} प्रदर्शित` : `Showing all ${totalCards}`)
                         : (isHindi ? `${totalCards} में से ${startItem}–${endItem} प्रदर्शित` : `Showing ${startItem}–${endItem} of ${totalCards}`)}
@@ -1471,9 +1471,9 @@ export default function CategoryLandingPage({ onOpenSearch }) {
                       }}
                       disabled={currentPage === 1 || isViewAll}
                       aria-label="Previous Page"
-                      className="inline-flex items-center gap-1 min-h-[40px] px-3.5 py-2 rounded-xl border border-[#E3D3B3] hover:border-[#D9A441] text-xs font-semibold text-[#2A1A12] bg-[#FFF9EF] hover:bg-[#FFF6E0] disabled:opacity-40 disabled:cursor-not-allowed transition-all cursor-pointer shadow-2xs"
+                      className="inline-flex items-center gap-1 min-h-[40px] px-3.5 py-2 rounded-xl border border-[#E3D3B3] hover:border-[var(--veda-gold-500)] text-xs font-semibold text-[var(--veda-ink-900)] bg-[var(--veda-surface)] hover:bg-[var(--veda-cream-150)] disabled:opacity-40 disabled:cursor-not-allowed transition-[color,background-color,border-color,box-shadow,transform] cursor-pointer shadow-2xs"
                     >
-                      <ChevronLeft className="w-3.5 h-3.5 text-[#D9A441]" />
+                      <ChevronLeft className="w-3.5 h-3.5 text-[var(--veda-gold-500)]" />
                       <span>{isHindi ? "पिछला" : "Previous"}</span>
                     </button>
 
@@ -1488,10 +1488,10 @@ export default function CategoryLandingPage({ onOpenSearch }) {
                           }}
                           aria-current={currentPage === pg ? "page" : undefined}
                           aria-label={`Page ${pg}`}
-                          className={`min-w-[38px] min-h-[38px] rounded-xl text-xs font-bold transition-all cursor-pointer flex items-center justify-center ${
+                          className={`min-w-[38px] min-h-[38px] rounded-xl text-xs font-bold transition-[color,background-color,border-color,box-shadow,transform] cursor-pointer flex items-center justify-center ${
                             currentPage === pg
-                              ? "bg-[#7E0F15] text-white border border-[#D9A441] shadow-2xs font-extrabold"
-                              : "bg-[#FFF9EF] text-[#5A4634] hover:text-[#2A1A12] hover:bg-[#FFF6E0] hover:border-[#D9A441] border border-[#E3D3B3]"
+                              ? "bg-[var(--veda-red-800)] text-white border border-[var(--veda-gold-500)] shadow-2xs font-extrabold"
+                              : "bg-[var(--veda-surface)] text-[#5A4634] hover:text-[var(--veda-ink-900)] hover:bg-[var(--veda-cream-150)] hover:border-[var(--veda-gold-500)] border border-[#E3D3B3]"
                           }`}
                         >
                           {pg}
@@ -1508,10 +1508,10 @@ export default function CategoryLandingPage({ onOpenSearch }) {
                       }}
                       disabled={currentPage === totalPages || isViewAll}
                       aria-label="Next Page"
-                      className="inline-flex items-center gap-1 min-h-[40px] px-3.5 py-2 rounded-xl border border-[#E3D3B3] hover:border-[#D9A441] text-xs font-semibold text-[#2A1A12] bg-[#FFF9EF] hover:bg-[#FFF6E0] disabled:opacity-40 disabled:cursor-not-allowed transition-all cursor-pointer shadow-2xs"
+                      className="inline-flex items-center gap-1 min-h-[40px] px-3.5 py-2 rounded-xl border border-[#E3D3B3] hover:border-[var(--veda-gold-500)] text-xs font-semibold text-[var(--veda-ink-900)] bg-[var(--veda-surface)] hover:bg-[var(--veda-cream-150)] disabled:opacity-40 disabled:cursor-not-allowed transition-[color,background-color,border-color,box-shadow,transform] cursor-pointer shadow-2xs"
                     >
                       <span>{isHindi ? "अगला" : "Next"}</span>
-                      <ChevronRight className="w-3.5 h-3.5 text-[#D9A441]" />
+                      <ChevronRight className="w-3.5 h-3.5 text-[var(--veda-gold-500)]" />
                     </button>
                   </div>
 
@@ -1521,7 +1521,7 @@ export default function CategoryLandingPage({ onOpenSearch }) {
                       setIsViewAll((prev) => !prev);
                       setCurrentPage(1);
                     }}
-                    className="text-xs font-bold text-[#2A1A12] hover:text-[#7E0F15] underline cursor-pointer"
+                    className="text-xs font-bold text-[var(--veda-ink-900)] hover:text-[var(--veda-red-800)] underline cursor-pointer"
                   >
                     {isViewAll
                       ? (isHindi ? "पृष्ठवार देखें (8 प्रति पृष्ठ)" : "Paginate (8 per page)")
@@ -1535,12 +1535,12 @@ export default function CategoryLandingPage({ onOpenSearch }) {
 
         {/* 6. Category Structure */}
         {catData.structureHierarchy && (
-          <section className="bg-[#FFF9EF] px-3 sm:px-8 py-5 sm:py-8 rounded-xl sm:rounded-2xl border border-[#E3D3B3] shadow-xs">
+          <section className="bg-[var(--veda-surface)] px-3 sm:px-8 py-5 sm:py-8 rounded-xl sm:rounded-2xl border border-[#E3D3B3] shadow-xs">
             <div className="text-center max-w-2xl mx-auto mb-8 px-3 sm:px-0">
-              <span className="text-[13px] font-bold uppercase tracking-widest text-[#2A1A12] bg-[#7E0F15] text-white border border-[#D9A441] px-3 py-1 rounded-full">
+              <span className="text-[13px] font-bold uppercase tracking-widest text-[var(--veda-ink-900)] bg-[var(--veda-red-800)] text-white border border-[var(--veda-gold-500)] px-3 py-1 rounded-full">
                 HIERARCHY & STRUCTURE
               </span>
-              <h2 className="font-serif text-2xl sm:text-3xl font-bold text-[#2A1A12] mt-2">
+              <h2 className="font-serif text-2xl sm:text-3xl font-bold text-[var(--veda-ink-900)] mt-2">
                 {isHindi ? `${catData.name} की संरचना को समझें` : `Understanding the Structure of ${catData.enName || catData.name}`}
               </h2>
               <p className="text-xs sm:text-sm text-[#5A4634] font-devanagari mt-1">
@@ -1554,12 +1554,12 @@ export default function CategoryLandingPage({ onOpenSearch }) {
               {catData.structureHierarchy.map((item, idx) => (
                 <div
                   key={idx}
-                  className="p-3.5 rounded-xl bg-[#FFF9EF] border border-[#E3D3B3] text-center shadow-xs hover:border-[#D9A441] hover:shadow-sm transition-all flex flex-col justify-between"
+                  className="p-3.5 rounded-xl bg-[var(--veda-surface)] border border-[#E3D3B3] text-center shadow-xs hover:border-[var(--veda-gold-500)] hover:shadow-sm transition-[color,background-color,border-color,box-shadow,transform] flex flex-col justify-between"
                 >
-                  <span className="w-6 h-6 rounded-full bg-[#7E0F15] text-white text-[13px] font-bold flex items-center justify-center mx-auto mb-1.5 border border-[#D9A441]">
+                  <span className="w-6 h-6 rounded-full bg-[var(--veda-red-800)] text-white text-[13px] font-bold flex items-center justify-center mx-auto mb-1.5 border border-[var(--veda-gold-500)]">
                     {idx + 1}
                   </span>
-                  <p className="text-xs font-serif font-bold text-[#2A1A12]">
+                  <p className="text-xs font-serif font-bold text-[var(--veda-ink-900)]">
                     {isHindi ? item.level : (item.en || item.level)}
                   </p>
                   <p className="text-[13px] text-[#5A4634] mt-0.5">
@@ -1573,10 +1573,10 @@ export default function CategoryLandingPage({ onOpenSearch }) {
 
         {/* 7. Explore by Topic */}
         <section className="text-center">
-          <div className="inline-flex items-center gap-1.5 text-[13px] font-bold uppercase tracking-wider text-[#2A1A12] bg-[#7E0F15] text-white border border-[#D9A441] px-3 py-1 rounded-full mb-2">
+          <div className="inline-flex items-center gap-1.5 text-[13px] font-bold uppercase tracking-wider text-[var(--veda-ink-900)] bg-[var(--veda-red-800)] text-white border border-[var(--veda-gold-500)] px-3 py-1 rounded-full mb-2">
             <span>{isHindi ? "विषयवार अन्वेषण" : "Topic Exploration"}</span>
           </div>
-          <h2 className="font-serif text-2xl sm:text-3xl font-bold text-[#2A1A12] mb-2">
+          <h2 className="font-serif text-2xl sm:text-3xl font-bold text-[var(--veda-ink-900)] mb-2">
             {isHindi ? "वेदों में विषय खोजें" : "Explore Topics in Sacred Texts"}
           </h2>
           <p className="text-xs sm:text-sm text-[#5A4634] font-devanagari mb-6">
@@ -1594,7 +1594,7 @@ export default function CategoryLandingPage({ onOpenSearch }) {
                   key={t}
                   type="button"
                   onClick={() => setSearchQuery(topicLabel)}
-                  className="min-h-[44px] sm:min-h-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#FFF9EF] border border-[#E3D3B3] text-xs font-semibold text-[#2A1A12] hover:border-[#7E0F15] hover:bg-[#FFF6E0] hover:text-[#7E0F15] cursor-pointer transition-all shadow-xs hover:-translate-y-0.5"
+                  className="min-h-[44px] sm:min-h-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[var(--veda-surface)] border border-[#E3D3B3] text-xs font-semibold text-[var(--veda-ink-900)] hover:border-[var(--veda-red-800)] hover:bg-[var(--veda-cream-150)] hover:text-[var(--veda-red-800)] cursor-pointer transition-[color,background-color,border-color,box-shadow,transform] shadow-xs hover:-translate-y-0.5"
                 >
                   {entityType ? (
                     <VedicEntityImage
@@ -1603,8 +1603,8 @@ export default function CategoryLandingPage({ onOpenSearch }) {
                       className="h-6 w-6 rounded-full"
                     />
                   ) : (
-                    <span className="w-5 h-5 rounded-full bg-[#FFF6E0] flex items-center justify-center flex-shrink-0">
-                      <BookOpen className="w-3.5 h-3.5 text-[#7E0F15]" aria-hidden="true" />
+                    <span className="w-5 h-5 rounded-full bg-[var(--veda-cream-150)] flex items-center justify-center flex-shrink-0">
+                      <BookOpen className="w-3.5 h-3.5 text-[var(--veda-red-800)]" aria-hidden="true" />
                     </span>
                   )}
                   #{topicLabel}
@@ -1618,10 +1618,10 @@ export default function CategoryLandingPage({ onOpenSearch }) {
         <section id="featured">
           <div className="mb-6 flex items-center justify-between">
             <div>
-              <span className="text-[13px] font-bold uppercase tracking-wider text-[#2A1A12] bg-[#7E0F15] text-white border border-[#D9A441] px-3 py-1 rounded-full">
+              <span className="text-[13px] font-bold uppercase tracking-wider text-[var(--veda-ink-900)] bg-[var(--veda-red-800)] text-white border border-[var(--veda-gold-500)] px-3 py-1 rounded-full">
                 {isHindi ? "विशेष संग्रह" : "Featured Collection"}
               </span>
-              <h2 className="font-serif text-2xl sm:text-3xl font-bold text-[#2A1A12] mt-1.5">
+              <h2 className="font-serif text-2xl sm:text-3xl font-bold text-[var(--veda-ink-900)] mt-1.5">
                 {isHindi ? "प्रमुख वैदिक संदर्भ एवं आलेख" : "Featured Knowledge & Articles"}
               </h2>
               <p className="text-xs sm:text-sm text-[#5A4634] font-devanagari mt-0.5">
@@ -1643,22 +1643,22 @@ export default function CategoryLandingPage({ onOpenSearch }) {
                       : `/library/${category}/${feat.subjectSlug}/${feat.articleSlug}`
                   )
                 }
-                className="p-6 rounded-2xl bg-[#FFF9EF] border border-[#E3D3B3] shadow-xs hover:shadow-sm hover:border-[#D9A441] hover:-translate-y-0.5 transition-all duration-300 cursor-pointer flex flex-col justify-between"
+                className="p-6 rounded-2xl bg-[var(--veda-surface)] border border-[#E3D3B3] shadow-xs hover:shadow-sm hover:border-[var(--veda-gold-500)] hover:-translate-y-0.5 transition-[color,background-color,border-color,box-shadow,transform] duration-300 cursor-pointer flex flex-col justify-between"
               >
                 <div>
-                  <span className="text-[13px] font-bold uppercase tracking-wider text-[#2A1A12] px-2.5 py-0.5 rounded-full bg-[#7E0F15] text-white border border-[#D9A441]">
+                  <span className="text-[13px] font-bold uppercase tracking-wider text-[var(--veda-ink-900)] px-2.5 py-0.5 rounded-full bg-[var(--veda-red-800)] text-white border border-[var(--veda-gold-500)]">
                     {isHindi ? feat.type : (feat.enType || feat.type)}
                   </span>
-                  <h3 className="font-serif text-xl font-bold text-[#2A1A12] mt-2.5 group-hover:text-[#7E0F15] transition-colors">
+                  <h3 className="font-serif text-xl font-bold text-[var(--veda-ink-900)] mt-2.5 group-hover:text-[var(--veda-red-800)] transition-colors">
                     {isHindi ? feat.title : (feat.enTitle || feat.title)}
                   </h3>
                   <p className="text-xs text-[#5A4634] font-devanagari mt-2 leading-relaxed">
                     {isHindi ? feat.desc : (feat.enDesc || feat.desc)}
                   </p>
                 </div>
-                <div className="mt-5 pt-3 border-t border-[#E3D3B3] text-xs font-bold text-[#2A1A12] flex items-center justify-between">
+                <div className="mt-5 pt-3 border-t border-[#E3D3B3] text-xs font-bold text-[var(--veda-ink-900)] flex items-center justify-between">
                   <span>{isHindi ? "विस्तार से पढ़ें" : "Read More"}</span>
-                  <ArrowRight className="w-3.5 h-3.5 text-[#D9A441]" />
+                  <ArrowRight className="w-3.5 h-3.5 text-[var(--veda-gold-500)]" />
                 </div>
               </div>
             ))}
@@ -1667,16 +1667,16 @@ export default function CategoryLandingPage({ onOpenSearch }) {
 
         {/* 9. Category FAQ */}
         {catData.faqs && (
-          <section className="bg-[#FFF9EF] px-3 sm:px-8 py-5 sm:py-8 rounded-xl sm:rounded-2xl border border-[#E3D3B3] shadow-xs">
-            <h2 className="font-serif text-2xl font-bold text-[#2A1A12] mb-6 flex items-center gap-2">
-              <HelpCircle className="w-5 h-5 text-[#D9A441]" />
+          <section className="bg-[var(--veda-surface)] px-3 sm:px-8 py-5 sm:py-8 rounded-xl sm:rounded-2xl border border-[#E3D3B3] shadow-xs">
+            <h2 className="font-serif text-2xl font-bold text-[var(--veda-ink-900)] mb-6 flex items-center gap-2">
+              <HelpCircle className="w-5 h-5 text-[var(--veda-gold-500)]" />
               <span>{isHindi ? "प्रायः पूछे जाने वाले प्रश्न" : "Frequently Asked Questions"}</span>
             </h2>
             <div className="space-y-4">
               {catData.faqs.map((faq, idx) => (
-                <div key={idx} className="p-3.5 sm:p-5 rounded-xl bg-[#FFF6E0]/60 border border-[#E3D3B3] shadow-xs">
-                  <h3 className="text-sm font-bold text-[#2A1A12] mb-1.5 flex items-start gap-2">
-                    <span className="w-5 h-5 rounded-full bg-[#7E0F15] text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">
+                <div key={idx} className="p-3.5 sm:p-5 rounded-xl bg-[var(--veda-cream-150)]/60 border border-[#E3D3B3] shadow-xs">
+                  <h3 className="text-sm font-bold text-[var(--veda-ink-900)] mb-1.5 flex items-start gap-2">
+                    <span className="w-5 h-5 rounded-full bg-[var(--veda-red-800)] text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">
                       Q
                     </span>
                     <span>{isHindi ? faq.q : (faq.enQ || faq.q)}</span>
@@ -1691,14 +1691,14 @@ export default function CategoryLandingPage({ onOpenSearch }) {
         )}
 
         {!isVedaCategory && (
-        <section className="bg-[#FFF9EF] px-3 sm:px-10 py-5 sm:py-10 rounded-xl sm:rounded-2xl border border-[#E3D3B3] shadow-xs space-y-8">
+        <section className="bg-[var(--veda-surface)] px-3 sm:px-10 py-5 sm:py-10 rounded-xl sm:rounded-2xl border border-[#E3D3B3] shadow-xs space-y-8">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-3 px-3 sm:px-0">
             <div>
-              <span className="inline-flex items-center gap-1.5 text-[13px] font-bold uppercase tracking-wider text-[#2A1A12] bg-[#7E0F15] text-white border border-[#D9A441] px-3 py-1 rounded-full shadow-xs mb-2">
-                <Sparkles className="w-3 h-3 text-[#2A1A12]" />
+              <span className="inline-flex items-center gap-1.5 text-[13px] font-bold uppercase tracking-wider text-[var(--veda-ink-900)] bg-[var(--veda-red-800)] text-white border border-[var(--veda-gold-500)] px-3 py-1 rounded-full shadow-xs mb-2">
+                <Sparkles className="w-3 h-3 text-[var(--veda-ink-900)]" />
                 <span>{isHindi ? "सम्बद्ध ज्ञान परंपरा" : "RELATED TRADITIONS"}</span>
               </span>
-              <h2 className="font-serif text-2xl sm:text-3xl font-bold text-[#2A1A12]">
+              <h2 className="font-serif text-2xl sm:text-3xl font-bold text-[var(--veda-ink-900)]">
                 {isHindi
                   ? "सम्बद्ध श्रेणियाँ एवं ग्रंथ"
                   : "Related Traditions & Relevant Scriptures"}
@@ -1711,10 +1711,10 @@ export default function CategoryLandingPage({ onOpenSearch }) {
             </div>
             <Link
               to="/library"
-              className="text-xs font-bold text-[#2A1A12] hover:text-[#7E0F15] flex items-center gap-1 hover:underline shrink-0"
+              className="text-xs font-bold text-[var(--veda-ink-900)] hover:text-[var(--veda-red-800)] flex items-center gap-1 hover:underline shrink-0"
             >
               <span>{isHindi ? "सम्पूर्ण लाइब्रेरी देखें" : "View Entire Library"}</span>
-              <ArrowRight className="w-3.5 h-3.5 text-[#D9A441]" />
+              <ArrowRight className="w-3.5 h-3.5 text-[var(--veda-gold-500)]" />
             </Link>
           </div>
 
@@ -1724,7 +1724,7 @@ export default function CategoryLandingPage({ onOpenSearch }) {
               <Link
                 key={trad.id}
                 to={trad.link}
-                className="group flex flex-col bg-[#FFF9EF] rounded-2xl border border-[#E3D3B3] hover:border-[#D9A441] shadow-xs hover:shadow-md hover:-translate-y-1 transition-all duration-300 overflow-hidden"
+                className="group flex flex-col bg-[var(--veda-surface)] rounded-2xl border border-[#E3D3B3] hover:border-[var(--veda-gold-500)] shadow-xs hover:shadow-md hover:-translate-y-1 transition-[color,background-color,border-color,box-shadow,transform] duration-300 overflow-hidden"
               >
                 <div className="relative aspect-16/10 overflow-hidden bg-stone-900">
                   <img
@@ -1740,7 +1740,7 @@ export default function CategoryLandingPage({ onOpenSearch }) {
                 </div>
                 <div className="p-3.5 flex-1 flex flex-col justify-between">
                   <div>
-                    <h3 className="font-serif text-sm font-bold text-[#2A1A12] group-hover:text-[#7E0F15] transition-colors leading-snug">
+                    <h3 className="font-serif text-sm font-bold text-[var(--veda-ink-900)] group-hover:text-[var(--veda-red-800)] transition-colors leading-snug">
                       {isHindi ? trad.title : (trad.enTitle || trad.title)}
                     </h3>
                     <p className="text-[13px] font-medium text-[#8A5A00] mt-0.5">
@@ -1750,9 +1750,9 @@ export default function CategoryLandingPage({ onOpenSearch }) {
                       {isHindi ? trad.desc : (trad.enDesc || trad.desc)}
                     </p>
                   </div>
-                  <div className="mt-3 pt-2.5 border-t border-[#E3D3B3] flex items-center justify-between text-[13px] font-bold text-[#2A1A12] group-hover:text-[#7E0F15]">
+                  <div className="mt-3 pt-2.5 border-t border-[#E3D3B3] flex items-center justify-between text-[13px] font-bold text-[var(--veda-ink-900)] group-hover:text-[var(--veda-red-800)]">
                     <span>{isHindi ? "अन्वेषण करें" : "Explore"}</span>
-                    <ArrowRight className="w-3 h-3 transition-transform group-hover:translate-x-1 text-[#D9A441]" />
+                    <ArrowRight className="w-3 h-3 transition-transform group-hover:translate-x-1 text-[var(--veda-gold-500)]" />
                   </div>
                 </div>
               </Link>
@@ -1762,8 +1762,8 @@ export default function CategoryLandingPage({ onOpenSearch }) {
           {/* Canonical Scripture Highlights */}
           <div className="pt-6 border-t border-[#E3D3B3]">
             <div className="flex items-center justify-between mb-4 px-3 sm:px-0">
-              <h3 className="font-serif text-base sm:text-lg font-bold text-[#2A1A12] flex items-center gap-2">
-                <BookOpen className="w-4 h-4 text-[#D9A441]" />
+              <h3 className="font-serif text-base sm:text-lg font-bold text-[var(--veda-ink-900)] flex items-center gap-2">
+                <BookOpen className="w-4 h-4 text-[var(--veda-gold-500)]" />
                 <span>
                   {isHindi
                     ? "प्रमुख प्रामाणिक ग्रंथ एवं संहिताएँ"
@@ -1776,27 +1776,27 @@ export default function CategoryLandingPage({ onOpenSearch }) {
                 <Link
                   key={grantha.id}
                   to={grantha.link}
-                  className="p-4 rounded-xl bg-[#FFF9EF] border border-[#E3D3B3] hover:border-[#D9A441] hover:shadow-xs transition-all flex flex-col justify-between group"
+                  className="p-4 rounded-xl bg-[var(--veda-surface)] border border-[#E3D3B3] hover:border-[var(--veda-gold-500)] hover:shadow-xs transition-[color,background-color,border-color,box-shadow,transform] flex flex-col justify-between group"
                 >
                   <div>
                     <div className="flex flex-wrap items-center justify-between gap-2 text-[13px] mb-2">
-                      <span className="font-bold px-2.5 py-0.5 rounded-full bg-[#7E0F15] text-white border border-[#D9A441] shrink-0">
+                      <span className="font-bold px-2.5 py-0.5 rounded-full bg-[var(--veda-red-800)] text-white border border-[var(--veda-gold-500)] shrink-0">
                         {isHindi ? grantha.badge : (grantha.enBadge || grantha.badge)}
                       </span>
                       <span className="text-[#5A4634] font-medium leading-snug">
                         {isHindi ? grantha.stats : (grantha.enStats || grantha.stats)}
                       </span>
                     </div>
-                    <h4 className="font-serif text-[15px] font-bold text-[#7E0F15] group-hover:text-[#5A0A0F] transition-colors">
+                    <h4 className="font-serif text-[15px] font-bold text-[var(--veda-red-800)] group-hover:text-[var(--veda-red-900)] transition-colors">
                       {isHindi ? grantha.title : (grantha.enTitle || grantha.title)}
                     </h4>
                     <p className="text-[13px] text-[#5A4634] font-devanagari mt-1 leading-relaxed line-clamp-2">
                       {isHindi ? grantha.desc : (grantha.enDesc || grantha.desc)}
                     </p>
                   </div>
-                  <div className="mt-3 pt-2.5 border-t border-[#E3D3B3] text-[13px] font-bold text-[#7E0F15] flex items-center justify-between min-h-[36px]">
+                  <div className="mt-3 pt-2.5 border-t border-[#E3D3B3] text-[13px] font-bold text-[var(--veda-red-800)] flex items-center justify-between min-h-[36px]">
                     <span>{isHindi ? "अध्ययन करें" : "Read Text"}</span>
-                    <ArrowRight className="w-3.5 h-3.5 text-[#7E0F15] transition-transform group-hover:translate-x-1" />
+                    <ArrowRight className="w-3.5 h-3.5 text-[var(--veda-red-800)] transition-transform group-hover:translate-x-1" />
                   </div>
                 </Link>
               ))}

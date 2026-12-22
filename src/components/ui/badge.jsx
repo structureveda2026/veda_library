@@ -3,38 +3,38 @@ import { cva } from "class-variance-authority";
 import { cn } from "../../lib/utils.js";
 
 const badgeVariants = cva(
-  "inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-xs font-semibold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7E0F15]/25",
+  "inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-xs font-semibold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--veda-red-800)]/25",
   {
     variants: {
       variant: {
         // Master Maroon Brand Identity
         default:
-          "border-transparent bg-[#7E0F15] text-white shadow-2xs hover:bg-[#5A0A0F]",
+          "border-transparent bg-[var(--veda-red-800)] text-white shadow-2xs hover:bg-[var(--veda-red-900)]",
         primary:
-          "border-transparent bg-[#7E0F15] text-white shadow-2xs hover:bg-[#5A0A0F]",
+          "border-transparent bg-[var(--veda-red-800)] text-white shadow-2xs hover:bg-[var(--veda-red-900)]",
         // Secondary Gold & Maroon
         secondary:
-          "border-[#E3D3B3] bg-[#FFF6E0] text-[#7E0F15] shadow-2xs hover:border-[#D9A441]",
+          "border-[#E3D3B3] bg-[var(--veda-cream-150)] text-[var(--veda-red-800)] shadow-2xs hover:border-[var(--veda-gold-500)]",
         // Clean Minimal Outline
         outline:
-          "text-[#7E0F15] border-[#E3D3B3] bg-[#FFF9EF] hover:border-[#D9A441]",
+          "text-[var(--veda-red-800)] border-[#E3D3B3] bg-[var(--veda-surface)] hover:border-[var(--veda-gold-500)]",
         // Spiritual Sacred Maroon
         destructive:
-          "border-transparent bg-[#7E0F15] text-white shadow-2xs hover:bg-[#5A0A0F]",
+          "border-transparent bg-[var(--veda-red-800)] text-white shadow-2xs hover:bg-[var(--veda-red-900)]",
         spiritual:
-          "border-transparent bg-[#7E0F15] text-white shadow-2xs hover:bg-[#5A0A0F]",
+          "border-transparent bg-[var(--veda-red-800)] text-white shadow-2xs hover:bg-[var(--veda-red-900)]",
         // Canonical status
         verified:
           "border-emerald-200 bg-emerald-50 text-emerald-800",
         approved:
           "border-emerald-200 bg-emerald-50 text-emerald-800",
         review:
-          "border-[#D9A441] bg-[#FFF6E0] text-[#111111]",
+          "border-[var(--veda-gold-500)] bg-[var(--veda-cream-150)] text-[#111111]",
         // Premium Sacred Gold
         sacred:
-          "border-[#D9A441]/40 bg-[#D9A441]/12 text-[#111111] font-bold",
+          "border-[var(--veda-gold-500)]/40 bg-[var(--veda-gold-500)]/12 text-[#111111] font-bold",
         premium:
-          "border-[#D9A441]/50 bg-[#D9A441]/15 text-[#111111] font-bold",
+          "border-[var(--veda-gold-500)]/50 bg-[var(--veda-gold-500)]/15 text-[#111111] font-bold",
       },
     },
     defaultVariants: {

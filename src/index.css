@@ -16,6 +16,25 @@
   --text: #3A2A1E;
   --muted: #6B5A48;
 
+  /* Canonical Veda Library Color Tokens */
+  --veda-red-900: #5A0A0F;
+  --veda-red-800: #7E0F15;
+  --veda-red-700: #6D1B18;
+  --veda-red-600: #5C1412;
+  --veda-gold-500: #D9A441;
+  --veda-gold-600: #B77F18;
+  --veda-gold-700: #9A6B16;
+  --veda-cream-50: #FFFDF7;
+  --veda-surface: #FFF9EF;
+  --veda-cream-100: #FEF7E7;
+  --veda-cream-150: #FFF6E0;
+  --veda-cream-200: #FAF0D6;
+  --veda-cream-300: #F1DDBB;
+  --veda-ink-900: #2A1A12;
+  --veda-ink-700: #3A2A1E;
+  --veda-ink-500: #5C4433;
+  --veda-ink-400: #7A634C;
+
   --color-primary-yellow: #FFD21F;
   --color-premium-gold: #D9A441;
   --color-spiritual-red: #C62828;
@@ -81,24 +100,7 @@
     -webkit-tap-highlight-color: transparent;
   }
 
-  /* Master Typography Hierarchy (Section 6) */
-  /* Desktop H1: 48–64px | Mobile H1: 32–40px */
-  h1, .h1 {
-    font-size: clamp(2rem, 1.25rem + 3.5vw, 4rem);
-    line-height: 1.15;
-    font-weight: 800;
-    color: var(--color-black);
-    letter-spacing: -0.02em;
-  }
-
-  /* Desktop H2: 36–48px | Mobile H2: 26–32px */
-  h2, .h2 {
-    font-size: clamp(1.625rem, 1.1rem + 2.4vw, 3rem);
-    line-height: 1.25;
-    font-weight: 700;
-    color: var(--color-black);
-    letter-spacing: -0.01em;
-  }
+  /* Canonical Veda Library heading styles are controlled at page/component level. */
 
   /* Desktop H3: 26–32px | Mobile H3: 22–26px */
   h3, .h3 {
@@ -223,6 +225,19 @@ input[type="search"]::-webkit-search-results-decoration {
   animation: spinSlow 90s linear infinite;
 }
 
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 180ms ease-out;
+}
+
 /* Hub card hover accent glow effect */
 .hub-card {
   position: relative;
@@ -320,7 +335,8 @@ input[type="search"]::-webkit-search-results-decoration {
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
-  .animate-spin-slow {
+  .animate-spin-slow,
+  .animate-fadeIn {
     animation: none;
   }
 }

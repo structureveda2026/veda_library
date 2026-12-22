@@ -70,8 +70,8 @@ export default function BrowseLibrarySection() {
               onClick={() => setActiveTab(tab.id)}
               className={`min-h-[44px] px-5 py-2 rounded-full text-[14px] font-semibold transition-colors cursor-pointer ${
                 isActive
-                  ? "bg-[#7E0F15] text-white border border-[#7E0F15] shadow-xs"
-                  : "bg-[#FFF9EF] text-[#3A2A1E] border border-[#D9A441]/70 hover:bg-[#FFF6E0] hover:text-[#7E0F15]"
+                  ? "bg-[var(--veda-red-800)] text-white border border-[var(--veda-red-800)] shadow-xs"
+                  : "bg-[var(--veda-surface)] text-[var(--veda-ink-700)] border border-[var(--veda-gold-500)]/70 hover:bg-[var(--veda-cream-150)] hover:text-[var(--veda-red-800)]"
               }`}
             >
               {tab.label}
@@ -86,20 +86,20 @@ export default function BrowseLibrarySection() {
           <Link
             key={id}
             to={path}
-            className="group rounded-[10px] border border-[#F1DDBB] bg-[#FFF9EF] hover:border-[#D9A441] p-4 shadow-[0_2px_8px_rgba(120,60,10,0.08)] hover:shadow-[0_6px_14px_rgba(120,60,10,0.13)] hover:-translate-y-0.5 transition-all flex flex-col justify-between gap-2 min-h-[120px]"
+            className="group rounded-[10px] border border-[var(--veda-cream-300)] bg-[var(--veda-surface)] hover:border-[var(--veda-gold-500)] p-4 shadow-[0_2px_8px_rgba(120,60,10,0.08)] hover:shadow-[0_6px_14px_rgba(120,60,10,0.13)] hover:-translate-y-0.5 transition-[color,background-color,border-color,box-shadow] flex flex-col justify-between gap-2 min-h-[120px]"
           >
             <div>
-              <div className="w-10 h-10 rounded-lg bg-[#FFF6E0] border border-[#F1DDBB] flex items-center justify-center text-[#7E0F15] group-hover:bg-[#7E0F15] group-hover:text-white transition-colors mb-2.5">
+              <div className="w-10 h-10 rounded-lg bg-[var(--veda-cream-150)] border border-[var(--veda-cream-300)] flex items-center justify-center text-[var(--veda-red-800)] group-hover:bg-[var(--veda-red-800)] group-hover:text-white transition-colors mb-2.5">
                 <Icon className="w-5 h-5" aria-hidden="true" />
               </div>
-              <h3 className="font-serif text-[16px] sm:text-[17px] font-bold text-[#7E0F15] leading-snug">
+              <h3 className="font-serif text-[16px] sm:text-[17px] font-bold text-[var(--veda-red-800)] leading-snug">
                 {isHindi ? hi : en}
               </h3>
               <p className="text-[13px] text-[#5A4634] mt-1 leading-snug line-clamp-2">
                 {isHindi ? descHi : descEn}
               </p>
             </div>
-            <span className="inline-flex items-center gap-1 text-[13px] font-semibold text-[#7E0F15] mt-1">
+            <span className="inline-flex items-center gap-1 text-[13px] font-semibold text-[var(--veda-red-800)] mt-1">
               <span>{t("home.exploreBtn")}</span>
               <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
             </span>
@@ -110,7 +110,7 @@ export default function BrowseLibrarySection() {
       <div className="mt-4 text-center">
         <Link
           to={currentTab.viewAllPath}
-          className="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-5 py-2 text-[14px] font-bold text-[#7E0F15] hover:underline"
+          className="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-5 py-2 text-[14px] font-bold text-[var(--veda-red-800)] hover:underline"
         >
           <span>{t("home.viewAllBtn")}</span>
           <ArrowRight className="w-4 h-4" aria-hidden="true" />

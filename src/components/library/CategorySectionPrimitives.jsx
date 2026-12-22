@@ -12,13 +12,13 @@ export function SectionHeading({
 }) {
   return (
     <div className={`flex items-baseline justify-between gap-4 mb-6 ${className}`}>
-      <h2 className="font-serif-title text-[24px] md:text-[28px] font-bold text-[#2A1A12] leading-tight">
+      <h2 className="font-serif-title text-[24px] md:text-[28px] font-bold text-[var(--veda-ink-900)] leading-tight">
         {title}
       </h2>
       {actionLabel && actionTo ? (
         <Link
           to={actionTo}
-          className="text-[14px] font-medium text-[#7E0F15] hover:underline whitespace-nowrap shrink-0 inline-flex items-center gap-1"
+          className="text-[14px] font-medium text-[var(--veda-red-800)] hover:underline whitespace-nowrap shrink-0 inline-flex items-center gap-1"
         >
           {actionLabel} <ArrowRight size={14} aria-hidden="true" />
         </Link>
@@ -26,7 +26,7 @@ export function SectionHeading({
         <button
           type="button"
           onClick={onAction}
-          className="text-[14px] font-medium text-[#7E0F15] hover:underline whitespace-nowrap shrink-0 inline-flex items-center gap-1 cursor-pointer bg-transparent border-0 p-0"
+          className="text-[14px] font-medium text-[var(--veda-red-800)] hover:underline whitespace-nowrap shrink-0 inline-flex items-center gap-1 cursor-pointer bg-transparent border-0 p-0"
         >
           {actionLabel} <ArrowRight size={14} aria-hidden="true" />
         </button>
@@ -59,12 +59,12 @@ export function CategoryHero({
       <div className="mt-5 grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
         <div className="md:col-span-6 space-y-3.5">
           {devanagariTitle && (
-            <div className="font-devanagari text-[22px] md:text-[26px] font-bold text-[#7E0F15] leading-snug">
+            <div className="font-devanagari text-[22px] md:text-[26px] font-bold text-[var(--veda-red-800)] leading-snug">
               {devanagariTitle}
             </div>
           )}
 
-          <h1 className="font-serif-title text-[34px] md:text-[44px] font-bold text-[#2A1A12] leading-[1.12] tracking-tight">
+          <h1 className="font-serif-title text-[34px] md:text-[44px] font-bold text-[var(--veda-ink-900)] leading-[1.12] tracking-tight">
             {title}
           </h1>
 
@@ -80,7 +80,7 @@ export function CategoryHero({
                 type="button"
                 onClick={onToggleAbout}
                 aria-expanded={aboutOpen}
-                className="inline-flex items-center gap-1 text-[13px] font-semibold text-[#7E0F15] hover:underline bg-transparent border-0 p-0 cursor-pointer"
+                className="inline-flex items-center gap-1 text-[13px] font-semibold text-[var(--veda-red-800)] hover:underline bg-transparent border-0 p-0 cursor-pointer"
               >
                 {aboutToggleLabel}
                 {aboutOpen ? <ChevronUp size={14} /> : <ChevronDown size={14} />}
@@ -104,7 +104,7 @@ export function CategoryHero({
               <button
                 type="button"
                 onClick={onPrimaryCta}
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-[8px] bg-[#7E0F15] hover:bg-[#5A0A0F] text-white text-[14px] font-semibold transition-colors cursor-pointer border-0"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-[8px] bg-[var(--veda-red-800)] hover:bg-[var(--veda-red-900)] text-white text-[14px] font-semibold transition-colors cursor-pointer border-0"
               >
                 {primaryCtaLabel} <ArrowRight size={15} aria-hidden="true" />
               </button>
@@ -112,7 +112,7 @@ export function CategoryHero({
             {secondaryCtaLabel && secondaryCtaTo && (
               <Link
                 to={secondaryCtaTo}
-                className="text-[14px] font-medium text-[#7E0F15] hover:underline underline-offset-4"
+                className="text-[14px] font-medium text-[var(--veda-red-800)] hover:underline underline-offset-4"
               >
                 {secondaryCtaLabel}
               </Link>
@@ -156,10 +156,10 @@ export function CategoryTimeline({
         >
           {steps.map((step) => (
             <div key={step.num} className="flex flex-col items-center text-center px-1">
-              <div className="w-9 h-9 rounded-full bg-[#C98A12] text-white font-semibold text-[14px] flex items-center justify-center shadow-sm border-2 border-[#FEF7E7] relative z-10">
+              <div className="w-9 h-9 rounded-full bg-[#C98A12] text-white font-semibold text-[14px] flex items-center justify-center shadow-sm border-2 border-[var(--veda-cream-100)] relative z-10">
                 {step.num}
               </div>
-              <div className="mt-2.5 text-[13.5px] font-bold text-[#2A1A12] leading-snug">
+              <div className="mt-2.5 text-[13.5px] font-bold text-[var(--veda-ink-900)] leading-snug">
                 {step.title}
               </div>
               <div className="mt-0.5 text-[12.5px] text-[#6B5A4A] leading-snug">
@@ -178,11 +178,11 @@ export function CategoryTimeline({
         />
         {steps.map((step) => (
           <div key={step.num} className="relative flex items-start gap-3">
-            <div className="absolute -left-7 w-7 h-7 rounded-full bg-[#C98A12] text-white font-semibold text-[13px] flex items-center justify-center border-2 border-[#FEF7E7]">
+            <div className="absolute -left-7 w-7 h-7 rounded-full bg-[#C98A12] text-white font-semibold text-[13px] flex items-center justify-center border-2 border-[var(--veda-cream-100)]">
               {step.num}
             </div>
             <div>
-              <div className="text-[14px] font-bold text-[#2A1A12]">{step.title}</div>
+              <div className="text-[14px] font-bold text-[var(--veda-ink-900)]">{step.title}</div>
               <div className="text-[13px] text-[#6B5A4A]">{step.sub}</div>
             </div>
           </div>
@@ -200,7 +200,7 @@ export function CategoryFAQ({
 }) {
   return (
     <section className="max-w-[1200px] mx-auto px-4 sm:px-6 pt-8 pb-14">
-      <h2 className="font-serif-title text-[24px] md:text-[28px] font-bold text-[#2A1A12] mb-5">
+      <h2 className="font-serif-title text-[24px] md:text-[28px] font-bold text-[var(--veda-ink-900)] mb-5">
         {title}
       </h2>
       <div className="rounded-[12px] border border-[#E3D3B3] bg-[#FFFAF0] divide-y divide-[#E3D3B3] overflow-hidden shadow-[0_1px_2px_rgba(60,30,10,0.06)]">
@@ -214,10 +214,10 @@ export function CategoryFAQ({
                 aria-expanded={isOpen}
                 className="w-full flex items-center justify-between gap-4 px-5 py-4 text-left cursor-pointer bg-transparent border-0 hover:bg-[#FAF1E0] transition-colors"
               >
-                <span className="text-[15px] font-semibold text-[#2A1A12]">
+                <span className="text-[15px] font-semibold text-[var(--veda-ink-900)]">
                   {faq.q}
                 </span>
-                <span className="text-[#7E0F15] shrink-0" aria-hidden="true">
+                <span className="text-[var(--veda-red-800)] shrink-0" aria-hidden="true">
                   {isOpen ? <Minus size={18} /> : <Plus size={18} />}
                 </span>
               </button>

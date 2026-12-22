@@ -22,13 +22,13 @@ function splitChapter(title = "") {
 }
 
 const READING_THEMES = {
-  cream: { labelEn: "Cream", labelHi: "क्रीम", page: "bg-[#FEF7E7] text-[#2A1A12]", card: "border-[#EADBC0] bg-white", text: "text-[#2A1A12]", muted: "text-[#4A3828]" },
+  cream: { labelEn: "Cream", labelHi: "क्रीम", page: "bg-[var(--veda-cream-100)] text-[var(--veda-ink-900)]", card: "border-[#EADBC0] bg-white", text: "text-[var(--veda-ink-900)]", muted: "text-[#4A3828]" },
   sepia: { labelEn: "Sepia", labelHi: "सेपिया", page: "bg-[#F3E6CE] text-[#321A0C]", card: "border-[#D4B98A] bg-[#FBF1DD]", text: "text-[#321A0C]", muted: "text-[#5A3D24]" },
   dark: { labelEn: "Dark", labelHi: "डार्क", page: "bg-[#1A130D] text-[#FFEED4]", card: "border-[#4A3726] bg-[#261C14]", text: "text-[#FFEED4]", muted: "text-[#DFCBB0]" },
 };
 
 const iconButton =
-  "inline-flex h-11 w-11 items-center justify-center rounded-full border border-[#E3D3B3] bg-white text-[#2A1A12] transition-colors hover:border-[#D9A441] hover:bg-[#FFF6E0] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D9A441]";
+  "inline-flex h-11 w-11 items-center justify-center rounded-full border border-[#E3D3B3] bg-white text-[var(--veda-ink-900)] transition-colors hover:border-[var(--veda-gold-500)] hover:bg-[var(--veda-cream-150)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--veda-gold-500)]";
 
 export default function UpanishadReaderPage({ slug, scripture }) {
   const { isHindi } = useLanguage();
@@ -91,20 +91,20 @@ export default function UpanishadReaderPage({ slug, scripture }) {
   const multi = chapters.length > 1;
 
   const meaningToggle = (
-    <label className="flex min-h-10 cursor-pointer items-center justify-between gap-3 text-sm font-semibold text-[#2A1A12]">
+    <label className="flex min-h-10 cursor-pointer items-center justify-between gap-3 text-sm font-semibold text-[var(--veda-ink-900)]">
       {L("Show meaning", "अर्थ दिखाएँ")}
       <input type="checkbox" checked={showMeaning} onChange={(e) => setShowMeaning(e.target.checked)} className="h-5 w-5 accent-[#7E0F15]" />
     </label>
   );
   const fontButtons = (
     <div className="flex items-center gap-2">
-      <button type="button" onClick={() => setFontIndex((s) => Math.max(0, s - 1))} disabled={fontIndex <= 0} aria-label={L("Decrease text size", "अक्षर छोटे करें")} className="h-10 w-10 rounded-lg border border-[#E3D3B3] bg-white font-bold text-[#2A1A12] hover:border-[#D9A441] disabled:opacity-40">A−</button>
-      <button type="button" onClick={() => setFontIndex((s) => Math.min(FONT_SIZES.length - 1, s + 1))} disabled={fontIndex >= FONT_SIZES.length - 1} aria-label={L("Increase text size", "अक्षर बड़े करें")} className="h-10 w-10 rounded-lg border border-[#E3D3B3] bg-white font-bold text-[#2A1A12] hover:border-[#D9A441] disabled:opacity-40">A+</button>
+      <button type="button" onClick={() => setFontIndex((s) => Math.max(0, s - 1))} disabled={fontIndex <= 0} aria-label={L("Decrease text size", "अक्षर छोटे करें")} className="h-10 w-10 rounded-lg border border-[#E3D3B3] bg-white font-bold text-[var(--veda-ink-900)] hover:border-[var(--veda-gold-500)] disabled:opacity-40">A−</button>
+      <button type="button" onClick={() => setFontIndex((s) => Math.min(FONT_SIZES.length - 1, s + 1))} disabled={fontIndex >= FONT_SIZES.length - 1} aria-label={L("Increase text size", "अक्षर बड़े करें")} className="h-10 w-10 rounded-lg border border-[#E3D3B3] bg-white font-bold text-[var(--veda-ink-900)] hover:border-[var(--veda-gold-500)] disabled:opacity-40">A+</button>
     </div>
   );
 
   return (
-    <div className="min-h-screen bg-[#FFF9EF] pb-16 font-sans text-[#2A1A12]">
+    <div className="min-h-screen bg-[var(--veda-surface)] pb-16 font-sans text-[var(--veda-ink-900)]">
       <SEO
         title={`${titleEn} (${titleHi}) — Sanskrit text with Hindi & English meaning | Veda Library`}
         description={`Read the ${titleEn} in Devanagari Sanskrit with Hindi and English meaning. ${en.theme || ""}`.trim()}
@@ -114,13 +114,13 @@ export default function UpanishadReaderPage({ slug, scripture }) {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <nav aria-label="Breadcrumb" className="pt-5 sm:pt-7">
           <ol className="flex flex-wrap items-center gap-x-1.5 gap-y-1 text-sm text-[#6B5A4A]">
-            <li><Link to="/" className="hover:text-[#7E0F15]">{L("Home", "होम")}</Link></li>
-            <li aria-hidden="true"><ChevronRight className="h-3.5 w-3.5 text-[#D9A441]" /></li>
-            <li><Link to="/category/upanishads" className="hover:text-[#7E0F15]">{L("Upanishads", "उपनिषद्")}</Link></li>
-            <li aria-hidden="true"><ChevronRight className="h-3.5 w-3.5 text-[#D9A441]" /></li>
-            <li><Link to={`/library/upanishads/${slug}`} className="hover:text-[#7E0F15]">{title}</Link></li>
-            <li aria-hidden="true"><ChevronRight className="h-3.5 w-3.5 text-[#D9A441]" /></li>
-            <li aria-current="page" className="font-semibold text-[#7E0F15]">{L("Read", "पाठ")}</li>
+            <li><Link to="/" className="hover:text-[var(--veda-red-800)]">{L("Home", "होम")}</Link></li>
+            <li aria-hidden="true"><ChevronRight className="h-3.5 w-3.5 text-[var(--veda-gold-500)]" /></li>
+            <li><Link to="/category/upanishads" className="hover:text-[var(--veda-red-800)]">{L("Upanishads", "उपनिषद्")}</Link></li>
+            <li aria-hidden="true"><ChevronRight className="h-3.5 w-3.5 text-[var(--veda-gold-500)]" /></li>
+            <li><Link to={`/library/upanishads/${slug}`} className="hover:text-[var(--veda-red-800)]">{title}</Link></li>
+            <li aria-hidden="true"><ChevronRight className="h-3.5 w-3.5 text-[var(--veda-gold-500)]" /></li>
+            <li aria-current="page" className="font-semibold text-[var(--veda-red-800)]">{L("Read", "पाठ")}</li>
           </ol>
         </nav>
 
@@ -131,7 +131,7 @@ export default function UpanishadReaderPage({ slug, scripture }) {
             {!isHindi && titleHi && <p className="mt-1 font-devanagari text-lg text-[#6B5A4A]">{titleHi}</p>}
             <div className="mt-4 flex flex-wrap gap-2 text-sm">
               <span className="inline-flex items-center gap-1.5 rounded-full border border-[#E3D3B3] bg-white/80 px-3 py-1.5 font-semibold">
-                <BookOpen className="h-4 w-4 text-[#D9A441]" aria-hidden="true" />
+                <BookOpen className="h-4 w-4 text-[var(--veda-gold-500)]" aria-hidden="true" />
                 {isHindi ? `${toDeva(totalVerses)} मंत्र` : `${totalVerses} mantras`}
               </span>
               {multi && (
@@ -161,7 +161,7 @@ export default function UpanishadReaderPage({ slug, scripture }) {
           </div>
         </header>
 
-        <main className="mt-6 grid grid-cols-1 items-start gap-6 lg:grid-cols-[260px_minmax(0,1fr)]">
+        <div className="mt-6 grid grid-cols-1 items-start gap-6 lg:grid-cols-[260px_minmax(0,1fr)]">
           <aside aria-label={L("Reader navigation", "पाठ नेविगेशन")} className="min-w-0 rounded-2xl border border-[#E3D3B3] bg-white p-4 lg:sticky lg:top-[calc(var(--site-header-height,4rem)+1rem)]">
             {multi && (
               <div className="mb-4">
@@ -176,7 +176,7 @@ export default function UpanishadReaderPage({ slug, scripture }) {
                           onClick={() => goChapter(i)}
                           aria-current={active ? "true" : undefined}
                           className={`w-full rounded-xl border px-3 py-2 text-left font-devanagari text-sm transition-colors ${
-                            active ? "border-[#D9A441] bg-[#FFF6E0] font-bold text-[#5A0B10]" : "border-transparent text-[#2A1A12] hover:border-[#E3D3B3] hover:bg-[#FFF9EF]"
+                            active ? "border-[var(--veda-gold-500)] bg-[var(--veda-cream-150)] font-bold text-[#5A0B10]" : "border-transparent text-[var(--veda-ink-900)] hover:border-[#E3D3B3] hover:bg-[var(--veda-surface)]"
                           }`}
                         >
                           {part.name}
@@ -198,7 +198,7 @@ export default function UpanishadReaderPage({ slug, scripture }) {
                     aria-pressed={readingTheme === id}
                     onClick={() => setReadingTheme(id)}
                     className={`min-h-9 flex-1 rounded-lg border px-2 text-xs font-bold cursor-pointer transition-colors ${
-                      readingTheme === id ? "border-[#7E0F15] bg-[#7E0F15] text-white" : "border-[#E3D3B3] bg-[#FFF9EF] text-[#2A1A12] hover:border-[#7E0F15]"
+                      readingTheme === id ? "border-[var(--veda-red-800)] bg-[var(--veda-red-800)] text-white" : "border-[#E3D3B3] bg-[var(--veda-surface)] text-[var(--veda-ink-900)] hover:border-[var(--veda-red-800)]"
                     }`}
                   >
                     {isHindi ? th.labelHi : th.labelEn}
@@ -218,7 +218,7 @@ export default function UpanishadReaderPage({ slug, scripture }) {
                     aria-pressed={readingTheme === id}
                     onClick={() => setReadingTheme(id)}
                     className={`min-h-[44px] flex-1 rounded-lg border px-2 text-xs font-bold cursor-pointer transition-colors ${
-                      readingTheme === id ? "border-[#7E0F15] bg-[#7E0F15] text-white" : "border-[#E3D3B3] bg-[#FFF9EF] text-[#2A1A12]"
+                      readingTheme === id ? "border-[var(--veda-red-800)] bg-[var(--veda-red-800)] text-white" : "border-[#E3D3B3] bg-[var(--veda-surface)] text-[var(--veda-ink-900)]"
                     }`}
                   >
                     {isHindi ? th.labelHi : th.labelEn}
@@ -253,22 +253,22 @@ export default function UpanishadReaderPage({ slug, scripture }) {
 
             {multi && (
               <nav aria-label={L("Section navigation", "भाग नेविगेशन")} className="flex items-center justify-between gap-3">
-                <button type="button" onClick={() => goChapter(chapterIndex - 1)} disabled={chapterIndex === 0} className="inline-flex min-h-11 items-center gap-1 rounded-full border border-[#E3D3B3] bg-white px-4 text-sm font-semibold text-[#2A1A12] hover:border-[#D9A441] disabled:invisible">
+                <button type="button" onClick={() => goChapter(chapterIndex - 1)} disabled={chapterIndex === 0} className="inline-flex min-h-11 items-center gap-1 rounded-full border border-[#E3D3B3] bg-white px-4 text-sm font-semibold text-[var(--veda-ink-900)] hover:border-[var(--veda-gold-500)] disabled:invisible">
                   <ChevronLeft className="h-4 w-4" /> <span className="font-devanagari">{chapterParts[chapterIndex - 1]?.name}</span>
                 </button>
-                <button type="button" onClick={() => goChapter(chapterIndex + 1)} disabled={chapterIndex >= chapters.length - 1} className="inline-flex min-h-11 items-center gap-1 rounded-full bg-[#7E0F15] px-4 text-sm font-semibold text-white hover:bg-[#5A0B10] disabled:invisible">
+                <button type="button" onClick={() => goChapter(chapterIndex + 1)} disabled={chapterIndex >= chapters.length - 1} className="inline-flex min-h-11 items-center gap-1 rounded-full bg-[var(--veda-red-800)] px-4 text-sm font-semibold text-white hover:bg-[#5A0B10] disabled:invisible">
                   <span className="font-devanagari">{chapterParts[chapterIndex + 1]?.name}</span> <ChevronRight className="h-4 w-4" />
                 </button>
               </nav>
             )}
 
             <div className="text-center">
-              <Link to={`/library/upanishads/${slug}`} className="inline-flex min-h-11 items-center gap-2 text-sm font-bold text-[#7E0F15] hover:underline">
+              <Link to={`/library/upanishads/${slug}`} className="inline-flex min-h-11 items-center gap-2 text-sm font-bold text-[var(--veda-red-800)] hover:underline">
                 <ArrowLeft className="h-4 w-4" /> {L(`Back to ${titleEn}`, `${titleHi} पर लौटें`)}
               </Link>
             </div>
           </div>
-        </main>
+        </div>
       </div>
     </div>
   );

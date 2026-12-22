@@ -3,34 +3,34 @@ import { cva } from "class-variance-authority";
 import { cn } from "../../lib/utils.js";
 
 const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-xl text-sm font-medium transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D9A441] disabled:pointer-events-none disabled:opacity-50 cursor-pointer select-none",
+  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-xl text-sm font-medium transition-[color,background-color,border-color,box-shadow,transform] duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--veda-gold-500)] disabled:pointer-events-none disabled:opacity-50 cursor-pointer select-none",
   {
     variants: {
       variant: {
         // Master Brand Identity Primary CTA
         default:
-          "bg-[#7E0F15] text-white font-semibold shadow-2xs hover:bg-[#5A0A0F] active:scale-[0.98]",
+          "bg-[var(--veda-red-800)] text-white font-semibold shadow-2xs hover:bg-[var(--veda-red-900)] active:scale-[0.98]",
         primary:
-          "bg-[#7E0F15] text-white font-semibold shadow-2xs hover:bg-[#5A0A0F] active:scale-[0.98]",
+          "bg-[var(--veda-red-800)] text-white font-semibold shadow-2xs hover:bg-[var(--veda-red-900)] active:scale-[0.98]",
         // Secondary contrast button
         secondary:
-          "bg-[#FFF6E0] text-[#7E0F15] border border-[#E3D3B3] font-medium shadow-2xs hover:border-[#D9A441] hover:bg-[#FFE9B0] active:scale-[0.98]",
+          "bg-[var(--veda-cream-150)] text-[var(--veda-red-800)] border border-[#E3D3B3] font-medium shadow-2xs hover:border-[var(--veda-gold-500)] hover:bg-[#FFE9B0] active:scale-[0.98]",
         // Spiritual sacred actions
         spiritual:
-          "bg-[#7E0F15] text-[#FFFFFF] font-medium shadow-2xs hover:bg-[#5A0A0F] active:scale-[0.98]",
+          "bg-[var(--veda-red-800)] text-[#FFFFFF] font-medium shadow-2xs hover:bg-[var(--veda-red-900)] active:scale-[0.98]",
         sacred:
-          "bg-[#7E0F15] text-[#FFFFFF] font-medium shadow-2xs hover:bg-[#5A0A0F] active:scale-[0.98]",
+          "bg-[var(--veda-red-800)] text-[#FFFFFF] font-medium shadow-2xs hover:bg-[var(--veda-red-900)] active:scale-[0.98]",
         // Sacred & premium highlight
         premium:
-          "bg-[#D9A441] text-[#2A1A12] font-semibold shadow-2xs hover:bg-[#C28E2E] active:scale-[0.98]",
+          "bg-[var(--veda-gold-500)] text-[var(--veda-ink-900)] font-semibold shadow-2xs hover:bg-[#C28E2E] active:scale-[0.98]",
         outline:
-          "border border-[#E3D3B3] bg-[#FFF9EF] text-[#7E0F15] hover:border-[#D9A441] hover:bg-[#FFF6E0] shadow-2xs active:scale-[0.98]",
+          "border border-[#E3D3B3] bg-[var(--veda-surface)] text-[var(--veda-red-800)] hover:border-[var(--veda-gold-500)] hover:bg-[var(--veda-cream-150)] shadow-2xs active:scale-[0.98]",
         ghost:
-          "text-[#2A1A12] hover:bg-[#FFF6E0] hover:text-[#7E0F15] active:scale-[0.98]",
+          "text-[var(--veda-ink-900)] hover:bg-[var(--veda-cream-150)] hover:text-[var(--veda-red-800)] active:scale-[0.98]",
         destructive:
-          "bg-[#7E0F15] text-white shadow-2xs hover:bg-[#5A0A0F] active:scale-[0.98]",
+          "bg-[var(--veda-red-800)] text-white shadow-2xs hover:bg-[var(--veda-red-900)] active:scale-[0.98]",
         link:
-          "text-[#7E0F15] underline-offset-4 hover:underline hover:text-[#5A0A0F]",
+          "text-[var(--veda-red-800)] underline-offset-4 hover:underline hover:text-[var(--veda-red-900)]",
       },
       size: {
         default: "h-10 px-4 py-2",
