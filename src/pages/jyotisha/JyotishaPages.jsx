@@ -39,30 +39,46 @@ function useJ() {
 
 function Hero({ crumbs, eyebrow, title, subtitle, children, side }) {
   return (
-    <section className="relative overflow-hidden border-b border-[#E3D3B3]">
-      <div className="absolute inset-y-0 right-0 w-full md:w-[60%]" aria-hidden="true">
+    <section className="relative overflow-hidden bg-[linear-gradient(90deg,#FAF0D9_0%,#F4E4C3_48%,#EAD3A8_100%)] border-b border-[#E3D3B3]">
+      {/* Desktop/Tablet right-side artwork with seamless multi-stop alpha blend */}
+      <div
+        className="hidden md:block absolute inset-y-0 right-0 md:w-[62%] lg:w-[68%] pointer-events-none"
+        style={{
+          maskImage:
+            "linear-gradient(to left, rgba(0,0,0,1) 44%, rgba(0,0,0,0.82) 58%, rgba(0,0,0,0.5) 72%, rgba(0,0,0,0.2) 86%, rgba(0,0,0,0) 100%)",
+          WebkitMaskImage:
+            "linear-gradient(to left, rgba(0,0,0,1) 44%, rgba(0,0,0,0.82) 58%, rgba(0,0,0,0.5) 72%, rgba(0,0,0,0.2) 86%, rgba(0,0,0,0) 100%)",
+        }}
+        aria-hidden="true"
+      >
         <img src={bannerJyotisha} alt="" className="w-full h-full object-cover object-center" />
-        <div className="hidden md:block absolute inset-y-0 right-0 -left-1 bg-[linear-gradient(90deg,#FEF7E7_0%,rgba(254,247,231,0.92)_4%,rgba(254,247,231,0.65)_11%,rgba(254,247,231,0.28)_19%,rgba(254,247,231,0)_28%)]" />
-        <div className="md:hidden absolute inset-0 bg-gradient-to-b from-[#FEF7E7]/90 via-[#FEF7E7]/78 to-[#FEF7E7]/60" />
       </div>
-      <div className="relative max-w-[1200px] mx-auto px-4 sm:px-6 pt-5 pb-12 sm:pb-16">
+      {/* Mobile soft vignette artwork in top-right corner */}
+      <div
+        className="md:hidden absolute top-0 right-0 w-[42%] h-[160px] pointer-events-none"
+        style={{
+          maskImage: "radial-gradient(ellipse at 78% 42%, rgba(0,0,0,0.95) 28%, rgba(0,0,0,0) 74%)",
+          WebkitMaskImage: "radial-gradient(ellipse at 78% 42%, rgba(0,0,0,0.95) 28%, rgba(0,0,0,0) 74%)",
+        }}
+        aria-hidden="true"
+      >
+        <img src={bannerJyotisha} alt="" className="w-full h-full object-cover object-center" />
+      </div>
+      <div className="relative max-w-[1200px] mx-auto px-4 sm:px-6 pt-3.5 pb-6 sm:pt-5 sm:pb-8">
         <Breadcrumb items={crumbs} />
-        <div className="mt-6 flex flex-col md:flex-row md:items-end gap-6">
-          <div className="max-w-[480px] flex-1">
-            {eyebrow && (
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FFE9B0] border border-[#D9A441] text-[#7E0F15] text-[12.5px] font-bold">
-                <Sparkles className="w-3.5 h-3.5" aria-hidden="true" />
-                {eyebrow}
-              </span>
-            )}
-            <h1 className="mt-3 font-serif text-[30px] sm:text-[40px] font-bold text-[#7E0F15] leading-[1.1]!">{title}</h1>
-            <div className="mt-3 flex items-center gap-3 text-[#B8893A]" aria-hidden="true">
-              <span className="h-px w-12 bg-[#D9A441]" />
-              <span>❦</span>
-              <span className="h-px w-12 bg-[#D9A441]" />
+        <div className="mt-2.5 sm:mt-3.5 flex flex-col md:flex-row md:items-end gap-5">
+          <div className="flex-1 min-w-0">
+            <div className="max-w-[60%] sm:max-w-[58%] md:max-w-[440px] lg:max-w-[500px]">
+              {eyebrow && (
+                <span className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-0.5 mb-2 rounded-full bg-[#FFE9B0]/90 border border-[#D9A441] text-[#7E0F15] text-[11.5px] font-bold">
+                  <Sparkles className="w-3 h-3" aria-hidden="true" />
+                  {eyebrow}
+                </span>
+              )}
+              <h1 className="font-serif text-[28px] sm:text-[38px] font-bold text-[#7E0F15] leading-[1.08]!">{title}</h1>
+              {subtitle && <p className="mt-2 text-[13.5px] sm:text-[15.5px] text-[#3A2A1E] leading-relaxed">{subtitle}</p>}
             </div>
-            {subtitle && <p className="mt-3 text-[15px] sm:text-[16.5px] text-[#3A2A1E] leading-relaxed">{subtitle}</p>}
-            {children}
+            <div className="mt-4 max-w-[500px]">{children}</div>
           </div>
           {side}
         </div>
@@ -166,10 +182,20 @@ function RelatedArticles() {
 }
 
 function TopicSwitcher({ current }) {
-  const { t } = useJ();
+  const { L, t } = useJ();
   return (
-    <div className="max-w-[1200px] mx-auto px-4 sm:px-6 -mt-8 relative z-10">
-      <nav aria-label="Jyotisha topics" className="flex gap-2.5 overflow-x-auto pb-2 [scrollbar-width:none] lg:grid lg:grid-cols-7 lg:overflow-visible">
+    <div id="jyotisha-topics" className="max-w-[1200px] mx-auto px-4 sm:px-6 pt-6">
+      <div className="flex items-center justify-between gap-3 mb-3">
+        <h2 className="font-serif text-[18px] sm:text-[20px] font-bold text-[#7E0F15]">
+          {L("Jyotisha Topics", "ज्योतिष विषय", "Jyotish Vishay")}
+        </h2>
+        {current && (
+          <Link to={BASE} className="inline-flex items-center gap-1 text-[13px] font-semibold text-[#7E0F15] hover:underline">
+            {L("All Topics", "सभी विषय", "Sabhi Vishay")} <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+          </Link>
+        )}
+      </div>
+      <nav aria-label="Jyotisha topics" className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3">
         {JYOTISHA_TOPICS.map((tp) => {
           const active = tp.slug === current;
           return (
@@ -177,20 +203,22 @@ function TopicSwitcher({ current }) {
               key={tp.slug}
               to={`${BASE}/${tp.slug}`}
               aria-current={active ? "page" : undefined}
-              className={`group shrink-0 w-[118px] lg:w-auto flex flex-col items-center text-center gap-1.5 px-2 py-3.5 rounded-[14px] border transition-all ${
+              className={`group w-full flex items-center gap-2.5 px-3 py-2.5 rounded-[12px] border transition-all ${
                 active
-                  ? "bg-[#7E0F15] border-[#7E0F15] text-white shadow-[0_10px_22px_rgba(126,15,21,0.25)]"
-                  : "bg-[#FFF9EF] border-[#E3D3B3] hover:border-[#D9A441] hover:-translate-y-0.5 shadow-[0_4px_14px_rgba(120,60,10,0.08)]"
+                  ? "bg-[#7E0F15] border-[#7E0F15] text-white shadow-[0_8px_18px_rgba(126,15,21,0.22)]"
+                  : "bg-[#FFFDF8] border-[#E3D3B3] hover:border-[#D9A441] hover:-translate-y-0.5 shadow-[0_2px_10px_rgba(120,60,10,0.06)]"
               }`}
             >
               <span
-                className={`w-11 h-11 inline-flex items-center justify-center rounded-full text-[21px] ${active ? "bg-white/15 text-[#FFD88A]" : "bg-[#FFE9B0] text-[#7E0F15]"}`}
+                className={`w-9 h-9 shrink-0 inline-flex items-center justify-center rounded-full text-[17px] ${active ? "bg-white/15 text-[#FFD88A]" : "bg-[#FFE9B0] text-[#7E0F15]"}`}
                 aria-hidden="true"
               >
                 {glyph(tp.glyph)}
               </span>
-              <span className={`block font-serif text-[14.5px] font-bold leading-tight ${active ? "text-white" : "text-[#7E0F15]"}`}>{t(tp.name)}</span>
-              <span className={`block text-[11.5px] leading-tight ${active ? "text-white/80" : "text-[#6B5A4A]"}`}>{t(tp.sub)}</span>
+              <span className="min-w-0 text-left">
+                <span className={`block font-serif text-[13.5px] font-bold leading-tight truncate ${active ? "text-white" : "text-[#7E0F15]"}`}>{t(tp.name)}</span>
+                <span className={`block text-[11px] leading-tight truncate ${active ? "text-white/80" : "text-[#6B5A4A]"}`}>{t(tp.sub)}</span>
+              </span>
             </Link>
           );
         })}

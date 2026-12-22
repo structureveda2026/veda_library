@@ -12,6 +12,7 @@ import {
   UserRound,
   Languages,
   Play,
+  SlidersHorizontal,
 } from "lucide-react";
 import Breadcrumb from "./Breadcrumb.jsx";
 import { EmptyState, LoadingSkeleton } from "./LibraryStates.jsx";
@@ -149,6 +150,8 @@ export default function VedaSubjectView({ subject, isHindi = false }) {
   const [loadingNodeId, setLoadingNodeId] = useState(null);
   const [levelFilter, setLevelFilter] = useState("");
   const [granthaType, setGranthaType] = useState("all");
+  const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
+  const activeFilterCount = (levelFilter.trim() ? 1 : 0) + (path.length > 0 ? 1 : 0);
 
   // Existing API: GET /library/vedas/:slug (via VedicLibraryService.getVedaBySlug)
   useEffect(() => {
@@ -267,17 +270,30 @@ export default function VedaSubjectView({ subject, isHindi = false }) {
       <SEO title={`${titleEn} (${titleHi}) | Veda Library`} description={isHindi ? meta.taglineHi : meta.taglineEn} />
 
       {/* HERO — matching Mockup 3 Middle-Left (Rigveda) */}
-      <section className="relative overflow-hidden bg-[#FBEFD5] border-b border-[#E3D3B3]">
-        <div className="absolute inset-y-0 right-0 w-full md:w-[58%]" aria-hidden="true">
-          <img
-            src={meta.banner}
-            alt=""
-            className="w-full h-full object-cover object-center"
-          />
-          <div className="hidden md:block absolute inset-0 bg-[linear-gradient(90deg,#FBEFD5_0%,rgba(251,239,213,0.9)_18%,rgba(251,239,213,0)_42%)]" />
-          <div className="md:hidden absolute inset-0 bg-gradient-to-b from-[#FEF7E7]/95 via-[#FEF7E7]/85 to-[#FEF7E7]/65" />
+      <section className="relative overflow-hidden bg-[linear-gradient(90deg,#FAF0D9_0%,#F4E4C3_48%,#EAD3A8_100%)] border-b border-[#E3D3B3]">
+        <div
+          className="hidden md:block absolute inset-y-0 right-0 md:w-[62%] lg:w-[68%] pointer-events-none"
+          style={{
+            maskImage:
+              "linear-gradient(to left, rgba(0,0,0,1) 44%, rgba(0,0,0,0.82) 58%, rgba(0,0,0,0.5) 72%, rgba(0,0,0,0.2) 86%, rgba(0,0,0,0) 100%)",
+            WebkitMaskImage:
+              "linear-gradient(to left, rgba(0,0,0,1) 44%, rgba(0,0,0,0.82) 58%, rgba(0,0,0,0.5) 72%, rgba(0,0,0,0.2) 86%, rgba(0,0,0,0) 100%)",
+          }}
+          aria-hidden="true"
+        >
+          <img src={meta.banner} alt="" className="w-full h-full object-cover object-center" />
         </div>
-        <div className="relative max-w-[1200px] mx-auto px-4 sm:px-6 pt-5 pb-14 sm:pb-18">
+        <div
+          className="md:hidden absolute top-0 right-0 w-[42%] h-[160px] pointer-events-none"
+          style={{
+            maskImage: "radial-gradient(ellipse at 78% 42%, rgba(0,0,0,0.95) 28%, rgba(0,0,0,0) 74%)",
+            WebkitMaskImage: "radial-gradient(ellipse at 78% 42%, rgba(0,0,0,0.95) 28%, rgba(0,0,0,0) 74%)",
+          }}
+          aria-hidden="true"
+        >
+          <img src={meta.banner} alt="" className="w-full h-full object-cover object-center" />
+        </div>
+        <div className="relative max-w-[1200px] mx-auto px-4 sm:px-6 pt-3.5 pb-6 sm:pt-5 sm:pb-8">
           <Breadcrumb
             items={[
               { label: L("Home", "होम"), path: "/" },
@@ -285,22 +301,21 @@ export default function VedaSubjectView({ subject, isHindi = false }) {
               { label: isHindi ? titleHi : titleEn },
             ]}
           />
-          <div className="mt-6 max-w-[480px]">
-            <h1 className="font-serif text-[30px] sm:text-[42px] font-bold text-[#7E0F15] leading-[1.08]!">
-              {isHindi ? titleHi : titleEn}
-            </h1>
-            <p className="mt-2 font-serif text-[18px] sm:text-[22px] font-semibold text-[#8E1B1B]">
-              {isHindi ? titleEn : L("The Hymns of Wisdom", "ज्ञान के पावन सूक्त")}
-            </p>
-            <p className="mt-2.5 font-shloka text-[18px] text-[#A0522D]" lang="sa">
-              <span className="text-[#C8902E] mr-1.5">॥</span>{titleHi}ः<span className="text-[#C8902E] ml-1.5">॥</span>
-            </p>
-            <p className="mt-2.5 text-[15px] text-[#3A2A1E] leading-relaxed">
-              {isHindi ? meta.taglineHi : meta.taglineEn}
-            </p>
-            {statsLine && <p className="mt-2 text-[13.5px] font-semibold text-[#6B5A4A]">{statsLine}</p>}
+          <div className="mt-2.5 sm:mt-3.5">
+            <div className="max-w-[60%] sm:max-w-[58%] md:max-w-[440px] lg:max-w-[500px]">
+              <h1 className="font-serif text-[28px] sm:text-[38px] font-bold text-[#7E0F15] leading-[1.08]!">
+                {isHindi ? titleHi : titleEn}
+              </h1>
+              <p className="mt-1.5 font-serif text-[16px] sm:text-[20px] font-semibold text-[#8E1B1B]">
+                {isHindi ? titleEn : L("The Hymns of Wisdom", "ज्ञान के पावन सूक्त")}
+              </p>
+              <p className="mt-2 text-[13.5px] sm:text-[15px] text-[#3A2A1E] leading-relaxed">
+                {isHindi ? meta.taglineHi : meta.taglineEn}
+              </p>
+              {statsLine && <p className="mt-1.5 text-[12.5px] sm:text-[13px] font-semibold text-[#6B5A4A]">{statsLine}</p>}
+            </div>
             {readTo && (
-              <div className="mt-5">
+              <div className="mt-4">
                 <PrimaryButton to={readTo}>{L("Start Reading", "पाठ आरम्भ करें")}</PrimaryButton>
               </div>
             )}
@@ -347,8 +362,11 @@ export default function VedaSubjectView({ subject, isHindi = false }) {
       {/* 2-COLUMN STRUCTURE & SUKTA EXPLORER (matching Mockup 3 Middle-Left) */}
       <SectionShell id="structure" className="pt-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-          {/* LEFT SIDEBAR: Filter by */}
-          <aside className="lg:col-span-3 rounded-[14px] border border-[#E3D3B3] bg-[#FFF9EF] p-5 shadow-[0_2px_8px_rgba(120,60,10,0.06)] space-y-4">
+          {/* LEFT SIDEBAR: Filter by (always visible on desktop, compact toggle on mobile) */}
+          <aside
+            id="veda-filters-panel"
+            className={`${mobileFiltersOpen ? "block" : "hidden"} lg:block lg:col-span-3 rounded-[14px] border border-[#E3D3B3] bg-[#FFF9EF] p-5 shadow-[0_2px_8px_rgba(120,60,10,0.06)] space-y-4`}
+          >
             <h2 className="font-serif text-[19px] font-bold text-[#7E0F15] border-b border-[#EFE3CB] pb-2.5">
               {L("Filter by", "फ़िल्टर")}
             </h2>
@@ -451,9 +469,30 @@ export default function VedaSubjectView({ subject, isHindi = false }) {
                   </React.Fragment>
                 ))}
               </nav>
-              <span className="text-[13px] font-semibold text-[#8A5A00]">
-                {filteredLevel.length} {L("items", "विभाग")}
-              </span>
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  aria-expanded={mobileFiltersOpen}
+                  aria-controls="veda-filters-panel"
+                  onClick={() => setMobileFiltersOpen((v) => !v)}
+                  className={`lg:hidden inline-flex items-center gap-1.5 min-h-[38px] px-3.5 rounded-[10px] border text-[13px] font-semibold transition-colors cursor-pointer ${
+                    mobileFiltersOpen || activeFilterCount > 0
+                      ? "bg-[#7E0F15] border-[#7E0F15] text-white"
+                      : "bg-[#FFF9EF] border-[#E3D3B3] text-[#7E0F15] hover:border-[#D9A441]"
+                  }`}
+                >
+                  <SlidersHorizontal className="w-3.5 h-3.5" aria-hidden="true" />
+                  <span>{L("Filters", "फ़िल्टर")}</span>
+                  {activeFilterCount > 0 && (
+                    <span className="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-white text-[#7E0F15] text-[11.5px] font-bold">
+                      {activeFilterCount}
+                    </span>
+                  )}
+                </button>
+                <span className="text-[13px] font-semibold text-[#8A5A00]">
+                  {filteredLevel.length} {L("items", "विभाग")}
+                </span>
+              </div>
             </div>
 
             {currentNode?.desc && (

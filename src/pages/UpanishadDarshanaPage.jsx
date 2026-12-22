@@ -354,26 +354,33 @@ export default function UpanishadDarshanaPage({ onOpenSearch }) {
         canonical="/library/upanishad-darshana"
       />
       {/* 1. Parchment Hero Section (Image 2 Style) */}
-      <section className="relative overflow-hidden bg-[#FEF7E7] border-b border-[#E3D3B3] py-6 sm:py-8 px-4 sm:px-6">
-        <div className="absolute inset-0 z-0 pointer-events-none">
-          <img
-            src={bannerKashiGhat}
-            alt="Sacred Kashi Ghat Philosophical Hermitage"
-            className="w-full h-full object-cover object-right"
-          />
-          <div
-            className="absolute inset-0"
-            style={{
-              background:
-                "linear-gradient(90deg, #FEF7E7 0%, rgba(254,247,231,0.92) 28%, rgba(254,247,231,0) 50%)",
-            }}
-          />
-          <div className="absolute inset-0 bg-[#FEF7E7]/80 sm:hidden" />
+      <section className="relative overflow-hidden bg-[linear-gradient(90deg,#FAF0D9_0%,#F4E4C3_48%,#EAD3A8_100%)] border-b border-[#E3D3B3] py-4 sm:py-6 px-4 sm:px-6">
+        <div
+          className="hidden md:block absolute inset-y-0 right-0 md:w-[54%] lg:w-[66%] z-0 pointer-events-none"
+          style={{
+            maskImage:
+              "linear-gradient(to left, rgba(0,0,0,1) 44%, rgba(0,0,0,0.82) 58%, rgba(0,0,0,0.5) 72%, rgba(0,0,0,0.2) 86%, rgba(0,0,0,0) 100%)",
+            WebkitMaskImage:
+              "linear-gradient(to left, rgba(0,0,0,1) 44%, rgba(0,0,0,0.82) 58%, rgba(0,0,0,0.5) 72%, rgba(0,0,0,0.2) 86%, rgba(0,0,0,0) 100%)",
+          }}
+          aria-hidden="true"
+        >
+          <img src={bannerKashiGhat} alt="" className="w-full h-full object-cover object-right" />
+        </div>
+        <div
+          className="md:hidden absolute top-1 right-0 w-[38%] h-[142px] z-0 pointer-events-none"
+          style={{
+            maskImage: "radial-gradient(ellipse at 84% 42%, rgba(0,0,0,0.92) 24%, rgba(0,0,0,0) 70%)",
+            WebkitMaskImage: "radial-gradient(ellipse at 84% 42%, rgba(0,0,0,0.92) 24%, rgba(0,0,0,0) 70%)",
+          }}
+          aria-hidden="true"
+        >
+          <img src={bannerKashiGhat} alt="" className="w-full h-full object-cover object-right" />
         </div>
 
         <div className="relative z-10 max-w-[1200px] mx-auto">
           {/* Breadcrumb */}
-          <div className="flex items-center gap-1.5 text-[13px] text-[#6B5A4A] mb-3 font-medium">
+          <div className="flex items-center gap-1.5 text-[13px] text-[#6B5A4A] mb-2.5 font-medium">
             <Link to="/" className="hover:text-[#7E0F15] transition-colors min-h-[44px] md:min-h-0 inline-flex items-center">
               {isHindi ? "होम" : "Home"}
             </Link>
@@ -387,10 +394,11 @@ export default function UpanishadDarshanaPage({ onOpenSearch }) {
             </span>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center justify-between">
-            {/* Left 8 Cols: Title & Shanti Invocation */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center justify-between">
+            {/* Left Cols: Title & Shanti Invocation */}
             <div className="lg:col-span-8 space-y-3">
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-[#7E0F15] text-white border border-[#D9A441]">
+              <div className="max-w-[60%] sm:max-w-[58%] md:max-w-[460px] lg:max-w-none space-y-2.5">
+              <span className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-[#7E0F15] text-white border border-[#D9A441]">
                 <Brain className="w-3.5 h-3.5 text-[#D9A441]" />
                 <span>{isHindi ? "वेदान्त एवं षड्दर्शन दर्शनशास्त्र" : "Upanishad & Darshana Philosophy"}</span>
               </span>
@@ -407,6 +415,7 @@ export default function UpanishadDarshanaPage({ onOpenSearch }) {
                   ? "वेदों का ज्ञानकाण्ड (वेदान्त) और भारतीय मेधा के ६ सर्वोच्च दार्शनिक तंत्र — आत्मा, परमात्मा, संसार और मुक्ति के परम सत्य का वैज्ञानिक, तार्किक एवं अपरोक्षानुभूतिपरक निरूपण।"
                   : "Vedanta and the six classical schools of Indian philosophy — how each one thinks about the self, the world and liberation."}
               </p>
+              </div>
 
               {/* Shanti Invocation Royal Banner with Audio & Copy */}
               <div className="mt-4 p-4 rounded-2xl bg-[#FFF9EF] border border-[#E3D3B3] border-t-2 border-t-[#D9A441] text-[#2A1A12] text-xs sm:text-sm font-devanagari leading-relaxed shadow-lg">
@@ -470,8 +479,8 @@ export default function UpanishadDarshanaPage({ onOpenSearch }) {
               </div>
             </div>
 
-            {/* Right 4 Cols: Vignette Card with cardUpanishadImg + Royal Metrics */}
-            <div className="lg:col-span-4 space-y-4">
+            {/* Right Cols: Vignette Card with cardUpanishadImg + Royal Metrics (desktop only so tablet artwork stays clean) */}
+            <div className="hidden lg:block lg:col-span-4 space-y-3">
               {/* Sacred Meditation Image Vignette Card */}
               <div className="bg-white/95 backdrop-blur-md border-2 border-amber-200/90 rounded-2xl p-3 shadow-lg overflow-hidden group">
                 <div className="relative aspect-[16/10] rounded-xl overflow-hidden border border-amber-300/60 shadow-inner">
@@ -545,7 +554,7 @@ export default function UpanishadDarshanaPage({ onOpenSearch }) {
       </section>
 
       {/* 2. Interactive Navigation Tabs */}
-      <div className="sticky top-16 z-30 bg-white/95 backdrop-blur-md border-b border-[#E3D3B3] px-4 sm:px-6 lg:px-8 py-3 shadow-2xs">
+      <div id="darshana-catalogue" className="sticky top-16 z-30 bg-white/95 backdrop-blur-md border-b border-[#E3D3B3] px-4 sm:px-6 lg:px-8 py-3 shadow-2xs">
         <div className="max-w-7xl mx-auto flex items-center justify-between gap-4 overflow-x-auto scrollbar-none">
           <div className="flex items-center gap-2">
             {[

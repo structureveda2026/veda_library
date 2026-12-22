@@ -79,7 +79,9 @@ export default function SearchResultsPage() {
   const [loading, setLoading] = useState(false);
   const [selectedCats, setSelectedCats] = useState([]);
   const [sortBy, setSortBy] = useState("relevant");
+  const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
   const [page, setPage] = useState(1);
+  const activeFilterCount = selectedCats.length + (sortBy !== "relevant" ? 1 : 0);
   const PER_PAGE = 10;
 
   useEffect(() => {
@@ -179,43 +181,62 @@ export default function SearchResultsPage() {
       />
 
       {/* HERO (matching Reference Image 4 bottom-right) */}
-      <section className="relative overflow-hidden bg-[#FBEFD5] border-b border-[#E3D3B3]">
-        <div className="absolute inset-y-0 right-0 w-full md:w-[58%]" aria-hidden="true">
+      <section className="relative overflow-hidden bg-[linear-gradient(90deg,#FAF0D9_0%,#F4E4C3_48%,#EAD3A8_100%)] border-b border-[#E3D3B3]">
+        <div
+          className="hidden md:block absolute inset-y-0 right-0 md:w-[62%] lg:w-[68%] pointer-events-none"
+          style={{
+            maskImage:
+              "linear-gradient(to left, rgba(0,0,0,1) 44%, rgba(0,0,0,0.82) 58%, rgba(0,0,0,0.5) 72%, rgba(0,0,0,0.2) 86%, rgba(0,0,0,0) 100%)",
+            WebkitMaskImage:
+              "linear-gradient(to left, rgba(0,0,0,1) 44%, rgba(0,0,0,0.82) 58%, rgba(0,0,0,0.5) 72%, rgba(0,0,0,0.2) 86%, rgba(0,0,0,0) 100%)",
+          }}
+          aria-hidden="true"
+        >
           <img src={bannerSacredScroll} alt="" className="w-full h-full object-cover object-center" />
-          <div className="hidden md:block absolute inset-0 bg-[linear-gradient(90deg,#FBEFD5_0%,rgba(251,239,213,0.85)_18%,rgba(251,239,213,0)_42%)]" />
-          <div className="md:hidden absolute inset-0 bg-[linear-gradient(180deg,rgba(251,239,213,0.92)_0%,rgba(251,239,213,0.78)_60%,rgba(251,239,213,0.58)_100%)]" />
         </div>
-        <div className="relative max-w-[1200px] mx-auto px-4 sm:px-6 pt-5 pb-10 sm:pb-12">
+        <div
+          className="md:hidden absolute top-0 right-0 w-[38%] h-[92px] pointer-events-none"
+          style={{
+            maskImage: "radial-gradient(ellipse at 84% 40%, rgba(0,0,0,0.9) 24%, rgba(0,0,0,0) 70%)",
+            WebkitMaskImage: "radial-gradient(ellipse at 84% 40%, rgba(0,0,0,0.9) 24%, rgba(0,0,0,0) 70%)",
+          }}
+          aria-hidden="true"
+        >
+          <img src={bannerSacredScroll} alt="" className="w-full h-full object-cover object-center" />
+        </div>
+        <div className={`relative max-w-[1200px] mx-auto px-4 sm:px-6 ${query ? "pt-3.5 pb-4 sm:pb-6" : "pt-4 pb-7 sm:pb-9"}`}>
           <Breadcrumb
             items={[
               { label: isHindi ? "होम" : "Home", path: "/" },
               { label: isHindi ? "खोज परिणाम" : "Search Results" },
             ]}
           />
-          <div className="mt-5 max-w-[680px]">
-            <h1 className="font-serif text-[28px] sm:text-[38px] font-bold text-[#7E0F15] leading-[1.1]!">
-              {isHindi ? "खोज परिणाम" : "Search Results"}
-            </h1>
-            <p className="mt-2 text-[15px] text-[#3A2A1E]">
-              {isHindi ? "अपनी रुचि के वैदिक मंत्र, सूक्त, ग्रंथ और लेख खोजें।" : "Find the wisdom you are looking for across Vedas, Mantras and Articles."}
-            </p>
+          <div className="mt-2.5 sm:mt-3.5">
+            <div className="max-w-[66%] sm:max-w-[60%] md:max-w-[460px] lg:max-w-[620px]">
+              <h1 className="font-serif text-[26px] sm:text-[36px] font-bold text-[#7E0F15] leading-[1.1]!">
+                {isHindi ? "खोज परिणाम" : "Search Results"}
+              </h1>
+              <p className={`mt-1.5 text-[14px] sm:text-[15px] text-[#3A2A1E] ${query ? "hidden sm:block" : ""}`}>
+                {isHindi ? "अपनी रुचि के वैदिक मंत्र, सूक्त, ग्रंथ और लेख खोजें।" : "Find the wisdom you are looking for across Vedas, Mantras and Articles."}
+              </p>
+            </div>
 
-            <form onSubmit={submit} role="search" className="mt-5 flex items-center gap-2.5">
+            <form onSubmit={submit} role="search" className="mt-3.5 sm:mt-5 flex items-center gap-2 max-w-[640px]">
               <div className="relative flex-1">
-                <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4.5 h-4.5 text-[#8B7A68] pointer-events-none" aria-hidden="true" />
+                <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4.5 h-4.5 text-[#8B7A68] pointer-events-none" aria-hidden="true" />
                 <input
                   value={input}
                   onChange={(e) => setInput(e.target.value)}
                   placeholder={isHindi ? "जैसे: गायत्री, अग्नि, उपनिषद" : "e.g. Gayatri, Agni, Upanishad"}
                   aria-label={isHindi ? "खोजें" : "Search"}
-                  className="w-full min-h-[46px] pl-11 pr-10 rounded-[10px] bg-[#FFFDF8] border border-[#E3D3B3] text-[15px] text-[#2A1A12] placeholder:text-[#8B7A68] shadow-[0_2px_6px_rgba(120,60,10,0.06)] focus:outline-none focus:ring-2 focus:ring-[#D9A441]"
+                  className="w-full min-h-[44px] pl-10 pr-9 rounded-[10px] bg-[#FFFDF8] border border-[#E3D3B3] text-[15px] text-[#2A1A12] placeholder:text-[#8B7A68] shadow-[0_2px_6px_rgba(120,60,10,0.06)] focus:outline-none focus:ring-2 focus:ring-[#D9A441]"
                 />
                 {input && (
                   <button
                     type="button"
                     onClick={() => setInput("")}
                     aria-label="Clear"
-                    className="absolute right-2.5 top-1/2 -translate-y-1/2 w-7 h-7 inline-flex items-center justify-center text-[#8B7A68] hover:text-[#7E0F15] cursor-pointer"
+                    className="absolute right-2 top-1/2 -translate-y-1/2 w-7 h-7 inline-flex items-center justify-center text-[#8B7A68] hover:text-[#7E0F15] cursor-pointer"
                   >
                     <X className="w-4 h-4" />
                   </button>
@@ -223,13 +244,13 @@ export default function SearchResultsPage() {
               </div>
               <button
                 type="submit"
-                className="min-h-[46px] px-6 rounded-[10px] bg-[#7E0F15] hover:bg-[#5A0A0F] text-white text-[14px] font-semibold shadow-xs transition-colors cursor-pointer shrink-0"
+                className="min-h-[44px] px-4 sm:px-6 rounded-[10px] bg-[#7E0F15] hover:bg-[#5A0A0F] text-white text-[14px] font-semibold shadow-xs transition-colors cursor-pointer shrink-0"
               >
                 {isHindi ? "खोजें" : "Search"}
               </button>
             </form>
 
-            <div className="mt-4 flex flex-wrap gap-2">
+            <div className={`mt-3.5 flex flex-wrap gap-2 ${query ? "hidden sm:flex" : ""}`}>
               {SUGGESTIONS.map((s) => (
                 <Link
                   key={s}
@@ -245,10 +266,13 @@ export default function SearchResultsPage() {
       </section>
 
       {query && (
-        <section className="max-w-[1200px] mx-auto px-4 sm:px-6 pt-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
-            {/* LEFT FILTERS SIDEBAR */}
-            <aside className="lg:col-span-3 rounded-[14px] border border-[#E3D3B3] bg-[#FFF9EF] p-5 shadow-[0_2px_8px_rgba(120,60,10,0.06)] space-y-5">
+        <section className="max-w-[1200px] mx-auto px-4 sm:px-6 pt-5 sm:pt-8">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-8 items-start">
+            {/* LEFT FILTERS SIDEBAR (desktop always visible; mobile collapsible via Filters button) */}
+            <aside
+              id="search-filters-panel"
+              className={`${mobileFiltersOpen ? "block" : "hidden"} lg:block lg:col-span-3 rounded-[14px] border border-[#E3D3B3] bg-[#FFF9EF] p-5 shadow-[0_2px_8px_rgba(120,60,10,0.06)] space-y-5`}
+            >
               <div className="flex items-center justify-between border-b border-[#EFE3CB] pb-3">
                 <h2 className="font-serif text-[19px] font-bold text-[#7E0F15] flex items-center gap-2">
                   <SlidersHorizontal className="w-4 h-4 text-[#B8893A]" aria-hidden="true" />
@@ -307,7 +331,7 @@ export default function SearchResultsPage() {
 
             {/* RIGHT RESULTS LIST */}
             <div className="lg:col-span-9 min-w-0 space-y-4">
-              <div className="flex flex-wrap items-center justify-between gap-3 pb-2 border-b border-[#E3D3B3]">
+              <div className="flex flex-wrap items-center justify-between gap-3 pb-2.5 border-b border-[#E3D3B3]">
                 <p className="text-[14px] text-[#6B5A4A]">
                   {loading ? (
                     <span className="inline-flex items-center gap-2">
@@ -326,7 +350,28 @@ export default function SearchResultsPage() {
                   )}
                 </p>
 
-                {totalPages > 1 && (
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    aria-expanded={mobileFiltersOpen}
+                    aria-controls="search-filters-panel"
+                    onClick={() => setMobileFiltersOpen((v) => !v)}
+                    className={`lg:hidden inline-flex items-center gap-1.5 min-h-[38px] px-3.5 rounded-[10px] border text-[13px] font-semibold transition-colors cursor-pointer ${
+                      mobileFiltersOpen || activeFilterCount > 0
+                        ? "bg-[#7E0F15] border-[#7E0F15] text-white"
+                        : "bg-[#FFF9EF] border-[#E3D3B3] text-[#7E0F15] hover:border-[#D9A441]"
+                    }`}
+                  >
+                    <SlidersHorizontal className="w-3.5 h-3.5" aria-hidden="true" />
+                    <span>{isHindi ? "फ़िल्टर" : "Filters"}</span>
+                    {activeFilterCount > 0 && (
+                      <span className="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-white text-[#7E0F15] text-[11.5px] font-bold">
+                        {activeFilterCount}
+                      </span>
+                    )}
+                  </button>
+
+                  {totalPages > 1 && (
                   <div className="flex items-center gap-1.5">
                     <button
                       type="button"
@@ -349,6 +394,7 @@ export default function SearchResultsPage() {
                     </button>
                   </div>
                 )}
+                </div>
               </div>
 
               {!loading && combinedResults.length === 0 ? (

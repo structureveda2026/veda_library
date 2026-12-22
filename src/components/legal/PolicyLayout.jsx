@@ -34,10 +34,16 @@ export function PageHero({
 }) {
   const lead = tagline || eyebrow;
   return (
-    <section className="relative overflow-hidden bg-[#FBEFD5] border-b border-[#E8D4A8]">
-      {/* Illustration sits on the right and melts into the parchment, like the reference mockups */}
+    <section className="relative overflow-hidden bg-[linear-gradient(90deg,#FAF0D9_0%,#F4E4C3_48%,#EAD3A8_100%)] border-b border-[#E8D4A8]">
+      {/* Tablet/Desktop right-side artwork with seamless multi-stop alpha blend */}
       <div
-        className="absolute inset-y-0 right-0 w-full md:w-[62%]"
+        className="hidden md:block absolute inset-y-0 right-0 md:w-[54%] lg:w-[66%] pointer-events-none"
+        style={{
+          maskImage:
+            "linear-gradient(to left, rgba(0,0,0,1) 44%, rgba(0,0,0,0.82) 58%, rgba(0,0,0,0.5) 72%, rgba(0,0,0,0.2) 86%, rgba(0,0,0,0) 100%)",
+          WebkitMaskImage:
+            "linear-gradient(to left, rgba(0,0,0,1) 44%, rgba(0,0,0,0.82) 58%, rgba(0,0,0,0.5) 72%, rgba(0,0,0,0.2) 86%, rgba(0,0,0,0) 100%)",
+        }}
         aria-hidden="true"
       >
         <img
@@ -46,51 +52,48 @@ export function PageHero({
           className="w-full h-full object-cover"
           style={{ objectPosition: imagePosition }}
         />
-        <div className="hidden md:block absolute inset-0 bg-[linear-gradient(90deg,#FBEFD5_0%,rgba(251,239,213,0.92)_10%,rgba(251,239,213,0)_25%)]" />
-        <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(251,239,213,0.25)_0%,rgba(251,239,213,0)_30%,rgba(251,239,213,0)_75%,rgba(251,239,213,0.6)_100%)]" />
-        <div className="md:hidden absolute inset-0 bg-[linear-gradient(180deg,rgba(251,239,213,0.9)_0%,rgba(251,239,213,0.82)_55%,rgba(251,239,213,0.7)_100%)]" />
       </div>
+      {/* Mobile soft vignette artwork in top-right corner */}
       <div
-        className="absolute inset-0 pointer-events-none bg-[radial-gradient(ellipse_at_20%_30%,rgba(255,248,230,0.9),transparent_60%)]"
+        className="md:hidden absolute top-0 right-0 w-[38%] h-[146px] pointer-events-none"
+        style={{
+          maskImage: "radial-gradient(ellipse at 84% 42%, rgba(0,0,0,0.92) 24%, rgba(0,0,0,0) 68%)",
+          WebkitMaskImage: "radial-gradient(ellipse at 84% 42%, rgba(0,0,0,0.92) 24%, rgba(0,0,0,0) 68%)",
+        }}
         aria-hidden="true"
-      />
-      <div className="relative max-w-[1200px] mx-auto px-4 sm:px-6 pt-4 pb-8 sm:pb-10 md:min-h-[320px] flex flex-col">
+      >
+        <img src={image} alt="" className="w-full h-full object-cover" style={{ objectPosition: imagePosition }} />
+      </div>
+      <div className="relative max-w-[1200px] mx-auto px-4 sm:px-6 pt-3.5 pb-6 sm:pt-5 sm:pb-8 md:min-h-[220px] flex flex-col justify-center">
         {crumbs && <Breadcrumb items={crumbs} />}
-        <div className="mt-4 sm:mt-6 max-w-[600px]">
-          <h1 className="font-serif text-[30px] sm:text-[40px] font-bold text-[#7E0F15] leading-[1.08]! tracking-[-0.01em]">
-            {title}
-          </h1>
-          {lead && (
-            <p className="mt-2.5 font-serif text-[19px] sm:text-[24px] font-semibold text-[#8E1B1B] leading-snug">
-              {lead}
-            </p>
-          )}
-          {shloka ? (
-            <p
-              className="mt-3 font-shloka text-[17px] sm:text-[19px] text-[#A0522D]"
-              lang="sa"
-            >
-              <span className="text-[#C8902E] mr-1.5">॥</span>
-              {shloka}
-              <span className="text-[#C8902E] ml-1.5">॥</span>
-            </p>
-          ) : (
-            <div
-              className="mt-3 flex items-center gap-3 text-[#C8902E]"
-              aria-hidden="true"
-            >
-              <span className="h-px w-10 bg-[#D9A441]" />
-              <span className="text-[13px]">✦</span>
-              <span className="h-px w-10 bg-[#D9A441]" />
-            </div>
-          )}
-          {subtitle && (
-            <p className="mt-3 text-[15px] sm:text-[16px] text-[#3A2A1E] leading-relaxed max-w-[540px]">
-              {subtitle}
-            </p>
-          )}
+        <div className="mt-2.5 sm:mt-3.5">
+          <div className="max-w-[60%] sm:max-w-[58%] md:max-w-[390px] lg:max-w-[520px]">
+            <h1 className="font-serif text-[28px] sm:text-[38px] font-bold text-[#7E0F15] leading-[1.08]! tracking-[-0.01em]">
+              {title}
+            </h1>
+            {lead && (
+              <p className="mt-1.5 font-serif text-[16px] sm:text-[20px] font-semibold text-[#8E1B1B] leading-snug">
+                {lead}
+              </p>
+            )}
+            {shloka && (
+              <p
+                className="mt-2 font-shloka text-[15px] sm:text-[17px] text-[#A0522D]"
+                lang="sa"
+              >
+                <span className="text-[#C8902E] mr-1.5">॥</span>
+                {shloka}
+                <span className="text-[#C8902E] ml-1.5">॥</span>
+              </p>
+            )}
+            {subtitle && (
+              <p className="mt-2 text-[13.5px] sm:text-[15.5px] text-[#3A2A1E] leading-relaxed max-w-[520px]">
+                {subtitle}
+              </p>
+            )}
+          </div>
           {meta.length > 0 && (
-            <ul className="mt-4 flex flex-wrap gap-2">
+            <ul className="mt-3.5 flex flex-wrap gap-2">
               {meta.map((m) => (
                 <li
                   key={m}

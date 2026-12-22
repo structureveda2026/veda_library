@@ -164,7 +164,24 @@ export default function ContactPage() {
             ? "कोई प्रश्न, सुझाव, पाठ में त्रुटि या सहायता चाहिए? हमें लिखें — हम आपकी वैदिक ज्ञान यात्रा में साथ हैं।"
             : "Have a question, found a mistake in a verse, or need help? Write to us and we will get back to you."
         }
-      />
+      >
+        <div className="mt-5 flex flex-wrap items-center gap-3">
+          <a
+            href="#contact-form"
+            className="inline-flex items-center gap-2 min-h-[44px] px-5 rounded-[10px] bg-[#7E0F15] hover:bg-[#5A0A0F] text-white text-[14px] font-semibold shadow-xs transition-colors"
+          >
+            <span>{isHindi ? "संदेश भेजें" : "Get in Touch"}</span>
+            <ChevronRight className="w-4 h-4" aria-hidden="true" />
+          </a>
+          <a
+            href="mailto:support@vedastructure.com"
+            className="inline-flex items-center gap-2 min-h-[44px] px-4 rounded-[10px] border border-[#E3D3B3] bg-[#FFF9EF]/95 hover:border-[#D9A441] text-[#7E0F15] text-[13.5px] font-semibold transition-colors"
+          >
+            <Mail className="w-4 h-4" aria-hidden="true" />
+            <span>support@vedastructure.com</span>
+          </a>
+        </div>
+      </PageHero>
 
       <main className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6 sm:space-y-8">
         {/* Get in touch */}
@@ -199,7 +216,7 @@ export default function ContactPage() {
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8">
           <div className="lg:col-span-7">
-            <div className="bg-[#FFF9EF] border border-[#E3D3B3] rounded-2xl p-4 sm:p-6 shadow-xs">
+            <div id="contact-form" className="bg-[#FFF9EF] border border-[#E3D3B3] rounded-2xl p-4 sm:p-6 shadow-xs scroll-mt-24">
               <h2 className="text-xl font-serif font-bold text-[#7E0F15] mb-1">
                 {isHindi ? "संदेश भेजें" : "Send Us a Message"}
               </h2>

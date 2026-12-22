@@ -11,11 +11,11 @@ import {
   Sparkles,
 } from "lucide-react";
 import {
-  CategoryHero,
   CategoryTimeline,
   CategoryFAQ,
   SectionHeading,
 } from "./CategorySectionPrimitives.jsx";
+import Breadcrumb from "./Breadcrumb.jsx";
 import {
   UPANISHAD_ETYMOLOGY,
   MAHAVAKYAS_DATA,
@@ -26,7 +26,7 @@ import { UPANISHAD_EXPANDED_CATEGORY_DATA } from "../../data/granthaCategoryData
 import { playTempleChime } from "../../lib/playTempleChime.js";
 
 // Existing Vedic manuscript illustrations (mapped 1:1 per Upanishad, zero repetition on page 1)
-import bannerVedaHeroClean from "../../assets/images/library/banners/banner-veda-hero-clean.jpg";
+import bannerUpanishadsHero from "../../assets/images/library/banners/banner-upanishads-hero.jpg";
 import cardIshaUpanishad from "../../assets/images/library/cards/card-isha-upanishad.jpg";
 import deitySaraswati from "../../assets/images/library/deities/deity-saraswati.jpg";
 import cardGita from "../../assets/images/library/cards/card-gita.jpg";
@@ -318,50 +318,95 @@ export default function UpanishadsCategoryView({ isHindi = false }) {
 
   return (
     <div className="bg-[#FEF7E7] text-[#2A1A12] min-h-screen">
-      {/* 1 & 2. Breadcrumb + Shared 2-Column Hero */}
-      <CategoryHero
-        breadcrumbs={[
-          { label: isHindi ? "मुख्य पृष्ठ" : "Home", path: "/" },
-          { label: isHindi ? "वेद पुस्तकालय" : "Veda Library", path: "/library" },
-          { label: isHindi ? "उपनिषद्" : "The Upanishads" },
-        ]}
-        devanagariTitle={isHindi ? "The Upanishads" : "उपनिषद्"}
-        title={isHindi ? "उपनिषद्" : "The Upanishads"}
-        subtitle={
-          isHindi
-            ? "वेदों का दार्शनिक हृदय — वेदान्त एवं ब्रह्मविद्या का पावन संग्रह"
-            : "The philosophical heart of the Vedas — Vedanta"
-        }
-        aboutToggleLabel={isHindi ? "उपनिषद् परिचय" : "About the Upanishads"}
-        aboutText={
-          isHindi
-            ? UPANISHAD_ETYMOLOGY.meaning
-            : "Upa-ni-shad means sitting attentively near an enlightened teacher to dispel ignorance and realize Brahman. This collection preserves the 11 Principal Upanishads alongside the 108 Muktika tradition."
-        }
-        aboutOpen={aboutOpen}
-        onToggleAbout={() => setAboutOpen((prev) => !prev)}
-        statsLine={
-          isHindi
-            ? `${MUKTIKA_CANON_SUMMARY.total} उपनिषद · ${upanishads.length} प्रमुख · ${MAHAVAKYAS_DATA.length} महावाक्य`
-            : `${MUKTIKA_CANON_SUMMARY.total} Upanishads · ${upanishads.length} Principal · ${MAHAVAKYAS_DATA.length} Mahavakyas`
-        }
-        primaryCtaLabel={
-          isHindi ? "प्रमुख उपनिषद देखें" : "Explore Principal Upanishads"
-        }
-        onPrimaryCta={() => {
-          document
-            .getElementById("principal-upanishads")
-            ?.scrollIntoView({ behavior: "smooth" });
-        }}
-        secondaryCtaLabel={isHindi ? "आलेख पढ़ें" : "Read Articles"}
-        secondaryCtaTo="/articles"
-        imageSrc={bannerVedaHeroClean}
-        imageAlt={
-          isHindi
-            ? "गुरु द्वारा शिष्यों को उपनिषद् ज्ञान का उपदेश"
-            : "Vedic guru teaching disciples in a serene forest ashram"
-        }
-      />
+      {/* 1 & 2. Full-bleed Upanishads Banner matching reference mockup */}
+      <section className="relative overflow-hidden bg-[linear-gradient(90deg,#FAF0D9_0%,#F4E4C3_48%,#EAD3A8_100%)] border-b border-[#E3D3B3]">
+        {/* Desktop/Tablet right-side artwork with seamless multi-stop alpha blend */}
+        <div
+          className="hidden md:block absolute inset-y-0 right-0 md:w-[58%] lg:w-[68%] pointer-events-none"
+          style={{
+            maskImage:
+              "linear-gradient(to left, rgba(0,0,0,1) 44%, rgba(0,0,0,0.82) 58%, rgba(0,0,0,0.5) 72%, rgba(0,0,0,0.2) 86%, rgba(0,0,0,0) 100%)",
+            WebkitMaskImage:
+              "linear-gradient(to left, rgba(0,0,0,1) 44%, rgba(0,0,0,0.82) 58%, rgba(0,0,0,0.5) 72%, rgba(0,0,0,0.2) 86%, rgba(0,0,0,0) 100%)",
+          }}
+          aria-hidden="true"
+        >
+          <img
+            src={bannerUpanishadsHero}
+            alt=""
+            className="w-full h-full object-cover object-right"
+          />
+        </div>
+        {/* Mobile soft vignette artwork in top-right corner */}
+        <div
+          className="md:hidden absolute top-0 right-0 w-[42%] h-[155px] pointer-events-none"
+          style={{
+            maskImage:
+              "radial-gradient(ellipse at 82% 42%, rgba(0,0,0,0.92) 26%, rgba(0,0,0,0) 72%)",
+            WebkitMaskImage:
+              "radial-gradient(ellipse at 82% 42%, rgba(0,0,0,0.92) 26%, rgba(0,0,0,0) 72%)",
+          }}
+          aria-hidden="true"
+        >
+          <img
+            src={bannerUpanishadsHero}
+            alt=""
+            className="w-full h-full object-cover object-right"
+          />
+        </div>
+
+        <div className="relative max-w-[1200px] mx-auto px-4 sm:px-6 pt-4 pb-7 sm:pt-6 sm:pb-10 md:min-h-[265px] flex flex-col justify-center">
+          <Breadcrumb
+            items={[
+              { label: isHindi ? "मुख्य पृष्ठ" : "Home", path: "/" },
+              { label: isHindi ? "वेद पुस्तकालय" : "Library", path: "/library" },
+              { label: isHindi ? "उपनिषद्" : "Upanishads" },
+            ]}
+          />
+
+          <div className="mt-3 sm:mt-4">
+            <div className="max-w-[60%] sm:max-w-[56%] md:max-w-[400px] lg:max-w-[470px]">
+              <h1 className="font-serif text-[30px] sm:text-[42px] font-bold text-[#4B1F0A] leading-[1.08]! tracking-[-0.01em]">
+                {isHindi ? "उपनिषद्" : "Upanishads"}
+              </h1>
+              <p className="mt-2.5 text-[14px] sm:text-[15.5px] text-[#3A2A1E] leading-relaxed">
+                {isHindi
+                  ? "वेदों का दार्शनिक सार — सत्य, आत्मा (आत्मन्) और परम ब्रह्म के गहन ज्ञान का प्रामाणिक संग्रह।"
+                  : "The Upanishads are the philosophical culmination of the Vedas, offering profound insights into the nature of reality, the Self (Atman), and the ultimate truth (Brahman)."}
+              </p>
+            </div>
+
+            <div className="mt-5 flex flex-col sm:flex-row sm:items-center gap-2.5 max-w-[520px]">
+              <div className="relative flex-1">
+                <Search
+                  className="w-4 h-4 text-[#8B7A68] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
+                  aria-hidden="true"
+                />
+                <input
+                  type="search"
+                  value={searchQuery}
+                  onChange={(e) => updateUrlParams({ q: e.target.value, page: 1 })}
+                  placeholder={isHindi ? "उपनिषदों में खोजें..." : "Search in Upanishads..."}
+                  aria-label={isHindi ? "उपनिषदों में खोजें" : "Search in Upanishads"}
+                  className="w-full min-h-[44px] pl-10 pr-4 rounded-[10px] bg-[#FFFDF8] border border-[#E3D3B3] text-[14px] text-[#2A1A12] placeholder:text-[#8B7A68] shadow-[0_2px_8px_rgba(120,60,10,0.06)] focus:outline-none focus:ring-2 focus:ring-[#D9A441]"
+                />
+              </div>
+              <button
+                type="button"
+                onClick={() => {
+                  document
+                    .getElementById("principal-upanishads")
+                    ?.scrollIntoView({ behavior: "smooth" });
+                }}
+                className="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 rounded-[10px] bg-[#7E0F15] hover:bg-[#5A0A0F] text-white text-[14px] font-semibold shadow-xs transition-colors cursor-pointer border-0 shrink-0"
+              >
+                <span>{isHindi ? "उपनिषद् देखें" : "Explore Upanishads"}</span>
+                <ArrowRight size={15} aria-hidden="true" />
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
 
       {/* 3. Principal Upanishads Grid + Filter Chips + Search + URL Pagination */}
       <section
