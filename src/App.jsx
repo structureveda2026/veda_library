@@ -43,6 +43,9 @@ const JyotishaHubPage = lazy(() => import("./pages/jyotisha/JyotishaPages.jsx"))
 const JyotishaTopicRoute = lazy(() =>
   import("./pages/jyotisha/JyotishaPages.jsx").then((m) => ({ default: m.JyotishaTopicRoute })),
 );
+const JyotishaRashiRoute = lazy(() =>
+  import("./pages/jyotisha/JyotishaPages.jsx").then((m) => ({ default: m.JyotishaRashiRoute })),
+);
 const JyotishaGrahaRoute = lazy(() =>
   import("./pages/jyotisha/JyotishaPages.jsx").then((m) => ({ default: m.JyotishaGrahaRoute })),
 );
@@ -369,6 +372,20 @@ function MainLayout() {
           <Route path="/library/jyotisha/nakshatras" element={<JyotishaTopicRoute topic="nakshatra" />} />
           <Route path="/library/jyotisha/bhava" element={<JyotishaTopicRoute topic="bhava" />} />
           <Route path="/library/jyotisha/bhavas" element={<JyotishaTopicRoute topic="bhava" />} />
+          <Route path="/library/jyotisha/panchang" element={<JyotishaTopicRoute topic="panchang" />} />
+          <Route path="/library/jyotisha/muhurta" element={<JyotishaTopicRoute topic="muhurta" />} />
+          <Route path="/library/jyotisha/yoga-dosha" element={<JyotishaTopicRoute topic="yoga-dosha" />} />
+          <Route path="/library/jyotisha/yoga" element={<JyotishaTopicRoute topic="yoga-dosha" />} />
+          <Route path="/library/jyotisha/kundli" element={<JyotishaTopicRoute topic="bhava" />} />
+          <Route path="/library/jyotisha/rashi/:article" element={<JyotishaRashiRoute />} />
+          <Route path="/library/jyotisha/rashis/:article" element={<JyotishaRashiRoute />} />
+          <Route path="/library/jyotish/panchang" element={<JyotishaTopicRoute topic="panchang" />} />
+          <Route path="/library/jyotish/muhurta" element={<JyotishaTopicRoute topic="muhurta" />} />
+          <Route path="/library/jyotish/yoga-dosha" element={<JyotishaTopicRoute topic="yoga-dosha" />} />
+          <Route path="/library/jyotish/yoga" element={<JyotishaTopicRoute topic="yoga-dosha" />} />
+          <Route path="/library/jyotish/kundli" element={<JyotishaTopicRoute topic="bhava" />} />
+          <Route path="/library/jyotish/rashi/:article" element={<JyotishaRashiRoute />} />
+          <Route path="/library/jyotish/rashis/:article" element={<JyotishaRashiRoute />} />
           <Route path="/library/jyotisha/graha/:article" element={<JyotishaGrahaRoute />} />
           <Route path="/library/jyotisha/grahas/:article" element={<JyotishaGrahaRoute />} />
           <Route path="/library/jyotisha/navagraha/:article" element={<JyotishaGrahaRoute />} />

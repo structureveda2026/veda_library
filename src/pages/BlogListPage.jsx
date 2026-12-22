@@ -311,7 +311,7 @@ export default function BlogListPage() {
           <div className="hidden md:block absolute inset-0 bg-[linear-gradient(90deg,#FBEFD5_0%,rgba(251,239,213,0.85)_18%,rgba(251,239,213,0)_42%)]" />
           <div className="md:hidden absolute inset-0 bg-[linear-gradient(180deg,rgba(251,239,213,0.92)_0%,rgba(251,239,213,0.78)_60%,rgba(251,239,213,0.58)_100%)]" />
         </div>
-        <div className="relative max-w-[1200px] mx-auto px-4 sm:px-6 pt-5 pb-10 sm:pb-14">
+        <div className="relative max-w-[1200px] mx-auto px-4 sm:px-6 pt-5 pb-14 sm:pb-20">
           <Breadcrumb
             items={
               currentCategory !== "All"
@@ -330,7 +330,13 @@ export default function BlogListPage() {
             <h1 className="font-serif text-[36px] sm:text-[50px] font-bold text-[#7E0F15] leading-[1.08]! tracking-[-0.01em]">
               {currentCategory !== "All" ? `${topicLabel(currentCategory, language)}` : heroTitle}
             </h1>
-            <p className="mt-2.5 text-[15px] sm:text-[16.5px] text-[#3A2A1E] leading-relaxed">{heroText}</p>
+            <div className="mt-3 flex items-center gap-3 text-[#B8893A]" aria-hidden="true">
+              <span className="h-px w-12 bg-[#D9A441]" />
+              <span>❦</span>
+              <span className="h-px w-12 bg-[#D9A441]" />
+            </div>
+            <p className="mt-3 text-[15px] sm:text-[16.5px] text-[#3A2A1E] leading-relaxed">{heroText}</p>
+            <p className="mt-2 font-devanagari text-[16px] font-semibold text-[#7E0F15]">॥ स्वाध्यायान्मा प्रमदः ॥</p>
 
             <form onSubmit={handleSearchSubmit} role="search" className="mt-5 flex items-center gap-2.5">
               <div className="relative flex-1">
@@ -367,10 +373,10 @@ export default function BlogListPage() {
 
       {currentCategory === "All" && !currentSearch && !currentTag && currentPage === 1 && searchParams.get("view") !== "all" ? (
         /* ==================== HUB VIEW (Reference Image 4 Top-Left) ==================== */
-        <div className="max-w-[1200px] mx-auto px-4 sm:px-6 py-8 sm:py-10 space-y-10">
-          {/* FEATURED ARTICLE */}
+        <div className="max-w-[1200px] mx-auto px-4 sm:px-6 pb-10 sm:pb-12 space-y-10 sm:space-y-12">
+          {/* FEATURED ARTICLE — lifts over the hero edge like the reference */}
           {featured && (
-            <div className="rounded-[16px] border border-[#D9A441]/60 bg-[#FFF9EF] p-4 sm:p-5 shadow-[0_4px_16px_rgba(120,60,10,0.08)]">
+            <div className="relative z-10 -mt-6 sm:-mt-10 rounded-[16px] border border-[#D9A441]/60 bg-[#FFF9EF] p-4 sm:p-5 shadow-[0_4px_16px_rgba(120,60,10,0.08)]">
               <div className="grid grid-cols-1 md:grid-cols-12 gap-5 items-center">
                 <Link
                   to={articleHref(featured)}
@@ -425,25 +431,30 @@ export default function BlogListPage() {
               </h2>
               <span className="h-px flex-1 max-w-[80px] bg-gradient-to-l from-transparent to-[#D9A441]" aria-hidden="true" />
             </div>
-            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 sm:gap-4">
               {topics
                 .filter((t) => t.key !== "All")
                 .slice(0, 6)
-                .map((t, idx) => {
-                  const Icon = [BookOpen, Flower2, Sun, Flame, Compass, Sparkles][idx % 6];
+                .map((t) => {
+                  const count = countFor(t.key);
                   return (
                     <button
                       key={t.key}
                       type="button"
                       onClick={() => updateParams({ category: t.key })}
-                      className="group flex flex-col items-center justify-center gap-2 rounded-[12px] border border-[#E3D3B3] bg-[#FFF9EF] hover:border-[#D9A441] hover:bg-[#FFF6E0] py-4 px-3 text-center shadow-[0_1px_4px_rgba(120,60,10,0.05)] transition-all cursor-pointer"
+                      className="group flex flex-col items-center text-center rounded-[14px] border border-[#E3D3B3] bg-[#FFF9EF] hover:border-[#D9A441] hover:-translate-y-0.5 hover:shadow-[0_10px_22px_rgba(120,60,10,0.12)] p-3 pb-4 shadow-[0_1px_4px_rgba(120,60,10,0.05)] transition-all cursor-pointer"
                     >
-                      <span className="w-10 h-10 rounded-full bg-[#FFE9B0] text-[#7E0F15] inline-flex items-center justify-center group-hover:bg-[#7E0F15] group-hover:text-white transition-colors">
-                        <Icon className="w-5 h-5" aria-hidden="true" />
+                      <span className="block w-[72px] h-[72px] sm:w-[84px] sm:h-[84px] rounded-full overflow-hidden ring-2 ring-[#E8C877] ring-offset-2 ring-offset-[#FFF9EF] bg-[#2A1A12]">
+                        <img src={t.image || DEFAULT_ARTICLE_IMAGE} alt="" loading="lazy" className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" />
                       </span>
-                      <span className="font-serif text-[14.5px] font-bold text-[#7E0F15] leading-snug line-clamp-1">
+                      <span className="mt-3 font-serif text-[14.5px] sm:text-[15px] font-bold text-[#7E0F15] leading-snug line-clamp-2">
                         {t[language] || t.en}
                       </span>
+                      {count > 0 && (
+                        <span className="mt-0.5 text-[12px] text-[#8A5A00] font-medium">
+                          {count} {count === 1 ? L("article", "लेख", "lekh") : L("articles", "लेख", "lekh")}
+                        </span>
+                      )}
                     </button>
                   );
                 })}
@@ -537,6 +548,27 @@ export default function BlogListPage() {
               </div>
             </section>
           </div>
+
+          {/* EXPLORE MORE — same band used across the library */}
+          <section className="relative overflow-hidden rounded-[16px] border border-[#D9A441]/60 bg-[linear-gradient(100deg,#FFF1D6_0%,#FFF9EF_55%,#FBE7BE_100%)] p-5 sm:p-7 flex flex-col sm:flex-row items-start sm:items-center gap-4 sm:gap-6 shadow-[0_4px_16px_rgba(120,60,10,0.08)]">
+            <span className="w-14 h-14 rounded-full bg-[#FFE9B0] border border-[#D9A441] text-[#7E0F15] inline-flex items-center justify-center shrink-0">
+              <BookOpen className="w-6 h-6" aria-hidden="true" />
+            </span>
+            <div className="flex-1 min-w-0">
+              <h2 className="font-serif text-[21px] sm:text-[24px] font-bold text-[#7E0F15] leading-snug">
+                {L("Explore More Sacred Knowledge", "और शास्त्रीय ज्ञान खोजें", "Aur Shastriya Gyan Khojen")}
+              </h2>
+              <p className="mt-1 text-[14px] sm:text-[15px] text-[#5A4636]">
+                {L("Go from articles to the source — Vedas, Upanishads, mantras and stotras.", "लेख से मूल ग्रंथ तक — वेद, उपनिषद, मंत्र और स्तोत्र।", "Lekh se mool granth tak — Ved, Upanishad, mantra aur stotra.")}
+              </p>
+            </div>
+            <Link
+              to="/library/vedas"
+              className="inline-flex items-center gap-2 min-h-[44px] px-6 rounded-[10px] bg-[#7E0F15] hover:bg-[#5A0A0F] text-white text-[14px] font-semibold transition-colors shrink-0"
+            >
+              {L("Browse Library", "पुस्तकालय देखें", "Library dekhen")} <ArrowRight className="w-4 h-4" aria-hidden="true" />
+            </Link>
+          </section>
         </div>
       ) : (
         /* ==================== CATEGORY / ALL VIEW (Reference Image 4 Top-Right) ==================== */
@@ -563,7 +595,10 @@ export default function BlogListPage() {
                               : "text-[#3A2A1E] hover:bg-[#FFF6E0] hover:text-[#7E0F15] font-medium"
                           }`}
                         >
-                          <span className="truncate">{t[language] || t.en}</span>
+                          <span className="flex items-center gap-2.5 min-w-0">
+                            <img src={t.image || DEFAULT_ARTICLE_IMAGE} alt="" loading="lazy" className="w-7 h-7 rounded-full object-cover ring-1 ring-[#E8C877] shrink-0" />
+                            <span className="truncate">{t[language] || t.en}</span>
+                          </span>
                           {count != null && <span className="text-[12px] text-[#8A5A00] font-semibold">{count}</span>}
                         </button>
                       </li>
