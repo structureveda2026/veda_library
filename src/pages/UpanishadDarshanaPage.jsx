@@ -365,7 +365,7 @@ export default function UpanishadDarshanaPage({ onOpenSearch }) {
           }}
           aria-hidden="true"
         >
-          <img src={bannerKashiGhat} alt="" className="w-full h-full object-cover object-right" />
+          <img src={bannerKashiGhat} alt="" loading="eager" fetchPriority="high" decoding="sync" className="w-full h-full object-cover object-right" />
         </div>
         <div
           className="md:hidden absolute top-1 right-0 w-[38%] h-[142px] z-0 pointer-events-none"
@@ -375,7 +375,7 @@ export default function UpanishadDarshanaPage({ onOpenSearch }) {
           }}
           aria-hidden="true"
         >
-          <img src={bannerKashiGhat} alt="" className="w-full h-full object-cover object-right" />
+          <img src={bannerKashiGhat} alt="" loading="eager" fetchPriority="high" decoding="sync" className="w-full h-full object-cover object-right" />
         </div>
 
         <div className="relative z-10 max-w-[1200px] mx-auto">

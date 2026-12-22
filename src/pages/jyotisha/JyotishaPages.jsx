@@ -51,7 +51,7 @@ function Hero({ crumbs, eyebrow, title, subtitle, children, side }) {
         }}
         aria-hidden="true"
       >
-        <img src={bannerJyotisha} alt="" className="w-full h-full object-cover object-center" />
+        <img src={bannerJyotisha} alt="" loading="eager" fetchPriority="high" decoding="sync" className="w-full h-full object-cover object-center" />
       </div>
       {/* Mobile soft vignette artwork in top-right corner */}
       <div
@@ -62,7 +62,7 @@ function Hero({ crumbs, eyebrow, title, subtitle, children, side }) {
         }}
         aria-hidden="true"
       >
-        <img src={bannerJyotisha} alt="" className="w-full h-full object-cover object-center" />
+        <img src={bannerJyotisha} alt="" loading="eager" fetchPriority="high" decoding="sync" className="w-full h-full object-cover object-center" />
       </div>
       <div className="relative max-w-[1200px] mx-auto px-4 sm:px-6 pt-3.5 pb-6 sm:pt-5 sm:pb-8">
         <Breadcrumb items={crumbs} />

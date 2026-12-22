@@ -192,7 +192,7 @@ export default function SearchResultsPage() {
           }}
           aria-hidden="true"
         >
-          <img src={bannerSacredScroll} alt="" className="w-full h-full object-cover object-center" />
+          <img src={bannerSacredScroll} alt="" loading="eager" fetchPriority="high" decoding="sync" className="w-full h-full object-cover object-center" />
         </div>
         <div
           className="md:hidden absolute top-0 right-0 w-[38%] h-[92px] pointer-events-none"
@@ -202,7 +202,7 @@ export default function SearchResultsPage() {
           }}
           aria-hidden="true"
         >
-          <img src={bannerSacredScroll} alt="" className="w-full h-full object-cover object-center" />
+          <img src={bannerSacredScroll} alt="" loading="eager" fetchPriority="high" decoding="sync" className="w-full h-full object-cover object-center" />
         </div>
         <div className={`relative max-w-[1200px] mx-auto px-4 sm:px-6 ${query ? "pt-3.5 pb-4 sm:pb-6" : "pt-4 pb-7 sm:pb-9"}`}>
           <Breadcrumb

@@ -49,6 +49,9 @@ export function PageHero({
         <img
           src={image}
           alt=""
+          loading="eager"
+          fetchPriority="high"
+          decoding="sync"
           className="w-full h-full object-cover"
           style={{ objectPosition: imagePosition }}
         />
@@ -62,7 +65,7 @@ export function PageHero({
         }}
         aria-hidden="true"
       >
-        <img src={image} alt="" className="w-full h-full object-cover" style={{ objectPosition: imagePosition }} />
+        <img src={image} alt="" loading="eager" fetchPriority="high" decoding="sync" className="w-full h-full object-cover" style={{ objectPosition: imagePosition }} />
       </div>
       <div className="relative max-w-[1200px] mx-auto px-4 sm:px-6 pt-3.5 pb-6 sm:pt-5 sm:pb-8 md:min-h-[220px] flex flex-col justify-center">
         {crumbs && <Breadcrumb items={crumbs} />}

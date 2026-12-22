@@ -281,7 +281,7 @@ export default function VedaSubjectView({ subject, isHindi = false }) {
           }}
           aria-hidden="true"
         >
-          <img src={meta.banner} alt="" className="w-full h-full object-cover object-center" />
+          <img src={meta.banner} alt="" loading="eager" fetchPriority="high" decoding="sync" className="w-full h-full object-cover object-center" />
         </div>
         <div
           className="md:hidden absolute top-0 right-0 w-[42%] h-[160px] pointer-events-none"
@@ -291,7 +291,7 @@ export default function VedaSubjectView({ subject, isHindi = false }) {
           }}
           aria-hidden="true"
         >
-          <img src={meta.banner} alt="" className="w-full h-full object-cover object-center" />
+          <img src={meta.banner} alt="" loading="eager" fetchPriority="high" decoding="sync" className="w-full h-full object-cover object-center" />
         </div>
         <div className="relative max-w-[1200px] mx-auto px-4 sm:px-6 pt-3.5 pb-6 sm:pt-5 sm:pb-8">
           <Breadcrumb

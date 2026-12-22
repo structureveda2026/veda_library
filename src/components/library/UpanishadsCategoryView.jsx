@@ -334,6 +334,9 @@ export default function UpanishadsCategoryView({ isHindi = false }) {
           <img
             src={bannerUpanishadsHero}
             alt=""
+            loading="eager"
+            fetchPriority="high"
+            decoding="sync"
             className="w-full h-full object-cover object-right"
           />
         </div>
@@ -351,6 +354,9 @@ export default function UpanishadsCategoryView({ isHindi = false }) {
           <img
             src={bannerUpanishadsHero}
             alt=""
+            loading="eager"
+            fetchPriority="high"
+            decoding="sync"
             className="w-full h-full object-cover object-right"
           />
         </div>
