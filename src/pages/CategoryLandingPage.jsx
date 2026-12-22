@@ -2,6 +2,7 @@ import React, { useState, useEffect } from "react";
 import { useParams, useNavigate, useSearchParams, Link } from "react-router-dom";
 import { useLanguage } from "../context/LanguageContext.jsx";
 import SEO from "../components/common/SEO.jsx";
+import NotFoundPage from "./NotFoundPage.jsx";
 import GlobalLoading from "../components/common/GlobalLoading.jsx";
 import VedasCategoryView from "../components/library/VedasCategoryView.jsx";
 import UpanishadsCategoryView from "../components/library/UpanishadsCategoryView.jsx";
@@ -544,11 +545,10 @@ export default function CategoryLandingPage({ onOpenSearch }) {
     setCurrentPage(1);
   }, [searchQuery, filterType, sortBy, vedaHierarchyPath]);
 
-  const catData =
-    CATEGORIES_DATA[normalizedCategory] ||
-    CATEGORIES_DATA[rawCategoryLower] ||
-    CATEGORIES_DATA[category] ||
-    CATEGORIES_DATA["veda"];
+  const templateKey = [normalizedCategory, rawCategoryLower].find((key) =>
+    Object.hasOwn(CATEGORIES_DATA, key),
+  );
+  const catData = CATEGORIES_DATA[templateKey] || CATEGORIES_DATA.veda;
 
   // Resolve current active hierarchical node for Category === "veda"
   let currentHierarchyNode = { id: "root", children: liveVedas };
@@ -791,6 +791,10 @@ export default function CategoryLandingPage({ onOpenSearch }) {
       ]
     }
   ];
+
+  if (!templateKey && normalizedCategory !== "samhita") {
+    return <NotFoundPage onOpenSearch={onOpenSearch} />;
+  }
 
   if (isVedaCategory && vedaLoading) {
     return <GlobalLoading label={isHindi ? "वेद संरचना लोड हो रही है…" : "Loading Veda structure…"} />;

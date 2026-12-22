@@ -54,6 +54,7 @@ export default function SearchModal({ isOpen, onClose, initialQuery = "" }) {
     }
   });
   const inputRef = useRef(null);
+  const dialogRef = useRef(null);
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -61,16 +62,17 @@ export default function SearchModal({ isOpen, onClose, initialQuery = "" }) {
   }, [query, selectedFilter, isOpen]);
 
   useEffect(() => {
-    if (isOpen) {
-      setQuery(initialQuery || "");
-      setTimeout(() => inputRef.current?.focus(), 50);
-      const handleKeyDown = (e) => {
-        if (e.key === "Escape") onClose();
-      };
-      window.addEventListener("keydown", handleKeyDown);
-      return () => window.removeEventListener("keydown", handleKeyDown);
-    }
-  }, [isOpen, initialQuery, onClose]);
+    if (isOpen) setQuery(initialQuery || "");
+  }, [isOpen, initialQuery]);
+
+  useEffect(() => {
+    if (!isOpen) return;
+    const trigger = document.activeElement;
+    inputRef.current?.focus();
+    return () => {
+      if (trigger instanceof HTMLElement && trigger.isConnected) trigger.focus();
+    };
+  }, [isOpen]);
 
   useEffect(() => {
     if (!isOpen) return undefined;
@@ -215,7 +217,30 @@ export default function SearchModal({ isOpen, onClose, initialQuery = "" }) {
       ]
     : [];
 
+  const openFullResults = () => {
+    const term = query.trim();
+    if (term) handleSelectResult(`/search?q=${encodeURIComponent(term)}`, term);
+  };
+
   const handleModalKeyDown = (e) => {
+    if (e.key === "Escape") {
+      e.preventDefault();
+      onClose();
+      return;
+    }
+    if (e.key === "Tab") {
+      const controls = [...dialogRef.current.querySelectorAll(
+        'button:not([disabled]), input:not([disabled]), a[href], [tabindex="0"]',
+      )].filter((control) => control.getClientRects().length > 0);
+      const first = controls[0];
+      const last = controls.at(-1);
+      if (e.shiftKey ? document.activeElement === first : document.activeElement === last) {
+        e.preventDefault();
+        (e.shiftKey ? last : first)?.focus();
+      }
+      return;
+    }
+    if (e.target !== inputRef.current || e.nativeEvent.isComposing) return;
     if (e.key === "ArrowDown") {
       if (flatNavigable.length === 0) return;
       e.preventDefault();
@@ -224,10 +249,11 @@ export default function SearchModal({ isOpen, onClose, initialQuery = "" }) {
       if (flatNavigable.length === 0) return;
       e.preventDefault();
       setActiveIndex((prev) => (prev <= 0 ? flatNavigable.length - 1 : prev - 1));
-    } else if (e.key === "Enter" && flatNavigable.length > 0) {
+    } else if (e.key === "Enter" && normalized) {
       e.preventDefault();
-      const target = activeIndex >= 0 ? flatNavigable[activeIndex] : flatNavigable[0];
+      const target = flatNavigable[activeIndex];
       if (target) handleSelectResult(target.path, target.label);
+      else openFullResults();
     }
   };
 
@@ -237,16 +263,17 @@ export default function SearchModal({ isOpen, onClose, initialQuery = "" }) {
       className="fixed inset-0 z-[200] flex items-stretch sm:items-center justify-center p-0 sm:p-6 bg-black/60 backdrop-blur-sm animate-fadeIn"
     >
       {/* Click outside backdrop */}
-      <div role="button" tabIndex={0} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); e.currentTarget.click(); } }} className="fixed inset-0" onClick={onClose} />
+      <div aria-hidden="true" className="fixed inset-0" onClick={onClose} />
 
       {/* Modal Card: Full screen on mobile, centered card on sm+ */}
-      <div className="relative w-full sm:max-w-2xl bg-[#FFF9EF] rounded-none sm:rounded-2xl shadow-2xl border-0 sm:border sm:border-[#E3D3B3] overflow-hidden z-10 flex flex-col h-full sm:h-auto sm:max-h-[85vh]">
+      <div ref={dialogRef} role="dialog" aria-modal="true" aria-label={isHindi ? "त्वरित खोज" : "Quick search"} className="relative w-full sm:max-w-2xl bg-[#FFF9EF] rounded-none sm:rounded-2xl shadow-2xl border-0 sm:border sm:border-[#E3D3B3] overflow-hidden z-10 flex flex-col h-full sm:h-auto sm:max-h-[85vh]">
         {/* Search Input Bar */}
         <div className="flex items-center px-4 py-3.5 border-b border-[#E3D3B3] bg-[#FFF9EF] focus-within:border-[#7E0F15] transition-colors">
           <Search className="w-5 h-5 text-[#5A4634] mr-3 flex-shrink-0" />
           <input
             ref={inputRef}
             type="text"
+            aria-label={isHindi ? "खोज शब्द" : "Search query"}
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder={
@@ -269,6 +296,7 @@ export default function SearchModal({ isOpen, onClose, initialQuery = "" }) {
           <button
             type="button"
             onClick={onClose}
+            aria-label={isHindi ? "खोज बंद करें" : "Close search"}
             className="min-h-[44px] sm:min-h-0 px-3 sm:px-2.5 py-1 text-xs font-semibold text-[#5A4634] hover:text-[#2A1A12] bg-stone-100 hover:bg-stone-200 rounded-md transition-colors cursor-pointer"
           >
             ESC
@@ -557,11 +585,15 @@ export default function SearchModal({ isOpen, onClose, initialQuery = "" }) {
 
         {/* Footer Quick Info */}
         <div className="p-3 bg-[#FFF9EF] border-t border-[#E3D3B3] text-center text-[12px] text-[#5A4634] flex items-center justify-between px-4">
-          <span>
+          {normalized ? (
+            <button type="button" onClick={openFullResults} className="font-semibold text-[#7E0F15] underline underline-offset-4 cursor-pointer">
+              {isHindi ? "सभी खोज परिणाम देखें" : "View all search results"}
+            </button>
+          ) : <span>
             {isHindi
               ? "वेदों के मूल मंत्रों, शाखाओं और ग्रंथों को खोजने के लिए कीवर्ड टाइप करें"
               : "Type keywords to search root Vedic mantras, shakhas, and scriptures"}
-          </span>
+          </span>}
           <span className="font-mono text-[12px] text-[#888888] bg-stone-100 px-2 py-0.5 rounded border border-[#E3D3B3]">Ctrl+K / ⌘K</span>
         </div>
       </div>

@@ -20,42 +20,75 @@ import bannerSanctum from "../../assets/images/library/banners/banner-sanctum.jp
 /* Shared building blocks for About / policy pages                     */
 /* ------------------------------------------------------------------ */
 
-export function PageHero({ crumbs, eyebrow, tagline, shloka, title, subtitle, meta = [], image = bannerSanctum, imagePosition = "center", children }) {
+export function PageHero({
+  crumbs,
+  eyebrow,
+  tagline,
+  shloka,
+  title,
+  subtitle,
+  meta = [],
+  image = bannerSanctum,
+  imagePosition = "center",
+  children,
+}) {
   const lead = tagline || eyebrow;
   return (
     <section className="relative overflow-hidden bg-[#FBEFD5] border-b border-[#E8D4A8]">
       {/* Illustration sits on the right and melts into the parchment, like the reference mockups */}
-      <div className="absolute inset-y-0 right-0 w-full md:w-[62%]" aria-hidden="true">
+      <div
+        className="absolute inset-y-0 right-0 w-full md:w-[62%]"
+        aria-hidden="true"
+      >
         <img
           src={image}
           alt=""
           className="w-full h-full object-cover"
           style={{ objectPosition: imagePosition }}
         />
-        <div className="hidden md:block absolute inset-0 bg-[linear-gradient(90deg,#FBEFD5_0%,rgba(251,239,213,0.92)_28%,rgba(251,239,213,0)_50%)]" />
+        <div className="hidden md:block absolute inset-0 bg-[linear-gradient(90deg,#FBEFD5_0%,rgba(251,239,213,0.92)_10%,rgba(251,239,213,0)_25%)]" />
         <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(251,239,213,0.25)_0%,rgba(251,239,213,0)_30%,rgba(251,239,213,0)_75%,rgba(251,239,213,0.6)_100%)]" />
         <div className="md:hidden absolute inset-0 bg-[linear-gradient(180deg,rgba(251,239,213,0.9)_0%,rgba(251,239,213,0.82)_55%,rgba(251,239,213,0.7)_100%)]" />
       </div>
-      <div className="absolute inset-0 pointer-events-none bg-[radial-gradient(ellipse_at_20%_30%,rgba(255,248,230,0.9),transparent_60%)]" aria-hidden="true" />
+      <div
+        className="absolute inset-0 pointer-events-none bg-[radial-gradient(ellipse_at_20%_30%,rgba(255,248,230,0.9),transparent_60%)]"
+        aria-hidden="true"
+      />
       <div className="relative max-w-[1200px] mx-auto px-4 sm:px-6 pt-4 pb-8 sm:pb-10 md:min-h-[320px] flex flex-col">
         {crumbs && <Breadcrumb items={crumbs} />}
         <div className="mt-4 sm:mt-6 max-w-[600px]">
-          <h1 className="font-serif text-[30px] sm:text-[40px] font-bold text-[#7E0F15] leading-[1.08]! tracking-[-0.01em]">{title}</h1>
+          <h1 className="font-serif text-[30px] sm:text-[40px] font-bold text-[#7E0F15] leading-[1.08]! tracking-[-0.01em]">
+            {title}
+          </h1>
           {lead && (
-            <p className="mt-2.5 font-serif text-[19px] sm:text-[24px] font-semibold text-[#8E1B1B] leading-snug">{lead}</p>
+            <p className="mt-2.5 font-serif text-[19px] sm:text-[24px] font-semibold text-[#8E1B1B] leading-snug">
+              {lead}
+            </p>
           )}
           {shloka ? (
-            <p className="mt-3 font-shloka text-[17px] sm:text-[19px] text-[#A0522D]" lang="sa">
-              <span className="text-[#C8902E] mr-1.5">॥</span>{shloka}<span className="text-[#C8902E] ml-1.5">॥</span>
+            <p
+              className="mt-3 font-shloka text-[17px] sm:text-[19px] text-[#A0522D]"
+              lang="sa"
+            >
+              <span className="text-[#C8902E] mr-1.5">॥</span>
+              {shloka}
+              <span className="text-[#C8902E] ml-1.5">॥</span>
             </p>
           ) : (
-            <div className="mt-3 flex items-center gap-3 text-[#C8902E]" aria-hidden="true">
+            <div
+              className="mt-3 flex items-center gap-3 text-[#C8902E]"
+              aria-hidden="true"
+            >
               <span className="h-px w-10 bg-[#D9A441]" />
               <span className="text-[13px]">✦</span>
               <span className="h-px w-10 bg-[#D9A441]" />
             </div>
           )}
-          {subtitle && <p className="mt-3 text-[15px] sm:text-[16px] text-[#3A2A1E] leading-relaxed max-w-[540px]">{subtitle}</p>}
+          {subtitle && (
+            <p className="mt-3 text-[15px] sm:text-[16px] text-[#3A2A1E] leading-relaxed max-w-[540px]">
+              {subtitle}
+            </p>
+          )}
           {meta.length > 0 && (
             <ul className="mt-4 flex flex-wrap gap-2">
               {meta.map((m) => (
@@ -77,19 +110,35 @@ export function PageHero({ crumbs, eyebrow, tagline, shloka, title, subtitle, me
 
 /** Small section title used across About / Contact / policy pages (reference: maroon serif, no ornament). */
 export function SectionTitle({ children, as: Tag = "h2", className = "" }) {
-  return <Tag className={`font-serif text-[22px] sm:text-[26px] font-bold text-[#7E0F15] leading-snug ${className}`}>{children}</Tag>;
+  return (
+    <Tag
+      className={`font-serif text-[22px] sm:text-[26px] font-bold text-[#7E0F15] leading-snug ${className}`}
+    >
+      {children}
+    </Tag>
+  );
 }
 
 export function P({ children }) {
-  return <p className="text-[15px] sm:text-[15.5px] text-[#3A2A1E] leading-[1.75]">{children}</p>;
+  return (
+    <p className="text-[15px] sm:text-[15.5px] text-[#3A2A1E] leading-[1.75]">
+      {children}
+    </p>
+  );
 }
 
 export function Bullets({ items }) {
   return (
     <ul className="space-y-2.5">
       {items.map((it, i) => (
-        <li key={i} className="flex gap-3 text-[15px] text-[#3A2A1E] leading-relaxed">
-          <span className="mt-[9px] w-1.5 h-1.5 rounded-full bg-[#D9A441] shrink-0" aria-hidden="true" />
+        <li
+          key={i}
+          className="flex gap-3 text-[15px] text-[#3A2A1E] leading-relaxed"
+        >
+          <span
+            className="mt-[9px] w-1.5 h-1.5 rounded-full bg-[#D9A441] shrink-0"
+            aria-hidden="true"
+          />
           <span>{it}</span>
         </li>
       ))}
@@ -98,14 +147,32 @@ export function Bullets({ items }) {
 }
 
 export function InfoGrid({ items, cols = 3 }) {
-  const grid = cols === 2 ? "sm:grid-cols-2" : cols === 4 ? "sm:grid-cols-2 lg:grid-cols-4" : "sm:grid-cols-2 lg:grid-cols-3";
+  const grid =
+    cols === 2
+      ? "sm:grid-cols-2"
+      : cols === 4
+        ? "sm:grid-cols-2 lg:grid-cols-4"
+        : "sm:grid-cols-2 lg:grid-cols-3";
   return (
     <div className={`grid grid-cols-1 ${grid} gap-3`}>
       {items.map((it, i) => (
-        <div key={i} className="rounded-[14px] border border-[#E3D3B3] bg-[#FEF7E7] p-4">
-          {it.kicker && <span className="block text-[12px] font-bold uppercase tracking-wide text-[#B8893A]">{it.kicker}</span>}
-          <span className="block font-semibold text-[#7E0F15] text-[15px] leading-snug">{it.title}</span>
-          {it.text && <p className="mt-1 text-[13.5px] text-[#5A4636] leading-relaxed">{it.text}</p>}
+        <div
+          key={i}
+          className="rounded-[14px] border border-[#E3D3B3] bg-[#FEF7E7] p-4"
+        >
+          {it.kicker && (
+            <span className="block text-[12px] font-bold uppercase tracking-wide text-[#B8893A]">
+              {it.kicker}
+            </span>
+          )}
+          <span className="block font-semibold text-[#7E0F15] text-[15px] leading-snug">
+            {it.title}
+          </span>
+          {it.text && (
+            <p className="mt-1 text-[13.5px] text-[#5A4636] leading-relaxed">
+              {it.text}
+            </p>
+          )}
         </div>
       ))}
     </div>
@@ -115,12 +182,21 @@ export function InfoGrid({ items, cols = 3 }) {
 export function Callout({ icon: Icon = Info, title, children }) {
   return (
     <div className="rounded-[16px] border border-[#D9A441] bg-[#FFF3D6] p-5 sm:p-6 flex gap-4">
-      <span className="w-11 h-11 rounded-full bg-[#7E0F15] text-[#FFE9B0] inline-flex items-center justify-center shrink-0" aria-hidden="true">
+      <span
+        className="w-11 h-11 rounded-full bg-[#7E0F15] text-[#FFE9B0] inline-flex items-center justify-center shrink-0"
+        aria-hidden="true"
+      >
         <Icon className="w-5 h-5" />
       </span>
       <div>
-        {title && <h2 className="font-serif text-[19px] sm:text-[21px] font-bold text-[#7E0F15] leading-snug">{title}</h2>}
-        <div className="mt-1.5 text-[15px] text-[#3A2A1E] leading-relaxed">{children}</div>
+        {title && (
+          <h2 className="font-serif text-[19px] sm:text-[21px] font-bold text-[#7E0F15] leading-snug">
+            {title}
+          </h2>
+        )}
+        <div className="mt-1.5 text-[15px] text-[#3A2A1E] leading-relaxed">
+          {children}
+        </div>
       </div>
     </div>
   );
@@ -131,19 +207,65 @@ export function Callout({ icon: Icon = Info, title, children }) {
 /* ------------------------------------------------------------------ */
 
 const POLICY_LINKS = [
-  { key: "about", to: "/about", icon: BookOpenCheck, en: "About Veda Library", hi: "पुस्तकालय परिचय", dEn: "Mission, scope and how the library is built.", dHi: "उद्देश्य, विस्तार और कार्यपद्धति।" },
-  { key: "editorial", to: "/editorial-policy", icon: ShieldCheck, en: "Editorial Policy", hi: "संपादकीय नीति", dEn: "How content is reviewed before it goes live.", dHi: "प्रकाशन से पहले सामग्री की समीक्षा कैसे होती है।" },
-  { key: "sources", to: "/source-attribution", icon: ScrollText, en: "Source & Attribution", hi: "स्रोत एवं उद्धरण नीति", dEn: "Which editions we rely on and how we cite them.", dHi: "हम किन संस्करणों पर आधारित हैं और उद्धरण कैसे देते हैं।" },
-  { key: "privacy", to: "/privacy-policy", icon: ShieldCheck, en: "Privacy Policy", hi: "गोपनीयता नीति", dEn: "What data we keep, and your rights over it.", dHi: "हम कौन-सा डेटा रखते हैं और उस पर आपके अधिकार।" },
-  { key: "terms", to: "/terms", icon: FileText, en: "Terms of Service", hi: "नियम एवं शर्तें", dEn: "Permitted use, licensing and citation.", dHi: "अनुमत उपयोग, लाइसेंस और उद्धरण।" },
+  {
+    key: "about",
+    to: "/about",
+    icon: BookOpenCheck,
+    en: "About Veda Library",
+    hi: "पुस्तकालय परिचय",
+    dEn: "Mission, scope and how the library is built.",
+    dHi: "उद्देश्य, विस्तार और कार्यपद्धति।",
+  },
+  {
+    key: "editorial",
+    to: "/editorial-policy",
+    icon: ShieldCheck,
+    en: "Editorial Policy",
+    hi: "संपादकीय नीति",
+    dEn: "How content is reviewed before it goes live.",
+    dHi: "प्रकाशन से पहले सामग्री की समीक्षा कैसे होती है।",
+  },
+  {
+    key: "sources",
+    to: "/source-attribution",
+    icon: ScrollText,
+    en: "Source & Attribution",
+    hi: "स्रोत एवं उद्धरण नीति",
+    dEn: "Which editions we rely on and how we cite them.",
+    dHi: "हम किन संस्करणों पर आधारित हैं और उद्धरण कैसे देते हैं।",
+  },
+  {
+    key: "privacy",
+    to: "/privacy-policy",
+    icon: ShieldCheck,
+    en: "Privacy Policy",
+    hi: "गोपनीयता नीति",
+    dEn: "What data we keep, and your rights over it.",
+    dHi: "हम कौन-सा डेटा रखते हैं और उस पर आपके अधिकार।",
+  },
+  {
+    key: "terms",
+    to: "/terms",
+    icon: FileText,
+    en: "Terms of Service",
+    hi: "नियम एवं शर्तें",
+    dEn: "Permitted use, licensing and citation.",
+    dHi: "अनुमत उपयोग, लाइसेंस और उद्धरण।",
+  },
 ];
 
 export function RelatedPolicies({ current }) {
   const { isHindi } = useLanguage();
   const items = POLICY_LINKS.filter((p) => p.key !== current);
   return (
-    <section className="max-w-[1200px] mx-auto px-4 sm:px-6 py-10 sm:py-12" aria-labelledby="related-policies">
-      <h2 id="related-policies" className="font-serif text-[22px] sm:text-[26px] font-bold text-[#7E0F15]">
+    <section
+      className="max-w-[1200px] mx-auto px-4 sm:px-6 py-10 sm:py-12"
+      aria-labelledby="related-policies"
+    >
+      <h2
+        id="related-policies"
+        className="font-serif text-[22px] sm:text-[26px] font-bold text-[#7E0F15]"
+      >
         {isHindi ? "अन्य नीतियाँ एवं जानकारी" : "Other policies & information"}
       </h2>
       <div className="mt-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
@@ -153,14 +275,22 @@ export function RelatedPolicies({ current }) {
             to={to}
             className="group rounded-[16px] border border-[#E3D3B3] bg-[#FFF9EF] p-4 hover:border-[#D9A441] hover:shadow-[0_8px_22px_rgba(120,60,10,0.12)] transition-all"
           >
-            <span className="w-9 h-9 rounded-full bg-[#FFE9B0] text-[#7E0F15] inline-flex items-center justify-center" aria-hidden="true">
+            <span
+              className="w-9 h-9 rounded-full bg-[#FFE9B0] text-[#7E0F15] inline-flex items-center justify-center"
+              aria-hidden="true"
+            >
               <Icon className="w-4.5 h-4.5" />
             </span>
             <span className="mt-3 flex items-center justify-between gap-2 font-semibold text-[#7E0F15]">
               {isHindi ? hi : en}
-              <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+              <ArrowRight
+                className="w-4 h-4 transition-transform group-hover:translate-x-0.5"
+                aria-hidden="true"
+              />
             </span>
-            <span className="mt-1 block text-[13.5px] text-[#5A4636] leading-relaxed">{isHindi ? dHi : dEn}</span>
+            <span className="mt-1 block text-[13.5px] text-[#5A4636] leading-relaxed">
+              {isHindi ? dHi : dEn}
+            </span>
           </Link>
         ))}
       </div>
@@ -178,7 +308,9 @@ function useActiveSection(ids) {
     if (typeof IntersectionObserver === "undefined") return undefined;
     const obs = new IntersectionObserver(
       (entries) => {
-        const visible = entries.filter((e) => e.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+        const visible = entries
+          .filter((e) => e.isIntersecting)
+          .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
         if (visible[0]) setActive(visible[0].target.id);
       },
       { rootMargin: "-110px 0px -60% 0px", threshold: 0 },
@@ -215,7 +347,11 @@ function Toc({ sections, active, label }) {
                 : "text-[#4A3A2C] hover:bg-[#FFF1D6] hover:text-[#7E0F15]"
             }`}
           >
-            <span className={`tabular-nums ${active === s.id ? "text-[#FFE9B0]" : "text-[#B8893A]"}`}>{i + 1}.</span>
+            <span
+              className={`tabular-nums ${active === s.id ? "text-[#FFE9B0]" : "text-[#B8893A]"}`}
+            >
+              {i + 1}.
+            </span>
             <span>{s.title}</span>
           </a>
         </li>
@@ -234,7 +370,17 @@ function Toc({ sections, active, label }) {
  * sections: [{ id, title, icon, content }]
  * contact: { email, label, note }
  */
-export default function PolicyLayout({ hero, intro, highlights = [], highlightsTitle, afterHighlights, sections, contact, current, footer }) {
+export default function PolicyLayout({
+  hero,
+  intro,
+  highlights = [],
+  highlightsTitle,
+  afterHighlights,
+  sections,
+  contact,
+  current,
+  footer,
+}) {
   const { isHindi } = useLanguage();
   const [open, setOpen] = useState(() => new Set([sections[0]?.id]));
 
@@ -244,7 +390,10 @@ export default function PolicyLayout({ hero, intro, highlights = [], highlightsT
     const id = decodeURIComponent(hash.slice(1));
     if (!sections.some((s) => s.id === id)) return undefined;
     setOpen((prev) => new Set(prev).add(id));
-    const t = setTimeout(() => document.getElementById(id)?.scrollIntoView({ block: "start" }), 300);
+    const t = setTimeout(
+      () => document.getElementById(id)?.scrollIntoView({ block: "start" }),
+      300,
+    );
     return () => clearTimeout(t);
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -266,20 +415,34 @@ export default function PolicyLayout({ hero, intro, highlights = [], highlightsT
 
         {highlights.length > 0 && (
           <div>
-          {highlightsTitle && <SectionTitle>{highlightsTitle}</SectionTitle>}
-          <div className={`grid grid-cols-1 gap-3 sm:gap-4 ${highlights.length === 4 ? "sm:grid-cols-2 lg:grid-cols-4" : "sm:grid-cols-3"} ${highlightsTitle ? "mt-3" : ""}`}>
-            {highlights.map(({ icon: Icon, title, text }) => (
-              <div key={title} className="rounded-[14px] border border-[#E8D4A8] bg-[#FFF9EF] p-4 sm:p-5 text-center shadow-[0_2px_10px_rgba(120,60,10,0.05)]">
-                {Icon && (
-                  <span className="mx-auto w-11 h-11 rounded-full bg-[#FFF1D6] border border-[#E8D4A8] text-[#9B1C1C] inline-flex items-center justify-center" aria-hidden="true">
-                    <Icon className="w-5 h-5" />
-                  </span>
-                )}
-                <p className="mt-2.5 font-serif text-[16.5px] font-bold text-[#7E0F15] leading-snug">{title}</p>
-                {text && <p className="mt-1 text-[13.5px] text-[#5A4636] leading-relaxed">{text}</p>}
-              </div>
-            ))}
-          </div>
+            {highlightsTitle && <SectionTitle>{highlightsTitle}</SectionTitle>}
+            <div
+              className={`grid grid-cols-1 gap-3 sm:gap-4 ${highlights.length === 4 ? "sm:grid-cols-2 lg:grid-cols-4" : "sm:grid-cols-3"} ${highlightsTitle ? "mt-3" : ""}`}
+            >
+              {highlights.map(({ icon: Icon, title, text }) => (
+                <div
+                  key={title}
+                  className="rounded-[14px] border border-[#E8D4A8] bg-[#FFF9EF] p-4 sm:p-5 text-center shadow-[0_2px_10px_rgba(120,60,10,0.05)]"
+                >
+                  {Icon && (
+                    <span
+                      className="mx-auto w-11 h-11 rounded-full bg-[#FFF1D6] border border-[#E8D4A8] text-[#9B1C1C] inline-flex items-center justify-center"
+                      aria-hidden="true"
+                    >
+                      <Icon className="w-5 h-5" />
+                    </span>
+                  )}
+                  <p className="mt-2.5 font-serif text-[16.5px] font-bold text-[#7E0F15] leading-snug">
+                    {title}
+                  </p>
+                  {text && (
+                    <p className="mt-1 text-[13.5px] text-[#5A4636] leading-relaxed">
+                      {text}
+                    </p>
+                  )}
+                </div>
+              ))}
+            </div>
           </div>
         )}
 
@@ -287,20 +450,37 @@ export default function PolicyLayout({ hero, intro, highlights = [], highlightsT
 
         <div>
           <div className="flex items-end justify-between gap-3 mb-3">
-            <SectionTitle>{isHindi ? "विस्तृत जानकारी" : "Read the details"}</SectionTitle>
+            <SectionTitle>
+              {isHindi ? "विस्तृत जानकारी" : "Read the details"}
+            </SectionTitle>
             <button
               type="button"
-              onClick={() => setOpen(allOpen ? new Set() : new Set(sections.map((s) => s.id)))}
+              onClick={() =>
+                setOpen(
+                  allOpen ? new Set() : new Set(sections.map((s) => s.id)),
+                )
+              }
               className="shrink-0 min-h-[44px] px-2 text-[14px] font-semibold text-[#7E0F15] underline underline-offset-4 cursor-pointer print:hidden"
             >
-              {allOpen ? (isHindi ? "सब बंद करें" : "Collapse all") : isHindi ? "सब खोलें" : "Expand all"}
+              {allOpen
+                ? isHindi
+                  ? "सब बंद करें"
+                  : "Collapse all"
+                : isHindi
+                  ? "सब खोलें"
+                  : "Expand all"}
             </button>
           </div>
           <div className="rounded-[16px] border border-[#E8D4A8] bg-[#FFF9EF] shadow-[0_2px_12px_rgba(120,60,10,0.06)] divide-y divide-[#EFE2C6] overflow-hidden">
             {sections.map(({ id, title, icon: Icon, content }, i) => {
               const isOpen = open.has(id);
               return (
-                <section key={id} id={id} aria-labelledby={`${id}-title`} className="scroll-mt-28">
+                <section
+                  key={id}
+                  id={id}
+                  aria-labelledby={`${id}-title`}
+                  className="scroll-mt-28"
+                >
                   <h2 id={`${id}-title`} className="m-0">
                     <button
                       type="button"
@@ -309,14 +489,30 @@ export default function PolicyLayout({ hero, intro, highlights = [], highlightsT
                       onClick={() => toggle(id)}
                       className={`w-full flex items-center gap-3.5 text-left px-4 sm:px-6 min-h-[60px] py-3 cursor-pointer transition-colors ${isOpen ? "bg-[#FFF3DC]" : "hover:bg-[#FFF5E3]"}`}
                     >
-                      <span className="w-9 h-9 rounded-[10px] bg-[#FFE9C2] text-[#9B1C1C] inline-flex items-center justify-center shrink-0" aria-hidden="true">
-                        {Icon ? <Icon className="w-[18px] h-[18px]" /> : <span className="font-bold text-[14px]">{i + 1}</span>}
+                      <span
+                        className="w-9 h-9 rounded-[10px] bg-[#FFE9C2] text-[#9B1C1C] inline-flex items-center justify-center shrink-0"
+                        aria-hidden="true"
+                      >
+                        {Icon ? (
+                          <Icon className="w-[18px] h-[18px]" />
+                        ) : (
+                          <span className="font-bold text-[14px]">{i + 1}</span>
+                        )}
                       </span>
-                      <span className="flex-1 font-serif text-[16.5px] sm:text-[18px] font-bold text-[#2A1A12] leading-snug">{title}</span>
-                      <ChevronDown className={`w-5 h-5 text-[#9B1C1C] shrink-0 transition-transform duration-200 ${isOpen ? "rotate-180" : "-rotate-90"}`} aria-hidden="true" />
+                      <span className="flex-1 font-serif text-[16.5px] sm:text-[18px] font-bold text-[#2A1A12] leading-snug">
+                        {title}
+                      </span>
+                      <ChevronDown
+                        className={`w-5 h-5 text-[#9B1C1C] shrink-0 transition-transform duration-200 ${isOpen ? "rotate-180" : "-rotate-90"}`}
+                        aria-hidden="true"
+                      />
                     </button>
                   </h2>
-                  <div id={`${id}-panel`} hidden={!isOpen} className="px-4 sm:px-6 pb-6 pt-1 sm:pl-[74px] space-y-4 print:block">
+                  <div
+                    id={`${id}-panel`}
+                    hidden={!isOpen}
+                    className="px-4 sm:px-6 pb-6 pt-1 sm:pl-[74px] space-y-4 print:block"
+                  >
                     {content}
                   </div>
                 </section>
@@ -328,14 +524,26 @@ export default function PolicyLayout({ hero, intro, highlights = [], highlightsT
         {contact && (
           <div className="rounded-[18px] border border-[#E8D4A8] bg-[linear-gradient(100deg,#FFF3DC,#FBE6BE)] p-5 sm:p-7 flex flex-col sm:flex-row sm:items-center gap-4 justify-between">
             <div className="flex gap-4">
-              <span className="w-12 h-12 rounded-full bg-[#7E0F15] text-[#FFE9B0] inline-flex items-center justify-center shrink-0" aria-hidden="true">
+              <span
+                className="w-12 h-12 rounded-full bg-[#7E0F15] text-[#FFE9B0] inline-flex items-center justify-center shrink-0"
+                aria-hidden="true"
+              >
                 <Mail className="w-5 h-5" />
               </span>
               <div>
-                <p className="font-serif text-[20px] font-bold text-[#7E0F15]">{contact.title}</p>
-                {contact.note && <p className="mt-1 text-[14.5px] text-[#5A4636]">{contact.note}</p>}
+                <p className="font-serif text-[20px] font-bold text-[#7E0F15]">
+                  {contact.title}
+                </p>
+                {contact.note && (
+                  <p className="mt-1 text-[14.5px] text-[#5A4636]">
+                    {contact.note}
+                  </p>
+                )}
                 {contact.email && (
-                  <a href={`mailto:${contact.email}`} className="mt-1.5 inline-flex items-center gap-2 text-[15px] font-semibold text-[#7E0F15] underline underline-offset-4 break-all">
+                  <a
+                    href={`mailto:${contact.email}`}
+                    className="mt-1.5 inline-flex items-center gap-2 text-[15px] font-semibold text-[#7E0F15] underline underline-offset-4 break-all"
+                  >
                     {contact.email}
                   </a>
                 )}
@@ -346,7 +554,8 @@ export default function PolicyLayout({ hero, intro, highlights = [], highlightsT
                 to={contact.action.to}
                 className="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 rounded-full bg-[#7E0F15] hover:bg-[#5A0A0F] text-white text-[14px] font-semibold shrink-0 print:hidden"
               >
-                {contact.action.label} <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                {contact.action.label}{" "}
+                <ArrowRight className="w-4 h-4" aria-hidden="true" />
               </Link>
             )}
           </div>

@@ -75,8 +75,8 @@ export default function ContributePage() {
       nextErrors.email = isHindi ? "कृपया मान्य ईमेल पता लिखें।" : "Please enter a valid email address.";
     }
     if (!formData.scripture.trim()) nextErrors.scripture = isHindi ? "कृपया ग्रंथ का नाम लिखें।" : "Please enter the scripture name.";
-    if (!formData.reference.trim()) nextErrors.reference = isHindi ? "कृपया संदर्भ लिखें।" : "Please enter the source reference.";
-    if (!formData.content.trim()) nextErrors.content = isHindi ? "कृपया योगदान सामग्री लिखें।" : "Please enter the contribution content.";
+    if (!formData.sourceCitation.trim()) nextErrors.sourceCitation = isHindi ? "कृपया संदर्भ लिखें।" : "Please enter the source reference.";
+    if (!formData.textData.trim()) nextErrors.textData = isHindi ? "कृपया योगदान सामग्री लिखें।" : "Please enter the contribution content.";
     if (Object.keys(nextErrors).length > 0) {
       setErrors(nextErrors);
       return;
@@ -121,7 +121,7 @@ export default function ContributePage() {
           <ol className="grid grid-cols-2 lg:grid-cols-4 gap-3">
             {[
               isHindi ? "अपनी सामग्री तैयार करें" : "Prepare your content",
-              isHindi ? "फ़ॉर्म से भेजें" : "Submit via the form",
+              isHindi ? "ईमेल से भेजें" : "Send by email",
               isHindi ? "विद्वत समीक्षा" : "Scholar review",
               isHindi ? "प्रकाशन" : "Get published",
             ].map((label, i) => (
@@ -182,16 +182,16 @@ export default function ContributePage() {
                 <CheckCircle2 className="w-6 h-6 text-[#2A1A12]" />
               </div>
               <h3 className="font-serif text-xl font-bold text-[#2A1A12]">
-                {isHindi ? "धन्यवाद! आपका प्रस्ताव सफलतापूर्वक प्राप्त हो गया है।" : "Thank you! Proposal received successfully."}
+                {isHindi ? "आपका ईमेल मसौदा तैयार है।" : "Your email draft is ready."}
               </h3>
               <p className="text-xs sm:text-sm text-[#6B5A4A] font-devanagari max-w-md mx-auto">
                 {isHindi
-                  ? "हमारे वरिष्ठ शास्त्रीय संपादक आपके द्वारा प्रस्तुत संदर्भों की जांच कर आपसे शीघ्र ईमेल द्वारा संपर्क करेंगे।"
-                  : "Our senior Vedic editors will verify the submitted citations and get in touch via email shortly."}
+                  ? "मसौदे की समीक्षा करें और उसे अपने ईमेल ऐप से भेजें।"
+                  : "Open your email app to review and send the draft."}
               </p>
               <div className="mt-3 flex flex-wrap items-center justify-center gap-3">
                 <a
-                  href={`mailto:scholars@vedastructure.com?subject=${encodeURIComponent(`Contribution: ${formData.scripture}`)}&body=${encodeURIComponent(`${formData.content}\n\nReference: ${formData.reference}\n— ${formData.name} (${formData.email})`)}`}
+                  href={`mailto:scholars@vedastructure.com?subject=${encodeURIComponent(`Contribution: ${formData.scripture}`)}&body=${encodeURIComponent(`${formData.textData}\n\nReference: ${formData.sourceCitation}\nContribution role: ${formData.contributionType}\n— ${formData.name} (${formData.email})`)}`}
                   className="min-h-[44px] inline-flex items-center px-4 py-2.5 rounded-lg bg-[#FFF6E0] text-[#7E0F15] border border-[#E3D3B3] hover:border-[#7E0F15] text-xs font-bold transition-colors"
                 >
                   {isHindi ? "ईमेल ऐप में भेजें" : "Send via Email App"}
@@ -204,7 +204,7 @@ export default function ContributePage() {
                   }}
                   className="min-h-[44px] px-5 py-2.5 rounded-lg bg-[#7E0F15] text-white text-xs font-bold cursor-pointer hover:bg-[#5A0A0F] transition-colors"
                 >
-                  {isHindi ? "अन्य सामग्री सबमिट करें" : "Submit Another Contribution"}
+                  {isHindi ? "प्रस्ताव संपादित करें" : "Edit proposal"}
                 </button>
               </div>
             </div>
@@ -219,11 +219,13 @@ export default function ContributePage() {
               )}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-bold text-[#2A1A12] mb-1">
+                  <label htmlFor="contribution-name" className="block text-xs font-bold text-[#2A1A12] mb-1">
                     {isHindi ? "आपका नाम (Full Name) *" : "Full Name *"}
                   </label>
                   <input
                     type="text"
+                    id="contribution-name"
+                    aria-invalid={Boolean(errors.name)}
                     required
                     value={formData.name}
                     onChange={(e) => setFormData({ ...formData, name: e.target.value })}
@@ -232,11 +234,13 @@ export default function ContributePage() {
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-bold text-[#2A1A12] mb-1">
+                  <label htmlFor="contribution-email" className="block text-xs font-bold text-[#2A1A12] mb-1">
                     {isHindi ? "ईमेल पता (Email Address) *" : "Email Address *"}
                   </label>
                   <input
                     type="email"
+                    id="contribution-email"
+                    aria-invalid={Boolean(errors.email)}
                     required
                     value={formData.email}
                     onChange={(e) => setFormData({ ...formData, email: e.target.value })}
@@ -248,10 +252,11 @@ export default function ContributePage() {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-bold text-[#2A1A12] mb-1">
+                  <label htmlFor="contribution-role" className="block text-xs font-bold text-[#2A1A12] mb-1">
                     {isHindi ? "योगदान का प्रकार (Contribution Role)" : "Contribution Role"}
                   </label>
                   <select
+                    id="contribution-role"
                     value={formData.contributionType}
                     onChange={(e) => setFormData({ ...formData, contributionType: e.target.value })}
                     className="w-full px-3.5 py-2 rounded-xl bg-[#FFF9EF] border border-[#E3D3B3] text-xs text-[#2A1A12] focus:outline-none focus:border-[#D9A441] focus:ring-1 focus:ring-[#D9A441]"
@@ -263,11 +268,13 @@ export default function ContributePage() {
                   </select>
                 </div>
                 <div>
-                  <label className="block text-xs font-bold text-[#2A1A12] mb-1">
+                  <label htmlFor="contribution-scripture" className="block text-xs font-bold text-[#2A1A12] mb-1">
                     {isHindi ? "ग्रंथ एवं शाखा (Scripture & Shakha) *" : "Scripture & Shakha *"}
                   </label>
                   <input
                     type="text"
+                    id="contribution-scripture"
+                    aria-invalid={Boolean(errors.scripture)}
                     required
                     value={formData.scripture}
                     onChange={(e) => setFormData({ ...formData, scripture: e.target.value })}
@@ -278,10 +285,12 @@ export default function ContributePage() {
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-[#2A1A12] mb-1">
+                <label htmlFor="contribution-textData" className="block text-xs font-bold text-[#2A1A12] mb-1">
                   {isHindi ? "मूल पाठ एवं विवरण (Original Devanagari Text & Translation) *" : "Original Devanagari Text & Translation *"}
                 </label>
                 <textarea
+                  id="contribution-textData"
+                  aria-invalid={Boolean(errors.textData)}
                   rows={4}
                   required
                   value={formData.textData}
@@ -292,11 +301,13 @@ export default function ContributePage() {
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-[#2A1A12] mb-1">
+                <label htmlFor="contribution-sourceCitation" className="block text-xs font-bold text-[#2A1A12] mb-1">
                   {isHindi ? "स्रोत संदर्भ एवं संस्करण (Publisher, Year, Volume reference) *" : "Publisher, Year & Volume Reference *"}
                 </label>
                 <input
                   type="text"
+                  id="contribution-sourceCitation"
+                  aria-invalid={Boolean(errors.sourceCitation)}
                   required
                   value={formData.sourceCitation}
                   onChange={(e) => setFormData({ ...formData, sourceCitation: e.target.value })}
@@ -310,7 +321,7 @@ export default function ContributePage() {
                 className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-[#7E0F15] text-white font-bold text-xs hover:bg-[#D9A441] transition-all shadow-xs cursor-pointer"
               >
                 <Send className="w-3.5 h-3.5 text-[#2A1A12]" />
-                <span>{isHindi ? "प्रस्ताव सबमिट करें" : "Submit Proposal"}</span>
+                <span>{isHindi ? "ईमेल मसौदा तैयार करें" : "Prepare email draft"}</span>
               </button>
             </form>
           )}

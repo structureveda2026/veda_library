@@ -23,7 +23,11 @@ import {
 } from "lucide-react";
 import SEO from "../components/common/SEO.jsx";
 import Breadcrumb from "../components/library/Breadcrumb.jsx";
-import { OrnateHeading, PrimaryButton, SecondaryButton } from "../components/library/vedaSubjectShared.jsx";
+import {
+  OrnateHeading,
+  PrimaryButton,
+  SecondaryButton,
+} from "../components/library/vedaSubjectShared.jsx";
 import BlogService from "../services/blogService.js";
 import { useLanguage } from "../context/LanguageContext.jsx";
 import bannerArticlesHero from "../assets/images/library/banners/banner-sage-writing.jpg";
@@ -52,12 +56,20 @@ export default function BlogListPage() {
   const currentCategory = searchParams.get("category") || "All";
   const currentTag = searchParams.get("tag") || "";
   const currentSearch = searchParams.get("search") || "";
-  const currentPage = Math.max(1, parseInt(searchParams.get("page") || "1", 10) || 1);
+  const currentPage = Math.max(
+    1,
+    parseInt(searchParams.get("page") || "1", 10) || 1,
+  );
   const currentSort = searchParams.get("sort") || "createdAt";
 
   const [blogs, setBlogs] = useState([]);
   const [categories, setCategories] = useState([]);
-  const [pagination, setPagination] = useState({ total: 0, page: 1, limit: PAGE_SIZE, totalPages: 1 });
+  const [pagination, setPagination] = useState({
+    total: 0,
+    page: 1,
+    limit: PAGE_SIZE,
+    totalPages: 1,
+  });
   const [loading, setLoading] = useState(true);
   const [searchInput, setSearchInput] = useState(currentSearch);
   const [viewMode, setViewMode] = useState("grid");
@@ -68,7 +80,9 @@ export default function BlogListPage() {
   useEffect(() => {
     let cancelled = false;
     BlogService.getCategories()
-      .then((list) => !cancelled && setCategories(Array.isArray(list) ? list : []))
+      .then(
+        (list) => !cancelled && setCategories(Array.isArray(list) ? list : []),
+      )
       .catch(() => {});
     return () => {
       cancelled = true;
@@ -103,14 +117,17 @@ export default function BlogListPage() {
   const updateParams = (patch, { scroll = true } = {}) => {
     const next = new URLSearchParams(searchParams);
     Object.entries(patch).forEach(([k, v]) => {
-      if (v === null || v === undefined || v === "" || v === "All") next.delete(k);
+      if (v === null || v === undefined || v === "" || v === "All")
+        next.delete(k);
       else next.set(k, String(v));
     });
     if (!("page" in patch)) next.delete("page");
     setSearchParams(next);
     if (scroll) {
       requestAnimationFrame(() =>
-        document.getElementById("articles")?.scrollIntoView({ behavior: "smooth", block: "start" }),
+        document
+          .getElementById("articles")
+          ?.scrollIntoView({ behavior: "smooth", block: "start" }),
       );
     }
   };
@@ -130,14 +147,18 @@ export default function BlogListPage() {
 
   // Category counts from the API (no invented numbers)
   const countFor = (key) => {
-    const rows = categories.map((c) => (typeof c === "string" ? { category: c } : c));
+    const rows = categories.map((c) =>
+      typeof c === "string" ? { category: c } : c,
+    );
     if (key === "All") {
       const all = rows.find((r) => r.category === "All");
       if (all?.count != null) return Number(all.count);
       const sum = rows.reduce((n, r) => n + (Number(r.count) || 0), 0);
       return sum || null;
     }
-    const row = rows.find((r) => String(r.category).toLowerCase() === key.toLowerCase());
+    const row = rows.find(
+      (r) => String(r.category).toLowerCase() === key.toLowerCase(),
+    );
     if (!row) return categories.length ? 0 : null;
     return row.count != null ? Number(row.count) : null;
   };
@@ -148,37 +169,60 @@ export default function BlogListPage() {
     const extra = categories
       .map((c) => (typeof c === "string" ? c : c.category))
       .filter((c) => c && c !== "All" && !known.has(String(c).toLowerCase()))
-      .map((c) => ({ key: c, en: c, hi: c, hinglish: c, image: DEFAULT_ARTICLE_IMAGE }));
+      .map((c) => ({
+        key: c,
+        en: c,
+        hi: c,
+        hinglish: c,
+        image: DEFAULT_ARTICLE_IMAGE,
+      }));
     return [...ARTICLE_TOPICS, ...extra];
   }, [categories]);
 
-  const hasFilters = currentCategory !== "All" || !!currentTag || !!currentSearch;
+  const hasFilters =
+    currentCategory !== "All" || !!currentTag || !!currentSearch;
   const showFeatured = currentPage === 1 && !hasFilters && blogs.length > 0;
-  const featured = showFeatured ? blogs.find((b) => b.isFeatured) || blogs[0] : null;
+  const featured = showFeatured
+    ? blogs.find((b) => b.isFeatured) || blogs[0]
+    : null;
   const gridBlogs = featured ? blogs.filter((b) => b !== featured) : blogs;
   const totalArticles = countFor("All");
   const showToolbar = loading || hasFilters || gridBlogs.length > 0;
 
   const tagChips = useMemo(() => {
     const fromData = [];
-    blogs.forEach((b) => b.tags?.forEach((t) => !fromData.includes(t) && fromData.push(t)));
-    const base = POPULAR_TAGS.map((t) => ({ key: t.key, label: language === "hi" ? t.hi : t.key }));
+    blogs.forEach((b) =>
+      b.tags?.forEach((t) => !fromData.includes(t) && fromData.push(t)),
+    );
+    const base = POPULAR_TAGS.map((t) => ({
+      key: t.key,
+      label: language === "hi" ? t.hi : t.key,
+    }));
     fromData.forEach((t) => {
-      if (!base.some((x) => x.key.toLowerCase() === t.toLowerCase())) base.push({ key: t, label: t });
+      if (!base.some((x) => x.key.toLowerCase() === t.toLowerCase()))
+        base.push({ key: t, label: t });
     });
     return base.slice(0, 16);
   }, [blogs, language]);
 
   const sortOptions = [
     { id: "createdAt", label: L("Newest first", "नवीनतम पहले", "Naye pehle") },
-    { id: "viewsCount", label: L("Most read", "सर्वाधिक पठित", "Sabse zyada padhe gaye") },
+    {
+      id: "viewsCount",
+      label: L("Most read", "सर्वाधिक पठित", "Sabse zyada padhe gaye"),
+    },
     { id: "title", label: L("A – Z", "अकारादि (A–Z)", "A – Z") },
   ];
 
   const MetaRow = ({ blog, light = false }) => {
-    const date = formatArticleDate(blog.publishedAt || blog.createdAt, language);
+    const date = formatArticleDate(
+      blog.publishedAt || blog.createdAt,
+      language,
+    );
     return (
-      <div className={`flex flex-wrap items-center gap-x-3 gap-y-1 text-[13px] ${light ? "text-white/85" : "text-[#6B5A4A]"}`}>
+      <div
+        className={`flex flex-wrap items-center gap-x-3 gap-y-1 text-[13px] ${light ? "text-white/85" : "text-[#6B5A4A]"}`}
+      >
         {date && (
           <span className="inline-flex items-center gap-1">
             <Calendar className="w-3.5 h-3.5" aria-hidden="true" />
@@ -214,17 +258,32 @@ export default function BlogListPage() {
           key={b.id || b.slug}
           className="group flex gap-4 rounded-[14px] border border-[#E3D3B3] bg-[#FFF9EF] p-3 sm:p-4 hover:border-[#D9A441] hover:shadow-[0_6px_18px_rgba(120,60,10,0.10)] transition-all"
         >
-          <Link to={articleHref(b)} className="shrink-0 w-[96px] h-[96px] sm:w-[140px] sm:h-[104px] rounded-[10px] overflow-hidden bg-[#2A1A12]">
-            <img src={cardImage(b)} onError={onImgError(b)} alt="" loading="lazy" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+          <Link
+            to={articleHref(b)}
+            className="shrink-0 w-[96px] h-[96px] sm:w-[140px] sm:h-[104px] rounded-[10px] overflow-hidden bg-[#2A1A12]"
+          >
+            <img
+              src={cardImage(b)}
+              onError={onImgError(b)}
+              alt=""
+              loading="lazy"
+              className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+            />
           </Link>
           <div className="min-w-0 flex-1">
-            <p className="text-[12px] font-bold uppercase tracking-wider text-[#8A5A00]">{topicLabel(b.category, language)}</p>
+            <p className="text-[12px] font-bold uppercase tracking-wider text-[#8A5A00]">
+              {topicLabel(b.category, language)}
+            </p>
             <Link to={articleHref(b)}>
               <h3 className="mt-0.5 font-serif text-[17px] sm:text-[18px] font-bold text-[#7E0F15] leading-snug! line-clamp-2 group-hover:underline underline-offset-4">
                 {title}
               </h3>
             </Link>
-            {excerpt && <p className="hidden sm:block mt-1 text-[14px] text-[#3A2A1E] line-clamp-1">{excerpt}</p>}
+            {excerpt && (
+              <p className="hidden sm:block mt-1 text-[14px] text-[#3A2A1E] line-clamp-1">
+                {excerpt}
+              </p>
+            )}
             <div className="mt-2">
               <MetaRow blog={b} />
             </div>
@@ -237,8 +296,17 @@ export default function BlogListPage() {
         key={b.id || b.slug}
         className="group flex flex-col rounded-[16px] border border-[#E3D3B3] bg-[#FFF9EF] overflow-hidden shadow-[0_1px_2px_rgba(60,30,10,0.06)] hover:border-[#D9A441] hover:shadow-[0_10px_24px_rgba(120,60,10,0.12)] hover:-translate-y-0.5 transition-all duration-300"
       >
-        <Link to={articleHref(b)} className="relative block aspect-[16/10] overflow-hidden bg-[#2A1A12]">
-          <img src={cardImage(b)} onError={onImgError(b)} alt="" loading="lazy" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+        <Link
+          to={articleHref(b)}
+          className="relative block aspect-[16/10] overflow-hidden bg-[#2A1A12]"
+        >
+          <img
+            src={cardImage(b)}
+            onError={onImgError(b)}
+            alt=""
+            loading="lazy"
+            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+          />
           <span className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-[#FFF6E0] border border-[#D9A441] text-[#7E0F15] text-[12px] font-bold">
             {topicLabel(b.category, language)}
           </span>
@@ -249,11 +317,22 @@ export default function BlogListPage() {
               {title}
             </h3>
           </Link>
-          {excerpt && <p className="mt-2 text-[14.5px] text-[#3A2A1E] leading-relaxed line-clamp-3">{excerpt}</p>}
+          {excerpt && (
+            <p className="mt-2 text-[14.5px] text-[#3A2A1E] leading-relaxed line-clamp-3">
+              {excerpt}
+            </p>
+          )}
           <div className="mt-auto pt-4 flex items-end justify-between gap-3">
             <MetaRow blog={b} />
-            <Link to={articleHref(b)} className="shrink-0 inline-flex items-center gap-1 text-[14px] font-semibold text-[#7E0F15]">
-              {L("Read", "पढ़ें", "Padhen")} <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" aria-hidden="true" />
+            <Link
+              to={articleHref(b)}
+              className="shrink-0 inline-flex items-center gap-1 text-[14px] font-semibold text-[#7E0F15]"
+            >
+              {L("Read", "पढ़ें", "Padhen")}{" "}
+              <ArrowRight
+                className="w-4 h-4 group-hover:translate-x-0.5 transition-transform"
+                aria-hidden="true"
+              />
             </Link>
           </div>
         </div>
@@ -280,7 +359,9 @@ export default function BlogListPage() {
     const total = pagination.totalPages || 1;
     const cur = pagination.page || currentPage;
     const pages = new Set([1, total, cur - 1, cur, cur + 1]);
-    const sorted = [...pages].filter((p) => p >= 1 && p <= total).sort((a, b) => a - b);
+    const sorted = [...pages]
+      .filter((p) => p >= 1 && p <= total)
+      .sort((a, b) => a - b);
     const out = [];
     sorted.forEach((p, i) => {
       if (i && p - sorted[i - 1] > 1) out.push("…" + p);
@@ -306,8 +387,15 @@ export default function BlogListPage() {
 
       {/* HERO */}
       <section className="relative overflow-hidden bg-[#FBEFD5] border-b border-[#E3D3B3]">
-        <div className="absolute inset-y-0 right-0 w-full md:w-[58%]" aria-hidden="true">
-          <img src={bannerArticlesHero} alt="" className="w-full h-full object-cover object-center" />
+        <div
+          className="absolute inset-y-0 right-0 w-full md:w-[58%]"
+          aria-hidden="true"
+        >
+          <img
+            src={bannerArticlesHero}
+            alt=""
+            className="w-full h-full object-cover object-center"
+          />
           <div className="hidden md:block absolute inset-0 bg-[linear-gradient(90deg,#FBEFD5_0%,rgba(251,239,213,0.85)_18%,rgba(251,239,213,0)_42%)]" />
           <div className="md:hidden absolute inset-0 bg-[linear-gradient(180deg,rgba(251,239,213,0.92)_0%,rgba(251,239,213,0.78)_60%,rgba(251,239,213,0.58)_100%)]" />
         </div>
@@ -316,44 +404,77 @@ export default function BlogListPage() {
             items={
               currentCategory !== "All"
                 ? [
-                    { label: L("Library", "पुस्तकालय", "Library"), path: "/library" },
-                    { label: L("Articles", "आलेख", "Lekh"), path: "/library/articles" },
+                    {
+                      label: L("Library", "पुस्तकालय", "Library"),
+                      path: "/library",
+                    },
+                    {
+                      label: L("Articles", "आलेख", "Lekh"),
+                      path: "/library/articles",
+                    },
                     { label: topicLabel(currentCategory, language) },
                   ]
                 : [
-                    { label: L("Library", "पुस्तकालय", "Library"), path: "/library" },
+                    {
+                      label: L("Library", "पुस्तकालय", "Library"),
+                      path: "/library",
+                    },
                     { label: L("Articles", "आलेख", "Lekh") },
                   ]
             }
           />
           <div className="mt-5 max-w-[600px]">
             <h1 className="font-serif text-[30px] sm:text-[42px] font-bold text-[#7E0F15] leading-[1.08]! tracking-[-0.01em]">
-              {currentCategory !== "All" ? `${topicLabel(currentCategory, language)}` : heroTitle}
+              {currentCategory !== "All"
+                ? `${topicLabel(currentCategory, language)}`
+                : heroTitle}
             </h1>
-            <div className="mt-3 flex items-center gap-3 text-[#B8893A]" aria-hidden="true">
+            <div
+              className="mt-3 flex items-center gap-3 text-[#B8893A]"
+              aria-hidden="true"
+            >
               <span className="h-px w-12 bg-[#D9A441]" />
               <span>❦</span>
               <span className="h-px w-12 bg-[#D9A441]" />
             </div>
-            <p className="mt-3 text-[15px] sm:text-[16.5px] text-[#3A2A1E] leading-relaxed">{heroText}</p>
-            <p className="mt-2 font-devanagari text-[16px] font-semibold text-[#7E0F15]">॥ स्वाध्यायान्मा प्रमदः ॥</p>
+            <p className="mt-3 text-[15px] sm:text-[16.5px] text-[#3A2A1E] leading-relaxed">
+              {heroText}
+            </p>
+            <p className="mt-2 font-devanagari text-[16px] font-semibold text-[#7E0F15]">
+              ॥ स्वाध्यायान्मा प्रमदः ॥
+            </p>
 
-            <form onSubmit={handleSearchSubmit} role="search" className="mt-5 flex items-center gap-2.5">
+            <form
+              onSubmit={handleSearchSubmit}
+              role="search"
+              className="mt-5 flex items-center gap-2.5"
+            >
               <div className="relative flex-1">
-                <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4.5 h-4.5 text-[#8B7A68] pointer-events-none" aria-hidden="true" />
+                <Search
+                  className="absolute left-4 top-1/2 -translate-y-1/2 w-4.5 h-4.5 text-[#8B7A68] pointer-events-none"
+                  aria-hidden="true"
+                />
                 <input
                   type="search"
                   value={searchInput}
                   onChange={(e) => setSearchInput(e.target.value)}
                   aria-label={L("Search articles", "लेख खोजें", "Lekh khojen")}
-                  placeholder={L("Search articles...", "लेख खोजें...", "Lekh khojen...")}
+                  placeholder={L(
+                    "Search articles...",
+                    "लेख खोजें...",
+                    "Lekh khojen...",
+                  )}
                   className="w-full min-h-[46px] pl-11 pr-10 rounded-[10px] bg-[#FFFDF8] border border-[#E3D3B3] text-[15px] text-[#2A1A12] placeholder:text-[#8B7A68] shadow-[0_2px_6px_rgba(120,60,10,0.06)] focus:outline-none focus:ring-2 focus:ring-[#D9A441] font-devanagari [&::-webkit-search-cancel-button]:hidden"
                 />
                 {searchInput && (
                   <button
                     type="button"
                     onClick={handleClearSearch}
-                    aria-label={L("Clear search", "खोज साफ़ करें", "Search saaf karen")}
+                    aria-label={L(
+                      "Clear search",
+                      "खोज साफ़ करें",
+                      "Search saaf karen",
+                    )}
                     className="absolute right-2.5 top-1/2 -translate-y-1/2 w-7 h-7 inline-flex items-center justify-center rounded-full text-[#8B7A68] hover:text-[#2A1A12] cursor-pointer"
                   >
                     <X className="w-4 h-4" aria-hidden="true" />
@@ -371,7 +492,11 @@ export default function BlogListPage() {
         </div>
       </section>
 
-      {currentCategory === "All" && !currentSearch && !currentTag && currentPage === 1 && searchParams.get("view") !== "all" ? (
+      {currentCategory === "All" &&
+      !currentSearch &&
+      !currentTag &&
+      currentPage === 1 &&
+      searchParams.get("view") !== "all" ? (
         /* ==================== HUB VIEW (Reference Image 4 Top-Left) ==================== */
         <div className="max-w-[1200px] mx-auto px-4 sm:px-6 pb-10 sm:pb-12 space-y-10 sm:space-y-12">
           {/* FEATURED ARTICLE — lifts over the hero edge like the reference */}
@@ -407,7 +532,9 @@ export default function BlogListPage() {
                     <div className="flex items-center gap-3 text-[13px] text-[#6B5A4A]">
                       <span>{formatReadTime(featured.readTime, language)}</span>
                       <span>•</span>
-                      <span className="font-semibold text-[#8A5A00]">{topicLabel(featured.category, language)}</span>
+                      <span className="font-semibold text-[#8A5A00]">
+                        {topicLabel(featured.category, language)}
+                      </span>
                     </div>
                     <Link
                       to={articleHref(featured)}
@@ -425,11 +552,17 @@ export default function BlogListPage() {
           {/* EXPLORE TOPICS — 6 clean icon cards */}
           <section>
             <div className="flex items-center justify-center gap-3 mb-5">
-              <span className="h-px flex-1 max-w-[80px] bg-gradient-to-r from-transparent to-[#D9A441]" aria-hidden="true" />
+              <span
+                className="h-px flex-1 max-w-[80px] bg-gradient-to-r from-transparent to-[#D9A441]"
+                aria-hidden="true"
+              />
               <h2 className="font-serif text-[24px] sm:text-[26px] font-bold text-[#7E0F15] text-center">
                 {L("Explore Topics", "विषय खोजें", "Vishay Khojen")}
               </h2>
-              <span className="h-px flex-1 max-w-[80px] bg-gradient-to-l from-transparent to-[#D9A441]" aria-hidden="true" />
+              <span
+                className="h-px flex-1 max-w-[80px] bg-gradient-to-l from-transparent to-[#D9A441]"
+                aria-hidden="true"
+              />
             </div>
             <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 sm:gap-4">
               {topics
@@ -445,14 +578,22 @@ export default function BlogListPage() {
                       className="group flex flex-col items-center text-center rounded-[14px] border border-[#E3D3B3] bg-[#FFF9EF] hover:border-[#D9A441] hover:-translate-y-0.5 hover:shadow-[0_10px_22px_rgba(120,60,10,0.12)] p-3 pb-4 shadow-[0_1px_4px_rgba(120,60,10,0.05)] transition-all cursor-pointer"
                     >
                       <span className="block w-[72px] h-[72px] sm:w-[84px] sm:h-[84px] rounded-full overflow-hidden ring-2 ring-[#E8C877] ring-offset-2 ring-offset-[#FFF9EF] bg-[#2A1A12]">
-                        <img src={t.image || DEFAULT_ARTICLE_IMAGE} alt="" loading="lazy" className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" />
+                        <img
+                          src={t.image || DEFAULT_ARTICLE_IMAGE}
+                          alt=""
+                          loading="lazy"
+                          className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                        />
                       </span>
                       <span className="mt-3 font-serif text-[14.5px] sm:text-[15px] font-bold text-[#7E0F15] leading-snug line-clamp-2">
                         {t[language] || t.en}
                       </span>
                       {count > 0 && (
                         <span className="mt-0.5 text-[12px] text-[#8A5A00] font-medium">
-                          {count} {count === 1 ? L("article", "लेख", "lekh") : L("articles", "लेख", "lekh")}
+                          {count}{" "}
+                          {count === 1
+                            ? L("article", "लेख", "lekh")
+                            : L("articles", "लेख", "lekh")}
                         </span>
                       )}
                     </button>
@@ -474,7 +615,8 @@ export default function BlogListPage() {
                   onClick={() => updateParams({ view: "all" })}
                   className="inline-flex items-center gap-1 text-[13.5px] font-semibold text-[#7E0F15] hover:underline cursor-pointer"
                 >
-                  {L("View All", "सभी देखें", "Sabhi dekhen")} <ArrowRight className="w-3.5 h-3.5" />
+                  {L("View All", "सभी देखें", "Sabhi dekhen")}{" "}
+                  <ArrowRight className="w-3.5 h-3.5" />
                 </button>
               </div>
               <div className="space-y-3">
@@ -496,7 +638,8 @@ export default function BlogListPage() {
                         {pickField(b, "title", language)}
                       </h3>
                       <p className="mt-0.5 text-[12.5px] text-[#6B5A4A]">
-                        {topicLabel(b.category, language)} • {formatReadTime(b.readTime, language)}
+                        {topicLabel(b.category, language)} •{" "}
+                        {formatReadTime(b.readTime, language)}
                       </p>
                     </div>
                   </Link>
@@ -512,10 +655,13 @@ export default function BlogListPage() {
                 </h2>
                 <button
                   type="button"
-                  onClick={() => updateParams({ view: "all", sort: "viewsCount" })}
+                  onClick={() =>
+                    updateParams({ view: "all", sort: "viewsCount" })
+                  }
                   className="inline-flex items-center gap-1 text-[13.5px] font-semibold text-[#7E0F15] hover:underline cursor-pointer"
                 >
-                  {L("View All", "सभी देखें", "Sabhi dekhen")} <ArrowRight className="w-3.5 h-3.5" />
+                  {L("View All", "सभी देखें", "Sabhi dekhen")}{" "}
+                  <ArrowRight className="w-3.5 h-3.5" />
                 </button>
               </div>
               <div className="space-y-3">
@@ -540,7 +686,8 @@ export default function BlogListPage() {
                           {pickField(b, "title", language)}
                         </h3>
                         <p className="mt-0.5 text-[12.5px] text-[#6B5A4A]">
-                          {topicLabel(b.category, language)} • {formatReadTime(b.readTime, language)}
+                          {topicLabel(b.category, language)} •{" "}
+                          {formatReadTime(b.readTime, language)}
                         </p>
                       </div>
                     </Link>
@@ -556,23 +703,35 @@ export default function BlogListPage() {
             </span>
             <div className="flex-1 min-w-0">
               <h2 className="font-serif text-[21px] sm:text-[24px] font-bold text-[#7E0F15] leading-snug">
-                {L("Explore More Sacred Knowledge", "और शास्त्रीय ज्ञान खोजें", "Aur Shastriya Gyan Khojen")}
+                {L(
+                  "Explore More Sacred Knowledge",
+                  "और शास्त्रीय ज्ञान खोजें",
+                  "Aur Shastriya Gyan Khojen",
+                )}
               </h2>
               <p className="mt-1 text-[14px] sm:text-[15px] text-[#5A4636]">
-                {L("Go from articles to the source — Vedas, Upanishads, mantras and stotras.", "लेख से मूल ग्रंथ तक — वेद, उपनिषद, मंत्र और स्तोत्र।", "Lekh se mool granth tak — Ved, Upanishad, mantra aur stotra.")}
+                {L(
+                  "Go from articles to the source — Vedas, Upanishads, mantras and stotras.",
+                  "लेख से मूल ग्रंथ तक — वेद, उपनिषद, मंत्र और स्तोत्र।",
+                  "Lekh se mool granth tak — Ved, Upanishad, mantra aur stotra.",
+                )}
               </p>
             </div>
             <Link
               to="/library/vedas"
               className="inline-flex items-center gap-2 min-h-[44px] px-6 rounded-[10px] bg-[#7E0F15] hover:bg-[#5A0A0F] text-white text-[14px] font-semibold transition-colors shrink-0"
             >
-              {L("Browse Library", "पुस्तकालय देखें", "Library dekhen")} <ArrowRight className="w-4 h-4" aria-hidden="true" />
+              {L("Browse Library", "पुस्तकालय देखें", "Library dekhen")}{" "}
+              <ArrowRight className="w-4 h-4" aria-hidden="true" />
             </Link>
           </section>
         </div>
       ) : (
         /* ==================== CATEGORY / ALL VIEW (Reference Image 4 Top-Right) ==================== */
-        <section id="articles" className="max-w-[1200px] mx-auto px-4 sm:px-6 py-8 sm:py-10 scroll-mt-24">
+        <section
+          id="articles"
+          className="max-w-[1200px] mx-auto px-4 sm:px-6 py-8 sm:py-10 scroll-mt-24"
+        >
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
             {/* LEFT SIDEBAR: Categories + Elevate CTA */}
             <aside className="lg:col-span-3 space-y-5">
@@ -582,13 +741,21 @@ export default function BlogListPage() {
                 </div>
                 <ul className="divide-y divide-[#F0DDB4]">
                   {topics.map((t) => {
-                    const active = t.key === "All" ? currentCategory === "All" : currentCategory.toLowerCase() === t.key.toLowerCase();
+                    const active =
+                      t.key === "All"
+                        ? currentCategory === "All"
+                        : currentCategory.toLowerCase() === t.key.toLowerCase();
                     const count = countFor(t.key);
                     return (
                       <li key={t.key}>
                         <button
                           type="button"
-                          onClick={() => updateParams({ category: t.key, view: t.key === "All" ? "all" : "" })}
+                          onClick={() =>
+                            updateParams({
+                              category: t.key,
+                              view: t.key === "All" ? "all" : "",
+                            })
+                          }
                           className={`w-full flex items-center justify-between gap-2 px-4 py-2.5 text-left text-[14px] transition-colors cursor-pointer ${
                             active
                               ? "bg-[#FFF1D6] text-[#7E0F15] font-bold"
@@ -596,10 +763,21 @@ export default function BlogListPage() {
                           }`}
                         >
                           <span className="flex items-center gap-2.5 min-w-0">
-                            <img src={t.image || DEFAULT_ARTICLE_IMAGE} alt="" loading="lazy" className="w-7 h-7 rounded-full object-cover ring-1 ring-[#E8C877] shrink-0" />
-                            <span className="truncate">{t[language] || t.en}</span>
+                            <img
+                              src={t.image || DEFAULT_ARTICLE_IMAGE}
+                              alt=""
+                              loading="lazy"
+                              className="w-7 h-7 rounded-full object-cover ring-1 ring-[#E8C877] shrink-0"
+                            />
+                            <span className="truncate">
+                              {t[language] || t.en}
+                            </span>
                           </span>
-                          {count != null && <span className="text-[12px] text-[#8A5A00] font-semibold">{count}</span>}
+                          {count != null && (
+                            <span className="text-[12px] text-[#8A5A00] font-semibold">
+                              {count}
+                            </span>
+                          )}
                         </button>
                       </li>
                     );
@@ -612,16 +790,25 @@ export default function BlogListPage() {
                   <Flower2 className="w-5 h-5" aria-hidden="true" />
                 </span>
                 <h3 className="mt-3 font-serif text-[18px] font-bold text-[#7E0F15] leading-snug">
-                  {L("Elevate Your Spiritual Journey", "अपनी आध्यात्मिक यात्रा को आगे बढ़ाएँ", "Apni Adhyatmik Yatra Aage Badhayen")}
+                  {L(
+                    "Elevate Your Spiritual Journey",
+                    "अपनी आध्यात्मिक यात्रा को आगे बढ़ाएँ",
+                    "Apni Adhyatmik Yatra Aage Badhayen",
+                  )}
                 </h3>
                 <p className="mt-1.5 text-[13px] text-[#5A4636] leading-relaxed">
-                  {L("Explore mantras, stotras and timeless Vedic texts.", "मंत्र, स्तोत्र और शाश्वत वैदिक ग्रंथों का अध्ययन करें।", "Mantra, stotra aur Vedic granthon ka adhyayan karen.")}
+                  {L(
+                    "Explore mantras, stotras and timeless Vedic texts.",
+                    "मंत्र, स्तोत्र और शाश्वत वैदिक ग्रंथों का अध्ययन करें।",
+                    "Mantra, stotra aur Vedic granthon ka adhyayan karen.",
+                  )}
                 </p>
                 <Link
                   to="/library/mantra-stotra"
                   className="mt-4 inline-flex items-center gap-1.5 min-h-[38px] px-4 rounded-[8px] bg-[#7E0F15] hover:bg-[#5A0A0F] text-white text-[13px] font-semibold transition-colors"
                 >
-                  {L("Explore Now", "अभी देखें", "Abhi Dekhen")} <ArrowRight className="w-3.5 h-3.5" />
+                  {L("Explore Now", "अभी देखें", "Abhi Dekhen")}{" "}
+                  <ArrowRight className="w-3.5 h-3.5" />
                 </Link>
               </div>
             </aside>
@@ -630,28 +817,66 @@ export default function BlogListPage() {
             <div className="lg:col-span-9 min-w-0">
               <div className="flex flex-wrap items-center gap-2 pb-4 border-b border-[#E3D3B3]">
                 <label className="inline-flex items-center gap-2 min-h-[38px] px-3 rounded-[8px] bg-[#FFF9EF] border border-[#E3D3B3] text-[13.5px]">
-                  <span className="text-[#6B5A4A]">{L("Sort by:", "क्रम:", "Sort by:")}</span>
+                  <span className="text-[#6B5A4A]">
+                    {L("Sort by:", "क्रम:", "Sort by:")}
+                  </span>
                   <select
                     value={currentSort}
-                    onChange={(e) => updateParams({ sort: e.target.value === "createdAt" ? "" : e.target.value }, { scroll: false })}
+                    onChange={(e) =>
+                      updateParams(
+                        {
+                          sort:
+                            e.target.value === "createdAt"
+                              ? ""
+                              : e.target.value,
+                        },
+                        { scroll: false },
+                      )
+                    }
                     className="bg-transparent font-semibold text-[#7E0F15] focus:outline-none cursor-pointer"
                   >
                     {sortOptions.map((o) => (
-                      <option key={o.id} value={o.id}>{o.label}</option>
+                      <option key={o.id} value={o.id}>
+                        {o.label}
+                      </option>
                     ))}
                   </select>
                 </label>
 
                 {currentCategory !== "All" && (
-                  <FilterChip onClear={() => updateParams({ category: "All" }, { scroll: false })}>{topicLabel(currentCategory, language)}</FilterChip>
+                  <FilterChip
+                    onClear={() =>
+                      updateParams({ category: "All" }, { scroll: false })
+                    }
+                  >
+                    {topicLabel(currentCategory, language)}
+                  </FilterChip>
                 )}
-                {currentTag && <FilterChip onClear={() => updateParams({ tag: "" }, { scroll: false })}>#{currentTag}</FilterChip>}
-                {currentSearch && <FilterChip onClear={handleClearSearch}>“{currentSearch}”</FilterChip>}
+                {currentTag && (
+                  <FilterChip
+                    onClear={() => updateParams({ tag: "" }, { scroll: false })}
+                  >
+                    #{currentTag}
+                  </FilterChip>
+                )}
+                {currentSearch && (
+                  <FilterChip onClear={handleClearSearch}>
+                    “{currentSearch}”
+                  </FilterChip>
+                )}
 
                 <div className="ml-auto inline-flex items-center p-1 rounded-[8px] bg-[#FFF6E0] border border-[#E3D3B3]">
                   {[
-                    { id: "grid", Icon: LayoutGrid, label: L("Grid view", "ग्रिड दृश्य", "Grid view") },
-                    { id: "list", Icon: List, label: L("List view", "सूची दृश्य", "List view") },
+                    {
+                      id: "grid",
+                      Icon: LayoutGrid,
+                      label: L("Grid view", "ग्रिड दृश्य", "Grid view"),
+                    },
+                    {
+                      id: "list",
+                      Icon: List,
+                      label: L("List view", "सूची दृश्य", "List view"),
+                    },
                   ].map(({ id, Icon, label }) => (
                     <button
                       key={id}
@@ -660,7 +885,9 @@ export default function BlogListPage() {
                       aria-pressed={viewMode === id}
                       onClick={() => setViewMode(id)}
                       className={`w-8 h-8 inline-flex items-center justify-center rounded-[6px] transition-colors cursor-pointer ${
-                        viewMode === id ? "bg-[#7E0F15] text-white" : "text-[#7E0F15] hover:bg-[#F7E5B7]"
+                        viewMode === id
+                          ? "bg-[#7E0F15] text-white"
+                          : "text-[#7E0F15] hover:bg-[#F7E5B7]"
                       }`}
                     >
                       <Icon className="w-4 h-4" aria-hidden="true" />
@@ -673,7 +900,10 @@ export default function BlogListPage() {
                 {loading ? (
                   <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                     {[1, 2, 3, 4, 5, 6].map((k) => (
-                      <div key={k} className="rounded-[14px] border border-[#E3D3B3] bg-[#FFF9EF] overflow-hidden animate-pulse">
+                      <div
+                        key={k}
+                        className="rounded-[14px] border border-[#E3D3B3] bg-[#FFF9EF] overflow-hidden animate-pulse"
+                      >
                         <div className="aspect-[16/10] bg-[#F1E6CF]" />
                         <div className="p-4 space-y-2.5">
                           <div className="h-4 w-3/4 rounded bg-[#F1E6CF]" />
@@ -684,23 +914,43 @@ export default function BlogListPage() {
                   </div>
                 ) : blogs.length === 0 ? (
                   <div className="rounded-[16px] border border-dashed border-[#D9A441] bg-[#FFF9EF] px-6 py-12 text-center">
-                    <span className="font-serif text-[34px] text-[#D9A441]" aria-hidden="true">ॐ</span>
+                    <span
+                      className="font-serif text-[34px] text-[#D9A441]"
+                      aria-hidden="true"
+                    >
+                      ॐ
+                    </span>
                     <h3 className="mt-2 font-serif text-[22px] font-bold text-[#7E0F15]">
-                      {L("No articles match your search", "आपकी खोज से कोई लेख नहीं मिला", "Aapki search se koi lekh nahi mila")}
+                      {L(
+                        "No articles match your search",
+                        "आपकी खोज से कोई लेख नहीं मिला",
+                        "Aapki search se koi lekh nahi mila",
+                      )}
                     </h3>
                     <div className="mt-5">
-                      <PrimaryButton onClick={clearAll}>{L("Show all articles", "सभी लेख देखें", "Sabhi lekh dekhen")}</PrimaryButton>
+                      <PrimaryButton onClick={clearAll}>
+                        {L(
+                          "Show all articles",
+                          "सभी लेख देखें",
+                          "Sabhi lekh dekhen",
+                        )}
+                      </PrimaryButton>
                     </div>
                   </div>
                 ) : viewMode === "grid" ? (
-                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">{blogs.map(renderCard)}</div>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                    {blogs.map(renderCard)}
+                  </div>
                 ) : (
                   <div className="space-y-3">{blogs.map(renderCard)}</div>
                 )}
               </div>
 
               {pagination.totalPages > 1 && !loading && (
-                <nav aria-label={L("Pagination", "पृष्ठ", "Page")} className="mt-8 flex items-center justify-center gap-1.5 flex-wrap">
+                <nav
+                  aria-label={L("Pagination", "पृष्ठ", "Page")}
+                  className="mt-8 flex items-center justify-center gap-1.5 flex-wrap"
+                >
                   <button
                     type="button"
                     disabled={pagination.page <= 1}
@@ -711,15 +961,21 @@ export default function BlogListPage() {
                   </button>
                   {pageList.map((p) =>
                     typeof p === "string" ? (
-                      <span key={p} className="px-1 text-[#8B7A68]">…</span>
+                      <span key={p} className="px-1 text-[#8B7A68]">
+                        …
+                      </span>
                     ) : (
                       <button
                         key={p}
                         type="button"
-                        aria-current={pagination.page === p ? "page" : undefined}
+                        aria-current={
+                          pagination.page === p ? "page" : undefined
+                        }
                         onClick={() => updateParams({ page: p })}
                         className={`w-9 h-9 rounded-full text-[13.5px] font-semibold border cursor-pointer ${
-                          pagination.page === p ? "bg-[#7E0F15] border-[#7E0F15] text-white" : "bg-[#FFF9EF] border-[#E3D3B3] text-[#7E0F15] hover:border-[#D9A441]"
+                          pagination.page === p
+                            ? "bg-[#7E0F15] border-[#7E0F15] text-white"
+                            : "bg-[#FFF9EF] border-[#E3D3B3] text-[#7E0F15] hover:border-[#D9A441]"
                         }`}
                       >
                         {p}
