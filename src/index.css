@@ -399,34 +399,43 @@ input[type="search"]::-webkit-search-results-decoration {
 }
 
 @media (max-width: 767px) {
-  .reading-hero, .parchment-hero {
-    background: var(--veda-cream-100);
-    color: var(--veda-ink-900);
-  }
-  .reading-hero > .absolute:has(img) {
-    opacity: .22;
-    pointer-events: none;
-  }
-  .reading-hero > .absolute:has(img) > .absolute {
-    display: none;
-  }
-  .reading-hero :is(h1, h1 span, p, [class*="drop-shadow"]) {
-    color: var(--veda-ink-900);
-    filter: none;
-    text-shadow: none;
-  }
-  .reading-hero h1[class], .reading-hero h1 span, .parchment-copy h1 {
-    color: var(--veda-red-800);
+  .reading-hero h1[class], .parchment-copy h1 {
     font-size: clamp(26px, 7vw, 28px);
     line-height: 1.25;
     overflow-wrap: anywhere;
   }
   .parchment-art {
     width: 100%;
-    opacity: .22;
+    opacity: 1;
     mask-image: none;
   }
-  .parchment-copy { padding: 1rem; }
+  .parchment-hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, rgba(42, 10, 8, 0.65), rgba(42, 10, 8, 0.50));
+    pointer-events: none;
+    z-index: 0;
+  }
+  .parchment-copy {
+    z-index: 1;
+    padding: 1rem;
+    color: var(--veda-cream-50);
+  }
+  .parchment-copy :is(h1, h1 span, p) {
+    color: var(--veda-cream-50);
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.55);
+  }
+  .parchment-copy > div:first-child {
+    color: rgba(254, 247, 231, 0.9);
+  }
+  .parchment-copy > div:first-child span:last-child {
+    color: #FFE9B0;
+  }
+  .reading-hero .reading-intro + button,
+  .parchment-copy .reading-intro + button {
+    color: #FFE9B0;
+  }
   .parchment-copy > div:first-child a {
     min-width: 44px;
     min-height: 44px;
@@ -468,20 +477,6 @@ input[type="search"]::-webkit-search-results-decoration {
     overflow-wrap: anywhere;
   }
   .quick-facts .truncate { white-space: normal; }
-  .phone-rail {
-    display: flex;
-    flex-wrap: nowrap;
-    justify-content: flex-start;
-    overflow-x: auto;
-    scroll-snap-type: x proximity;
-    padding-bottom: .5rem;
-  }
-  .phone-rail > * {
-    flex: 0 0 min(80%, 18rem);
-    scroll-snap-align: start;
-    min-width: 0;
-  }
-  .phone-rail.compact-rail > * { flex-basis: 44%; }
   .collection-grid > div { min-width: 0; overflow-wrap: anywhere; }
   .collection-grid > div > .flex-1 { padding: .7rem; }
   .collection-grid h3 { font-size: 1rem; }

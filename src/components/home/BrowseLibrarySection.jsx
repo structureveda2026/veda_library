@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight, BookOpen, Scroll, Sparkles, Compass, Flame, Library, Leaf, Sun } from "lucide-react";
 import { OrnamentalSectionHeading } from "../common/VedaOrnaments.jsx";
+import { usePhone } from "../common/ResponsiveReading.jsx";
 import { useLanguage } from "../../context/LanguageContext.jsx";
 
 const VEDIC_LITERATURE_ITEMS = [
@@ -39,6 +40,7 @@ const TOPIC_ITEMS = [
 
 export default function BrowseLibrarySection() {
   const { isHindi, t } = useLanguage();
+  const phone = usePhone();
   const [activeTab, setActiveTab] = useState("literature");
 
   const tabs = [
@@ -80,9 +82,9 @@ export default function BrowseLibrarySection() {
         })}
       </div>
 
-      {/* Max 8 items per tab */}
-      <div role="tabpanel" className="phone-rail grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4">
-        {currentTab.items.slice(0, 8).map(({ id, hi, en, descHi, descEn, path, Icon }) => (
+      {/* Max 8 items per tab (4 on phone + View All) */}
+      <div role="tabpanel" className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4">
+        {currentTab.items.slice(0, phone ? 4 : 8).map(({ id, hi, en, descHi, descEn, path, Icon }) => (
           <Link
             key={id}
             to={path}

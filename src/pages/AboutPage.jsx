@@ -265,7 +265,7 @@ export default function AboutPage() {
             "Classical texts (Vishnu Purana 3.6, Yajnavalkya Smriti 1.3) divide traditional knowledge into 18 branches. The library is organised along the same lines.",
           )}
         />
-        <div className="phone-rail grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
           {VIDYA.map((g) => (
             <Card key={g.en} className="p-4 sm:p-5">
               <button

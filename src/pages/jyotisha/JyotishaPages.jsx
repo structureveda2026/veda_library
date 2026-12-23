@@ -1,4 +1,4 @@
-import { ReadingIntro, ReadingSection } from "../../components/common/ResponsiveReading.jsx";
+import { ReadingIntro, ReadingSection, usePhone } from "../../components/common/ResponsiveReading.jsx";
 import React, { useEffect, useMemo, useState } from "react";
 import { Link, useLocation, useNavigate, useParams } from "react-router-dom";
 import { ArrowLeft, ArrowRight, BookOpen, Check, ChevronDown, ChevronLeft, ChevronRight, Clock, Copy, Search, Sparkles, Sunrise, X } from "lucide-react";
@@ -263,6 +263,8 @@ function useJyotishaSearch(q, lang) {
 
 export function JyotishaHubPage() {
   const { lang, L, t } = useJ();
+  const phone = usePhone();
+  const [showAllRashis, setShowAllRashis] = useState(false);
   const [q, setQ] = useState("");
   const results = useJyotishaSearch(q, lang);
   const navigate = useNavigate();
@@ -382,7 +384,7 @@ export function JyotishaHubPage() {
           title={L("Featured Topics", "विशेष विषय", "Khaas vishay")}
           subtitle={L("Start with the building blocks every Jyotisha reading uses.", "उन मूल तत्वों से शुरू करें जिन पर हर ज्योतिष विचार आधारित है।", "Un mool tattvon se shuru karen jin par har Jyotish vichar tika hai.")}
         />
-        <div className="phone-rail grid gap-4 sm:gap-5 grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid gap-3 sm:gap-5 grid-cols-2 lg:grid-cols-4">
           {[
             { to: `${BASE}/graha`, img: imgNavagraha, title: L("Navagraha", "नवग्रह", "Navagraha"), text: L("The nine grahas, their signs, gems and dashas.", "नौ ग्रह — राशि, रत्न और दशा।", "Nau graha — rashi, ratna aur dasha.") },
             { to: `${BASE}/rashi`, img: imgAstrology, title: L("The 12 Rashis", "बारह राशियाँ", "Baarah rashiyan"), text: L("Element, lord and nature of each sign.", "हर राशि का तत्व, स्वामी और स्वभाव।", "Har rashi ka tattva, swami aur swabhav.") },
@@ -411,7 +413,7 @@ export function JyotishaHubPage() {
             title={L("Navagraha", "नवग्रह", "Navagraha")}
             subtitle={L("Select a graha to see its signs, nakshatras, dasha and significations.", "किसी ग्रह को चुनें — उसकी राशि, नक्षत्र, दशा और कारकत्व देखें।", "Kisi graha ko chunen — uski rashi, nakshatra, dasha aur karakatva dekhen.")}
           />
-          <div className="phone-rail compact-rail grid grid-cols-3 sm:grid-cols-5 lg:grid-cols-9 gap-3">
+          <div className="grid grid-cols-3 sm:grid-cols-5 lg:grid-cols-9 gap-3">
             {GRAHAS.map((g) => (
               <Link key={g.slug} to={`${BASE}/graha/${g.slug}`} className="group flex flex-col items-center text-center p-3 rounded-[14px] hover:bg-[var(--veda-surface)] transition-colors">
                 <GrahaToken graha={g} size={56} />
@@ -431,8 +433,8 @@ export function JyotishaHubPage() {
           title={L("The twelve rashis", "बारह राशियाँ", "Baarah rashiyan")}
           subtitle={L("Each sign spans 30° of the sidereal zodiac and has a ruling graha.", "प्रत्येक राशि निरयण राशिचक्र के ३०° में फैली है और उसका एक स्वामी ग्रह है।", "Har rashi 30° ki hoti hai aur uska ek swami graha hota hai.")}
         />
-        <div className="phone-rail compact-rail grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
-          {RASHIS.map((r) => (
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+          {(phone && !showAllRashis ? RASHIS.slice(0, 4) : RASHIS).map((r) => (
             <Link key={r.n} to={`${BASE}/rashi/${RASHI_SLUGS[r.n - 1]}`} className="flex items-center gap-3 p-3 rounded-[14px] border border-[#E3D3B3] bg-[var(--veda-surface)] hover:border-[var(--veda-gold-500)] hover:bg-[var(--veda-cream-150)] transition-colors">
               <span className="text-[26px] text-[var(--veda-red-800)] w-8 text-center" aria-hidden="true">{glyph(r.glyph)}</span>
               <span className="min-w-0">
@@ -443,6 +445,17 @@ export function JyotishaHubPage() {
           ))}
         </div>
         <div className="mt-6 flex flex-wrap justify-center gap-3">
+          {phone && (
+            <button
+              type="button"
+              onClick={() => setShowAllRashis((v) => !v)}
+              className="inline-flex items-center justify-center min-h-[44px] px-5 py-2 rounded-full border border-[var(--veda-red-800)] text-[14px] font-semibold text-[var(--veda-red-800)] hover:bg-[var(--veda-red-800)] hover:text-white transition-colors cursor-pointer"
+            >
+              {showAllRashis
+                ? L("Show fewer", "कम दिखाएँ", "Kam dikhayen")
+                : L("View all 12 rashis", "सभी १२ राशियाँ देखें", "Sabhi 12 rashiyan dekhen")}
+            </button>
+          )}
           <SecondaryButton to={`${BASE}/nakshatra`}>{L("27 nakshatras", "२७ नक्षत्र", "27 nakshatra")}</SecondaryButton>
           <SecondaryButton to={`${BASE}/bhava`}>{L("12 bhavas", "१२ भाव", "12 bhava")}</SecondaryButton>
         </div>
@@ -451,7 +464,7 @@ export function JyotishaHubPage() {
       {/* Popular Searches (matching Reference Image 2) */}
       <Section className="pt-0">
         <OrnateHeading title={L("Popular Searches", "लोकप्रिय खोज")} />
-        <div className="phone-rail compact-rail flex flex-wrap justify-center gap-2.5">
+        <div className="flex flex-wrap justify-center gap-2.5">
           {[
             { label: L("Aries (Mesha)", "मेष राशि"), to: `${BASE}/rashi/mesha` },
             { label: L("Panchang", "पञ्चांग"), to: `${BASE}/panchang` },
@@ -500,7 +513,7 @@ export function JyotishaHubPage() {
           title={L("The three branches of Jyotisha", "ज्योतिष के तीन स्कन्ध", "Jyotish ke teen skandha")}
           subtitle={L("Classical Jyotisha is traditionally divided into three skandhas.", "शास्त्रीय ज्योतिष परंपरागत रूप से तीन स्कन्धों में विभक्त है।", "Shastriya Jyotish teen skandhon mein bata hai.")}
         />
-        <div className="phone-rail grid gap-5 md:grid-cols-3">
+        <div className="grid gap-5 md:grid-cols-3">
           {SKANDHAS.map((s, i) => (
             <Card key={s.key} className="p-6">
               <span className="inline-flex w-9 h-9 items-center justify-center rounded-full bg-[var(--veda-red-800)] text-white font-bold">{i + 1}</span>
@@ -537,7 +550,7 @@ export function JyotishaHubPage() {
       <div className="border-t border-[#E3D3B3] bg-[var(--veda-cream-150)]">
         <Section id="related">
           <OrnateHeading title={L("Continue exploring", "आगे पढ़ें", "Aage padhen")} />
-          <div className="phone-rail grid gap-4 grid-cols-2 lg:grid-cols-4">
+          <div className="grid gap-3 sm:gap-4 grid-cols-2 lg:grid-cols-4">
             {[
               { to: "/library/vedanga", img: cardPratishakhya, label: L("The six Vedangas", "षड् वेदाङ्ग", "Chhah Vedanga") },
               { to: "/library/vastu", img: cardVastu, label: L("Vastu Shastra", "वास्तु शास्त्र", "Vastu Shastra") },

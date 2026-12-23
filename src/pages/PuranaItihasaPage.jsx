@@ -593,7 +593,7 @@ export default function PuranaItihasaPage({ onOpenSearch }) {
             </div>
 
             {/* Bento Epistemology Highlights */}
-            <div className="phone-rail grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
               <div className="bg-[var(--veda-surface)] border border-[#E3D3B3] hover:border-[var(--veda-gold-500)] rounded-2xl p-5 shadow-xs hover:shadow-md transition-[color,background-color,border-color,box-shadow,transform]">
                 <div className="flex items-center gap-2 text-[var(--veda-ink-900)] font-bold text-sm mb-2">
                   <Crown className="w-4 h-4 text-[var(--veda-gold-500)]" />

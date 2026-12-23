@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import { Link } from "react-router-dom";
 import { Play, Pause, ArrowRight } from "lucide-react";
 import { OrnamentalSectionHeading } from "../common/VedaOrnaments.jsx";
+import { usePhone } from "../common/ResponsiveReading.jsx";
 import { useLanguage } from "../../context/LanguageContext.jsx";
 
 const POPULAR_MANTRAS = [
@@ -93,6 +94,7 @@ const POPULAR_MANTRAS = [
 
 export default function PopularMantrasSection() {
   const { isHindi, t } = useLanguage();
+  const phone = usePhone();
   const [playingId, setPlayingId] = useState(null);
 
   const togglePlay = (id, verse) => {
@@ -120,21 +122,21 @@ export default function PopularMantrasSection() {
         </div>
       </div>
 
-      <div className="phone-rail grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-        {POPULAR_MANTRAS.map((item) => {
+      <div className="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4">
+        {POPULAR_MANTRAS.slice(0, phone ? 4 : 6).map((item) => {
           const isPlaying = playingId === item.id;
           return (
             <article
               key={item.id}
-              className="rounded-[10px] border border-[var(--veda-cream-300)] bg-[var(--veda-surface)] p-4 shadow-[0_2px_8px_rgba(120,60,10,0.08)] hover:border-[var(--veda-gold-500)] hover:shadow-[0_6px_16px_rgba(120,60,10,0.12)] transition-[color,background-color,border-color,box-shadow] flex flex-col justify-between gap-3"
+              className="rounded-[10px] border border-[var(--veda-cream-300)] bg-[var(--veda-surface)] p-3 sm:p-4 shadow-[0_2px_8px_rgba(120,60,10,0.08)] hover:border-[var(--veda-gold-500)] hover:shadow-[0_6px_16px_rgba(120,60,10,0.12)] transition-[color,background-color,border-color,box-shadow] flex flex-col justify-between gap-2.5 sm:gap-3"
             >
               <div>
-                <div className="flex items-start justify-between gap-2">
-                  <div>
-                    <h3 className="font-serif text-[18px] font-bold text-[var(--veda-red-800)] leading-snug">
+                <div className="flex items-start justify-between gap-1.5 sm:gap-2">
+                  <div className="min-w-0">
+                    <h3 className="font-serif text-[15px] sm:text-[18px] font-bold text-[var(--veda-red-800)] leading-snug">
                       {isHindi ? item.titleHi : item.titleEn}
                     </h3>
-                    <p className="text-[13px] font-medium text-[#6B5A48] mt-0.5">
+                    <p className="text-[12px] sm:text-[13px] font-medium text-[#6B5A48] mt-0.5">
                       {isHindi ? item.sourceHi : item.sourceEn}
                     </p>
                   </div>
@@ -163,8 +165,8 @@ export default function PopularMantrasSection() {
                 )}
               </div>
 
-              <div className="pt-2.5 border-t border-[var(--veda-cream-300)] flex items-center justify-between gap-2">
-                <div className="text-[13px] text-[#5A4634] truncate">
+              <div className="pt-2.5 border-t border-[var(--veda-cream-300)] flex flex-wrap items-center justify-between gap-2">
+                <div className="text-[12px] sm:text-[13px] text-[#5A4634] truncate max-w-full">
                   <span>{isHindi ? `ऋषि: ${item.rishiHi}` : `Rishi: ${item.rishiEn}`}</span>
                   <span className="mx-1.5" aria-hidden="true">·</span>
                   <span>{isHindi ? `देवता: ${item.devataHi}` : `Devata: ${item.devataEn}`}</span>

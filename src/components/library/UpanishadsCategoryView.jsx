@@ -675,7 +675,7 @@ export default function UpanishadsCategoryView({ isHindi = false }) {
           </div>
 
           {/* Right 3 Parchment Mahavakya Cards */}
-          <div className="phone-rail lg:col-span-7 grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div className="lg:col-span-7 grid grid-cols-2 md:grid-cols-3 gap-3 sm:gap-4">
             {otherMahavakyas.map((m) => (
               <div
                 key={m.id}
@@ -713,7 +713,7 @@ export default function UpanishadsCategoryView({ isHindi = false }) {
           actionTo="/articles"
         />
 
-        <div className="phone-rail grid grid-cols-1 md:grid-cols-2 gap-5">
+        <div className="grid grid-cols-2 gap-3 sm:gap-5">
           {featuredArticles.map((art) => (
             <Link
               key={art.id}
@@ -755,7 +755,7 @@ export default function UpanishadsCategoryView({ isHindi = false }) {
           {isHindi ? "संबद्ध शास्त्र एवं परंपराएँ" : "Related Scriptures"}
         </h2>
 
-        <div className="phone-rail grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
           {relatedScriptures.map((rel) => {
             const Icon = rel.icon;
             return (
