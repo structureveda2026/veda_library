@@ -1,3 +1,4 @@
+import { ReadingIntro } from "../common/ResponsiveReading.jsx";
 import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import {
@@ -34,7 +35,7 @@ export function PageHero({
 }) {
   const lead = tagline || eyebrow;
   return (
-    <section className="relative overflow-hidden bg-[linear-gradient(90deg,#FAF0D9_0%,#F4E4C3_48%,#EAD3A8_100%)] border-b border-[#E8D4A8]">
+    <section className="reading-hero relative overflow-hidden bg-[linear-gradient(90deg,#FAF0D9_0%,#F4E4C3_48%,#EAD3A8_100%)] border-b border-[#E8D4A8]">
       {/* Tablet/Desktop right-side artwork with seamless multi-stop alpha blend */}
       <div
         className="hidden md:block absolute inset-y-0 right-0 md:w-[54%] lg:w-[66%] pointer-events-none"
@@ -84,9 +85,9 @@ export function PageHero({
               </p>
             )}
             {subtitle && (
-              <p className="mt-1.5 md:mt-2 text-[13.5px] sm:text-[15.5px] text-white/95 md:text-[var(--veda-ink-700)] drop-shadow-[0_1px_3px_rgba(0,0,0,0.6)] md:drop-shadow-none leading-snug md:leading-relaxed max-w-[520px]">
+              <ReadingIntro className="mt-1.5 md:mt-2 text-[13.5px] sm:text-[15.5px] text-white/95 md:text-[var(--veda-ink-700)] drop-shadow-[0_1px_3px_rgba(0,0,0,0.6)] md:drop-shadow-none leading-snug md:leading-relaxed max-w-[520px]">
                 {subtitle}
-              </p>
+              </ReadingIntro>
             )}
           </div>
           {meta.length > 0 && (

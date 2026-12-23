@@ -1,3 +1,4 @@
+import { ReadingIntro } from "../common/ResponsiveReading.jsx";
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight, ChevronRight, Flower2, Play, Pause, Plus, Minus, Search } from "lucide-react";
@@ -152,7 +153,7 @@ export default function VedasCategoryView({
   return (
     <div className="bg-[var(--veda-cream-100)] text-[var(--veda-ink-900)] min-h-screen">
       {/* 1. HERO (matching Mockup 3 Top-Right: Four Vedas) */}
-      <section className="relative overflow-hidden bg-[#FBEFD5] border-b border-[#E3D3B3]">
+      <section className="reading-hero relative overflow-hidden bg-[#FBEFD5] border-b border-[#E3D3B3]">
         <div className="absolute inset-y-0 right-0 w-full md:w-[58%]" aria-hidden="true">
           <img
             src={bannerVedasHeritage}
@@ -182,12 +183,12 @@ export default function VedasCategoryView({
             <p className="hidden md:block mt-2.5 font-shloka text-[18px] text-[#A0522D]" lang="sa">
               <span className="text-[#C8902E] mr-1.5">॥</span>चतुर्वेदाः<span className="text-[#C8902E] ml-1.5">॥</span>
             </p>
-            <p className="mt-1.5 md:mt-2.5 text-[13.5px] md:text-[15px] text-white/95 md:text-[var(--veda-ink-700)] drop-shadow-[0_1px_3px_rgba(0,0,0,0.6)] md:drop-shadow-none leading-snug md:leading-relaxed max-w-lg">
+            <ReadingIntro className="mt-1.5 md:mt-2.5 text-[13.5px] md:text-[15px] text-white/95 md:text-[var(--veda-ink-700)] drop-shadow-[0_1px_3px_rgba(0,0,0,0.6)] md:drop-shadow-none leading-snug md:leading-relaxed max-w-lg">
               {isHindi
                 ? catData?.description || "ऋग्वेद, यजुर्वेद, सामवेद और अथर्ववेद के शाश्वत ज्ञान में प्रवेश करें।"
                 : catData?.enDescription ||
                   "Dive into the wisdom of Rigveda, Yajurveda, Samaveda and Atharvaveda."}
-            </p>
+            </ReadingIntro>
           </div>
         </div>
       </section>

@@ -1,3 +1,4 @@
+import { ReadingSection } from "../components/common/ResponsiveReading.jsx";
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight, BookOpen, ChevronDown, CheckCircle2, HeartHandshake, Scale, ShieldCheck, Users, Sparkles, Target } from "lucide-react";
@@ -123,11 +124,12 @@ function Card({ children, className = "", to }) {
   return to ? <Link to={to} className={cls}>{children}</Link> : <div className={cls}>{children}</div>;
 }
 
-function Section({ id, alt, children }) {
+function Section({ id, label, alt, children }) {
   return (
-    <section id={id} className={`scroll-mt-32 ${alt ? "bg-[#FFF5DE] border-y border-[#EFE2C6]" : ""}`}>
-      <div className="max-w-[1200px] mx-auto px-4 sm:px-6 py-12 sm:py-14">{children}</div>
-    </section>
+    <ReadingSection id={id} label={label} initiallyOpen={id === "mission"}
+      className={`scroll-mt-32 ${alt ? "bg-[#FFF5DE] border-y border-[#EFE2C6]" : ""}`}>
+      <div className="max-w-[1200px] mx-auto px-4 sm:px-6 py-5 md:py-14">{children}</div>
+    </ReadingSection>
   );
 }
 
@@ -200,7 +202,7 @@ export default function AboutPage() {
       <InPageNav items={nav} label={t("इस पृष्ठ पर", "On this page")} />
 
       {/* Mission */}
-      <Section id="mission">
+      <Section id="mission" label={nav.find((item) => item.href === "#mission")?.label}>
         <div className="grid grid-cols-1 lg:grid-cols-[1.4fr_1fr] gap-4 sm:gap-5 items-start">
           <Card className="divide-y divide-[#EFE2C6]">
             {[
@@ -255,7 +257,7 @@ export default function AboutPage() {
       </Section>
 
       {/* 18 disciplines */}
-      <Section id="knowledge" alt>
+      <Section id="knowledge" label={nav.find((item) => item.href === "#knowledge")?.label} alt>
         <OrnateHeading
           title={t("अष्टादश विद्यास्थान", "The 18 disciplines of knowledge")}
           subtitle={t(
@@ -263,7 +265,7 @@ export default function AboutPage() {
             "Classical texts (Vishnu Purana 3.6, Yajnavalkya Smriti 1.3) divide traditional knowledge into 18 branches. The library is organised along the same lines.",
           )}
         />
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div className="phone-rail grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           {VIDYA.map((g) => (
             <Card key={g.en} className="p-4 sm:p-5">
               <button
@@ -295,7 +297,7 @@ export default function AboutPage() {
       </Section>
 
       {/* Vedas & strata */}
-      <Section id="vedas">
+      <Section id="vedas" label={nav.find((item) => item.href === "#vedas")?.label}>
         <OrnateHeading
           title={t("चार वेद एवं चतुर्विध वाङ्मय", "The four Vedas and their four layers")}
           subtitle={t(
@@ -329,7 +331,7 @@ export default function AboutPage() {
       </Section>
 
       {/* Darshanas */}
-      <Section id="darshanas" alt>
+      <Section id="darshanas" label={nav.find((item) => item.href === "#darshanas")?.label} alt>
         <OrnateHeading
           title={t("षड् आस्तिक दर्शन", "The six Darshanas")}
           subtitle={t(
@@ -354,7 +356,7 @@ export default function AboutPage() {
       </Section>
 
       {/* Sources */}
-      <Section id="sources">
+      <Section id="sources" label={nav.find((item) => item.href === "#sources")?.label}>
         <OrnateHeading
           title={t("हम किन स्रोतों से मिलान करते हैं", "Sources we cross-check against")}
           subtitle={t(
@@ -375,7 +377,7 @@ export default function AboutPage() {
       </Section>
 
       {/* How we work */}
-      <Section id="how-we-work" alt>
+      <Section id="how-we-work" label={nav.find((item) => item.href === "#how-we-work")?.label} alt>
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
           <div>
             <p className="text-[12.5px] font-bold uppercase tracking-wide text-[#B8893A]">{t("विद्वान एवं स्वयंसेवक", "Scholars & volunteers")}</p>

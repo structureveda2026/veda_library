@@ -215,7 +215,6 @@ export const TRANSLATIONS = {
 
 const LANG_PREF_KEY = "veda_lang_pref";
 const LANG_BANNER_DISMISSED_KEY = "veda_lang_banner_dismissed";
-const LANG_BANNER_TTL_MS = 30 * 24 * 60 * 60 * 1000; // 30 days
 
 function detectInitialLanguage() {
   try {
@@ -238,7 +237,7 @@ export function LanguageProvider({ children }) {
       const raw = localStorage.getItem(LANG_BANNER_DISMISSED_KEY);
       if (!raw) return true;
       const ts = Number(raw);
-      if (!Number.isFinite(ts) || Date.now() - ts > LANG_BANNER_TTL_MS) {
+      if (!Number.isFinite(ts) || ts <= 0) {
         return true;
       }
       return false;

@@ -50,7 +50,7 @@ export default function WhyTrustUsSection() {
     <section className="mt-8 sm:mt-10 px-4 sm:px-6 max-w-[1200px] mx-auto">
       <OrnamentalSectionHeading title={t("home.whyTrustHeading")} />
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+      <div className="phone-rail grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
         {TRUST_CARDS.map(({ id, titleHi, titleEn, descHi, descEn, path, Icon }) => (
           <Link
             key={id}

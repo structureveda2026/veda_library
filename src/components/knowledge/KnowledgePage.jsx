@@ -1,3 +1,4 @@
+import { ReadingIntro } from "../common/ResponsiveReading.jsx";
 import React, { useState, useMemo, useEffect } from "react";
 import { useNavigate, Link, useSearchParams } from "react-router-dom";
 import SEO from "../common/SEO.jsx";
@@ -298,11 +299,11 @@ export default function KnowledgePage({ onNavigateHome }) {
           <h1 className="font-serif text-3xl sm:text-4xl font-bold tracking-tight text-[var(--veda-red-800)] mb-1.5 ">
             {isHindi ? "ज्ञान शाखाओं का अन्वेषण" : "Explore Knowledge Branches"}
           </h1>
-          <p className="text-[14px] sm:text-[15px] text-[var(--veda-ink-700)] font-devanagari max-w-2xl leading-relaxed">
+          <ReadingIntro className="text-[14px] sm:text-[15px] text-[var(--veda-ink-700)] font-devanagari max-w-2xl leading-relaxed">
             {isHindi
               ? "वेद, वेदाङ्ग, उपनिषद, दर्शन, धर्म, मंत्र, पूजा, ज्योतिष, आयुर्वेद एवं पारंपरिक ज्ञान का संपूर्ण संरचित संग्रह।"
               : "Every part of the library in one place — Vedas, Vedangas, Upanishads, Darshanas, mantras and more. Pick a branch to start."}
-          </p>
+          </ReadingIntro>
         </div>
       </div>
 
@@ -405,7 +406,7 @@ export default function KnowledgePage({ onNavigateHome }) {
               <section
                 key={branch.id}
                 id={branch.id}
-                className="bg-[var(--veda-surface)] px-2.5 sm:px-6 py-4 sm:py-5 rounded-xl sm:rounded-2xl border border-[#E3D3B3] shadow-xs space-y-4"
+                className="bg-[var(--veda-surface)] px-2.5 sm:px-6 py-2.5 sm:py-5 rounded-xl sm:rounded-2xl border border-[#E3D3B3] shadow-xs space-y-4"
               >
                 {/* Branch Header */}
                 <div className={`flex flex-col sm:flex-row sm:items-center justify-between gap-2 ${isMobileOpen ? "pb-3 sm:pb-4 border-b border-[#E3D3B3]" : "sm:pb-4 sm:border-b sm:border-[#E3D3B3]"}`}>
@@ -474,7 +475,7 @@ export default function KnowledgePage({ onNavigateHome }) {
                           key={card.id}
                           onClick={() => handleCardClick(card.id)}
                           className={`group p-3.5 sm:p-5 rounded-xl sm:rounded-2xl bg-[var(--veda-surface)] border border-[#E3D3B3] hover:border-[var(--veda-gold-500)] shadow-xs hover:shadow-sm hover:-translate-y-0.5 transition-[color,background-color,border-color,box-shadow,transform] duration-300 ${
-                            cardIdx >= 6 && !isCardsExpanded ? "hidden sm:flex" : "flex"
+                            cardIdx >= 4 && !isCardsExpanded ? "hidden sm:flex" : "flex"
                           } items-start gap-3 sm:gap-3.5 cursor-pointer`}
                         >
                         {/* Pastel Circle Icon Badge */}
@@ -515,7 +516,7 @@ export default function KnowledgePage({ onNavigateHome }) {
                   })}
                   </div>
 
-                  {branch.cards.length > 6 && (
+                  {branch.cards.length > 4 && (
                     <div className="sm:hidden flex justify-center pt-1">
                       <button
                         type="button"
@@ -530,8 +531,8 @@ export default function KnowledgePage({ onNavigateHome }) {
                         {isCardsExpanded
                           ? (isHindi ? "कम दिखाएँ" : "Show less")
                           : (isHindi
-                              ? `और दिखाएँ (${branch.cards.length - 6} शेष)`
-                              : `Show more (${branch.cards.length - 6} more)`)}
+                              ? `और दिखाएँ (${branch.cards.length - 4} शेष)`
+                              : `Show more (${branch.cards.length - 4} more)`)}
                       </button>
                     </div>
                   )}

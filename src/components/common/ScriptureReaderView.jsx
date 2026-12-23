@@ -614,7 +614,7 @@ export default function ScriptureReaderView({ scripture, initialChapterId = null
                   all: isHindi ? "त्रिभाषी दृश्य" : "All 3 Languages",
                   hindi: isHindi ? "हिन्दी भावार्थ" : "Hindi Meaning",
                   english: isHindi ? "English अनुवाद" : "English Translation",
-                  hinglish: isHindi ? "सरल हिंग्लिश" : "Hinglish Guide",
+                  hinglish: isHindi ? "रोमन लिपि" : "Roman script",
                 };
                 return (
                   <button

@@ -1,3 +1,4 @@
+import { ReadingIntro } from "../components/common/ResponsiveReading.jsx";
 import React, { useState } from "react";
 import { useParams, Link, useNavigate } from "react-router-dom";
 import SEO from "../components/common/SEO.jsx";
@@ -333,7 +334,7 @@ export default function ScholarsPage() {
       />
 
       {/* Hero */}
-      <section className="relative overflow-hidden bg-[#FBEFD5] border-b border-[#E3D3B3]">
+      <section className="reading-hero relative overflow-hidden bg-[#FBEFD5] border-b border-[#E3D3B3]">
         <div className="absolute inset-y-0 right-0 w-full md:w-[58%]" aria-hidden="true">
           <img
             src={bannerSacredScroll}
@@ -359,13 +360,13 @@ export default function ScholarsPage() {
                 : "Scholars and commentators"}
             </h1>
 
-            <p className="font-devanagari text-[13.5px] sm:text-[16.5px] text-white/95 md:text-[var(--veda-ink-700)] drop-shadow-[0_1px_3px_rgba(0,0,0,0.6)] md:drop-shadow-none leading-snug md:leading-relaxed">
+            <ReadingIntro className="font-devanagari text-[13.5px] sm:text-[16.5px] text-white/95 md:text-[var(--veda-ink-700)] drop-shadow-[0_1px_3px_rgba(0,0,0,0.6)] md:drop-shadow-none leading-snug md:leading-relaxed">
               {selectedScholar
                 ? <>{!isHindi && <span className="block" lang="hi">{selectedScholar.name.split(" (")[0]}</span>}{selectedScholar.title}</>
                 : isHindi
                 ? "सायणाचार्य से शंकराचार्य तक, सनातन ज्ञान परंपरा के आधिकारिक संरक्षकों और भाष्यकारों की प्रामाणिक जीवनी व ग्रंथ-सम्पदा।"
                 : "The rishis, acharyas and commentators whose work this library draws on — who they were and what they wrote."}
-            </p>
+            </ReadingIntro>
           </div>
         </div>
       </section>

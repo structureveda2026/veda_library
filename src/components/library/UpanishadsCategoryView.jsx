@@ -1,3 +1,5 @@
+import { ReadingIntro } from "../common/ResponsiveReading.jsx";
+import { usePhone } from "../common/ResponsiveReading.jsx";
 import React, { useState, useMemo } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import {
@@ -89,7 +91,7 @@ function getExactVedaTag(vedaStr = "", isHindi = false) {
   return isHindi ? "वैदिक शाखा" : "Vedic Canon";
 }
 
-const ITEMS_PER_PAGE = 8;
+
 
 export default function UpanishadsCategoryView({ isHindi = false }) {
   const navigate = useNavigate();
@@ -173,11 +175,12 @@ export default function UpanishadsCategoryView({ isHindi = false }) {
     });
   }, [upanishads, selectedVeda, searchQuery]);
 
-  const totalPages = Math.max(1, Math.ceil(filteredUpanishads.length / ITEMS_PER_PAGE));
+  const itemsPerPage = usePhone() ? 6 : 8;
+  const totalPages = Math.max(1, Math.ceil(filteredUpanishads.length / itemsPerPage));
   const safePage = Math.min(currentPage, totalPages);
   const paginatedUpanishads = filteredUpanishads.slice(
-    (safePage - 1) * ITEMS_PER_PAGE,
-    safePage * ITEMS_PER_PAGE
+    (safePage - 1) * itemsPerPage,
+    safePage * itemsPerPage
   );
 
   // Mahavakyas from real MAHAVAKYAS_DATA
@@ -320,7 +323,7 @@ export default function UpanishadsCategoryView({ isHindi = false }) {
   return (
     <div className="bg-[var(--veda-cream-100)] text-[var(--veda-ink-900)] min-h-screen">
       {/* 1 & 2. Full-bleed Upanishads Banner matching reference mockup */}
-      <section className="relative overflow-hidden bg-[linear-gradient(90deg,#FAF0D9_0%,#F4E4C3_48%,#EAD3A8_100%)] border-b border-[#E3D3B3]">
+      <section className="reading-hero relative overflow-hidden bg-[linear-gradient(90deg,#FAF0D9_0%,#F4E4C3_48%,#EAD3A8_100%)] border-b border-[#E3D3B3]">
         {/* Desktop/Tablet right-side artwork with seamless multi-stop alpha blend */}
         <div
           className="hidden md:block absolute inset-y-0 right-0 md:w-[58%] lg:w-[68%] pointer-events-none"
@@ -369,11 +372,11 @@ export default function UpanishadsCategoryView({ isHindi = false }) {
               <h1 className="font-serif text-[26px] sm:text-[42px] font-bold text-[var(--veda-cream-50)] md:text-[#4B1F0A] drop-shadow-[0_2px_6px_rgba(0,0,0,0.55)] md:drop-shadow-none leading-[1.2] tracking-[-0.01em]">
                 {isHindi ? "उपनिषद्" : "Upanishads"}
               </h1>
-              <p className="mt-1.5 md:mt-2.5 text-[13.5px] sm:text-[15.5px] text-white/95 md:text-[var(--veda-ink-700)] drop-shadow-[0_1px_3px_rgba(0,0,0,0.6)] md:drop-shadow-none leading-snug md:leading-relaxed">
+              <ReadingIntro className="mt-1.5 md:mt-2.5 text-[13.5px] sm:text-[15.5px] text-white/95 md:text-[var(--veda-ink-700)] drop-shadow-[0_1px_3px_rgba(0,0,0,0.6)] md:drop-shadow-none leading-snug md:leading-relaxed">
                 {isHindi
                   ? "वेदों का दार्शनिक सार — सत्य, आत्मा (आत्मन्) और परम ब्रह्म के गहन ज्ञान का प्रामाणिक संग्रह।"
                   : "The Upanishads are the philosophical culmination of the Vedas, offering profound insights into the nature of reality, the Self (Atman), and the ultimate truth (Brahman)."}
-              </p>
+              </ReadingIntro>
             </div>
 
             <div className="hidden md:flex mt-5 items-center gap-2.5 max-w-[520px]">
@@ -672,7 +675,7 @@ export default function UpanishadsCategoryView({ isHindi = false }) {
           </div>
 
           {/* Right 3 Parchment Mahavakya Cards */}
-          <div className="lg:col-span-7 grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div className="phone-rail lg:col-span-7 grid grid-cols-1 md:grid-cols-3 gap-4">
             {otherMahavakyas.map((m) => (
               <div
                 key={m.id}
@@ -710,7 +713,7 @@ export default function UpanishadsCategoryView({ isHindi = false }) {
           actionTo="/articles"
         />
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <div className="phone-rail grid grid-cols-1 md:grid-cols-2 gap-5">
           {featuredArticles.map((art) => (
             <Link
               key={art.id}
@@ -752,7 +755,7 @@ export default function UpanishadsCategoryView({ isHindi = false }) {
           {isHindi ? "संबद्ध शास्त्र एवं परंपराएँ" : "Related Scriptures"}
         </h2>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div className="phone-rail grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           {relatedScriptures.map((rel) => {
             const Icon = rel.icon;
             return (

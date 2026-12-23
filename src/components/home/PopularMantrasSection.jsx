@@ -120,7 +120,7 @@ export default function PopularMantrasSection() {
         </div>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+      <div className="phone-rail grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
         {POPULAR_MANTRAS.map((item) => {
           const isPlaying = playingId === item.id;
           return (

@@ -181,7 +181,7 @@ export default function ScriptureReaderPage({ onOpenSearch }) {
       </nav>
 
       {/* 2. Hero */}
-      <section className="relative overflow-hidden text-white py-10 sm:py-14 px-4 sm:px-6 lg:px-8">
+      <section className="reading-hero relative overflow-hidden text-white py-10 sm:py-14 px-4 sm:px-6 lg:px-8">
         <div className="absolute inset-0 z-0">
           <img src={bannerVedaHero} alt="" aria-hidden="true" className="w-full h-full object-cover object-center" />
           <div className="absolute inset-0 bg-gradient-to-t from-[#4A080C]/95 via-[#3A1A10]/75 to-[var(--veda-ink-900)]/55" />

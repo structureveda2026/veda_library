@@ -81,7 +81,7 @@ export default function BrowseLibrarySection() {
       </div>
 
       {/* Max 8 items per tab */}
-      <div role="tabpanel" className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4">
+      <div role="tabpanel" className="phone-rail grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4">
         {currentTab.items.slice(0, 8).map(({ id, hi, en, descHi, descEn, path, Icon }) => (
           <Link
             key={id}

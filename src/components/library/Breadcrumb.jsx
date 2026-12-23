@@ -36,14 +36,14 @@ export default function Breadcrumb({ items = [] }) {
                   <button
                     type="button"
                     onClick={item.onClick}
-                    className="hover:text-[var(--veda-red-800)] hover:underline transition-colors cursor-pointer"
+                    className="inline-flex items-center min-h-[44px] min-w-[44px] justify-center md:min-w-0 md:min-h-0 hover:text-[var(--veda-red-800)] hover:underline transition-colors cursor-pointer"
                   >
                     {item.label}
                   </button>
                 ) : (
                   <Link
                     to={item.path}
-                    className="hover:text-[var(--veda-red-800)] transition-colors"
+                    className="inline-flex items-center min-h-[44px] min-w-[44px] justify-center md:min-w-0 md:min-h-0 hover:text-[var(--veda-red-800)] transition-colors"
                   >
                     {item.label}
                   </Link>

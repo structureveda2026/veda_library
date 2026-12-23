@@ -1,3 +1,4 @@
+import { ReadingIntro } from "../components/common/ResponsiveReading.jsx";
 import React, { useState, useMemo, useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
 import {
@@ -38,7 +39,7 @@ export default function ShodashaSamskaraPage() {
 
   const [selectedStage, setSelectedStage] = useState("all");
   const [searchQuery, setSearchQuery] = useState("");
-  const [expandedId, setExpandedId] = useState(1); // default expand 1st
+  const [expandedId, setExpandedId] = useState(() => window.matchMedia("(max-width: 767px)").matches ? null : 1);
   const [copiedSlug, setCopiedSlug] = useState(null);
   const [activeTabBySamskara, setActiveTabBySamskara] = useState({});
 
@@ -186,11 +187,11 @@ export default function ShodashaSamskaraPage() {
             {isHindi ? "षोडश (१६) संस्कार" : "The 16 Sacred Samskaras"}
           </h1>
 
-          <p className="text-[14px] sm:text-base text-[var(--veda-ink-700)] max-w-3xl leading-relaxed mb-6 font-devanagari">
+          <ReadingIntro className="text-[14px] sm:text-base text-[var(--veda-ink-700)] max-w-3xl leading-relaxed mb-6 font-devanagari">
             {isHindi
               ? "जन्म से पूर्व गर्भाधान से लेकर जीवन के अंतिम पड़ाव अन्त्येष्टि तक — मानव देह, मन और आत्मा को परिष्कृत कर देवत्व की ओर अग्रसर करने वाली १६ पावन वैदिक विधियाँ, सस्वर मन्त्र (उदात्त, अनुदात्त, स्वरित) एवं उनका आयुर्वेद सम्मत वैज्ञानिक आधार।"
               : "From conception to the final rites — the 16 samskaras that mark each stage of life, with their mantras, timing and the Grihya Sutras they come from."}
-          </p>
+          </ReadingIntro>
 
           {/* Ribbon Stats */}
           <div className="grid grid-cols-3 gap-2.5 sm:gap-3 max-w-2xl pt-2">
@@ -280,7 +281,7 @@ export default function ShodashaSamskaraPage() {
         </div>
 
         {/* Samskaras Accordion Cards Grid */}
-        <div className="space-y-5">
+        <div className="space-y-2 sm:space-y-5">
           {filteredSamskaras.length === 0 && (
             <div className="text-center py-12 bg-[#FAF8F5] rounded-2xl border border-[#EAE3D2] p-6">
               <p className="text-sm text-[#666666]">
@@ -316,11 +317,11 @@ export default function ShodashaSamskaraPage() {
                 }`}
               >
                 {/* Header Row (Always Visible) */}
-                <div role="button" tabIndex={0} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); e.currentTarget.click(); } }}
+                <div role="button" aria-expanded={isExpanded} tabIndex={0} onKeyDown={(e) => { if (e.target !== e.currentTarget) return; if (e.key === "Enter" || e.key === " ") { e.preventDefault(); e.currentTarget.click(); } }}
                   onClick={() => toggleExpand(samskara.id, samskara.slug)}
-                  className="p-4 sm:p-5 flex items-start sm:items-center justify-between gap-3 cursor-pointer select-none"
+                  className="p-2.5 sm:p-5 flex items-start sm:items-center justify-between gap-2 cursor-pointer select-none"
                 >
-                  <div className="flex items-start sm:items-center gap-3 sm:gap-4">
+                  <div className="flex min-w-0 items-start sm:items-center gap-2 sm:gap-4">
                     {/* Number Badge */}
                     <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-2xl bg-[#FFF9E6] border border-[var(--veda-gold-500)] flex items-center justify-center shrink-0 shadow-2xs">
                       <span className="font-serif font-black text-base sm:text-lg text-[var(--veda-ink-900)]">
@@ -328,7 +329,7 @@ export default function ShodashaSamskaraPage() {
                       </span>
                     </div>
 
-                    <div>
+                    <div className="min-w-0">
                       <div className="flex flex-wrap items-center gap-2 mb-1">
                         <span className="text-[13px] font-bold px-2 py-0.5 rounded-md bg-[var(--veda-red-800)] text-[var(--veda-gold-500)]">
                           {isHindi ? samskara.titleTagHi : samskara.titleTagEn}
@@ -342,13 +343,13 @@ export default function ShodashaSamskaraPage() {
                       <h3 className="font-serif text-lg sm:text-xl font-bold text-[var(--veda-ink-900)]">
                         {isHindi ? samskara.nameHi : samskara.nameEn}
                         {!isHindi && (
-                          <span className="block sm:inline text-sm font-normal text-[#6B5A4A] sm:ml-2">
+                          <span className={`${isExpanded ? "block" : "hidden"} sm:inline text-sm font-normal text-[#6B5A4A] sm:ml-2`}>
                             ({samskara.nameHi})
                           </span>
                         )}
                       </h3>
 
-                      <p className="text-xs sm:text-sm text-[#6B5A4A] line-clamp-1 mt-0.5 font-devanagari">
+                      <p className={`text-xs sm:text-sm text-[#6B5A4A] ${isExpanded ? "" : "line-clamp-1"} mt-0.5 font-devanagari`}>
                         {isHindi ? samskara.shortDescHi : samskara.shortDescEn}
                       </p>
                     </div>
@@ -360,7 +361,7 @@ export default function ShodashaSamskaraPage() {
                       type="button"
                       onClick={(e) => handleShare(samskara.slug, e)}
                       title="Share / Copy Direct Link"
-                      className={`w-8 h-8 rounded-lg bg-[#F5EFE3] hover:bg-[var(--veda-red-800)] text-[#6B5A4A] hover:text-white items-center justify-center transition-colors cursor-pointer ${isExpanded ? "flex" : "hidden sm:flex"}`}
+                      className={`w-11 h-11 sm:w-8 sm:h-8 rounded-lg bg-[#F5EFE3] hover:bg-[var(--veda-red-800)] text-[#6B5A4A] hover:text-white items-center justify-center transition-colors cursor-pointer ${isExpanded ? "flex" : "hidden sm:flex"}`}
                       aria-label={isHindi ? "लिंक साझा करें" : "Share link"}
                     >
                       <Share2 className="w-3.5 h-3.5" />

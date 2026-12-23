@@ -1,3 +1,4 @@
+import { ReadingIntro, ReadingSection } from "../components/common/ResponsiveReading.jsx";
 import React, { useState, useEffect, useRef } from "react";
 import { useParams, Link, useNavigate } from "react-router-dom";
 import { useLanguage } from "../context/LanguageContext.jsx";
@@ -578,7 +579,7 @@ export default function MantraStotraDetailPage() {
       )}
 
       {/* HERO */}
-      <section className="relative overflow-hidden bg-[#FBEFD5] border-b border-[#E3D3B3]">
+      <section className="reading-hero relative overflow-hidden bg-[#FBEFD5] border-b border-[#E3D3B3]">
         <div className="absolute inset-y-0 right-0 w-full md:w-[58%]" aria-hidden="true">
           <img
             src={bannerMantraSunrise}
@@ -609,9 +610,9 @@ export default function MantraStotraDetailPage() {
               </p>
             )}
             {displaySubtitle && (
-              <p className="mt-1.5 md:mt-2.5 text-[14px] sm:text-[16px] text-white/95 md:text-[var(--veda-ink-700)] drop-shadow-[0_1px_3px_rgba(0,0,0,0.6)] md:drop-shadow-none leading-snug md:leading-relaxed max-w-xl">
+              <ReadingIntro className="mt-1.5 md:mt-2.5 text-[14px] sm:text-[16px] text-white/95 md:text-[var(--veda-ink-700)] drop-shadow-[0_1px_3px_rgba(0,0,0,0.6)] md:drop-shadow-none leading-snug md:leading-relaxed max-w-xl">
                 {displaySubtitle}
-              </p>
+              </ReadingIntro>
             )}
             <div className="mt-5 flex flex-wrap gap-2.5">
               <button
@@ -664,14 +665,14 @@ export default function MantraStotraDetailPage() {
       {/* QUICK FACTS */}
       {quickFacts.length > 0 && (
         <div className="max-w-[1200px] mx-auto px-4 sm:px-6 mt-4 md:-mt-7 relative z-10">
-          <dl className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3">
+          <dl className="quick-facts grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3">
             {quickFacts.map(({ label, value, Icon }) => (
               <div key={label} className="rounded-[12px] border border-[#E3D3B3] bg-[var(--veda-surface)] p-3.5 shadow-[0_2px_8px_rgba(120,60,10,0.06)]">
                 <dt className="flex items-center gap-1.5 text-[12.5px] font-semibold uppercase tracking-wide text-[#8A5A00]">
                   <Icon className="w-3.5 h-3.5" aria-hidden="true" />
                   {label}
                 </dt>
-                <dd className="mt-1 text-[14px] font-semibold text-[var(--veda-ink-900)] leading-normal line-clamp-2" title={String(value)}>
+                <dd className="mt-1 text-[14px] font-semibold text-[var(--veda-ink-900)] leading-normal [overflow-wrap:anywhere]" title={String(value)}>
                   {value}
                 </dd>
               </div>
@@ -830,7 +831,7 @@ export default function MantraStotraDetailPage() {
 
             {/* SHADANGA */}
             {canonFields.length > 0 && (
-              <section id="shadanga" className="scroll-mt-32 rounded-[16px] border border-[#E3D3B3] bg-[var(--veda-surface)] p-5 sm:p-7">
+              <ReadingSection label={navItems.find((item) => item.href === "#shadanga")?.label} id="shadanga" className="scroll-mt-32 rounded-[16px] border border-[#E3D3B3] bg-[var(--veda-surface)] p-5 sm:p-7">
                 <div className="flex items-center gap-3">
                   <span className="w-7 h-7 rounded-full bg-[var(--veda-red-800)] text-white text-[13px] font-bold inline-flex items-center justify-center shrink-0">1</span>
                   <h2 className="font-serif text-[22px] sm:text-[24px] font-bold text-[var(--veda-red-800)]">
@@ -858,12 +859,12 @@ export default function MantraStotraDetailPage() {
                     );
                   })}
                 </dl>
-              </section>
+              </ReadingSection>
             )}
 
             {/* VIDHI / CHANTING GUIDE */}
             {vidhiFields.length > 0 && (
-              <section id="vidhi" className="scroll-mt-32 relative pt-3">
+              <ReadingSection label={navItems.find((item) => item.href === "#vidhi")?.label} id="vidhi" className="scroll-mt-32 relative pt-3">
                 <div className="rounded-[16px] border border-[#E3D3B3] bg-[var(--veda-cream-150)] p-5 sm:p-7">
                   <span className="inline-flex items-center px-4 py-1 rounded-full bg-[var(--veda-red-800)] text-white text-[13px] font-bold -mt-9 mb-3 shadow-xs">
                     {L("Chanting Guide", "जप विधि")}
@@ -885,12 +886,12 @@ export default function MantraStotraDetailPage() {
                   })}
                 </dl>
                 </div>
-              </section>
+              </ReadingSection>
             )}
 
             {/* BENEFITS */}
             {benefits.length > 0 && (
-              <section id="benefits" className="scroll-mt-32 rounded-[16px] border border-[#E3D3B3] bg-[var(--veda-surface)] p-5 sm:p-7">
+              <ReadingSection label={navItems.find((item) => item.href === "#benefits")?.label} id="benefits" className="scroll-mt-32 rounded-[16px] border border-[#E3D3B3] bg-[var(--veda-surface)] p-5 sm:p-7">
                 <div className="flex items-center gap-3">
                   <span className="w-7 h-7 rounded-full bg-[var(--veda-red-800)] text-white text-[13px] font-bold inline-flex items-center justify-center shrink-0">2</span>
                   <h2 className="font-serif text-[22px] sm:text-[24px] font-bold text-[var(--veda-red-800)]">{L("Benefits of Recitation", "पाठ के लाभ")}</h2>
@@ -917,7 +918,7 @@ export default function MantraStotraDetailPage() {
                     <p className="mt-1 font-devanagari text-[15px] leading-relaxed text-[var(--veda-ink-900)]">{mantra.astrologicalRemedy}</p>
                   </div>
                 )}
-              </section>
+              </ReadingSection>
             )}
             {!benefits.length && hasRemedy && (
               <section className="rounded-[16px] border border-[#E3D3B3] border-l-4 border-l-[var(--veda-gold-500)] bg-[var(--veda-surface)] p-5 sm:p-7">
@@ -929,7 +930,7 @@ export default function MantraStotraDetailPage() {
             )}
 
             {/* SOURCE */}
-            <section id="source" className="scroll-mt-32 rounded-[16px] border border-[#E3D3B3] bg-[var(--veda-surface)] p-5 sm:p-7">
+            <ReadingSection label={navItems.find((item) => item.href === "#source")?.label} id="source" className="scroll-mt-32 rounded-[16px] border border-[#E3D3B3] bg-[var(--veda-surface)] p-5 sm:p-7">
               <div className="flex items-center gap-3">
                 <span className="w-7 h-7 rounded-full bg-[var(--veda-red-800)] text-white text-[13px] font-bold inline-flex items-center justify-center shrink-0">3</span>
                 <h2 className="font-serif text-[22px] sm:text-[24px] font-bold text-[var(--veda-red-800)]">{L("Source & Citation", "स्रोत एवं संदर्भ")}</h2>
@@ -955,13 +956,13 @@ export default function MantraStotraDetailPage() {
                 <CheckCircle2 className="w-4 h-4 text-emerald-700" aria-hidden="true" />
                 {L("Reviewed by the Veda Library editorial board", "वेद लाइब्रेरी सम्पादकीय मण्डल द्वारा समीक्षित")}
               </p>
-            </section>
+            </ReadingSection>
           </div>
 
           {/* SIDEBAR */}
           <aside className="lg:col-span-4 space-y-5 lg:sticky lg:top-[88px]">
             {/* Contents Card (matching Reference Image 1) */}
-            <div className="rounded-[14px] border border-[#E3D3B3] bg-[var(--veda-surface)] overflow-hidden shadow-[0_2px_8px_rgba(120,60,10,0.06)]">
+            <div className="hidden md:block rounded-[14px] border border-[#E3D3B3] bg-[var(--veda-surface)] overflow-hidden shadow-[0_2px_8px_rgba(120,60,10,0.06)]">
               <div className="bg-[var(--veda-red-800)] px-4 py-3 text-white font-serif text-[17px] font-bold">
                 {L("Contents", "विषय-सूची")}
               </div>
@@ -1079,7 +1080,7 @@ export default function MantraStotraDetailPage() {
 
       {/* RELATED */}
       {relatedMantras.length > 0 && (
-        <section id="related" className="scroll-mt-32 border-t border-[#E3D3B3] bg-[var(--veda-cream-150)]">
+        <ReadingSection label={navItems.find((item) => item.href === "#related")?.label} id="related" className="scroll-mt-32 border-t border-[#E3D3B3] bg-[var(--veda-cream-150)]">
           <div className="max-w-[1200px] mx-auto px-4 sm:px-6 py-12 sm:py-14">
             <OrnateHeading
               title={L("You may also chant", "ये पाठ भी करें")}
@@ -1125,7 +1126,7 @@ export default function MantraStotraDetailPage() {
               })}
             </div>
           </div>
-        </section>
+        </ReadingSection>
       )}
     </div>
   );

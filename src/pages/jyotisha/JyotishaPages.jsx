@@ -1,3 +1,4 @@
+import { ReadingIntro } from "../../components/common/ResponsiveReading.jsx";
 import React, { useEffect, useMemo, useState } from "react";
 import { Link, useLocation, useNavigate, useParams } from "react-router-dom";
 import { ArrowLeft, ArrowRight, BookOpen, Check, ChevronDown, ChevronLeft, ChevronRight, Clock, Copy, Search, Sparkles, Sunrise, X } from "lucide-react";
@@ -40,7 +41,7 @@ function useJ() {
 
 function Hero({ crumbs, eyebrow, title, subtitle, children, side }) {
   return (
-    <section className="relative overflow-hidden bg-[linear-gradient(90deg,#FAF0D9_0%,#F4E4C3_48%,#EAD3A8_100%)] border-b border-[#E3D3B3]">
+    <section className="reading-hero relative overflow-hidden bg-[linear-gradient(90deg,#FAF0D9_0%,#F4E4C3_48%,#EAD3A8_100%)] border-b border-[#E3D3B3]">
       {/* Desktop/Tablet right-side artwork with seamless multi-stop alpha blend */}
       <div
         className="hidden md:block absolute inset-y-0 right-0 md:w-[62%] lg:w-[68%] pointer-events-none"
@@ -71,7 +72,7 @@ function Hero({ crumbs, eyebrow, title, subtitle, children, side }) {
                 </span>
               )}
               <h1 className="font-serif text-[26px] sm:text-[38px] font-bold text-[var(--veda-cream-50)] md:text-[var(--veda-red-800)] drop-shadow-[0_2px_6px_rgba(0,0,0,0.55)] md:drop-shadow-none leading-[1.2]">{title}</h1>
-              {subtitle && <p className="mt-1.5 md:mt-2 text-[13.5px] sm:text-[15.5px] text-white/95 md:text-[var(--veda-ink-700)] drop-shadow-[0_1px_3px_rgba(0,0,0,0.6)] md:drop-shadow-none leading-snug md:leading-relaxed">{subtitle}</p>}
+              {subtitle && <ReadingIntro className="mt-1.5 md:mt-2 text-[13.5px] sm:text-[15.5px] text-white/95 md:text-[var(--veda-ink-700)] drop-shadow-[0_1px_3px_rgba(0,0,0,0.6)] md:drop-shadow-none leading-snug md:leading-relaxed">{subtitle}</ReadingIntro>}
             </div>
             <div className="mt-3 md:mt-4 max-w-[500px]">{children}</div>
           </div>
@@ -212,7 +213,7 @@ function TopicSwitcher({ current }) {
               </span>
               <span className="min-w-0 text-left">
                 <span className={`block font-serif text-[13.5px] font-bold leading-tight max-sm:[overflow-wrap:anywhere] sm:truncate ${active ? "text-white" : "text-[var(--veda-red-800)]"}`}>{t(tp.name)}</span>
-                <span className={`block text-[12px] leading-tight max-sm:[overflow-wrap:anywhere] sm:truncate ${active ? "text-white/80" : "text-[#6B5A4A]"}`}>{t(tp.sub)}</span>
+                <span className={`${current ? "block" : "hidden md:block"} text-[12px] leading-tight max-sm:[overflow-wrap:anywhere] sm:truncate ${active ? "text-white/80" : "text-[#6B5A4A]"}`}>{t(tp.sub)}</span>
               </span>
             </Link>
           );
@@ -372,7 +373,7 @@ export function JyotishaHubPage() {
           title={L("Featured Topics", "विशेष विषय", "Khaas vishay")}
           subtitle={L("Start with the building blocks every Jyotisha reading uses.", "उन मूल तत्वों से शुरू करें जिन पर हर ज्योतिष विचार आधारित है।", "Un mool tattvon se shuru karen jin par har Jyotish vichar tika hai.")}
         />
-        <div className="grid gap-4 sm:gap-5 grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="phone-rail grid gap-4 sm:gap-5 grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
           {[
             { to: `${BASE}/graha`, img: imgNavagraha, title: L("Navagraha", "नवग्रह", "Navagraha"), text: L("The nine grahas, their signs, gems and dashas.", "नौ ग्रह — राशि, रत्न और दशा।", "Nau graha — rashi, ratna aur dasha.") },
             { to: `${BASE}/rashi`, img: imgAstrology, title: L("The 12 Rashis", "बारह राशियाँ", "Baarah rashiyan"), text: L("Element, lord and nature of each sign.", "हर राशि का तत्व, स्वामी और स्वभाव।", "Har rashi ka tattva, swami aur swabhav.") },
@@ -401,7 +402,7 @@ export function JyotishaHubPage() {
             title={L("Navagraha", "नवग्रह", "Navagraha")}
             subtitle={L("Select a graha to see its signs, nakshatras, dasha and significations.", "किसी ग्रह को चुनें — उसकी राशि, नक्षत्र, दशा और कारकत्व देखें।", "Kisi graha ko chunen — uski rashi, nakshatra, dasha aur karakatva dekhen.")}
           />
-          <div className="grid grid-cols-3 sm:grid-cols-5 lg:grid-cols-9 gap-3">
+          <div className="phone-rail compact-rail grid grid-cols-3 sm:grid-cols-5 lg:grid-cols-9 gap-3">
             {GRAHAS.map((g) => (
               <Link key={g.slug} to={`${BASE}/graha/${g.slug}`} className="group flex flex-col items-center text-center p-3 rounded-[14px] hover:bg-[var(--veda-surface)] transition-colors">
                 <GrahaToken graha={g} size={56} />
@@ -421,7 +422,7 @@ export function JyotishaHubPage() {
           title={L("The twelve rashis", "बारह राशियाँ", "Baarah rashiyan")}
           subtitle={L("Each sign spans 30° of the sidereal zodiac and has a ruling graha.", "प्रत्येक राशि निरयण राशिचक्र के ३०° में फैली है और उसका एक स्वामी ग्रह है।", "Har rashi 30° ki hoti hai aur uska ek swami graha hota hai.")}
         />
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+        <div className="phone-rail compact-rail grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
           {RASHIS.map((r) => (
             <Link key={r.n} to={`${BASE}/rashi/${RASHI_SLUGS[r.n - 1]}`} className="flex items-center gap-3 p-3 rounded-[14px] border border-[#E3D3B3] bg-[var(--veda-surface)] hover:border-[var(--veda-gold-500)] hover:bg-[var(--veda-cream-150)] transition-colors">
               <span className="text-[26px] text-[var(--veda-red-800)] w-8 text-center" aria-hidden="true">{glyph(r.glyph)}</span>
@@ -441,7 +442,7 @@ export function JyotishaHubPage() {
       {/* Popular Searches (matching Reference Image 2) */}
       <Section className="pt-0">
         <OrnateHeading title={L("Popular Searches", "लोकप्रिय खोज")} />
-        <div className="flex flex-wrap justify-center gap-2.5">
+        <div className="phone-rail compact-rail flex flex-wrap justify-center gap-2.5">
           {[
             { label: L("Aries (Mesha)", "मेष राशि"), to: `${BASE}/rashi/mesha` },
             { label: L("Panchang", "पञ्चांग"), to: `${BASE}/panchang` },
@@ -490,7 +491,7 @@ export function JyotishaHubPage() {
           title={L("The three branches of Jyotisha", "ज्योतिष के तीन स्कन्ध", "Jyotish ke teen skandha")}
           subtitle={L("Classical Jyotisha is traditionally divided into three skandhas.", "शास्त्रीय ज्योतिष परंपरागत रूप से तीन स्कन्धों में विभक्त है।", "Shastriya Jyotish teen skandhon mein bata hai.")}
         />
-        <div className="grid gap-5 md:grid-cols-3">
+        <div className="phone-rail grid gap-5 md:grid-cols-3">
           {SKANDHAS.map((s, i) => (
             <Card key={s.key} className="p-6">
               <span className="inline-flex w-9 h-9 items-center justify-center rounded-full bg-[var(--veda-red-800)] text-white font-bold">{i + 1}</span>
@@ -527,7 +528,7 @@ export function JyotishaHubPage() {
       <div className="border-t border-[#E3D3B3] bg-[var(--veda-cream-150)]">
         <Section id="related">
           <OrnateHeading title={L("Continue exploring", "आगे पढ़ें", "Aage padhen")} />
-          <div className="grid gap-4 grid-cols-2 lg:grid-cols-4">
+          <div className="phone-rail grid gap-4 grid-cols-2 lg:grid-cols-4">
             {[
               { to: "/library/vedanga", img: cardPratishakhya, label: L("The six Vedangas", "षड् वेदाङ्ग", "Chhah Vedanga") },
               { to: "/library/vastu", img: cardVastu, label: L("Vastu Shastra", "वास्तु शास्त्र", "Vastu Shastra") },

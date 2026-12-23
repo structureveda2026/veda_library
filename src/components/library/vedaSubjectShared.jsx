@@ -113,6 +113,11 @@ export function InPageNav({ items = [], label = "On this page" }) {
           <a
             key={it.href}
             href={it.href}
+            onClick={() => {
+              const target = document.getElementById(it.href.slice(1));
+              const toggle = target?.querySelector(":scope > .reading-toggle");
+              if (toggle?.getAttribute("aria-expanded") === "false") toggle.click();
+            }}
             className="shrink-0 inline-flex items-center min-h-[36px] px-4 rounded-full border border-[#E3D3B3] bg-[var(--veda-surface)] text-[13.5px] font-semibold text-[var(--veda-red-800)] hover:border-[#B8893A] hover:bg-[#FFF1D6] transition-colors"
           >
             {it.label}

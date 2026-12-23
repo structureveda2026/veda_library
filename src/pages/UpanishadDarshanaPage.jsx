@@ -1,3 +1,4 @@
+import { ReadingIntro } from "../components/common/ResponsiveReading.jsx";
 import React, { useState, useMemo, useEffect } from "react";
 import { useNavigate, useSearchParams, useLocation, Link } from "react-router-dom";
 import Breadcrumb from "../components/library/Breadcrumb.jsx";
@@ -355,7 +356,7 @@ export default function UpanishadDarshanaPage({ onOpenSearch }) {
         canonical="/library/upanishad-darshana"
       />
       {/* 1. Parchment Hero Section (Image 2 Style) */}
-      <section className="relative overflow-hidden bg-[linear-gradient(90deg,#FAF0D9_0%,#F4E4C3_48%,#EAD3A8_100%)] border-b border-[#E3D3B3] py-3 md:py-6 px-4 sm:px-6">
+      <section className="reading-hero relative overflow-hidden bg-[linear-gradient(90deg,#FAF0D9_0%,#F4E4C3_48%,#EAD3A8_100%)] border-b border-[#E3D3B3] py-3 md:py-6 px-4 sm:px-6">
         <div
           className="hidden md:block absolute inset-y-0 right-0 md:w-[54%] lg:w-[66%] z-0 pointer-events-none"
           style={{
@@ -399,11 +400,11 @@ export default function UpanishadDarshanaPage({ onOpenSearch }) {
                 </span>
               </h1>
 
-              <p className="text-white/95 md:text-[var(--veda-ink-700)] drop-shadow-[0_1px_3px_rgba(0,0,0,0.6)] md:drop-shadow-none text-[13.5px] sm:text-[15px] font-devanagari leading-snug md:leading-relaxed max-w-2xl line-clamp-2">
+              <ReadingIntro className="text-white/95 md:text-[var(--veda-ink-700)] drop-shadow-[0_1px_3px_rgba(0,0,0,0.6)] md:drop-shadow-none text-[13.5px] sm:text-[15px] font-devanagari leading-snug md:leading-relaxed max-w-2xl line-clamp-2">
                 {isHindi
                   ? "वेदों का ज्ञानकाण्ड (वेदान्त) और भारतीय मेधा के ६ सर्वोच्च दार्शनिक तंत्र — आत्मा, परमात्मा, संसार और मुक्ति के परम सत्य का वैज्ञानिक, तार्किक एवं अपरोक्षानुभूतिपरक निरूपण।"
                   : "Vedanta and the six classical schools of Indian philosophy — how each one thinks about the self, the world and liberation."}
-              </p>
+              </ReadingIntro>
               </div>
 
               {/* Shanti Invocation Royal Banner with Audio & Copy */}

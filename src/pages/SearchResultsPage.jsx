@@ -1,3 +1,4 @@
+import { ReadingIntro } from "../components/common/ResponsiveReading.jsx";
 import React, { useEffect, useMemo, useState } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { Search, X, ArrowRight, BookOpen, Sparkles, Home, ChevronLeft, ChevronRight, SlidersHorizontal } from "lucide-react";
@@ -183,7 +184,7 @@ export default function SearchResultsPage() {
       />
 
       {/* HERO (matching Reference Image 4 bottom-right) */}
-      <section className="relative overflow-hidden bg-[linear-gradient(90deg,#FAF0D9_0%,#F4E4C3_48%,#EAD3A8_100%)] border-b border-[#E3D3B3]">
+      <section className="reading-hero relative overflow-hidden bg-[linear-gradient(90deg,#FAF0D9_0%,#F4E4C3_48%,#EAD3A8_100%)] border-b border-[#E3D3B3]">
         <div
           className="hidden md:block absolute inset-y-0 right-0 md:w-[62%] lg:w-[68%] pointer-events-none"
           style={{
@@ -214,9 +215,9 @@ export default function SearchResultsPage() {
               <h1 className="font-serif text-[26px] sm:text-[36px] font-bold text-[var(--veda-cream-50)] md:text-[var(--veda-red-800)] drop-shadow-[0_2px_6px_rgba(0,0,0,0.55)] md:drop-shadow-none leading-[1.2]">
                 {isHindi ? "खोज परिणाम" : "Search Results"}
               </h1>
-              <p className={`mt-1 md:mt-1.5 text-[13.5px] sm:text-[15px] text-white/95 md:text-[var(--veda-ink-700)] drop-shadow-[0_1px_3px_rgba(0,0,0,0.6)] md:drop-shadow-none ${query ? "hidden sm:block" : ""}`}>
+              <ReadingIntro className={`mt-1 md:mt-1.5 text-[13.5px] sm:text-[15px] text-white/95 md:text-[var(--veda-ink-700)] drop-shadow-[0_1px_3px_rgba(0,0,0,0.6)] md:drop-shadow-none ${query ? "hidden sm:block" : ""}`}>
                 {isHindi ? "वैदिक ग्रंथ, मंत्र, सूक्त और लेख खोजें।" : "Search Vedic texts, mantras, suktas, and articles."}
-              </p>
+              </ReadingIntro>
             </div>
 
             <form onSubmit={submit} role="search" className="hidden md:flex mt-5 items-center gap-2 max-w-[640px]">

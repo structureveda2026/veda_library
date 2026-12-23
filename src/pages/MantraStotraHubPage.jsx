@@ -1,3 +1,4 @@
+import { ReadingIntro } from "../components/common/ResponsiveReading.jsx";
 import React, { useState, useMemo, useEffect, useRef } from "react";
 import { scrollFocusedInputIntoView } from "../utils/mobileScroll.js";
 import GlobalLoading from "../components/common/GlobalLoading.jsx";
@@ -1052,7 +1053,7 @@ export default function MantraStotraHubPage() {
       )}
 
       {/* HERO */}
-      <section className="relative overflow-hidden bg-[#FBEFD5] border-b border-[#E3D3B3]">
+      <section className="reading-hero relative overflow-hidden bg-[#FBEFD5] border-b border-[#E3D3B3]">
         <div className="absolute inset-y-0 right-0 w-full md:w-[58%]" aria-hidden="true">
           <img src={bannerMantraSunrise} alt="" className="w-full h-full object-cover object-center" />
           <div className="hidden md:block absolute inset-0 bg-[linear-gradient(90deg,#FBEFD5_0%,rgba(251,239,213,0.85)_18%,rgba(251,239,213,0)_42%)]" />
@@ -1064,9 +1065,9 @@ export default function MantraStotraHubPage() {
             <h1 className="font-serif text-[26px] sm:text-[42px] font-bold text-[var(--veda-cream-50)] md:text-[var(--veda-red-800)] drop-shadow-[0_2px_6px_rgba(0,0,0,0.55)] md:drop-shadow-none leading-[1.2] md:leading-[1.08] tracking-[-0.01em]">
               {heroHeading}
             </h1>
-            <p className="mt-1.5 md:mt-2.5 text-[14px] sm:text-[18px] text-white/95 md:text-[var(--veda-ink-700)] drop-shadow-[0_1px_3px_rgba(0,0,0,0.6)] md:drop-shadow-none font-medium leading-snug md:leading-relaxed">
+            <ReadingIntro className="mt-1.5 md:mt-2.5 text-[14px] sm:text-[18px] text-white/95 md:text-[var(--veda-ink-700)] drop-shadow-[0_1px_3px_rgba(0,0,0,0.6)] md:drop-shadow-none font-medium leading-snug md:leading-relaxed">
               {tagline}
-            </p>
+            </ReadingIntro>
             <p className="mt-2 md:mt-3 font-shloka text-[15px] sm:text-[20px] text-[#FCE8B8] md:text-[#A0522D] drop-shadow-[0_1px_4px_rgba(0,0,0,0.6)] md:drop-shadow-none" lang="sa">
               <span className="text-[var(--veda-gold-500)] md:text-[#C8902E] mr-1.5">॥</span>
               मन्त्राः जीवनस्य प्रकाशः

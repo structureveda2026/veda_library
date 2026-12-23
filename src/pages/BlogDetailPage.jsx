@@ -391,7 +391,7 @@ export default function BlogDetailPage() {
       )}
 
       {/* HERO (matching Reference Image 4 middle-left) */}
-      <header className="relative overflow-hidden bg-[#FBEFD5] border-b border-[#E3D3B3]">
+      <header className="reading-hero relative overflow-hidden bg-[#FBEFD5] border-b border-[#E3D3B3]">
         <div className="absolute inset-y-0 right-0 w-full md:w-[58%]" aria-hidden="true">
           <img
             src={heroImage}

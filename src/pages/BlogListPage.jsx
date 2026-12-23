@@ -1,3 +1,4 @@
+import { ReadingIntro } from "../components/common/ResponsiveReading.jsx";
 import React, { useState, useEffect, useMemo } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { scrollFocusedInputIntoView } from "../utils/mobileScroll.js";
@@ -388,7 +389,7 @@ export default function BlogListPage() {
       />
 
       {/* HERO */}
-      <section className="relative overflow-hidden bg-[#FBEFD5] border-b border-[#E3D3B3]">
+      <section className="reading-hero relative overflow-hidden bg-[#FBEFD5] border-b border-[#E3D3B3]">
         <div
           className="absolute inset-y-0 right-0 w-full md:w-[58%]"
           aria-hidden="true"
@@ -440,9 +441,9 @@ export default function BlogListPage() {
               <span>❦</span>
               <span className="h-px w-12 bg-[var(--veda-gold-500)]" />
             </div>
-            <p className="mt-1.5 md:mt-3 text-[13.5px] sm:text-[16.5px] text-white/95 md:text-[var(--veda-ink-700)] drop-shadow-[0_1px_3px_rgba(0,0,0,0.6)] md:drop-shadow-none leading-snug md:leading-relaxed">
+            <ReadingIntro className="mt-1.5 md:mt-3 text-[13.5px] sm:text-[16.5px] text-white/95 md:text-[var(--veda-ink-700)] drop-shadow-[0_1px_3px_rgba(0,0,0,0.6)] md:drop-shadow-none leading-snug md:leading-relaxed">
               {heroText}
-            </p>
+            </ReadingIntro>
             <p className="mt-1.5 md:mt-2 font-devanagari text-[15px] md:text-[16px] font-semibold text-[#FCE8B8] md:text-[var(--veda-red-800)] drop-shadow-[0_1px_4px_rgba(0,0,0,0.6)] md:drop-shadow-none">
               ॥ स्वाध्यायान्मा प्रमदः ॥
             </p>

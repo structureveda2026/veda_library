@@ -1,3 +1,4 @@
+import { ReadingIntro } from "../common/ResponsiveReading.jsx";
 import React, { useEffect, useMemo, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { scrollFocusedInputIntoView } from "../../utils/mobileScroll.js";
@@ -272,7 +273,7 @@ export default function VedaSubjectView({ subject, isHindi = false }) {
       <SEO title={`${titleEn} (${titleHi}) | Veda Library`} description={isHindi ? meta.taglineHi : meta.taglineEn} />
 
       {/* HERO — matching Mockup 3 Middle-Left (Rigveda) */}
-      <section className="relative overflow-hidden bg-[linear-gradient(90deg,#FAF0D9_0%,#F4E4C3_48%,#EAD3A8_100%)] border-b border-[#E3D3B3]">
+      <section className="reading-hero relative overflow-hidden bg-[linear-gradient(90deg,#FAF0D9_0%,#F4E4C3_48%,#EAD3A8_100%)] border-b border-[#E3D3B3]">
         <div
           className="hidden md:block absolute inset-y-0 right-0 md:w-[62%] lg:w-[68%] pointer-events-none"
           style={{
@@ -307,9 +308,9 @@ export default function VedaSubjectView({ subject, isHindi = false }) {
               <p className="mt-1 md:mt-1.5 font-serif text-[15px] sm:text-[20px] font-semibold text-[#FCE8B8] md:text-[#8E1B1B] drop-shadow-[0_1px_4px_rgba(0,0,0,0.55)] md:drop-shadow-none">
                 {isHindi ? titleEn : L("The Hymns of Wisdom", "ज्ञान के पावन सूक्त")}
               </p>
-              <p className="mt-1.5 md:mt-2 text-[13.5px] sm:text-[15px] text-white/95 md:text-[var(--veda-ink-700)] drop-shadow-[0_1px_3px_rgba(0,0,0,0.6)] md:drop-shadow-none leading-snug md:leading-relaxed">
+              <ReadingIntro className="mt-1.5 md:mt-2 text-[13.5px] sm:text-[15px] text-white/95 md:text-[var(--veda-ink-700)] drop-shadow-[0_1px_3px_rgba(0,0,0,0.6)] md:drop-shadow-none leading-snug md:leading-relaxed">
                 {isHindi ? meta.taglineHi : meta.taglineEn}
-              </p>
+              </ReadingIntro>
               {statsLine && <p className="mt-1.5 text-[12.5px] sm:text-[13px] font-semibold text-[#FCE8B8] md:text-[#6B5A4A] drop-shadow-[0_1px_2px_rgba(0,0,0,0.55)] md:drop-shadow-none">{statsLine}</p>}
             </div>
             {readTo && (
@@ -328,7 +329,7 @@ export default function VedaSubjectView({ subject, isHindi = false }) {
             <button
               type="button"
               onClick={() => { setPath([]); setLevelFilter(""); }}
-              className={`min-h-[46px] px-3 py-2.5 rounded-[10px] border text-[13.5px] font-bold transition-[color,background-color,border-color,box-shadow,transform] cursor-pointer truncate ${
+              className={`min-h-[46px] px-3 py-2.5 rounded-[10px] border text-[13.5px] font-bold transition-[color,background-color,border-color,box-shadow,transform] cursor-pointer whitespace-normal [overflow-wrap:anywhere] ${
                 path.length === 0
                   ? "bg-[var(--veda-red-800)] border-[var(--veda-red-800)] text-white shadow-[0_6px_16px_rgba(126,15,21,0.22)]"
                   : "bg-[var(--veda-surface)] border-[#E3D3B3] text-[var(--veda-red-800)] hover:border-[var(--veda-gold-500)]"
@@ -343,7 +344,7 @@ export default function VedaSubjectView({ subject, isHindi = false }) {
                   key={node.id}
                   type="button"
                   onClick={() => { setPath([node]); setLevelFilter(""); }}
-                  className={`min-h-[46px] px-3 py-2.5 rounded-[10px] border text-[13.5px] font-bold transition-[color,background-color,border-color,box-shadow,transform] cursor-pointer truncate ${
+                  className={`min-h-[46px] px-3 py-2.5 rounded-[10px] border text-[13.5px] font-bold transition-[color,background-color,border-color,box-shadow,transform] cursor-pointer whitespace-normal [overflow-wrap:anywhere] ${
                     active
                       ? "bg-[var(--veda-red-800)] border-[var(--veda-red-800)] text-white shadow-[0_6px_16px_rgba(126,15,21,0.22)]"
                       : "bg-[var(--veda-surface)] border-[#E3D3B3] text-[var(--veda-red-800)] hover:border-[var(--veda-gold-500)]"
@@ -459,7 +460,7 @@ export default function VedaSubjectView({ subject, isHindi = false }) {
                     <button
                       type="button"
                       onClick={() => setPath((p) => p.slice(0, idx + 1))}
-                      className={`font-serif text-[18px] sm:text-[20px] font-bold cursor-pointer max-w-[240px] truncate ${
+                      className={`font-serif text-[18px] sm:text-[20px] font-bold cursor-pointer max-w-[240px] whitespace-normal [overflow-wrap:anywhere] ${
                         idx === path.length - 1 ? "text-[var(--veda-red-800)]" : "text-[#6B5A4A] hover:text-[var(--veda-red-800)]"
                       }`}
                     >

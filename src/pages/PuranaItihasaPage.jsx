@@ -1,3 +1,4 @@
+import { ReadingIntro, ReadingSection } from "../components/common/ResponsiveReading.jsx";
 import React, { useState, useMemo } from "react";
 import { useNavigate, useSearchParams, Link } from "react-router-dom";
 import {
@@ -214,11 +215,11 @@ export default function PuranaItihasaPage({ onOpenSearch }) {
             </span>
           </h1>
 
-          <p className="text-[var(--veda-ink-700)] text-[14px] sm:text-[15px] font-devanagari leading-relaxed max-w-3xl">
+          <ReadingIntro className="text-[var(--veda-ink-700)] text-[14px] sm:text-[15px] font-devanagari leading-relaxed max-w-3xl">
             {isHindi
               ? "१८ महापुराण, वाल्मीकि रामायण, महाभारत एवं श्रीमद्भगवद्गीता — वेदों के अमूर्त ज्ञान को प्रत्यक्ष जीवन, आख्यान, अवतार लीला और धर्म की कसौटी पर कसने वाली भारत की सनातन ज्ञान परंपरा।"
               : "The 18 Mahapuranas, the Valmiki Ramayana, the Mahabharata and the Bhagavad Gita — where Vedic ideas are told as stories of gods, kings and ordinary people."}
-          </p>
+          </ReadingIntro>
         </div>
       </section>
 
@@ -592,7 +593,7 @@ export default function PuranaItihasaPage({ onOpenSearch }) {
             </div>
 
             {/* Bento Epistemology Highlights */}
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div className="phone-rail grid grid-cols-1 md:grid-cols-3 gap-4">
               <div className="bg-[var(--veda-surface)] border border-[#E3D3B3] hover:border-[var(--veda-gold-500)] rounded-2xl p-5 shadow-xs hover:shadow-md transition-[color,background-color,border-color,box-shadow,transform]">
                 <div className="flex items-center gap-2 text-[var(--veda-ink-900)] font-bold text-sm mb-2">
                   <Crown className="w-4 h-4 text-[var(--veda-gold-500)]" />
@@ -642,17 +643,15 @@ export default function PuranaItihasaPage({ onOpenSearch }) {
                   : "bg-[var(--veda-red-800)]/10 text-[var(--veda-red-800)] border-[var(--veda-red-800)]/30";
 
                 return (
-                  <div role="button" tabIndex={0} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); e.currentTarget.click(); } }}
-                    key={p.id}
-                    onClick={() => navigate(`/library/purana/${p.slug}`)}
-                    className={`bg-[var(--veda-surface)] rounded-2xl border border-[#E3D3B3] hover:border-[var(--veda-gold-500)] shadow-2xs hover:shadow-lg hover:-translate-y-1 transition-[color,background-color,border-color,box-shadow,transform] duration-300 p-5 sm:p-6 ${
+                  <article key={p.id}
+                    className={`bg-[var(--veda-surface)] rounded-2xl border border-[#E3D3B3] hover:border-[var(--veda-gold-500)] shadow-2xs hover:shadow-lg hover:-translate-y-1 transition-[color,background-color,border-color,box-shadow,transform] duration-300 p-3 sm:p-6 ${
                       idx >= 6 && !showAllPuranas ? "hidden md:flex" : "flex"
                     } flex-col justify-between group relative overflow-hidden cursor-pointer ${
                       isFeaturedBhagavata ? "md:col-span-2 lg:col-span-2 border-[var(--veda-gold-500)] ring-1 ring-[var(--veda-gold-500)]/30" : ""
                     }`}
                   >
                     {isFeaturedBhagavata && (
-                      <div className="absolute top-0 right-0 bg-[var(--veda-red-800)] text-white text-[13px] font-bold px-3 py-1 rounded-bl-xl shadow-2xs">
+                      <div className="mb-2 md:mb-0 md:absolute top-0 right-0 bg-[var(--veda-red-800)] text-white text-[13px] font-bold px-3 py-1 rounded-bl-xl shadow-2xs">
                         {isHindi ? "मुकुटमणि महापुराण • विशेष" : "Crown Jewel Mahapurana • Featured"}
                       </div>
                     )}
@@ -675,70 +674,72 @@ export default function PuranaItihasaPage({ onOpenSearch }) {
 
                       {/* Title */}
                       <h3 className="font-serif text-xl sm:text-2xl font-bold text-[var(--veda-ink-900)] group-hover:text-[var(--veda-red-800)] transition-colors">
-                        {p.name}
+                        <Link className="after:absolute after:inset-0" to={`/library/purana/${p.slug}`}>{p.name}</Link>
                       </h3>
                       <div className="text-xs text-[#8A5A00] font-semibold mt-0.5 font-sans">
                         {p.enName} {p.alternateName && `• ${p.alternateName}`}
                       </div>
 
-                      {/* Presiding Deity */}
-                      <div className="mt-2.5 flex items-center gap-1.5 text-xs text-[#6B5A4A] font-devanagari">
-                        <Crown className="w-3.5 h-3.5 text-[var(--veda-gold-500)] flex-shrink-0" />
-                        <span>
-                          {isHindi ? "उपास्य देव:" : "Presiding Deity:"} <strong className="text-[var(--veda-ink-900)]">{p.presidingDeity}</strong>
-                        </span>
-                      </div>
-
-                      {/* Description */}
-                      <p className="text-xs text-[#6B5A4A] font-devanagari mt-2.5 leading-relaxed line-clamp-3">
-                        {p.desc}
-                      </p>
-
-                      {/* Major Sections & Key Narratives */}
-                      <div className="mt-4 pt-3 border-t border-[#E3D3B3] space-y-2">
-                        <div>
-                          <span className="text-[13px] font-bold uppercase tracking-wider text-[#6B5A4A] block mb-1">
-                            {isHindi ? "प्रमुख खण्ड / संहिता:" : "Major Khandas / Samhitas:"}
+                          <ReadingSection id={`info-${p.slug}`} className="relative" label={isHindi ? "परिचय और प्रमुख कथाएँ" : "Overview and stories"}>
+                        {/* Presiding Deity */}
+                        <div className="mt-2.5 flex items-center gap-1.5 text-xs text-[#6B5A4A] font-devanagari">
+                          <Crown className="w-3.5 h-3.5 text-[var(--veda-gold-500)] flex-shrink-0" />
+                          <span>
+                            {isHindi ? "उपास्य देव:" : "Presiding Deity:"} <strong className="text-[var(--veda-ink-900)]">{p.presidingDeity}</strong>
                           </span>
-                          <div className="flex flex-wrap gap-1">
-                            {p.majorKhandas.slice(0, isFeaturedBhagavata ? 5 : 3).map((kh, kidx) => (
-                              <span
-                                key={kidx}
-                                className="text-[13px] px-2 py-0.5 rounded-md bg-[var(--veda-cream-150)] border border-[#E3D3B3] text-[var(--veda-ink-900)] font-devanagari font-medium"
-                              >
-                                {kh}
-                              </span>
-                            ))}
-                            {p.majorKhandas.length > (isFeaturedBhagavata ? 5 : 3) && (
-                              <span className="text-[13px] px-1.5 py-0.5 text-[#6B5A4A] font-semibold">
-                                +{p.majorKhandas.length - (isFeaturedBhagavata ? 5 : 3)}
-                              </span>
-                            )}
-                          </div>
                         </div>
 
-                        {p.keyNarratives && p.keyNarratives.length > 0 && (
+                        {/* Description */}
+                        <p className="text-xs text-[#6B5A4A] font-devanagari mt-2.5 leading-relaxed md:line-clamp-3">
+                          {p.desc}
+                        </p>
+
+                        {/* Major Sections & Key Narratives */}
+                        <div className="mt-4 pt-3 border-t border-[#E3D3B3] space-y-2">
                           <div>
                             <span className="text-[13px] font-bold uppercase tracking-wider text-[#6B5A4A] block mb-1">
-                              {isHindi ? "मुख्य आख्यान:" : "Key Narratives:"}
+                              {isHindi ? "प्रमुख खण्ड / संहिता:" : "Major Khandas / Samhitas:"}
                             </span>
                             <div className="flex flex-wrap gap-1">
-                              {p.keyNarratives.slice(0, 3).map((kn, knidx) => (
+                              {p.majorKhandas.slice(0, isFeaturedBhagavata ? 5 : 3).map((kh, kidx) => (
                                 <span
-                                  key={knidx}
-                                  className="text-[13px] px-2 py-0.5 rounded-md bg-[var(--veda-surface)] border border-[#E3D3B3] text-[#6B5A4A] font-devanagari"
+                                  key={kidx}
+                                  className="text-[13px] px-2 py-0.5 rounded-md bg-[var(--veda-cream-150)] border border-[#E3D3B3] text-[var(--veda-ink-900)] font-devanagari font-medium"
                                 >
-                                  {kn}
+                                  {kh}
                                 </span>
                               ))}
+                              {p.majorKhandas.length > (isFeaturedBhagavata ? 5 : 3) && (
+                                <span className="text-[13px] px-1.5 py-0.5 text-[#6B5A4A] font-semibold">
+                                  +{p.majorKhandas.length - (isFeaturedBhagavata ? 5 : 3)}
+                                </span>
+                              )}
                             </div>
                           </div>
-                        )}
-                      </div>
+
+                          {p.keyNarratives && p.keyNarratives.length > 0 && (
+                            <div>
+                              <span className="text-[13px] font-bold uppercase tracking-wider text-[#6B5A4A] block mb-1">
+                                {isHindi ? "मुख्य आख्यान:" : "Key Narratives:"}
+                              </span>
+                              <div className="flex flex-wrap gap-1">
+                                {p.keyNarratives.slice(0, 3).map((kn, knidx) => (
+                                  <span
+                                    key={knidx}
+                                    className="text-[13px] px-2 py-0.5 rounded-md bg-[var(--veda-surface)] border border-[#E3D3B3] text-[#6B5A4A] font-devanagari"
+                                  >
+                                    {kn}
+                                  </span>
+                                ))}
+                              </div>
+                            </div>
+                          )}
+                        </div>
+                          </ReadingSection>
                     </div>
 
                     {/* Action Footer */}
-                    <div className="mt-5 pt-3.5 border-t border-[#E3D3B3] flex items-center justify-between gap-2 flex-wrap">
+                    <div className="relative mt-2 md:mt-5 md:pt-3.5 md:border-t border-[#E3D3B3] flex items-center justify-between gap-2 flex-wrap">
                       <button
                         type="button"
                         onClick={(e) => {
@@ -776,7 +777,7 @@ export default function PuranaItihasaPage({ onOpenSearch }) {
                         </Link>
                       </div>
                     </div>
-                  </div>
+                  </article>
                 );
               })}
             </div>
@@ -786,13 +787,14 @@ export default function PuranaItihasaPage({ onOpenSearch }) {
                 <button
                   type="button"
                   onClick={() => setShowAllPuranas((prev) => !prev)}
+                    aria-expanded={showAllPuranas}
                   className="min-h-[44px] px-6 py-2.5 rounded-xl bg-[var(--veda-red-800)] hover:bg-[var(--veda-red-900)] text-white text-sm font-bold shadow-xs transition-colors cursor-pointer"
                 >
                   {showAllPuranas
                     ? (isHindi ? "कम दिखाएँ" : "Show less")
                     : (isHindi
-                        ? `और दिखाएँ (${filteredPuranas.length - 6} शेष)`
-                        : `Show more (${filteredPuranas.length - 6} more)`)}
+                        ? `सभी ${filteredPuranas.length} दिखाएँ`
+                        : `Show all ${filteredPuranas.length}`)}
                 </button>
               </div>
             )}

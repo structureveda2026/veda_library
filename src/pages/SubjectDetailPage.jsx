@@ -1,3 +1,4 @@
+import { ReadingIntro, usePhone } from "../components/common/ResponsiveReading.jsx";
 import templeBanner from "../assets/images/library/banners/banner-temple-hero.jpg";
 import React, { useState, useEffect, useMemo } from "react";
 import { useParams, useNavigate, useSearchParams, useLocation, Link } from "react-router-dom";
@@ -860,7 +861,15 @@ export default function SubjectDetailPage({
   const navigate = useNavigate();
   const [searchParams, setSearchParams] = useSearchParams();
   const { isHindi, isEnglish } = useLanguage();
-  const [activeTab, setActiveTab] = useState("Overview");
+  const phone = usePhone();
+  const usePanels = phone && subject === "shiva-purana";
+  const [anchor, setAnchor] = useState(() => window.location.hash.slice(1));
+
+  useEffect(() => {
+    const update = () => setAnchor(window.location.hash.slice(1));
+    window.addEventListener("hashchange", update);
+    return () => window.removeEventListener("hashchange", update);
+  }, []);
   const [drillPath, setDrillPath] = useState([]);
   const [filterType, setFilterType] = useState("all");
   const [localSearch, setLocalSearch] = useState("");
@@ -1493,6 +1502,40 @@ export default function SubjectDetailPage({
     );
   }
 
+  const tabs = [
+    { id: "overview", en: "Overview", hi: "अवलोकन" },
+    ...(!isMantraStotraBranchCategory && (!usePanels || subjectData.structureCards)
+      ? [{ id: "structure", en: "Structure", hi: "संरचना" }]
+      : []),
+    ...((totalMantraSectionCount > 0 || isMantraStotraBranchCategory)
+      ? [
+          {
+            id: "key-mantras",
+            en: isMantraStotraBranchCategory ? "Branch Items" : "Key Mantras",
+            hi: isMantraStotraBranchCategory ? "शाखा के पाठ" : "प्रमुख मंत्र",
+          },
+        ]
+      : []),
+    ...(usePanels && scriptureReader ? [{ id: "scripture-reader", en: "Read", hi: "पाठ" }] : []),
+    ...(allAvailableTexts.length > 0
+      ? [{ id: "browse-texts", en: "Browse Texts", hi: "ग्रंथ देखें" }]
+      : []),
+    ...((subjectData.rishis || subjectData.devatas || subjectData.deities)
+      ? [{ id: "rishi-&-devata", en: "Rishi & Devata", hi: "ऋषि एवं देवता" }]
+      : []),
+    ...(subjectData.articles
+      ? [{ id: "articles", en: "Articles", hi: "आलेख" }]
+      : []),
+    ...(allRelatedGranthas.length > 0
+      ? [{ id: "related-grantha", en: "Related Grantha", hi: "संबंधित ग्रंथ" }]
+      : []),
+  ];
+  const activeTab = tabs.find((item) => item.id === anchor)?.id || "overview";
+  const showPanel = (id) => !usePanels || activeTab === id;
+  const panelProps = (id) => usePanels
+    ? { role: "tabpanel", "aria-labelledby": "subject-tab-" + id, tabIndex: 0 }
+    : {};
+
   return (
     <div className="bg-[var(--veda-cream-100)] min-h-screen text-[var(--veda-ink-900)]">
       <SEO
@@ -1514,7 +1557,7 @@ export default function SubjectDetailPage({
         ]}
       />
       {/* Breadcrumb + Image 2 Style Parchment Hero */}
-      <section className="relative overflow-hidden bg-[var(--veda-cream-100)] border-b border-[#E3D3B3]">
+      <section className="reading-hero relative overflow-hidden bg-[var(--veda-cream-100)] border-b border-[#E3D3B3]">
         <div className="absolute inset-0 z-0 pointer-events-none md:left-[45%]">
           <img
             src={subject === "shiva-purana" ? templeBanner : resolveSubjectBannerImage(subject, normalizedCategory, subjectData)}
@@ -1569,11 +1612,11 @@ export default function SubjectDetailPage({
             {(isHindi
               ? subjectData.intro || subjectData.overviewText
               : subjectData.enIntro || subjectData.enOverviewText) && (
-              <p className="text-[13.5px] sm:text-[15px] text-white/95 md:text-[var(--veda-ink-700)] drop-shadow-[0_1px_3px_rgba(0,0,0,0.6)] md:drop-shadow-none mt-1.5 md:mt-2 leading-snug md:leading-relaxed line-clamp-2 max-w-xl">
+              <ReadingIntro className="text-[13.5px] sm:text-[15px] text-white/95 md:text-[var(--veda-ink-700)] drop-shadow-[0_1px_3px_rgba(0,0,0,0.6)] md:drop-shadow-none mt-1.5 md:mt-2 leading-snug md:leading-relaxed max-w-xl">
                 {isHindi
                   ? subjectData.intro || subjectData.overviewText
                   : subjectData.enIntro || subjectData.enOverviewText}
-              </p>
+              </ReadingIntro>
             )}
 
             {/* Real Stats Strip */}
@@ -1618,7 +1661,8 @@ export default function SubjectDetailPage({
 
       {/* Subject 5-Pillar Canonical Metadata Strip (Veda, Shakha, Rishi, Chhandas, Devata) */}
       <div className="bg-[var(--veda-cream-100)] border-b border-[#E3D3B3] py-4 px-4 sm:px-6 lg:px-8 shadow-xs">
-        <div className="max-w-7xl mx-auto grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3.5 text-xs">
+        <h2 className="md:hidden font-serif text-lg font-bold mb-2">{isHindi ? "मुख्य तथ्य" : "Quick facts"}</h2>
+        <div className="quick-facts max-w-7xl mx-auto grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3.5 text-xs">
           {/* Pillar 1: Veda */}
           <div className="p-3.5 rounded-2xl bg-[var(--veda-surface)] border border-[#E3D3B3] hover:border-[var(--veda-gold-500)] shadow-2xs transition-[color,background-color,border-color,box-shadow,transform] duration-200 flex flex-col justify-between group">
             <div>
@@ -1713,39 +1757,30 @@ export default function SubjectDetailPage({
 
       {/* Sticky Sub-Navigation */}
       <div className="sticky top-[56px] z-30 bg-[var(--veda-surface)]/95 backdrop-blur-md border-b border-[#E3D3B3] px-4 sm:px-6 py-2 overflow-x-auto scrollbar-none touch-pan-x">
-        <div className="max-w-[1200px] mx-auto flex items-center gap-2 text-xs font-semibold">
-          {[
-            { id: "overview", en: "Overview", hi: "अवलोकन" },
-            ...(!isMantraStotraBranchCategory
-              ? [{ id: "structure", en: "Structure", hi: "संरचना" }]
-              : []),
-            ...((totalMantraSectionCount > 0 || isMantraStotraBranchCategory)
-              ? [
-                  {
-                    id: "key-mantras",
-                    en: isMantraStotraBranchCategory ? "Branch Items" : "Key Mantras",
-                    hi: isMantraStotraBranchCategory ? "शाखा के पाठ" : "प्रमुख मंत्र",
-                  },
-                ]
-              : []),
-            ...(allAvailableTexts.length > 0
-              ? [{ id: "browse-texts", en: "Browse Texts", hi: "ग्रंथ देखें" }]
-              : []),
-            ...((subjectData.rishis || subjectData.devatas || subjectData.deities)
-              ? [{ id: "rishi-&-devata", en: "Rishi & Devata", hi: "ऋषि एवं देवता" }]
-              : []),
-            ...(subjectData.articles
-              ? [{ id: "articles", en: "Articles", hi: "आलेख" }]
-              : []),
-            ...(allRelatedGranthas.length > 0
-              ? [{ id: "related-grantha", en: "Related Grantha", hi: "संबंधित ग्रंथ" }]
-              : []),
-          ].map((tab) => (
+        <div aria-label={isHindi ? "विषय" : "Sections"} role={usePanels ? "tablist" : "navigation"} className="max-w-[1200px] mx-auto flex items-center gap-2 text-xs font-semibold">
+          {tabs.map((tab) => (
             <a
               key={tab.id}
               href={`#${tab.id}`}
+              id={`subject-tab-${tab.id}`}
+              role={usePanels ? "tab" : undefined}
+              aria-controls={usePanels && activeTab === tab.id ? tab.id : undefined}
+              aria-selected={usePanels ? activeTab === tab.id : undefined}
+              tabIndex={usePanels && activeTab !== tab.id ? -1 : 0}
+              onClick={() => { if (usePanels) setAnchor(tab.id); }}
+              onKeyDown={(event) => {
+                if (!usePanels) return;
+                const index = tabs.indexOf(tab);
+                const offsets = { ArrowLeft: -1, ArrowRight: 1, Home: -index, End: tabs.length - index - 1 };
+                if (!Object.hasOwn(offsets, event.key)) return;
+                event.preventDefault();
+                const next = tabs[(index + offsets[event.key] + tabs.length) % tabs.length];
+                const link = document.getElementById("subject-tab-" + next.id);
+                link.focus();
+                link.click();
+              }}
               className={`min-h-[38px] px-3.5 py-1.5 rounded-lg whitespace-nowrap transition-colors flex items-center justify-center ${
-                tab.id === "key-mantras"
+                (usePanels ? activeTab === tab.id : tab.id === "key-mantras")
                   ? "text-white bg-[var(--veda-red-800)] font-bold border border-[var(--veda-red-800)] inline-flex items-center gap-1.5"
                   : "text-[#6B5A4A] hover:text-[var(--veda-red-800)] hover:bg-[var(--veda-cream-100)]"
               }`}
@@ -1769,17 +1804,19 @@ export default function SubjectDetailPage({
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-8 space-y-6 sm:space-y-10">
         {/* 6. Overview (Section 6) */}
-        <section
+        {showPanel("overview") && (
+        <section {...panelProps("overview")}
           id="overview"
           className="bg-[var(--veda-surface)] px-3.5 sm:px-8 py-5 sm:py-8 rounded-xl sm:rounded-2xl border border-[#E3D3B3] shadow-xs"
         >
           <h2 className="font-serif text-2xl font-bold text-[var(--veda-ink-900)] mb-3">
             {isHindi ? `${subjectData.name} के बारे में` : `About ${subjectData.enName || subjectData.name}`}
           </h2>
-          <p className="text-sm text-[#6B5A4A] font-devanagari leading-relaxed">
+          <ReadingIntro lines={4} className="text-sm text-[#6B5A4A] font-devanagari leading-relaxed">
             {isHindi ? subjectData.overviewText : (subjectData.enOverviewText || subjectData.overviewText)}
-          </p>
+          </ReadingIntro>
         </section>
+        )}
 
         {/* 7. Explore Structure & Shakhas (Section 7) */}
         {isVedaHierarchyCategory && currentVedaNode ? (
@@ -2090,8 +2127,8 @@ export default function SubjectDetailPage({
             )}
           </section>
         ) : (
-          subjectData.structureCards && (
-            <section id="structure">
+          showPanel("structure") && subjectData.structureCards && (
+            <section {...panelProps("structure")} id="structure">
               <h2 className="font-serif text-2xl font-bold text-[var(--veda-ink-900)] mb-4">
                 {isHindi ? `${subjectData.name} की संरचना एवं मुख्य विभाजन` : `Structure and main divisions of ${subjectData.enName || subjectData.name}`}
               </h2>
@@ -2140,8 +2177,8 @@ export default function SubjectDetailPage({
           )
         )}
 
-        {scriptureReader && (
-          <section id="scripture-reader" className="scroll-mt-24">
+        {showPanel("scripture-reader") && scriptureReader && (
+          <section {...panelProps("scripture-reader")} id="scripture-reader" className="scroll-mt-24">
             {(() => {
               const totalVerses = scriptureReader.chapters.reduce(
                 (sum, ch) => sum + ch.items.length,
@@ -2200,8 +2237,8 @@ export default function SubjectDetailPage({
         )}
 
         {/* 7. Key Mantras, Stotras & Branch Items (प्रमुख मंत्र व स्तोत्र) */}
-        {(totalMantraSectionCount > 0 || isMantraStotraBranchCategory) && (
-          <section id="key-mantras" className="scroll-mt-24 space-y-6">
+        {showPanel("key-mantras") && (totalMantraSectionCount > 0 || isMantraStotraBranchCategory) && (
+          <section {...panelProps("key-mantras")} id="key-mantras" className="scroll-mt-24 space-y-6">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div>
                 <div className="flex items-center gap-2 mb-1">
@@ -2473,8 +2510,8 @@ export default function SubjectDetailPage({
         )}
 
         {/* 8. Browse Texts (Section 8) */}
-        {allAvailableTexts.length > 0 && (
-          <section id="browse-texts">
+        {showPanel("browse-texts") && allAvailableTexts.length > 0 && (
+          <section {...panelProps("browse-texts")} id="browse-texts">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
               <div>
                 <h2 className="font-serif text-2xl font-bold text-[var(--veda-ink-900)]">
@@ -2556,8 +2593,8 @@ export default function SubjectDetailPage({
         )}
 
         {/* 10. Rishi & Devata (Section 10) */}
-        {(subjectData.rishis || subjectData.devatas || subjectData.deities) && (
-          <section
+        {showPanel("rishi-&-devata") && (subjectData.rishis || subjectData.devatas || subjectData.deities) && (
+          <section {...panelProps("rishi-&-devata")}
             id="rishi-&-devata"
             className="grid grid-cols-1 md:grid-cols-2 gap-6"
           >
@@ -2634,8 +2671,8 @@ export default function SubjectDetailPage({
         )}
 
         {/* 13. Articles (Section 13) */}
-        {subjectData.articles && (
-          <section id="articles">
+        {showPanel("articles") && subjectData.articles && (
+          <section {...panelProps("articles")} id="articles">
             <h2 className="font-serif text-2xl font-bold text-[var(--veda-ink-900)] mb-4">
               {isHindi ? `${subjectData.name} के विषय में आलेख` : `Learn More About ${subjectData.enName || subjectData.name}`}
             </h2>
@@ -2667,8 +2704,8 @@ export default function SubjectDetailPage({
         )}
 
         {/* 14. Related Grantha (Section 14) */}
-        {allRelatedGranthas.length > 0 && (
-          <section
+        {showPanel("related-grantha") && allRelatedGranthas.length > 0 && (
+          <section {...panelProps("related-grantha")}
             id="related-grantha"
             className="bg-[var(--veda-surface)] px-3 sm:px-8 py-5 sm:py-8 rounded-xl sm:rounded-2xl border border-[#E3D3B3] shadow-xs"
           >

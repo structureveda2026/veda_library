@@ -1,3 +1,4 @@
+import { ReadingIntro } from "../common/ResponsiveReading.jsx";
 import React, { useState, useMemo } from "react";
 import { useNavigate, Link, useParams } from "react-router-dom";
 import SEO from "../../components/common/SEO.jsx";
@@ -45,6 +46,7 @@ export default function CollectionsPage({ onSelectArticle }) {
   const { isHindi } = useLanguage();
 
   const [activeTab, setActiveTab] = useState("all");
+  const [showAll, setShowAll] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
   const [copiedNotification, setCopiedNotification] = useState(false);
   const [itemSearchQuery, setItemSearchQuery] = useState("");
@@ -109,7 +111,7 @@ export default function CollectionsPage({ onSelectArticle }) {
     return (
       <div className="bg-[var(--veda-cream-100)] min-h-screen text-[var(--veda-ink-900)]">
         {/* Deep Dive Header Banner */}
-        <div className="relative bg-[var(--veda-cream-100)] text-[var(--veda-ink-900)] py-8 sm:py-10 md:py-12 px-4 sm:px-6 lg:px-8 border-b border-[#E3D3B3] overflow-hidden shadow-sm">
+        <div className="reading-hero relative bg-[var(--veda-cream-100)] text-[var(--veda-ink-900)] py-8 sm:py-10 md:py-12 px-4 sm:px-6 lg:px-8 border-b border-[#E3D3B3] overflow-hidden shadow-sm">
           <div className="absolute inset-0 z-0">
             <img
               src={currentCollection.image}
@@ -468,11 +470,11 @@ export default function CollectionsPage({ onSelectArticle }) {
           <h1 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-[var(--veda-red-800)] mb-2 leading-tight ">
             {isHindi ? "विशिष्ट ज्ञान संग्रह" : "Knowledge Collections"}
           </h1>
-          <p className="text-[14px] sm:text-base text-[var(--veda-ink-700)] font-devanagari max-w-3xl leading-relaxed mb-6">
+          <ReadingIntro className="text-[14px] sm:text-base text-[var(--veda-ink-700)] font-devanagari max-w-3xl leading-relaxed mb-6">
             {isHindi
               ? "इस समय पुस्तकालय में सर्वाधिक अध्ययन किए जा रहे प्रमुख वैदिक, मंत्र, पूजा, यज्ञ, संस्कार, दर्शन एवं इतिहास संग्रह।"
               : "Popular collections across Vedic texts, mantras, rituals, and philosophy."}
-          </p>
+          </ReadingIntro>
 
           {/* Search Bar inside Collections */}
           <div className="max-w-xl relative">
@@ -534,12 +536,12 @@ export default function CollectionsPage({ onSelectArticle }) {
         </div>
 
         {/* Collections Cards Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7">
-          {filteredCollections.map((col) => (
+        <div className="collection-grid grid grid-cols-2 lg:grid-cols-3 gap-3 md:gap-7">
+          {filteredCollections.map((col, index) => (
             <div role="button" tabIndex={0} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); e.currentTarget.click(); } }}
               key={col.id}
               onClick={() => navigate(`/library/collections/${col.slug}`)}
-              className="group flex flex-col bg-[var(--veda-surface)] rounded-2xl border border-[#E3D3B3] shadow-xs hover:shadow-sm hover:border-[var(--veda-gold-500)] hover:-translate-y-0.5 transition-[color,background-color,border-color,box-shadow,transform] duration-300 overflow-hidden cursor-pointer"
+              className={`group ${index >= 6 && !showAll ? "hidden md:flex" : "flex"} flex-col bg-[var(--veda-surface)] rounded-2xl border border-[#E3D3B3] shadow-xs hover:shadow-sm hover:border-[var(--veda-gold-500)] hover:-translate-y-0.5 transition-[color,background-color,border-color,box-shadow,transform] duration-300 overflow-hidden cursor-pointer`}
             >
               {/* 16:9 Thumbnail Image */}
               <div className="relative aspect-16/10 overflow-hidden bg-stone-900">
@@ -617,6 +619,12 @@ export default function CollectionsPage({ onSelectArticle }) {
             </div>
           ))}
         </div>
+        {filteredCollections.length > 6 && (
+          <button type="button" aria-expanded={showAll} onClick={() => setShowAll(!showAll)}
+            className="reading-toggle md:hidden">
+            {showAll ? (isHindi ? "कम दिखाएँ" : "Show less") : (isHindi ? "और दिखाएँ" : "Show more")}
+          </button>
+        )}
       </div>
     </div>
   );

@@ -1304,7 +1304,7 @@ ${mantra.hinglishTranslation || ""}
       )}
 
       {/* HERO — matching Reference Image 3 Middle-Right (Rigveda 1.1 Agni Sukta) */}
-      <header className="relative overflow-hidden bg-[#FBEFD5] border-b border-[#E3D3B3]">
+      <header className="reading-hero relative overflow-hidden bg-[#FBEFD5] border-b border-[#E3D3B3]">
         <div className="absolute inset-y-0 right-0 w-full md:w-[58%]" aria-hidden="true">
           <img src={heroImage} alt="" className="h-full w-full object-cover object-center" />
           <div className="hidden md:block absolute inset-0 bg-[linear-gradient(90deg,#FBEFD5_0%,rgba(251,239,213,0.9)_18%,rgba(251,239,213,0)_42%)]" />

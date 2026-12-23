@@ -255,7 +255,7 @@ export default function BhagavataChapterDetailPage() {
       </div>
 
       {/* 2. Sacred Luminous Hero Banner */}
-      <section className="relative overflow-hidden bg-[#170e07] text-white border-b border-amber-900/60 py-6 sm:py-8 lg:py-10 px-3.5 sm:px-6 lg:px-8 shadow-xl">
+      <section className="reading-hero relative overflow-hidden bg-[#170e07] text-white border-b border-amber-900/60 py-6 sm:py-8 lg:py-10 px-3.5 sm:px-6 lg:px-8 shadow-xl">
         <div className="absolute inset-0 z-0">
           <img
             src={bannerTempleGhat}

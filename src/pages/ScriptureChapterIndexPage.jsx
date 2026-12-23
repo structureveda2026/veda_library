@@ -118,7 +118,7 @@ export default function ScriptureChapterIndexPage() {
       </div>
 
       {/* 2. Sacred Luminous Hero Banner */}
-      <section className="relative overflow-hidden bg-[var(--veda-cream-100)] text-[var(--veda-ink-900)] border-b border-[#E3D3B3] py-6 sm:py-8 lg:py-10 px-3.5 sm:px-6 lg:px-8 shadow-sm">
+      <section className="reading-hero relative overflow-hidden bg-[var(--veda-cream-100)] text-[var(--veda-ink-900)] border-b border-[#E3D3B3] py-6 sm:py-8 lg:py-10 px-3.5 sm:px-6 lg:px-8 shadow-sm">
         <div className="absolute inset-0 z-0">
           <img
             src={bannerTempleGhat}

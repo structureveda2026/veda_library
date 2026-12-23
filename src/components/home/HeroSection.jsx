@@ -1,3 +1,4 @@
+import { ReadingIntro } from "../common/ResponsiveReading.jsx";
 import React, { useState, useRef, useEffect, useMemo } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { Search, X, ArrowRight, BookOpen, Sparkles, Scroll } from "lucide-react";
@@ -179,7 +180,7 @@ export default function HeroSection() {
   return (
     <section
       id="hero-section"
-      className="relative bg-[var(--veda-cream-100)] border-b border-[var(--veda-cream-300)] overflow-visible"
+      className="reading-hero relative bg-[var(--veda-cream-100)] border-b border-[var(--veda-cream-300)] overflow-visible"
     >
       {/* Background Sage & Kashi Ghat Illustration */}
       <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none bg-[var(--veda-cream-200)]">
@@ -236,9 +237,9 @@ export default function HeroSection() {
             <span className="hidden sm:block flex-1 h-[1px] bg-gradient-to-l from-transparent to-[var(--veda-gold-500)]" />
           </div>
 
-          <p className="mt-1.5 sm:mt-0 text-[13.5px] sm:text-[14px] font-medium text-white/95 md:text-[var(--veda-ink-700)] drop-shadow-[0_1px_3px_rgba(0,0,0,0.6)] md:drop-shadow-none leading-snug sm:leading-relaxed max-w-[340px] sm:max-w-[420px]">
+          <ReadingIntro className="mt-1.5 sm:mt-0 text-[13.5px] sm:text-[14px] font-medium text-white/95 md:text-[var(--veda-ink-700)] drop-shadow-[0_1px_3px_rgba(0,0,0,0.6)] md:drop-shadow-none leading-snug sm:leading-relaxed max-w-[340px] sm:max-w-[420px]">
             {t("home.heroDesc")}
-          </p>
+          </ReadingIntro>
 
           {/* Inline Live Search Bar + Instant Results Dropdown (hidden on mobile; navbar has search icon) */}
           <div ref={containerRef} className="hidden sm:block relative mt-3 w-full max-w-[460px] text-left">
