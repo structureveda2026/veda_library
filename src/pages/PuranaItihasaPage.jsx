@@ -593,7 +593,7 @@ export default function PuranaItihasaPage({ onOpenSearch }) {
             </div>
 
             {/* Bento Epistemology Highlights */}
-            <div className="phone-rail grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div className="phone-rail grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
               <div className="bg-[var(--veda-surface)] border border-[#E3D3B3] hover:border-[var(--veda-gold-500)] rounded-2xl p-5 shadow-xs hover:shadow-md transition-[color,background-color,border-color,box-shadow,transform]">
                 <div className="flex items-center gap-2 text-[var(--veda-ink-900)] font-bold text-sm mb-2">
                   <Crown className="w-4 h-4 text-[var(--veda-gold-500)]" />
@@ -645,7 +645,7 @@ export default function PuranaItihasaPage({ onOpenSearch }) {
                 return (
                   <article key={p.id}
                     className={`bg-[var(--veda-surface)] rounded-2xl border border-[#E3D3B3] hover:border-[var(--veda-gold-500)] shadow-2xs hover:shadow-lg hover:-translate-y-1 transition-[color,background-color,border-color,box-shadow,transform] duration-300 p-3 sm:p-6 ${
-                      idx >= 6 && !showAllPuranas ? "hidden md:flex" : "flex"
+                      idx >= 6 && !showAllPuranas ? "hidden lg:flex" : "flex"
                     } flex-col justify-between group relative overflow-hidden cursor-pointer ${
                       isFeaturedBhagavata ? "md:col-span-2 lg:col-span-2 border-[var(--veda-gold-500)] ring-1 ring-[var(--veda-gold-500)]/30" : ""
                     }`}
@@ -783,7 +783,7 @@ export default function PuranaItihasaPage({ onOpenSearch }) {
             </div>
 
             {filteredPuranas.length > 6 && (
-              <div className="md:hidden flex justify-center pt-2">
+              <div className="lg:hidden flex justify-center pt-2">
                 <button
                   type="button"
                   onClick={() => setShowAllPuranas((prev) => !prev)}

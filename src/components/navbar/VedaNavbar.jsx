@@ -254,7 +254,7 @@ export default function VedaNavbar({ onOpenSearch }) {
                 type="button"
                 onClick={() => setLanguage("hi")}
                 aria-pressed={isHindi}
-                className={`min-h-[36px] px-3 py-1 rounded-[6px] text-[13px] font-bold transition-[color,background-color,border-color,box-shadow,transform] cursor-pointer ${
+                className={`min-h-[44px] min-w-[44px] px-3 py-1 rounded-[6px] text-[13px] font-bold transition-[color,background-color,border-color,box-shadow,transform] cursor-pointer ${
                   isHindi
                     ? "bg-[var(--veda-red-800)] text-white shadow-xs ring-1 ring-[var(--veda-gold-500)]"
                     : "text-[var(--veda-ink-500)] hover:text-[var(--veda-red-800)]"
@@ -267,7 +267,7 @@ export default function VedaNavbar({ onOpenSearch }) {
                 type="button"
                 onClick={() => setLanguage("en")}
                 aria-pressed={isEnglish}
-                className={`min-h-[36px] px-3 py-1 rounded-[6px] text-[13px] font-bold transition-[color,background-color,border-color,box-shadow,transform] cursor-pointer ${
+                className={`min-h-[44px] min-w-[44px] px-3 py-1 rounded-[6px] text-[13px] font-bold transition-[color,background-color,border-color,box-shadow,transform] cursor-pointer ${
                   isEnglish
                     ? "bg-[var(--veda-red-800)] text-white shadow-xs ring-1 ring-[var(--veda-gold-500)]"
                     : "text-[var(--veda-ink-500)] hover:text-[var(--veda-red-800)]"
@@ -316,7 +316,7 @@ export default function VedaNavbar({ onOpenSearch }) {
                 type="button"
                 onClick={() => setLanguage("hi")}
                 aria-pressed={isHindi}
-                className={`min-h-[36px] px-3 py-1 rounded-md text-[13px] font-bold cursor-pointer ${
+                className={`min-h-[44px] min-w-[44px] px-3 py-1 rounded-md text-[13px] font-bold cursor-pointer ${
                   isHindi ? "bg-[var(--veda-red-800)] text-white ring-1 ring-[var(--veda-gold-500)]" : "text-[var(--veda-ink-500)]"
                 }`}
               >
@@ -326,7 +326,7 @@ export default function VedaNavbar({ onOpenSearch }) {
                 type="button"
                 onClick={() => setLanguage("en")}
                 aria-pressed={isEnglish}
-                className={`min-h-[36px] px-3 py-1 rounded-md text-[13px] font-bold cursor-pointer ${
+                className={`min-h-[44px] min-w-[44px] px-3 py-1 rounded-md text-[13px] font-bold cursor-pointer ${
                   isEnglish ? "bg-[var(--veda-red-800)] text-white ring-1 ring-[var(--veda-gold-500)]" : "text-[var(--veda-ink-500)]"
                 }`}
               >

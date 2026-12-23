@@ -409,7 +409,7 @@ export default function KnowledgePage({ onNavigateHome }) {
                 className="bg-[var(--veda-surface)] px-2.5 sm:px-6 py-2.5 sm:py-5 rounded-xl sm:rounded-2xl border border-[#E3D3B3] shadow-xs space-y-4"
               >
                 {/* Branch Header */}
-                <div className={`flex flex-col sm:flex-row sm:items-center justify-between gap-2 ${isMobileOpen ? "pb-3 sm:pb-4 border-b border-[#E3D3B3]" : "sm:pb-4 sm:border-b sm:border-[#E3D3B3]"}`}>
+                <div className={`flex flex-col lg:flex-row lg:items-center justify-between gap-2 ${isMobileOpen ? "pb-3 sm:pb-4 border-b border-[#E3D3B3]" : "sm:pb-4 sm:border-b sm:border-[#E3D3B3]"}`}>
                   <div className="flex items-start justify-between gap-3 w-full sm:w-auto">
                     <div>
                       <div className="flex items-center gap-2 mb-1">
@@ -437,7 +437,7 @@ export default function KnowledgePage({ onNavigateHome }) {
                       }
                       aria-expanded={isMobileOpen}
                       aria-label={isMobileOpen ? (isHindi ? "बंद करें" : "Collapse section") : (isHindi ? "खोलें" : "Expand section")}
-                      className="sm:hidden min-h-[44px] min-w-[44px] inline-flex items-center justify-center rounded-xl bg-[var(--veda-cream-150)] border border-[#E3D3B3] text-[var(--veda-red-800)] shrink-0 cursor-pointer"
+                      className="lg:hidden min-h-[44px] min-w-[44px] inline-flex items-center justify-center rounded-xl bg-[var(--veda-cream-150)] border border-[#E3D3B3] text-[var(--veda-red-800)] shrink-0 cursor-pointer"
                     >
                       <ChevronDown
                         className={`w-5 h-5 transition-transform duration-200 ${
@@ -448,7 +448,7 @@ export default function KnowledgePage({ onNavigateHome }) {
                   </div>
 
                   {subItemList && subItemList.length > 0 && (
-                    <div className={`${isMobileOpen ? "flex" : "hidden sm:flex"} flex-wrap gap-1.5 self-start sm:self-auto`}>
+                    <div className={`${isMobileOpen ? "flex" : "hidden lg:flex"} flex-wrap gap-1.5 self-start sm:self-auto`}>
                       {subItemList.slice(0, 4).map((sub, idx) => (
                         <span
                           key={idx}
@@ -462,7 +462,7 @@ export default function KnowledgePage({ onNavigateHome }) {
                 </div>
 
                 {/* Cards Grid + Related Tags */}
-                <div className={isMobileOpen ? "block space-y-4" : "hidden sm:block sm:space-y-4"}>
+                <div className={isMobileOpen ? "block space-y-4" : "hidden lg:block lg:space-y-4"}>
                   <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 sm:gap-5">
                     {branch.cards.map((card, cardIdx) => {
                       const IconComponent = SACRED_ICON_MAP[card.icon];
@@ -475,7 +475,7 @@ export default function KnowledgePage({ onNavigateHome }) {
                           key={card.id}
                           onClick={() => handleCardClick(card.id)}
                           className={`group p-3.5 sm:p-5 rounded-xl sm:rounded-2xl bg-[var(--veda-surface)] border border-[#E3D3B3] hover:border-[var(--veda-gold-500)] shadow-xs hover:shadow-sm hover:-translate-y-0.5 transition-[color,background-color,border-color,box-shadow,transform] duration-300 ${
-                            cardIdx >= 4 && !isCardsExpanded ? "hidden sm:flex" : "flex"
+                            cardIdx >= 4 && !isCardsExpanded ? "hidden lg:flex" : "flex"
                           } items-start gap-3 sm:gap-3.5 cursor-pointer`}
                         >
                         {/* Pastel Circle Icon Badge */}
@@ -517,7 +517,7 @@ export default function KnowledgePage({ onNavigateHome }) {
                   </div>
 
                   {branch.cards.length > 4 && (
-                    <div className="sm:hidden flex justify-center pt-1">
+                    <div className="lg:hidden flex justify-center pt-1">
                       <button
                         type="button"
                         onClick={() =>
