@@ -5,6 +5,45 @@ import SEO from "../components/common/SEO.jsx";
 import Breadcrumb from "../components/library/Breadcrumb.jsx";
 import { useLanguage } from "../context/LanguageContext.jsx";
 
+import { ALL_VEDIC_MANTRAS } from "../data/vedicMantrasData.js";
+
+const deityTags = {
+  agni: /अग्नि|\bagni\b/i,
+  indra: /इन्द्र|इंद्र|\bindra\b/i,
+  varuna: /वरुण|\bvaruna\b/i,
+  surya: /सूर्य|सविता|\b(surya|savitur)\b/i,
+};
+
+function RelatedMantras({ slug, isHindi }) {
+  const tag = Object.hasOwn(deityTags, slug) ? deityTags[slug] : null;
+  const matches = ALL_VEDIC_MANTRAS.filter((item) => tag?.test(item.devata));
+  return (
+    <section className="mt-6">
+      <h2 className="font-serif text-xl font-bold text-[var(--veda-red-800)]">
+        {isHindi ? "संबंधित मंत्र और सूक्त" : "Related mantras and suktas"}
+      </h2>
+      {matches.length ? (
+        <ul className="mt-3 divide-y divide-[var(--veda-cream-300)]">
+          {matches.map((item) => (
+            <li key={item.id}>
+              <Link className="block py-3 hover:underline" to={`/library/mantra-stotra/${item.id}`}>
+                <strong>{item.textName}</strong> · {item.sectionRef || item.mantraNumber}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p className="mt-2">
+          {isHindi ? "कोई संबंधित पाठ नहीं मिला। " : "No related texts found. "}
+          <Link className="underline" to="/library/veda/rigveda">{isHindi ? "ऋग्वेद" : "Rigveda"}</Link>
+          {" · "}
+          <Link className="underline" to="/search">{isHindi ? "खोजें" : "Search"}</Link>
+        </p>
+      )}
+    </section>
+  );
+}
+
 const SECTION_CONTENT = {
   brahmana: {
     titleHi: "ब्राह्मण ग्रंथ (Brahmana Texts)",
@@ -58,7 +97,7 @@ const DEVATA_CONTENT = {
   agni: { hi: "अग्नि देव (Agni Devata)", en: "Agni Devata", descHi: "यज्ञ के पुरोहित, ऋग्वेद के प्रथम सूक्त के देवता एवं दिव्य संदेशवाहक।", descEn: "Presiding deity of sacred fire, priest of the yajna, and Rigveda 1.1.", mantraPath: "/library/veda/rigveda" },
   indra: { hi: "इन्द्र देव (Indra Devata)", en: "Indra Devata", descHi: "ऋग्वेद में सर्वाधिक स्तुत देव, वज्रधर एवं प्राणात्मक ओज के प्रतीक।", descEn: "Most frequently invoked Rigvedic deity of strength, rain, and cosmic vitality.", mantraPath: "/library/veda/rigveda" },
   varuna: { hi: "वरुण देव (Varuna Devata)", en: "Varuna Devata", descHi: "ऋत (ब्रह्माण्डीय नियम), सत्य एवं जल के अधिष्ठाता देव।", descEn: "Guardian of Rta (cosmic order), truth, and the celestial waters.", mantraPath: "/library/mantra" },
-  surya: { hi: "सूर्य / सविता देव (Surya Devata)", en: "Surya / Savitur Devata", descHi: "गायत्री महामंत्र के देवता, प्रकाश, ज्ञान और प्राण-ऊर्जा के स्रोत।", descEn: "Presiding deity of the Gayatri Mahamantra, solar radiance, and illumination.", mantraPath: "/mantra/gayatri" },
+  surya: { hi: "सूर्य / सविता देव (Surya Devata)", en: "Surya / Savitur Devata", descHi: "गायत्री महामंत्र के देवता, प्रकाश, ज्ञान और प्राण-ऊर्जा के स्रोत।", descEn: "Presiding deity of the Gayatri Mahamantra, solar radiance, and illumination.", mantraPath: "/library/mantra-stotra/gayatri-maha-mantra" },
 };
 
 export default function VedicTextSectionStubPage({ sectionKey }) {
@@ -66,7 +105,11 @@ export default function VedicTextSectionStubPage({ sectionKey }) {
   const { isHindi } = useLanguage();
 
   const isDevata = sectionKey === "devata";
-  const devata = isDevata ? DEVATA_CONTENT[slug] || DEVATA_CONTENT.agni : null;
+  const devata = isDevata ? Object.hasOwn(DEVATA_CONTENT, slug) ? DEVATA_CONTENT[slug] : {
+    hi: "देवता का विवरण उपलब्ध नहीं है",
+    en: "Devata details unavailable",
+    mantraPath: "/library/veda/rigveda",
+  } : null;
   const section = !isDevata ? SECTION_CONTENT[sectionKey] || SECTION_CONTENT.brahmana : null;
 
   const pageTitle = isDevata
@@ -112,7 +155,7 @@ export default function VedicTextSectionStubPage({ sectionKey }) {
                 className="inline-flex items-center gap-2 min-h-[44px] px-5 py-2 rounded-full bg-[var(--veda-red-800)] hover:bg-[var(--veda-red-900)] text-white text-[14px] font-semibold transition-colors"
               >
                 <BookOpen className="w-4 h-4" />
-                <span>{isHindi ? "संबंधित मंत्र पढ़ें" : "Read Related Mantras"}</span>
+                <span>{isHindi ? "संबंधित पाठ देखें" : "Browse related texts"}</span>
                 <ArrowRight className="w-4 h-4" />
               </Link>
               <Link
@@ -148,6 +191,7 @@ export default function VedicTextSectionStubPage({ sectionKey }) {
             </div>
           )}
         </div>
+        {isDevata && <RelatedMantras slug={slug} isHindi={isHindi} />}
       </div>
     </div>
   );

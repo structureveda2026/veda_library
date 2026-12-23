@@ -105,11 +105,17 @@ const MANTRA_FRIENDLY_SLUGS = {
   mrityunjaya: "maha-mrityunjaya-mantra",
   "gayatri-mantra": "gayatri-maha-mantra",
   gayatri: "gayatri-maha-mantra",
+  "sri-sukta": "shri-suktam",
+  "shri-sukta": "shri-suktam",
+  "sri-suktam": "shri-suktam",
+  "purusha-sukta": "purusha-suktam",
+  "shiv-tandav": "shiva-tandava-stotram",
+  "shanti-path": "vs-36-17",
 };
 
 export function LibraryMantraSlugRoute({ onOpenSearch }) {
-  const { slug } = useParams();
-  const key = String(slug || "").trim().toLowerCase();
+  const { slug, mantraId } = useParams();
+  const key = String(slug || mantraId || "").trim().toLowerCase();
   // Friendly names that have a full Mantra & Stotra page should open it.
   const friendlyTarget = MANTRA_FRIENDLY_SLUGS[key];
   if (friendlyTarget) {
@@ -120,6 +126,13 @@ export function LibraryMantraSlugRoute({ onOpenSearch }) {
   const isStotraEntry = MANTRAS_STOTRAS_LIST.some(
     (m) => String(m.slug || "").toLowerCase() === key || String(m.id || "").toLowerCase() === key
   );
+  if (mantraId) {
+    const record = getVedicMantraById(mantraId);
+    if (isStotraEntry || (record && record.id !== mantraId)) {
+      return <Navigate replace to={`/library/mantra-stotra/${isStotraEntry ? key : record.id}`} />;
+    }
+    return <MantraReaderPage onOpenSearch={onOpenSearch} />;
+  }
   if (!isStotraEntry && getVedicMantraById(slug)) {
     return <MantraReaderPage onOpenSearch={onOpenSearch} />;
   }

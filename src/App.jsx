@@ -1,5 +1,5 @@
 import React, { useState, useEffect, Suspense, lazy } from "react";
-import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
+import { BrowserRouter, Navigate, Routes, Route, useLocation } from "react-router-dom";
 import VedaNavbar from "./components/navbar/VedaNavbar.jsx";
 import GlobalLoading from "./components/common/GlobalLoading.jsx";
 import LanguageBanner from "./components/common/LanguageBanner.jsx";
@@ -224,6 +224,7 @@ function MainLayout() {
 
           {/* 4. Text / Grantha Detail: Route: /texts/{text-slug} */}
           <Route path="/texts/charaka-samhita" element={<VedicTextSectionStubPage sectionKey="charaka-samhita" />} />
+          <Route path="/texts/bhagavad-gita" element={<Navigate replace to="/read/bhagavad-gita" />} />
           <Route path="/texts/:article" element={<ArticleDetailPage />} />
           <Route path="/texts/:subject/:article" element={<ArticleDetailPage />} />
           <Route path="/texts/:category/:subject/:article" element={<ArticleDetailPage />} />
@@ -248,11 +249,11 @@ function MainLayout() {
           <Route path="/library/suktis/:slug" element={<MantraStotraDetailPage />} />
           <Route
             path="/mantras/:mantraId"
-            element={<MantraReaderPage onOpenSearch={() => setIsSearchOpen(true)} />}
+            element={<LibraryMantraSlugRoute onOpenSearch={() => setIsSearchOpen(true)} />}
           />
           <Route
             path="/mantra/:mantraId"
-            element={<MantraReaderPage onOpenSearch={() => setIsSearchOpen(true)} />}
+            element={<LibraryMantraSlugRoute onOpenSearch={() => setIsSearchOpen(true)} />}
           />
 
           {/* 7. Stotram Detail: Route: /stotram/{stotram-slug} */}

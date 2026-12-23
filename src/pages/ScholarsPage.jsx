@@ -261,6 +261,11 @@ const SCHOLARS_DIRECTORY = [
   }
 ];
 
+function scholarName(scholar, isHindi) {
+  if (isHindi) return scholar.name;
+  return scholar.name.match(/\(([^)]+)\)$/)?.[1] || scholar.name;
+}
+
 export default function ScholarsPage() {
   const { scholarSlug } = useParams();
   const navigate = useNavigate();
@@ -323,7 +328,7 @@ export default function ScholarsPage() {
             label: isHindi ? "विद्वान मंडल" : "Scholars Dossier",
             path: selectedScholar ? "/scholars" : undefined,
           },
-          ...(selectedScholar ? [{ label: selectedScholar.name }] : []),
+          ...(selectedScholar ? [{ label: scholarName(selectedScholar, isHindi) }] : []),
         ]}
       />
 
@@ -348,7 +353,7 @@ export default function ScholarsPage() {
 
             <h1 className="font-serif text-[26px] sm:text-[40px] font-bold tracking-tight text-[var(--veda-cream-50)] md:text-[var(--veda-red-800)] drop-shadow-[0_2px_6px_rgba(0,0,0,0.55)] md:drop-shadow-none leading-[1.2] md:leading-[1.1]">
               {selectedScholar
-                ? selectedScholar.name
+                ? scholarName(selectedScholar, isHindi)
                 : isHindi
                 ? "वैदिक विद्वान, टीकाकार एवं संपादक मंडल"
                 : "Scholars and commentators"}
@@ -356,7 +361,7 @@ export default function ScholarsPage() {
 
             <p className="font-devanagari text-[13.5px] sm:text-[16.5px] text-white/95 md:text-[var(--veda-ink-700)] drop-shadow-[0_1px_3px_rgba(0,0,0,0.6)] md:drop-shadow-none leading-snug md:leading-relaxed">
               {selectedScholar
-                ? selectedScholar.title
+                ? <>{!isHindi && <span className="block" lang="hi">{selectedScholar.name.split(" (")[0]}</span>}{selectedScholar.title}</>
                 : isHindi
                 ? "सायणाचार्य से शंकराचार्य तक, सनातन ज्ञान परंपरा के आधिकारिक संरक्षकों और भाष्यकारों की प्रामाणिक जीवनी व ग्रंथ-सम्पदा।"
                 : "The rishis, acharyas and commentators whose work this library draws on — who they were and what they wrote."}
@@ -427,15 +432,6 @@ export default function ScholarsPage() {
 
               {/* Scholar Main Details & Timeline */}
               <div className="md:col-span-2 space-y-6">
-                <div>
-                  <h2 className="font-serif text-2xl sm:text-3xl font-bold text-[var(--veda-ink-900)]">
-                    {selectedScholar.name}
-                  </h2>
-                  <p className="text-sm font-semibold text-[#8A5A00] mt-1">
-                    {selectedScholar.title}
-                  </p>
-                </div>
-
                 {/* Bio */}
                 <div className="space-y-2">
                   <h3 className="font-serif text-base font-bold text-[var(--veda-ink-900)]">
@@ -516,18 +512,19 @@ export default function ScholarsPage() {
                       {s.monogram || s.name.charAt(0)}
                     </div>
                     <h3 className="mt-3 font-serif text-[18px] font-bold text-[var(--veda-red-800)] leading-snug">
-                      {s.name}
+                      {scholarName(s, isHindi)}
                     </h3>
+                    {!isHindi && <span lang="hi">{s.name.split(" (")[0]}</span>}
                     <p className="mt-1 text-[13px] font-medium text-[#6B5A4A] line-clamp-2">
                       {s.badge}
                     </p>
-                    <p className="mt-2 text-[12.5px] text-[var(--veda-ink-700)] font-devanagari line-clamp-2 leading-relaxed">
+                    <p className="mt-2 text-[12.5px] text-[var(--veda-ink-700)] font-devanagari line-clamp-3 leading-relaxed">
                       {s.bio}
                     </p>
                   </div>
 
                   <span className="mt-4 inline-flex items-center gap-1.5 px-4 py-1.5 rounded-[8px] border border-[#E3D3B3] bg-[var(--veda-cream-150)] group-hover:bg-[var(--veda-red-800)] group-hover:border-[var(--veda-red-800)] group-hover:text-white text-[13px] font-semibold text-[var(--veda-red-800)] transition-colors">
-                    {isHindi ? "प्रोफ़ाइल देखें" : "View Profile"}
+                    {isHindi ? "और पढ़ें" : "Read more"}
                     <ArrowRight className="w-3.5 h-3.5" />
                   </span>
                 </div>

@@ -8,11 +8,11 @@ import { useLanguage } from "../../context/LanguageContext.jsx";
 import { QUICK_INDEX } from "../../data/searchIndex.js";
 
 const QUICK_CHIPS = [
-  { id: "gayatri", hi: "गायत्री मंत्र", en: "Gayatri Mantra", path: "/mantra/gayatri" },
-  { id: "mahamrityunjaya", hi: "महामृत्युंजय", en: "Mahamrityunjaya", path: "/mantra/mahamrityunjaya" },
-  { id: "shri-sukta", hi: "श्री सूक्त", en: "Sri Suktam", path: "/mantra/shri-sukta" },
+  { id: "gayatri", hi: "गायत्री मंत्र", en: "Gayatri Mantra", path: "/library/mantra-stotra/gayatri-maha-mantra" },
+  { id: "mahamrityunjaya", hi: "महामृत्युंजय", en: "Mahamrityunjaya", path: "/library/mantra-stotra/maha-mrityunjaya-mantra" },
+  { id: "shri-sukta", hi: "श्री सूक्त", en: "Sri Suktam", path: "/library/mantra-stotra/shri-suktam" },
   { id: "rigveda", hi: "ऋग्वेद", en: "Rigveda", path: "/library/veda/rigveda" },
-  { id: "gita", hi: "भगवद्गीता", en: "Bhagavad Gita", path: "/texts/bhagavad-gita" },
+  { id: "gita", hi: "भगवद्गीता", en: "Bhagavad Gita", path: "/read/bhagavad-gita" },
   { id: "upanishad", hi: "उपनिषद", en: "Upanishads", path: "/library/upanishad" },
 ];
 

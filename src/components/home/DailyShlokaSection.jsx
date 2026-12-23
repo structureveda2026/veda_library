@@ -43,7 +43,7 @@ const DAILY_MANTRAS = [
   },
   {
     id: "gayatri",
-    path: "/mantra/gayatri",
+    path: "/library/mantra-stotra/gayatri-maha-mantra",
     sanskritLine1: "तत्सवितुर्वरेण्यं भर्गो देवस्य धीमहि ।",
     sanskritLine2: "धियो यो नः प्रचोदयात् ॥",
     iast: "tat savitur vareṇyaṃ bhargo devasya dhīmahi | dhiyo yo naḥ pracodayāt ||",
@@ -62,7 +62,7 @@ const DAILY_MANTRAS = [
   },
   {
     id: "mahamrityunjaya",
-    path: "/mantra/mahamrityunjaya",
+    path: "/library/mantra-stotra/maha-mrityunjaya-mantra",
     sanskritLine1: "त्र्यम्बकं यजामहे सुगन्धिं पुष्टिवर्धनम् ।",
     sanskritLine2: "उर्वारुकमिव बन्धनान्मृत्योर्मुक्षीय माऽमृतात् ॥",
     iast: "tryambakaṃ yajāmahe sugandhiṃ puṣṭivardhanam | urvārukam iva bandhanān mṛtyor mukṣīya māmṛtāt ||",
@@ -81,7 +81,7 @@ const DAILY_MANTRAS = [
   },
   {
     id: "shanti-path",
-    path: "/mantra/shanti-path",
+    path: "/library/mantra-stotra/vs-36-17",
     sanskritLine1: "द्यौः शान्तिरन्तरिक्षं शान्तिः पृथिवी शान्तिरापः ।",
     sanskritLine2: "ओषधयः शान्तिः वनस्पतयः शान्तिर्विश्वे देवाः शान्तिः ॥",
     iast: "dyauḥ śāntir antarikṣaṃ śāntiḥ pṛthivī śāntir āpaḥ | oṣadhayaḥ śāntiḥ vanaspatayaḥ śāntir viśve devāḥ śāntiḥ ||",

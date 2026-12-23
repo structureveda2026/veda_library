@@ -7,7 +7,7 @@ import { useLanguage } from "../../context/LanguageContext.jsx";
 const POPULAR_MANTRAS = [
   {
     id: "gayatri",
-    path: "/mantra/gayatri",
+    path: "/library/mantra-stotra/gayatri-maha-mantra",
     titleHi: "गायत्री महामंत्र",
     titleEn: "Gayatri Mahamantra",
     sourceHi: "ऋग्वेद ३.६२.१०",
@@ -21,7 +21,7 @@ const POPULAR_MANTRAS = [
   },
   {
     id: "mahamrityunjaya",
-    path: "/mantra/mahamrityunjaya",
+    path: "/library/mantra-stotra/maha-mrityunjaya-mantra",
     titleHi: "महामृत्युंजय मंत्र",
     titleEn: "Mahamrityunjaya Mantra",
     sourceHi: "ऋग्वेद ७.५९.१२",
@@ -35,7 +35,7 @@ const POPULAR_MANTRAS = [
   },
   {
     id: "shanti-path",
-    path: "/mantra/shanti-path",
+    path: "/library/mantra-stotra/vs-36-17",
     titleHi: "वैदिक शांति पाठ",
     titleEn: "Vedic Shanti Path",
     sourceHi: "यजुर्वेद ३६.१७",
@@ -49,7 +49,7 @@ const POPULAR_MANTRAS = [
   },
   {
     id: "purusha-sukta",
-    path: "/mantra/purusha-sukta",
+    path: "/library/mantra-stotra/purusha-suktam",
     titleHi: "पुरुष सूक्तम्",
     titleEn: "Purusha Suktam",
     sourceHi: "ऋग्वेद १०.९०.१",
@@ -63,7 +63,7 @@ const POPULAR_MANTRAS = [
   },
   {
     id: "shiv-tandav",
-    path: "/mantra/shiv-tandav",
+    path: "/library/mantra-stotra/shiva-tandava-stotram",
     titleHi: "शिव ताण्डव स्तोत्रम्",
     titleEn: "Shiva Tandava Stotram",
     sourceHi: "शैव स्तोत्र परंपरा",
@@ -77,7 +77,7 @@ const POPULAR_MANTRAS = [
   },
   {
     id: "shri-sukta",
-    path: "/mantra/shri-sukta",
+    path: "/library/mantra-stotra/shri-suktam",
     titleHi: "श्री सूक्तम्",
     titleEn: "Sri Suktam",
     sourceHi: "ऋग्वेद खिल सूक्त",

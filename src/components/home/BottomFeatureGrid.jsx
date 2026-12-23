@@ -18,7 +18,7 @@ const RECENTLY_ADDED = [
     dateHi: "प्रमुख पाठ",
     dateEn: "Featured",
     image: yagyaFireImg,
-    path: "/mantra/gayatri",
+    path: "/library/mantra-stotra/gayatri-maha-mantra",
   },
   {
     id: "shri-suktam",
@@ -29,7 +29,7 @@ const RECENTLY_ADDED = [
     dateHi: "ऋग्वेद सूक्त",
     dateEn: "Vedic Hymn",
     image: templeGhatImg,
-    path: "/mantra/shri-sukta",
+    path: "/library/mantra-stotra/shri-suktam",
   },
   {
     id: "purusha-sukta",
@@ -40,7 +40,7 @@ const RECENTLY_ADDED = [
     dateHi: "मूल पाठ व अर्थ",
     dateEn: "Full Text",
     image: bannerSanctum,
-    path: "/mantra/purusha-sukta",
+    path: "/library/mantra-stotra/purusha-suktam",
   },
   {
     id: "shanti-path",
@@ -51,7 +51,7 @@ const RECENTLY_ADDED = [
     dateHi: "शान्ति पाठ",
     dateEn: "Vedic Prayer",
     image: bannerFireRitual,
-    path: "/mantra/shanti-path",
+    path: "/library/mantra-stotra/vs-36-17",
   },
   {
     id: "charaka-samhita",
