@@ -488,3 +488,29 @@ input[type="search"]::-webkit-search-results-decoration {
   .collection-grid .aspect-16\/10 { min-height: 110px; }
   .collection-grid .justify-between { flex-wrap: wrap; gap: .4rem; }
 }
+
+:is(.parchment-copy, .reading-hero, .quick-facts, .collection-grid) .tracking-widest {
+  letter-spacing: .08em;
+}
+
+@media (max-width: 767px) {
+  .reading-summary, .reading-hero .reading-summary, .article-prose p,
+  .reading-toggle + div p:not(.uppercase) {
+    font-size: 1rem;
+    line-height: 1.6;
+  }
+  :is(.parchment-copy, .quick-facts, .collection-grid, .phone-rail) .text-xs {
+    font-size: .8125rem;
+  }
+  .reading-hero :is(input, select) { font-size: 1rem; }
+  .reading-hero :is(button, input) { min-height: 44px; }
+  main [role="tab"], main:has(.quick-facts) :is(button, nav a) {
+    min-height: 44px;
+    min-width: 44px;
+  }
+  main:has(.quick-facts) nav a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+}

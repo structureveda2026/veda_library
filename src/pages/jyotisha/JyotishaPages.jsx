@@ -1,4 +1,4 @@
-import { ReadingIntro } from "../../components/common/ResponsiveReading.jsx";
+import { ReadingIntro, ReadingSection } from "../../components/common/ResponsiveReading.jsx";
 import React, { useEffect, useMemo, useState } from "react";
 import { Link, useLocation, useNavigate, useParams } from "react-router-dom";
 import { ArrowLeft, ArrowRight, BookOpen, Check, ChevronDown, ChevronLeft, ChevronRight, Clock, Copy, Search, Sparkles, Sunrise, X } from "lucide-react";
@@ -132,7 +132,7 @@ function Note({ children }) {
   );
 }
 
-function RelatedArticles() {
+function RelatedArticles({ compact = false }) {
   const { lang, L } = useJ();
   const [blogs, setBlogs] = useState(null);
   useEffect(() => {
@@ -143,8 +143,8 @@ function RelatedArticles() {
     return () => { alive = false; };
   }, []);
   if (!blogs || blogs.length === 0) return null;
-  return (
-    <Section id="articles">
+  const articles = (
+    <>
       <OrnateHeading
         title={L("Articles on Jyotisha", "ज्योतिष पर लेख", "Jyotish par lekh")}
         subtitle={L("Longer reads from our Articles section.", "हमारे आलेख खंड से विस्तृत लेख।", "Hamare Articles section se vistrit lekh.")}
@@ -173,6 +173,15 @@ function RelatedArticles() {
       <div className="mt-6 flex justify-center">
         <SecondaryButton to="/library/articles?category=Vedic%20Astrology">{L("All Jyotisha articles", "सभी ज्योतिष लेख", "Sabhi Jyotish lekh")}</SecondaryButton>
       </div>
+    </>
+  );
+  return (
+    <Section id="articles">
+      {compact ? (
+        <ReadingSection id="jyotisha-reads" label={L("Articles on Jyotisha", "ज्योतिष पर लेख")}>
+          {articles}
+        </ReadingSection>
+      ) : articles}
     </Section>
   );
 }
@@ -508,7 +517,7 @@ export function JyotishaHubPage() {
 
       </div>
 
-      <RelatedArticles />
+      <RelatedArticles compact />
 
       <Section id="faq">
         <OrnateHeading title={L("Common questions", "सामान्य प्रश्न", "Aam sawal")} />

@@ -485,8 +485,8 @@ export default function MantraStotraDetailPage() {
     fontSize === "xlarge"
       ? "text-[24px] sm:text-[28px] leading-[1.9]"
       : fontSize === "large"
-        ? "text-[20px] sm:text-[24px] leading-[1.85]"
-        : "text-[17px] sm:text-[20px] leading-[1.8]";
+        ? "text-[22px] sm:text-[24px] leading-[1.9]"
+        : "text-[20px] leading-[1.9]";
 
   const seoTitle = `${mantra.title?.hi || mantra.title?.en} (${mantra.title?.en || mantra.title?.hi}) — पाठ, अन्वय एवं विधि | Veda Library`;
   const seoDescription = `${mantra.title?.hi || mantra.title?.en} का संपूर्ण शुद्ध पाठ, देवता: ${mantra.deity?.hi || mantra.deity?.en || "भगवान"}, अर्थ, विधि, विनियोग एवं फलश्रुति।`;
@@ -529,7 +529,7 @@ export default function MantraStotraDetailPage() {
       }`}
     >
       <p className="text-[12px] font-bold uppercase tracking-wider text-[#8A5A00]">{heading}</p>
-      <p className={`mt-1 text-[15px] leading-[1.75] text-[var(--veda-ink-700)] ${devanagari ? "font-devanagari" : ""}`}>{text}</p>
+      <p className={`mt-1 text-base leading-[1.75] text-[var(--veda-ink-700)] ${devanagari ? "font-devanagari" : ""}`}>{text}</p>
     </div>
   );
 
@@ -601,7 +601,7 @@ export default function MantraStotraDetailPage() {
             ]}
           />
           <div className="mt-3 md:mt-6 max-w-[660px]">
-            <h1 className="font-serif text-[26px] sm:text-[38px] font-bold text-[var(--veda-cream-50)] md:text-[var(--veda-red-800)] drop-shadow-[0_2px_6px_rgba(0,0,0,0.55)] md:drop-shadow-none leading-[1.2] md:leading-[1.1]">
+            <h1 className="font-serif text-[26px] sm:text-[clamp(1.5rem,2.2vw,2rem)] font-bold text-[var(--veda-cream-50)] md:text-[var(--veda-red-800)] drop-shadow-[0_2px_6px_rgba(0,0,0,0.55)] md:drop-shadow-none leading-[1.2] md:leading-[1.1]">
               {primaryTitle}
             </h1>
             {showSecondaryTitle && (

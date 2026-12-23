@@ -55,7 +55,7 @@ export function ReadingIntro({ children, className, lines = 3 }) {
 
   return (
     <>
-      <p ref={ref} className={className + (expanded ? "" : " reading-intro")}
+      <p ref={ref} className={"reading-summary " + className + (expanded ? "" : " reading-intro")}
         style={{ "--intro-lines": lines }}>{children}</p>
       {long && (
         <button type="button" aria-expanded={expanded} onClick={() => setExpanded(!expanded)}
