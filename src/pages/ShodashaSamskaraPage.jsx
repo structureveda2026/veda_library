@@ -153,19 +153,11 @@ export default function ShodashaSamskaraPage() {
       />
 
       {/* Warm Editorial Parchment Hero Banner */}
-      <div className="relative bg-[var(--veda-cream-100)] text-[var(--veda-ink-900)] py-8 sm:py-12 px-4 sm:px-6 lg:px-8 border-b border-[#E3D3B3] overflow-hidden">
-        <div className="absolute inset-0 z-0 pointer-events-none">
-          <img
-            src={bannerAltar}
-            alt="Sacred Vedic Samskaras Altar"
-            className="w-full h-full object-cover object-right"
-          />
-          <div className="absolute inset-0 bg-[#2A0A08]/65 sm:bg-[#2A0A08]/50" />
-        </div>
-
-        <div className="relative z-10 max-w-7xl mx-auto">
+      <div className="parchment-hero">
+        <img className="parchment-art" src={bannerAltar} alt="" />
+        <div className="parchment-copy">
           {/* Breadcrumb */}
-          <div className="flex items-center gap-2 text-[13px] font-medium text-[var(--veda-cream-100)]/85 mb-3">
+          <div className="flex items-center gap-2 text-[13px] font-medium text-[var(--veda-ink-700)] mb-3">
             <Link to="/" className="hover:text-[var(--veda-red-800)] transition-colors flex items-center gap-1">
               <Home className="w-3.5 h-3.5 text-[var(--veda-gold-500)]" />
               <span>{isHindi ? "होम" : "Home"}</span>
@@ -175,7 +167,7 @@ export default function ShodashaSamskaraPage() {
               {isHindi ? "वेद पुस्तकालय" : "Veda Library"}
             </Link>
             <span className="text-[var(--veda-gold-500)]">›</span>
-            <span className="text-[#FFE9B0] font-bold">
+            <span className="text-[var(--veda-red-800)] font-bold">
               {isHindi ? "षोडश संस्कार" : "16 Samskaras"}
             </span>
           </div>
@@ -190,11 +182,11 @@ export default function ShodashaSamskaraPage() {
             </span>
           </div>
 
-          <h1 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-white mb-3 leading-tight drop-shadow-md">
+          <h1 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-[var(--veda-red-800)] mb-3 leading-tight ">
             {isHindi ? "षोडश (१६) संस्कार" : "The 16 Sacred Samskaras"}
           </h1>
 
-          <p className="text-[14px] sm:text-base text-[var(--veda-cream-100)]/95 max-w-3xl leading-relaxed mb-6 font-devanagari">
+          <p className="text-[14px] sm:text-base text-[var(--veda-ink-700)] max-w-3xl leading-relaxed mb-6 font-devanagari">
             {isHindi
               ? "जन्म से पूर्व गर्भाधान से लेकर जीवन के अंतिम पड़ाव अन्त्येष्टि तक — मानव देह, मन और आत्मा को परिष्कृत कर देवत्व की ओर अग्रसर करने वाली १६ पावन वैदिक विधियाँ, सस्वर मन्त्र (उदात्त, अनुदात्त, स्वरित) एवं उनका आयुर्वेद सम्मत वैज्ञानिक आधार।"
               : "From conception to the final rites — the 16 samskaras that mark each stage of life, with their mantras, timing and the Grihya Sutras they come from."}

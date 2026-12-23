@@ -437,19 +437,11 @@ export default function CollectionsPage({ onSelectArticle }) {
         canonical="/library/collections"
       />
       {/* Warm Editorial Parchment Hero Banner */}
-      <div className="relative bg-[var(--veda-cream-100)] text-[var(--veda-ink-900)] py-8 sm:py-10 px-4 sm:px-6 lg:px-8 border-b border-[#E3D3B3] overflow-hidden">
-        <div className="absolute inset-0 z-0 pointer-events-none">
-          <img
-            src={kashiAartiImg}
-            alt="Sacred Kashi Traditions and Collections"
-            className="w-full h-full object-cover object-right"
-          />
-          <div className="absolute inset-0 bg-[#2A0A08]/65 sm:bg-[#2A0A08]/50" />
-        </div>
-
-        <div className="relative z-10 max-w-7xl mx-auto">
+      <div className="parchment-hero">
+        <img className="parchment-art" src={kashiAartiImg} alt="" />
+        <div className="parchment-copy">
           {/* Breadcrumb */}
-          <div className="flex items-center gap-2 text-[13px] font-medium text-[var(--veda-cream-100)]/85 mb-3">
+          <div className="flex items-center gap-2 text-[13px] font-medium text-[var(--veda-ink-700)] mb-3">
             <Link
               to="/"
               className="hover:text-[var(--veda-red-800)] transition-colors cursor-pointer flex items-center gap-1"
@@ -465,7 +457,7 @@ export default function CollectionsPage({ onSelectArticle }) {
               {isHindi ? "वेद पुस्तकालय" : "Veda Library"}
             </Link>
             <span className="text-[var(--veda-gold-500)]">›</span>
-            <span className="text-[#FFE9B0] font-bold">{isHindi ? "विशिष्ट संग्रह" : "Collections"}</span>
+            <span className="text-[var(--veda-red-800)] font-bold">{isHindi ? "विशिष्ट संग्रह" : "Collections"}</span>
           </div>
 
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FFE9B0] text-[var(--veda-red-800)] border border-[var(--veda-gold-500)] text-[13px] font-bold tracking-wider uppercase mb-3">
@@ -473,10 +465,10 @@ export default function CollectionsPage({ onSelectArticle }) {
             <span>{isHindi ? "विशिष्ट संग्रह • प्रमुख संकलन" : "COLLECTIONS • FEATURED"}</span>
           </div>
 
-          <h1 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-white mb-2 leading-tight drop-shadow-md">
+          <h1 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-[var(--veda-red-800)] mb-2 leading-tight ">
             {isHindi ? "विशिष्ट ज्ञान संग्रह" : "Knowledge Collections"}
           </h1>
-          <p className="text-[14px] sm:text-base text-[var(--veda-cream-100)]/95 font-devanagari max-w-3xl leading-relaxed mb-6">
+          <p className="text-[14px] sm:text-base text-[var(--veda-ink-700)] font-devanagari max-w-3xl leading-relaxed mb-6">
             {isHindi
               ? "इस समय पुस्तकालय में सर्वाधिक अध्ययन किए जा रहे प्रमुख वैदिक, मंत्र, पूजा, यज्ञ, संस्कार, दर्शन एवं इतिहास संग्रह।"
               : "Popular collections across Vedic texts, mantras, rituals, and philosophy."}

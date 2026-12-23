@@ -201,7 +201,7 @@ export default function HeroSection() {
           className="absolute inset-0 hidden lg:block"
           style={{
             background:
-              "radial-gradient(ellipse 30% 70% at 39% 44%, rgba(254, 247, 231, 0.42) 0%, rgba(254, 247, 231, 0) 100%)",
+              "radial-gradient(ellipse 35% 70% at 39% 44%, rgba(254, 247, 231, 0.80) 50%, rgba(254, 247, 231, 0) 100%)",
           }}
         />
         <div
@@ -215,7 +215,7 @@ export default function HeroSection() {
       </div>
 
       {/* Hero Foreground Content — no max-h cap on mobile so content never clips */}
-      <div className="relative z-20 max-w-[1200px] mx-auto px-4 sm:px-6 min-h-[220px] sm:min-h-[320px] lg:min-h-[360px] flex items-center py-4 sm:py-7">
+      <div className="relative z-20 max-w-[1200px] mx-auto px-4 sm:px-6 min-h-[220px] sm:min-h-[320px] lg:min-h-[360px] flex items-center py-4 sm:py-5">
         <div className="w-full max-w-[460px] mx-auto md:mx-0 md:max-w-[400px] lg:max-w-[480px] lg:ml-[12%] flex flex-col items-center md:items-start lg:items-center text-center md:text-left lg:text-center">
           <h1 className="font-serif text-[30px] sm:text-[42px] lg:text-[48px] font-bold text-[var(--veda-cream-50)] md:text-[var(--veda-red-800)] drop-shadow-[0_2px_6px_rgba(0,0,0,0.55)] md:drop-shadow-none tracking-tight leading-[1.08]">
             {t("home.heroTitle")}

@@ -423,7 +423,7 @@ export default function BlogDetailPage() {
             >
               {topicLabel(blog.category, language)}
             </Link>
-            <h1 className={`mt-2.5 md:mt-3 font-serif text-[24px] sm:text-[34px] lg:text-[38px] font-bold text-[var(--veda-cream-50)] md:text-[var(--veda-red-800)] drop-shadow-[0_2px_6px_rgba(0,0,0,0.55)] md:drop-shadow-none leading-[1.2] md:leading-[1.12] ${isDevanagari ? "font-shloka" : ""}`}>
+            <h1 className={`mt-2.5 md:mt-3 font-serif text-[24px] sm:text-[34px] lg:text-[clamp(1.5rem,2.1vw,2rem)] font-bold text-[var(--veda-cream-50)] md:text-[var(--veda-red-800)] drop-shadow-[0_2px_6px_rgba(0,0,0,0.55)] md:drop-shadow-none leading-[1.2] md:leading-[1.12] ${isDevanagari ? "font-shloka" : ""}`}>
               {title}
             </h1>
             {subtitle && <p className="hidden md:block mt-2.5 text-[17px] text-[var(--veda-ink-700)] leading-relaxed">{subtitle}</p>}

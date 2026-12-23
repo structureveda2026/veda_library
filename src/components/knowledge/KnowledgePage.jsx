@@ -267,18 +267,11 @@ export default function KnowledgePage({ onNavigateHome }) {
         schema={searchSchema}
       />
       {/* 1. Warm Editorial Parchment Hero */}
-      <div className="relative bg-[var(--veda-cream-100)] text-[var(--veda-ink-900)] py-6 sm:py-8 px-4 sm:px-6 lg:px-8 border-b border-[#E3D3B3] overflow-hidden">
-        <div className="absolute inset-0 z-0 pointer-events-none">
-          <img
-            src={bannerTempleGhat}
-            alt="Temple Ghats"
-            className="w-full h-full object-cover object-right"
-          />
-          <div className="absolute inset-0 bg-[#2A0A08]/65 sm:bg-[#2A0A08]/50" />
-        </div>
-        <div className="relative z-10 max-w-7xl mx-auto">
+      <div className="parchment-hero">
+        <img className="parchment-art" src={bannerTempleGhat} alt="" />
+        <div className="parchment-copy">
           {/* Breadcrumb */}
-          <div className="flex items-center gap-2 text-[13px] font-medium text-[var(--veda-cream-100)]/85 mb-2">
+          <div className="flex items-center gap-2 text-[13px] font-medium text-[var(--veda-ink-700)] mb-2">
             <Link
               to="/"
               className="hover:text-[var(--veda-red-800)] transition-colors cursor-pointer flex items-center gap-1"
@@ -294,7 +287,7 @@ export default function KnowledgePage({ onNavigateHome }) {
               {isHindi ? "वेद लाइब्रेरी" : "Veda Library"}
             </Link>
             <span className="text-[var(--veda-gold-500)]">›</span>
-            <span className="text-[#FFE9B0] font-bold">
+            <span className="text-[var(--veda-red-800)] font-bold">
               {isHindi ? "ज्ञान शाखाएँ" : "Knowledge Branches"}
             </span>
           </div>
@@ -302,10 +295,10 @@ export default function KnowledgePage({ onNavigateHome }) {
           <span className="inline-block text-[13px] font-bold uppercase tracking-wider bg-[#FFE9B0] text-[var(--veda-red-800)] border border-[var(--veda-gold-500)] px-3 py-0.5 rounded-full mb-2">
             {isHindi ? "१२ ज्ञान शाखाएँ • वैदिक वर्गीकरण" : "12 branches of knowledge"}
           </span>
-          <h1 className="font-serif text-3xl sm:text-4xl font-bold tracking-tight text-white mb-1.5 drop-shadow-md">
+          <h1 className="font-serif text-3xl sm:text-4xl font-bold tracking-tight text-[var(--veda-red-800)] mb-1.5 ">
             {isHindi ? "ज्ञान शाखाओं का अन्वेषण" : "Explore Knowledge Branches"}
           </h1>
-          <p className="text-[14px] sm:text-[15px] text-[var(--veda-cream-100)]/95 font-devanagari max-w-2xl leading-relaxed">
+          <p className="text-[14px] sm:text-[15px] text-[var(--veda-ink-700)] font-devanagari max-w-2xl leading-relaxed">
             {isHindi
               ? "वेद, वेदाङ्ग, उपनिषद, दर्शन, धर्म, मंत्र, पूजा, ज्योतिष, आयुर्वेद एवं पारंपरिक ज्ञान का संपूर्ण संरचित संग्रह।"
               : "Every part of the library in one place — Vedas, Vedangas, Upanishads, Darshanas, mantras and more. Pick a branch to start."}

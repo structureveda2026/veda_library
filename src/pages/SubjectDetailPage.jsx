@@ -1,3 +1,4 @@
+import templeBanner from "../assets/images/library/banners/banner-temple-hero.jpg";
 import React, { useState, useEffect, useMemo } from "react";
 import { useParams, useNavigate, useSearchParams, useLocation, Link } from "react-router-dom";
 import SEO from "../components/common/SEO.jsx";
@@ -1514,9 +1515,9 @@ export default function SubjectDetailPage({
       />
       {/* Breadcrumb + Image 2 Style Parchment Hero */}
       <section className="relative overflow-hidden bg-[var(--veda-cream-100)] border-b border-[#E3D3B3]">
-        <div className="absolute inset-0 z-0 pointer-events-none">
+        <div className="absolute inset-0 z-0 pointer-events-none md:left-[45%]">
           <img
-            src={resolveSubjectBannerImage(subject, normalizedCategory, subjectData)}
+            src={subject === "shiva-purana" ? templeBanner : resolveSubjectBannerImage(subject, normalizedCategory, subjectData)}
             onError={handleImageError(DEFAULT_SANCTUM_FALLBACK)}
             alt={`${subjectData.name} (${subjectData.enName}) — ${catData.name} | Veda Library`}
             className="w-full h-full object-cover object-right"
@@ -1556,7 +1557,7 @@ export default function SubjectDetailPage({
             ]}
           />
 
-          <div className="max-w-2xl">
+          <div className="max-w-2xl md:w-[53%]">
             <h1 className="font-serif text-[26px] sm:text-[42px] font-bold text-[var(--veda-cream-50)] md:text-[var(--veda-red-800)] drop-shadow-[0_2px_6px_rgba(0,0,0,0.55)] md:drop-shadow-none leading-[1.2] md:leading-[1.15]">
               {isHindi ? subjectData.name : (subjectData.enName || subjectData.name)}
             </h1>

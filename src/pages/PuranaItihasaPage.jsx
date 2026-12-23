@@ -185,19 +185,11 @@ export default function PuranaItihasaPage({ onOpenSearch }) {
         canonical="/library/purana-itihasa"
       />
       {/* 1. Warm Editorial Parchment Hero */}
-      <section className="relative overflow-hidden bg-[var(--veda-cream-100)] text-[var(--veda-ink-900)] py-6 sm:py-8 md:py-10 px-4 sm:px-6 lg:px-8 border-b border-[#E3D3B3]">
-        <div className="absolute inset-0 z-0 pointer-events-none">
-          <img
-            src={TAB_BANNERS[activeTab] || bannerTempleGhat}
-            alt="Vedic Temple Heritage"
-            className="w-full h-full object-cover object-right"
-          />
-          <div className="absolute inset-0 bg-[#2A0A08]/65 sm:bg-[#2A0A08]/50" />
-        </div>
-
-        <div className="relative z-10 max-w-7xl mx-auto">
+      <section className="parchment-hero">
+        <img className="parchment-art" src={TAB_BANNERS[activeTab] || bannerTempleGhat} alt="" />
+        <div className="parchment-copy space-y-3">
           {/* Breadcrumb */}
-          <div className="flex items-center gap-2 text-[13px] text-[var(--veda-cream-100)]/85 mb-3 font-medium">
+          <div className="flex items-center gap-2 text-[13px]  mb-3 font-medium">
             <Link to="/" className="hover:text-[var(--veda-red-800)] transition-colors min-h-[44px] md:min-h-0 inline-flex items-center">
               {isHindi ? "होम" : "Home"}
             </Link>
@@ -206,163 +198,140 @@ export default function PuranaItihasaPage({ onOpenSearch }) {
               {isHindi ? "वैदिक ज्ञानकोष" : "Veda Library"}
             </Link>
             <span className="text-[var(--veda-gold-500)]">›</span>
-            <span className="text-[#FFE9B0] font-bold">
+            <span className="text-[var(--veda-red-800)] font-bold">
               {isHindi ? "पुराण एवं इतिहास" : "Purana & Itihasa"}
             </span>
           </div>
+          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[13px] font-bold uppercase tracking-wider bg-[#FFE9B0] text-[var(--veda-red-800)] border border-[var(--veda-gold-500)]">
+            <Sparkles className="w-3.5 h-3.5 text-[var(--veda-red-800)]" />
+            <span>{isHindi ? "पुराण एवं इतिहास सागर" : "Puranas & Epics"}</span>
+          </span>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center justify-between">
-            {/* Left 8 Cols: Title & Shloka Banner */}
-            <div className="lg:col-span-8 space-y-3">
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[13px] font-bold uppercase tracking-wider bg-[#FFE9B0] text-[var(--veda-red-800)] border border-[var(--veda-gold-500)]">
-                <Sparkles className="w-3.5 h-3.5 text-[var(--veda-red-800)]" />
-                <span>{isHindi ? "पुराण एवं इतिहास सागर" : "Puranas & Epics"}</span>
-              </span>
+          <h1 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-[var(--veda-red-800)]">
+            {isHindi ? "पुराण एवं इतिहास" : "Purana & Itihasa"}
+            <span className="block text-xl sm:text-2xl font-bold text-[var(--veda-ink-700)] mt-1 font-serif">
+              {isHindi ? "Epics, Puranas and the stories behind them" : "पुराण, रामायण एवं महाभारत"}
+            </span>
+          </h1>
 
-              <h1 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-[var(--veda-cream-100)] drop-shadow-md">
-                {isHindi ? "पुराण एवं इतिहास" : "Purana & Itihasa"}
-                <span className="block text-xl sm:text-2xl font-bold text-[#FFE9B0] mt-1 font-serif">
-                  {isHindi ? "Epics, Puranas and the stories behind them" : "पुराण, रामायण एवं महाभारत"}
-                </span>
-              </h1>
+          <p className="text-[var(--veda-ink-700)] text-[14px] sm:text-[15px] font-devanagari leading-relaxed max-w-3xl">
+            {isHindi
+              ? "१८ महापुराण, वाल्मीकि रामायण, महाभारत एवं श्रीमद्भगवद्गीता — वेदों के अमूर्त ज्ञान को प्रत्यक्ष जीवन, आख्यान, अवतार लीला और धर्म की कसौटी पर कसने वाली भारत की सनातन ज्ञान परंपरा।"
+              : "The 18 Mahapuranas, the Valmiki Ramayana, the Mahabharata and the Bhagavad Gita — where Vedic ideas are told as stories of gods, kings and ordinary people."}
+          </p>
+        </div>
+      </section>
 
-              <p className="text-[var(--veda-cream-100)]/95 text-[14px] sm:text-[15px] font-devanagari leading-relaxed max-w-3xl">
-                {isHindi
-                  ? "१८ महापुराण, वाल्मीकि रामायण, महाभारत एवं श्रीमद्भगवद्गीता — वेदों के अमूर्त ज्ञान को प्रत्यक्ष जीवन, आख्यान, अवतार लीला और धर्म की कसौटी पर कसने वाली भारत की सनातन ज्ञान परंपरा।"
-                  : "The 18 Mahapuranas, the Valmiki Ramayana, the Mahabharata and the Bhagavad Gita — where Vedic ideas are told as stories of gods, kings and ordinary people."}
-              </p>
-
-              {/* Classical Sanskrit Aphorism Banner with Audio & Copy */}
-              <div className="mt-4 p-4 rounded-2xl bg-[var(--veda-surface)] border border-[#E3D3B3] border-t-2 border-t-[var(--veda-gold-500)] text-[var(--veda-ink-900)] text-xs sm:text-sm font-devanagari leading-relaxed shadow-lg">
-                <div className="flex items-center justify-between gap-3 pb-2 mb-2 border-b border-[#E3D3B3]">
-                  <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[var(--veda-ink-900)]">
-                    <Sparkles className="w-3.5 h-3.5 text-[var(--veda-gold-500)]" />
-                    {isHindi ? "पुराण-इतिहास प्रामाण्य श्लोक" : "Key Verse on Puranas & Epics"}
-                  </span>
-                  <div className="flex items-center gap-1.5">
-                    <button
-                      type="button" onClick={(e) => handleToggleSound("hero-itihasa-quote", e)}
-                      title={isHindi ? "सस्वर पाठ" : "Recitation"}
-                      className={`min-h-[44px] md:min-h-0 px-2.5 py-1 rounded-lg text-xs font-semibold flex items-center gap-1 transition-[color,background-color,border-color,box-shadow,transform] cursor-pointer ${
-                        playingId === "hero-itihasa-quote"
-                          ? "bg-[var(--veda-red-800)] text-white shadow-xs animate-pulse font-bold"
-                          : "bg-[var(--veda-surface)] hover:bg-[var(--veda-cream-150)] text-[var(--veda-ink-900)] border border-[#E3D3B3]"
-                      }`}
-                    >
-                      {playingId === "hero-itihasa-quote" ? (
-                        <>
-                          <VolumeX className="w-3.5 h-3.5" />
-                          <span>{isHindi ? "ध्वनि तरंग..." : "Playing..."}</span>
-                        </>
-                      ) : (
-                        <>
-                          <Volume2 className="w-3.5 h-3.5 text-[var(--veda-gold-500)]" />
-                          <span>{isHindi ? "सस्वर पाठ" : "Recitation"}</span>
-                        </>
-                      )}
-                    </button>
-                    <button
-                      type="button" onClick={(e) =>
-                        handleCopyVerse(
-                          "hero-itihasa-quote",
-                          `${ITIHASA_EPISTEMOLOGY.pramanaQuote}\n— ${ITIHASA_EPISTEMOLOGY.pramanaSource}: ${ITIHASA_EPISTEMOLOGY.pramanaMeaning}`,
-                          e
-                        )
-                      }
-                      title={isHindi ? "श्लोक कॉपी करें" : "Copy Verse"}
-                      className="min-h-[44px] min-w-[44px] md:min-h-0 md:min-w-0 inline-flex items-center justify-center p-1.5 rounded-lg bg-[var(--veda-surface)] hover:bg-[var(--veda-cream-150)] text-[var(--veda-ink-900)] border border-[#E3D3B3] transition-colors cursor-pointer"
-                    >
-                      {copiedId === "hero-itihasa-quote" ? (
-                        <Check className="w-3.5 h-3.5 text-emerald-600" />
-                      ) : (
-                        <Copy className="w-3.5 h-3.5 text-[var(--veda-gold-500)]" />
-                      )}
-                    </button>
-                  </div>
-                </div>
-
-                <p className="font-serif font-bold text-base sm:text-lg text-[var(--veda-ink-900)] leading-snug">
-                  {ITIHASA_EPISTEMOLOGY.pramanaQuote}
-                </p>
-                <p className="text-[#6B5A4A] text-xs mt-1.5 font-sans">
-                  — {ITIHASA_EPISTEMOLOGY.pramanaSource}: {ITIHASA_EPISTEMOLOGY.pramanaMeaning}
-                </p>
-              </div>
+      <div className="mx-auto grid max-w-[1200px] items-center gap-4 px-4 py-5 sm:px-6 lg:grid-cols-2">
+        <div>
+          <p className="text-sm text-[var(--veda-ink-700)]">
+            {isHindi ? "सनातन ज्ञान-विरासत" : "Sanatana Heritage"} · {isHindi ? "वेदव्यास एवं वाल्मीकि विरचित महाग्रंथ" : "Epics composed by Vedavyasa & Valmiki"}
+          </p>
+        {/* Classical Sanskrit Aphorism Banner with Audio & Copy */}
+        <div className="mt-4 p-4 rounded-2xl bg-[var(--veda-surface)] border border-[#E3D3B3] border-t-2 border-t-[var(--veda-gold-500)] text-[var(--veda-ink-900)] text-xs sm:text-sm font-devanagari leading-relaxed shadow-lg">
+          <div className="flex items-center justify-between gap-3 pb-2 mb-2 border-b border-[#E3D3B3]">
+            <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[var(--veda-ink-900)]">
+              <Sparkles className="w-3.5 h-3.5 text-[var(--veda-gold-500)]" />
+              {isHindi ? "पुराण-इतिहास प्रामाण्य श्लोक" : "Key Verse on Puranas & Epics"}
+            </span>
+            <div className="flex items-center gap-1.5">
+              <button
+                type="button" onClick={(e) => handleToggleSound("hero-itihasa-quote", e)}
+                title={isHindi ? "सस्वर पाठ" : "Recitation"}
+                className={`min-h-[44px] md:min-h-0 px-2.5 py-1 rounded-lg text-xs font-semibold flex items-center gap-1 transition-[color,background-color,border-color,box-shadow,transform] cursor-pointer ${
+                  playingId === "hero-itihasa-quote"
+                    ? "bg-[var(--veda-red-800)] text-white shadow-xs animate-pulse font-bold"
+                    : "bg-[var(--veda-surface)] hover:bg-[var(--veda-cream-150)] text-[var(--veda-ink-900)] border border-[#E3D3B3]"
+                }`}
+              >
+                {playingId === "hero-itihasa-quote" ? (
+                  <>
+                    <VolumeX className="w-3.5 h-3.5" />
+                    <span>{isHindi ? "ध्वनि तरंग..." : "Playing..."}</span>
+                  </>
+                ) : (
+                  <>
+                    <Volume2 className="w-3.5 h-3.5 text-[var(--veda-gold-500)]" />
+                    <span>{isHindi ? "सस्वर पाठ" : "Recitation"}</span>
+                  </>
+                )}
+              </button>
+              <button
+                type="button" onClick={(e) =>
+                  handleCopyVerse(
+                    "hero-itihasa-quote",
+                    `${ITIHASA_EPISTEMOLOGY.pramanaQuote}\n— ${ITIHASA_EPISTEMOLOGY.pramanaSource}: ${ITIHASA_EPISTEMOLOGY.pramanaMeaning}`,
+                    e
+                  )
+                }
+                title={isHindi ? "श्लोक कॉपी करें" : "Copy Verse"}
+                className="min-h-[44px] min-w-[44px] md:min-h-0 md:min-w-0 inline-flex items-center justify-center p-1.5 rounded-lg bg-[var(--veda-surface)] hover:bg-[var(--veda-cream-150)] text-[var(--veda-ink-900)] border border-[#E3D3B3] transition-colors cursor-pointer"
+              >
+                {copiedId === "hero-itihasa-quote" ? (
+                  <Check className="w-3.5 h-3.5 text-emerald-600" />
+                ) : (
+                  <Copy className="w-3.5 h-3.5 text-[var(--veda-gold-500)]" />
+                )}
+              </button>
             </div>
+          </div>
 
-            {/* Right 4 Cols: Featured Vignette & Metrics */}
-            <div className="lg:col-span-4 space-y-4">
-              {/* Preserved Royal Sacred Image Vignette */}
-              <div className="bg-white/95 backdrop-blur-md border-2 border-amber-200/90 rounded-2xl p-3 shadow-lg overflow-hidden group">
-                <div className="relative aspect-[16/10] rounded-xl overflow-hidden border border-amber-300/60 shadow-inner">
-                  <img
-                    src={TAB_BANNERS[activeTab] || bannerTempleGhat}
-                    alt="Sanatan Epics & Puranas"
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
-                  <div className="absolute bottom-2.5 left-3 right-3 text-white">
-                    <span className="text-[13px] font-bold uppercase tracking-wider text-amber-300 bg-amber-950/70 px-2 py-0.5 rounded backdrop-blur-xs">
-                      {isHindi ? "सनातन ज्ञान-विरासत" : "Sanatana Heritage"}
-                    </span>
-                    <p className="font-serif text-xs font-semibold text-amber-100 mt-1 line-clamp-1">
-                      {isHindi ? "वेदव्यास एवं वाल्मीकि विरचित महाग्रंथ" : "Epics composed by Vedavyasa & Valmiki"}
-                    </p>
-                  </div>
-                </div>
-              </div>
-
-              {/* Metrics Badge Box */}
-              <div className="grid grid-cols-2 gap-3 text-center">
-                <div className="bg-white/95 backdrop-blur-md border border-amber-200/90 rounded-2xl p-3.5 shadow-sm hover:border-amber-400 hover:shadow-md transition-[color,background-color,border-color,box-shadow,transform]">
-                  <div className="font-serif text-2xl font-black text-[#78350F]">
-                    १८
-                  </div>
-                  <div className="text-[13px] text-[#1E293B] font-bold uppercase tracking-wider">
-                    {isHindi ? "महापुराण" : "Mahapuranas"}
-                  </div>
-                  <div className="text-[13px] text-stone-600 mt-0.5 font-medium">
-                    {isHindi ? "~४,००,००० श्लोक" : "~400,000 Verses"}
-                  </div>
-                </div>
-                <div className="bg-white/95 backdrop-blur-md border border-amber-200/90 rounded-2xl p-3.5 shadow-sm hover:border-amber-400 hover:shadow-md transition-[color,background-color,border-color,box-shadow,transform]">
-                  <div className="font-serif text-2xl font-black text-[#78350F]">
-                    २४,०००
-                  </div>
-                  <div className="text-[13px] text-[#1E293B] font-bold uppercase tracking-wider">
-                    {isHindi ? "रामायण श्लोक" : "Ramayana Verses"}
-                  </div>
-                  <div className="text-[13px] text-stone-600 mt-0.5 font-medium">
-                    {isHindi ? "७ काण्ड • ५०० सर्ग" : "7 Kandas • 500 Sargas"}
-                  </div>
-                </div>
-                <div className="bg-white/95 backdrop-blur-md border border-amber-200/90 rounded-2xl p-3.5 shadow-sm hover:border-amber-400 hover:shadow-md transition-[color,background-color,border-color,box-shadow,transform]">
-                  <div className="font-serif text-2xl font-black text-[#78350F]">
-                    १,००,०००
-                  </div>
-                  <div className="text-[13px] text-[#1E293B] font-bold uppercase tracking-wider">
-                    {isHindi ? "महाभारत श्लोक" : "Mahabharata Verses"}
-                  </div>
-                  <div className="text-[13px] text-stone-600 mt-0.5 font-medium">
-                    {isHindi ? "१८ पर्व + हरिवंश" : "18 Parvas + Harivamsa"}
-                  </div>
-                </div>
-                <div className="bg-white/95 backdrop-blur-md border border-amber-200/90 rounded-2xl p-3.5 shadow-sm hover:border-amber-400 hover:shadow-md transition-[color,background-color,border-color,box-shadow,transform]">
-                  <div className="font-serif text-2xl font-black text-[#78350F]">
-                    ५
-                  </div>
-                  <div className="text-[13px] text-[#1E293B] font-bold uppercase tracking-wider">
-                    {isHindi ? "पंच लक्षण" : "Pancha Lakshana"}
-                  </div>
-                  <div className="text-[13px] text-stone-600 mt-0.5 font-medium">
-                    {isHindi ? "सृष्टि व वंशावली" : "Cosmology & Dynasties"}
-                  </div>
-                </div>
-              </div>
+          <p className="font-serif font-bold text-base sm:text-lg text-[var(--veda-ink-900)] leading-snug">
+            {ITIHASA_EPISTEMOLOGY.pramanaQuote}
+          </p>
+          <p className="text-[#6B5A4A] text-xs mt-1.5 font-sans">
+            — {ITIHASA_EPISTEMOLOGY.pramanaSource}: {ITIHASA_EPISTEMOLOGY.pramanaMeaning}
+          </p>
+        </div>
+        </div>
+        {/* Metrics Badge Box */}
+        <div className="grid grid-cols-2 gap-3 text-center">
+          <div className="bg-white/95 backdrop-blur-md border border-amber-200/90 rounded-2xl p-2 sm:p-3.5 shadow-sm hover:border-amber-400 hover:shadow-md transition-[color,background-color,border-color,box-shadow,transform]">
+            <div className="font-serif text-xl sm:text-2xl font-black text-[#78350F]">
+              १८
+            </div>
+            <div className="text-[13px] text-[#1E293B] font-bold uppercase tracking-wider">
+              {isHindi ? "महापुराण" : "Mahapuranas"}
+            </div>
+            <div className="text-[13px] text-stone-600 mt-0.5 font-medium">
+              {isHindi ? "~४,००,००० श्लोक" : "~400,000 Verses"}
+            </div>
+          </div>
+          <div className="bg-white/95 backdrop-blur-md border border-amber-200/90 rounded-2xl p-2 sm:p-3.5 shadow-sm hover:border-amber-400 hover:shadow-md transition-[color,background-color,border-color,box-shadow,transform]">
+            <div className="font-serif text-xl sm:text-2xl font-black text-[#78350F]">
+              २४,०००
+            </div>
+            <div className="text-[13px] text-[#1E293B] font-bold uppercase tracking-wider">
+              {isHindi ? "रामायण श्लोक" : "Ramayana Verses"}
+            </div>
+            <div className="text-[13px] text-stone-600 mt-0.5 font-medium">
+              {isHindi ? "७ काण्ड • ५०० सर्ग" : "7 Kandas • 500 Sargas"}
+            </div>
+          </div>
+          <div className="bg-white/95 backdrop-blur-md border border-amber-200/90 rounded-2xl p-2 sm:p-3.5 shadow-sm hover:border-amber-400 hover:shadow-md transition-[color,background-color,border-color,box-shadow,transform]">
+            <div className="font-serif text-xl sm:text-2xl font-black text-[#78350F]">
+              १,००,०००
+            </div>
+            <div className="text-[13px] text-[#1E293B] font-bold uppercase tracking-wider">
+              {isHindi ? "महाभारत श्लोक" : "Mahabharata Verses"}
+            </div>
+            <div className="text-[13px] text-stone-600 mt-0.5 font-medium">
+              {isHindi ? "१८ पर्व + हरिवंश" : "18 Parvas + Harivamsa"}
+            </div>
+          </div>
+          <div className="bg-white/95 backdrop-blur-md border border-amber-200/90 rounded-2xl p-2 sm:p-3.5 shadow-sm hover:border-amber-400 hover:shadow-md transition-[color,background-color,border-color,box-shadow,transform]">
+            <div className="font-serif text-xl sm:text-2xl font-black text-[#78350F]">
+              ५
+            </div>
+            <div className="text-[13px] text-[#1E293B] font-bold uppercase tracking-wider">
+              {isHindi ? "पंच लक्षण" : "Pancha Lakshana"}
+            </div>
+            <div className="text-[13px] text-stone-600 mt-0.5 font-medium">
+              {isHindi ? "सृष्टि व वंशावली" : "Cosmology & Dynasties"}
             </div>
           </div>
         </div>
-      </section>
+      </div>
 
       {/* 2. Interactive Navigation Tabs */}
       <div className="sticky top-16 z-30 bg-white/95 backdrop-blur-md border-b border-[#E3D3B3] px-4 sm:px-6 lg:px-8 py-3 shadow-2xs">

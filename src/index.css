@@ -357,3 +357,43 @@ input[type="search"]::-webkit-search-results-decoration {
     animation: none;
   }
 }
+
+/* Editorial banners share the same reading column at each viewport. */
+.parchment-hero {
+  position: relative;
+  overflow: hidden;
+  background: var(--veda-cream-100);
+  border-bottom: 1px solid var(--veda-cream-300);
+}
+
+.parchment-art {
+  position: absolute;
+  inset: 0 0 0 auto;
+  height: 100%;
+  width: 51%;
+  object-fit: cover;
+  mask-image: linear-gradient(to right, transparent, black 38%);
+}
+
+.parchment-copy {
+  position: relative;
+  margin: auto;
+  max-width: 1200px;
+  padding: 2rem 1.5rem;
+  padding-right: max(1.5rem, min(45%, 540px));
+  color: var(--veda-ink-900);
+}
+
+.parchment-copy h1 {
+  font-size: clamp(1.75rem, 3vw, 2.625rem);
+  line-height: 1.22;
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  #hero-section > div:first-child {
+    left: 55%;
+    mask-image: linear-gradient(to right, transparent, black 22%);
+  }
+  #hero-section > div:first-child > div { display: none; }
+  #hero-section > div:nth-child(2) > div { max-width: 55%; }
+}

@@ -37,7 +37,7 @@ import cardRigveda from "../../assets/images/library/cards/card-rigveda.jpg";
 import cardYajurveda from "../../assets/images/library/cards/card-yajurveda.jpg";
 import cardSamaveda from "../../assets/images/library/cards/card-samaveda.jpg";
 import cardAtharvaveda from "../../assets/images/library/cards/card-atharvaveda.jpg";
-import bannerRigveda from "../../assets/images/library/banners/banner-rigveda.jpg";
+import bannerRigveda from "../../assets/images/library/banners/banner-veda-hero-clean.jpg";
 import bannerYajurveda from "../../assets/images/library/banners/banner-yajurveda.jpg";
 import bannerSamaveda from "../../assets/images/library/banners/banner-samaveda.jpg";
 import bannerAtharvaveda from "../../assets/images/library/banners/banner-atharvaveda.jpg";
