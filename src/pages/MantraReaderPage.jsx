@@ -485,13 +485,33 @@ export default function MantraReaderPage({ onOpenSearch }) {
       const verses = getMantraVerses(record);
       verses.forEach((verse, index) => {
         if (!verse.verseNumber) return;
+        const localFallback =
+          getMantraById(record.id) ||
+          ALL_VEDIC_MANTRAS.find(
+            (m) =>
+              Number(getMantraVerseNumber(m.mantraNumber)) === verse.verseNumber &&
+              ((record.nodeId && m.nodeId === record.nodeId) ||
+                (m.vedaId === record.vedaId &&
+                  String(m.sectionRef || "").includes(String(record.sectionRef || "").split(",")[0] || ""))),
+          );
         const item = {
           ...record,
           recordId: record.id,
           verseNumber: verse.verseNumber,
           sanskrit: verse.sanskrit,
           hindiTranslation: verse.hindiTranslation || (verses.length > 1 && index > 0 ? "" : record.hindiTranslation),
-          englishTranslation: verse.englishTranslation || (verses.length > 1 && index > 0 ? "" : record.englishTranslation),
+          englishTranslation:
+            verse.englishTranslation ||
+            (verses.length > 1 && index > 0 ? "" : record.englishTranslation) ||
+            (verse.verseNumber === Number(getMantraVerseNumber(localFallback?.mantraNumber))
+              ? localFallback?.englishTranslation
+              : ""),
+          hinglishTranslation:
+            verse.hinglishTranslation ||
+            (verses.length > 1 && index > 0 ? "" : record.hinglishTranslation) ||
+            (verse.verseNumber === Number(getMantraVerseNumber(localFallback?.mantraNumber))
+              ? localFallback?.hinglishTranslation
+              : ""),
           isBundleVerse: verses.length > 1,
         };
         const existing = versesByNumber.get(verse.verseNumber);
@@ -1425,6 +1445,7 @@ ${mantra.hinglishTranslation || ""}
               <div className="space-y-3">
                 {availableSuktaMantras.map((item) => {
                   const meaning = getVerseMeaning(item);
+                  const hinglish = String(item.hinglishTranslation || "").trim();
                   return (
                     <div key={`detail-${item.recordId}-${item.verseNumber}`} className="rounded-[12px] border border-[#F0DDB4] bg-[#FFFCF5] p-4 space-y-2">
                       <div className="flex items-center justify-between gap-2">
@@ -1439,6 +1460,12 @@ ${mantra.hinglishTranslation || ""}
                       {meaning && (
                         <p className={`text-[14.5px] leading-relaxed text-[var(--veda-ink-700)] pt-1 border-t border-[#F0DDB4] ${meaning.hindi ? "font-devanagari" : ""}`}>
                           {meaning.text}
+                        </p>
+                      )}
+                      {hinglish && (
+                        <p className="text-[13.5px] leading-relaxed text-[#5C4433] pt-1 border-t border-[#F0DDB4]/60">
+                          <span className="font-bold text-[#8A5A00] mr-1.5">Hinglish:</span>
+                          {hinglish}
                         </p>
                       )}
                     </div>
